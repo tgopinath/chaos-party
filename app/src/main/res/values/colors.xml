@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="midnight">#FF100D1C</color>
+    <color name="surface">#FF1C1730</color>
+    <color name="purple">#FF8B5CF6</color>
+    <color name="pink">#FFFF4FA3</color>
+    <color name="orange">#FFFF9F43</color>
+    <color name="yellow">#FFFFD166</color>
+    <color name="cyan">#FF35D6E8</color>
+</resources>
