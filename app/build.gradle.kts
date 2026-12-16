@@ -17,8 +17,8 @@ android {
         applicationId = "com.chaosparty.app"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "PRIVACY_POLICY_URL", "\"${prop("chaos.privacyPolicyUrl").ifBlank { "https://example.com/chaos-party/privacy" }}\"")
         buildConfigField("String", "TERMS_URL", "\"${prop("chaos.termsUrl").ifBlank { "https://example.com/chaos-party/terms" }}\"")
