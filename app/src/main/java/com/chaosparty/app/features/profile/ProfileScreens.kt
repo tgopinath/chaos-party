@@ -118,6 +118,8 @@ fun ProfileScreen(nav: NavHostController, vm: ProfileViewModel = hiltViewModel()
             item { MenuRow(Icons.Rounded.EditNote, "My questions & dares") { nav.navigate(CustomContentRoute) } }
             item { MenuRow(Icons.Rounded.EmojiEvents, "Achievements") { nav.navigate(AchievementsRoute) } }
             item { MenuRow(Icons.Rounded.Autorenew, "Punishment wheel") { nav.navigate(WheelRoute()) } }
+            item { MenuRow(Icons.Rounded.Refresh, "Spin the bottle") { nav.navigate(BottleRoute) } }
+            item { MenuRow(Icons.Rounded.ScreenRotation, "Tilt charades") { nav.navigate(CharadesRoute) } }
             item {
                 MenuRow(Icons.Rounded.Share, "Invite friends") {
                     ShareCards.shareText(context, "🎉 Let's play Chaos Party — party games on one phone! ${BuildConfig.STORE_URL}", "Invite friends")

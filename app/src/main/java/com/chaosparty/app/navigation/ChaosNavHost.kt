@@ -49,6 +49,8 @@ import com.chaosparty.app.features.results.ResultsScreen
 import com.chaosparty.app.features.settings.SettingsScreen
 import com.chaosparty.app.features.shell.AppViewModel
 import com.chaosparty.app.features.wheel.WheelScreen
+import com.chaosparty.app.features.bottle.BottleScreen
+import com.chaosparty.app.features.charades.CharadesScreen
 import kotlinx.coroutines.delay
 
 private data class Tab(val label: String, val icon: ImageVector, val route: Any)
@@ -117,6 +119,8 @@ private fun androidx.navigation.NavGraphBuilder.graph(nav: NavHostController, ap
     composable<ResultsRoute> { ResultsScreen(nav) }
     composable<ChampionRoute> { ChampionScreen(nav) }
     composable<WheelRoute> { WheelScreen(nav, it.toRoute<WheelRoute>().playerName) }
+    composable<BottleRoute> { BottleScreen(nav) }
+    composable<CharadesRoute> { CharadesScreen(nav) }
     composable<AchievementsRoute> { AchievementsScreen(nav) }
     composable<CustomContentRoute> { CustomContentScreen(nav) }
     composable<PremiumRoute> { PremiumScreen(nav) }

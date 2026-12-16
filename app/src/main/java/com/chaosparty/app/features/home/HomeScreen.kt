@@ -124,6 +124,11 @@ fun HomeScreen(nav: NavHostController, vm: HomeViewModel = hiltViewModel()) {
                     }
                     QuickAction("🎡", "Spin the Wheel", Palette.Yellow, Modifier.weight(1f)) { nav.navigate(WheelRoute()) }
                 }
+                Spacer(Modifier.height(12.dp))
+                Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    QuickAction("🍾", "Spin the Bottle", Palette.Green, Modifier.weight(1f)) { nav.navigate(BottleRoute) }
+                    QuickAction("🤳", "Tilt Charades", Palette.Purple, Modifier.weight(1f)) { nav.navigate(CharadesRoute) }
+                }
             }
             if (state.recent.isNotEmpty()) item {
                 SectionHeader("Continue Playing", Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp))

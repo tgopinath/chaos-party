@@ -12,11 +12,11 @@ Kotlin · Jetpack Compose · MVVM + Clean Architecture · Hilt · Room · DataSt
 | Party | 4-step setup (players → type → mode → settings), 3‑2‑1 countdown, Random / Choose / Marathon (3, 5, 10 games) |
 | Privacy | Pass-the-phone cover screens with configurable countdown; votes and clues stay hidden until the reveal |
 | Scoring | Real-time animated scoreboard, gold/silver/bronze, tie-aware ranking, round-by-round history, Chaos Champion screen with confetti |
-| Extras | Punishment wheel (custom options, 4 themes), achievements, daily challenge, shareable result cards (PNG via share sheet) |
+| Extras | Spin the Bottle (players seated round the bottle, then a family-safe truth or dare), Tilt Charades (phone on your forehead: nod down for correct, tilt up to pass, or tap; 7 original decks incl. Indian food and festivals, 45/60/90 s rounds), punishment wheel (custom options, 4 themes), achievements, daily challenge, shareable result cards (PNG via share sheet) |
 | Content | 966 curated prompts in 8 packs (`app/src/main/assets/content/*.json`), custom questions with on-device moderation |
 | Monetization | Freemium entitlement (Play Billing one-time product `chaos_party_premium`). No ads. |
 
-The app works fully offline, needs no account, and requests no runtime permissions.
+The app works fully offline, needs no account, and requests no runtime permissions (Tilt Charades reads the gravity sensor, which needs no permission).
 
 ## Project layout
 
@@ -64,7 +64,7 @@ Debug builds have a **Debug: force Premium** toggle on the Premium screen lets y
 ./gradlew :app:testDebugUnitTest
 ```
 
-73 JVM/Robolectric tests cover the engines (2, 3, 10 and 20 players), turn order, tie handling, scoring idempotency, snapshot restore, achievements, moderation, content packs, the Room repository, and Compose UI flows (pass-the-phone, adding players, finishing a round, scoreboard).
+77 JVM/Robolectric tests cover the engines (2, 3, 10 and 20 players), turn order, tie handling, scoring idempotency, snapshot restore, achievements, moderation, content packs, bottle landing maths, tilt gestures, charades decks, the Room repository, and Compose UI flows (pass-the-phone, adding players, finishing a round, scoreboard).
 
 ## Release build (APK / AAB)
 

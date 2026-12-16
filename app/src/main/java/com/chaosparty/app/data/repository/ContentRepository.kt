@@ -70,6 +70,12 @@ class ContentRepository @Inject constructor(private val db: ChaosDatabase) {
             if (useDare) GameId.TRUTH_OR_DARE else GameId.MOST_LIKELY)
     }
 
+    /** One family-safe, free truth or dare for Spin the Bottle. */
+    suspend fun randomTruthOrDare(type: String, random: Random = Random.Default): String? =
+        db.questions().forGame(GameId.TRUTH_OR_DARE.id)
+            .filter { it.type == type && !it.isPremium && it.contentRating == "everyone" }
+            .takeIf { it.isNotEmpty() }?.let { it[random.nextInt(it.size)].content }
+
     companion object {
         const val FREE_CUSTOM_LIMIT = 10
         private const val MIN_POOL = 15

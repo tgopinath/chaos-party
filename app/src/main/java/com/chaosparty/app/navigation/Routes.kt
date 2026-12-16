@@ -15,6 +15,8 @@ import kotlinx.serialization.Serializable
 @Serializable data class ResultsRoute(val sessionId: Long, val playId: String, val gameId: String)
 @Serializable data class ChampionRoute(val sessionId: Long)
 @Serializable data class WheelRoute(val playerName: String? = null)
+@Serializable object BottleRoute
+@Serializable object CharadesRoute
 @Serializable object AchievementsRoute
 @Serializable object CustomContentRoute
 @Serializable object PremiumRoute
