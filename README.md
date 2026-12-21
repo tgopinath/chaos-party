@@ -8,13 +8,50 @@ Kotlin · Jetpack Compose · MVVM + Clean Architecture · Hilt · Room · DataSt
 
 | Area | Highlights |
 |---|---|
-| Games | Who's Most Likely?, Truth or Dare, Guess the Person, Fastest Finger (Reaction, Tap Race, Number, Color, Memory), Would You Rather? |
+| Games | Who's Most Likely?, Truth or Dare, Guess the Person, Fastest Finger (Reaction, Tap Race, Number, Color, Memory), Would You Rather?, Bluff Trivia |
 | Party | 4-step setup (players → type → mode → settings), 3‑2‑1 countdown, Random / Choose / Marathon (3, 5, 10 games) |
 | Privacy | Pass-the-phone cover screens with configurable countdown; votes and clues stay hidden until the reveal |
 | Scoring | Real-time animated scoreboard, gold/silver/bronze, tie-aware ranking, round-by-round history, Chaos Champion screen with confetti |
 | Extras | Spin the Bottle (players seated round the bottle, then a family-safe truth or dare), Tilt Charades (phone on your forehead: nod down for correct, tilt up to pass, or tap; 7 original decks incl. Indian food and festivals, 45/60/90 s rounds), punishment wheel (custom options, 4 themes), achievements, daily challenge, shareable result cards (PNG via share sheet) |
-| Content | 966 curated prompts in 8 packs (`app/src/main/assets/content/*.json`), custom questions with on-device moderation |
+| Content | 1,004 curated prompts in 8 packs plus 254 Bluff Trivia questions (`app/src/main/assets/content/*.json`), custom questions with on-device moderation |
+| Age tiers | Kids / Teens / Adults (Settings, and per party in setup). Kids by default. Every prompt is tagged and the tier filters every pack and mode |
+| Languages | English, Tamil (தமிழ்), Hindi (हिन्दी): UI strings plus translated prompt packs (see below) |
 | Monetization | Freemium entitlement (Play Billing one-time product `chaos_party_premium`). No ads. |
+
+### Bluff Trivia
+
+A pass-the-phone bluffing game for 3–8 players on one phone. Each round shows a real trivia question. Everyone privately types a fake answer that sounds true, then all fakes and the real answer are shuffled and everyone privately votes for the one they think is real.
+
+- **Scoring:** picking the truth scores 2; every player your fake fools scores you 1.
+- **Fake checks:** a fake that matches the real answer or an accepted alternate is rejected, ignoring case, accents, spacing, punctuation and a leading "the/a/an" ("Shah-Jahan!" = "shahjahan"). Blocked words are rejected too.
+- **Duplicates:** identical fakes are merged into one option credited to every author, so a duplicate doesn't give itself away and both authors score when it fools someone. You can't vote for your own answer.
+- The first writer rotates each round. One group skip per skip limit, allowed only before anyone has written.
+- **Questions:** 254 original, fact-checked questions across 11 categories: Tamil Nadu (55), India (43), and inventions, science, history, sports, geography, animals, space, food and words. They use stable facts only (no "current" records or populations) and are all rated Kids. Engine: `domain/engine/games/BluffTriviaEngine.kt` (`BluffRules` holds the matching and scoring).
+
+### Age tiers
+
+Every prompt carries `"rating": "kids" | "teen" | "adult"`. A tier shows its own rating and everything below it. An unknown rating counts as adult, so a mistagged prompt can never leak down.
+
+| Tier | Includes | Prompts (ML / ToD / WYR) |
+|---|---|---|
+| Kids (default) | Family-safe. No dating, romance or morbid themes. The whole Couples pack is Teens and up. | 200 / 283 / 242, all Guess the Person clues, all trivia, all charades decks |
+| Teens | Adds crushes, dating and relationship prompts | +21 / +41 / +48 |
+| Adults | Adds grown-up life: in-laws, salaries, exes, dating apps. Still passes the same moderation, so no explicit content. | +12 / +16 / +10 |
+
+The tier is a hard filter. When a pool is too small, `ContentRepository.filter` relaxes the pack, difficulty and category filters, but never the tier. Spin the Bottle, the daily challenge (always Kids), Tilt Charades decks and custom questions (tagged with the tier they were written under) follow the tier too. The v1 "Teen-rated prompts" toggle becomes the initial tier (on → Teens), and the v1 `everyone` tag is migrated to `kids`.
+
+`AgeTierRules` lists the wording that needs at least Teens (romance, dating, "how you will die"…) or Adults (in-laws, dating apps, honeymoon, divorce…). `AgeTierTest` fails if any bundled prompt is tagged below the tier its wording needs, if any prompt lacks a tag, or if the filter returns an older tier at any relaxation step.
+
+### Languages
+
+Settings → Language: Phone language (default), English, தமிழ், हिन्दी. The choice is applied with `attachBaseContext` (`core/locale/AppLocale.kt`) and the activity restarts.
+
+| Translated into Tamil and Hindi | Still English |
+|---|---|
+| Navigation, Settings, the 4-step party setup, play-screen chrome (leave dialog, scores, pause, skips), pass-the-phone cover, game names and taglines, all Bluff Trivia screens, age tiers | Home, Games library, Party, Results, Profile and onboarding (apart from game names), the in-game screens of the other five games, achievements |
+| **Prompt packs:** Friendship + Funny packs of Who's Most Likely (76), Would You Rather (68) and Truth or Dare (91): 235 prompts in each language, in spoken style | All other packs, Guess the Person clues, the 254 trivia questions, charades decks |
+
+In Tamil or Hindi, a game plays only translated prompts when there are enough for it (15, or 5 truths + 5 dares). Otherwise it mixes in English so it can still start. Translations live next to the English text in the pack JSON (`ta`, `hi`, and `ta_b`/`hi_b` for option B). `TranslationsTest` checks that every UI string exists in both languages with matching placeholders.
 
 The app works fully offline, needs no account, and requests no runtime permissions (Tilt Charades reads the gravity sensor, which needs no permission).
 
@@ -64,7 +101,17 @@ Debug builds have a **Debug: force Premium** toggle on the Premium screen lets y
 ./gradlew :app:testDebugUnitTest
 ```
 
-77 JVM/Robolectric tests cover the engines (2, 3, 10 and 20 players), turn order, tie handling, scoring idempotency, snapshot restore, achievements, moderation, content packs, bottle landing maths, tilt gestures, charades decks, the Room repository, and Compose UI flows (pass-the-phone, adding players, finishing a round, scoreboard).
+102 JVM/Robolectric tests. They cover:
+
+- the engines with 2, 3, 10 and 20 players: turn order, tie handling, scoring idempotency, snapshot restore;
+- Bluff Trivia: answer matching, duplicate merging, scoring, vote counting, no self-votes, writer rotation, skips;
+- age-tier tagging and filtering;
+- translations;
+- the Room v1→v2 migration;
+- achievements, moderation, content packs, bottle landing maths, tilt gestures, charades decks and the Room repository;
+- Compose UI flows: pass-the-phone, adding players, finishing a round, the scoreboard.
+
+The migration test reads `app/schemas`, which is added to the debug variant's assets only.
 
 ## Release build (APK / AAB)
 
@@ -101,11 +148,11 @@ Outputs: `app/build/outputs/bundle/release/app-release.aab` and `app/build/outpu
 
 - Create the in-app product **`chaos_party_premium`** (one-time, non-consumable).
 - Fill in the Data safety form: no personal data is collected and the app shows no ads.
-- Content rating: party/humor. Teen-rated prompts are off by default.
+- Content rating: party/humor. The age tier defaults to Kids; Teens and Adults are opt-in (Adults is grown-up themes, never explicit).
 - Change `applicationId` in `app/build.gradle.kts` before the first upload if you want a different package name; it can't change afterwards.
 
 ## Customizing
 
 - **Font:** the app uses the platform sans-serif. To use Plus Jakarta Sans or Poppins, add the TTFs to `app/src/main/res/font/` and set `Brand` in `core/design/Type.kt`.
-- **Content:** edit the JSON packs and bump `ContentSeeder.SEED_VERSION`. Every entry must pass `ContentModerator` (a unit test enforces this).
+- **Content:** edit the JSON packs and bump `ContentSeeder.SEED_VERSION`. Every entry must pass `ContentModerator` and carry a `rating` that `AgeTierTest` accepts. Reseeding updates tags and translations of existing rows and retires rows removed from the packs.
 - **Database migrations:** bump the version in `ChaosDatabase`, add a `Migration`, and list it in `ALL_MIGRATIONS`. Schemas are exported to `app/schemas/`.

@@ -59,7 +59,12 @@ object BottleMath {
 }
 
 @HiltViewModel
-class BottleViewModel @Inject constructor(parties: PartyRepository, private val content: ContentRepository) : ViewModel() {
+class BottleViewModel @Inject constructor(
+    parties: PartyRepository,
+    private val content: ContentRepository,
+    private val settings: com.chaosparty.app.data.prefs.SettingsRepository,
+    private val locale: com.chaosparty.app.core.locale.LocaleStore,
+) : ViewModel() {
     val players: StateFlow<List<Player>> = parties.observeActive()
         .map { s -> s?.let { parties.players(it.id) } ?: emptyList() }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
@@ -68,7 +73,7 @@ class BottleViewModel @Inject constructor(parties: PartyRepository, private val 
     private val _prompt = MutableStateFlow<String?>(null)
     val prompt = _prompt.asStateFlow()
 
-    fun pick(type: String) = viewModelScope.launch { _prompt.value = content.randomTruthOrDare(type) }
+    fun pick(type: String) = viewModelScope.launch { _prompt.value = content.randomTruthOrDare(type, settings.current().ageTier, locale.contentLanguage()) }
     fun clearPrompt() { _prompt.value = null }
 }
 

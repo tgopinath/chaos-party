@@ -1,6 +1,8 @@
 package com.chaosparty.app
 
+import android.content.Context
 import android.os.Bundle
+import com.chaosparty.app.core.locale.AppLocale
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -34,6 +36,8 @@ class MainActivity : ComponentActivity() {
         override fun sfx(sfx: Sfx) = sound.play(sfx)
         override fun haptic(kind: HapticKind) = haptics.perform(kind)
     }
+
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLocale.wrap(newBase))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()

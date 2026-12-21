@@ -1,5 +1,161 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Chaos Party</string>
+    <string name="app_name" translatable="false">Chaos Party</string>
     <string name="tagline">One Phone. Unlimited Fun.</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_home">Home</string>
+    <string name="tab_games">Games</string>
+    <string name="tab_party">Party</string>
+    <string name="tab_profile">Profile</string>
+    <string name="achievement_unlocked">ACHIEVEMENT UNLOCKED</string>
+
+    <!-- Common -->
+    <string name="cancel">Cancel</string>
+    <string name="next">NEXT</string>
+    <string name="next_question">NEXT QUESTION</string>
+    <string name="finish_game">FINISH GAME</string>
+    <string name="skip_question">Skip question</string>
+    <string name="skip_left">%1$s (%2$d left)</string>
+    <string name="no_skips_left">No skips left</string>
+    <string name="seconds_short">%1$ds</string>
+
+    <!-- Pass the phone -->
+    <string name="pass_phone_to">Pass the phone to</string>
+    <string name="no_peeking">Everyone else — no peeking! 👀</string>
+    <string name="show_me">I\'M %1$s — SHOW ME</string>
+
+    <!-- Play screen -->
+    <string name="scores">Scores</string>
+    <string name="pause">Pause</string>
+    <string name="this_game">This game</string>
+    <string name="cant_start">Can\'t start %1$s</string>
+    <string name="back_to_party">BACK TO PARTY</string>
+    <string name="leave_game_title">Leave %1$s?</string>
+    <string name="leave_game_body">Points from finished rounds are already saved. You can end the game now to see the results.</string>
+    <string name="end_and_results">End game &amp; see results</string>
+    <string name="leave">Leave</string>
+    <string name="keep_playing">Keep playing</string>
+    <string name="marathon">🏁 Marathon</string>
+
+    <!-- Games -->
+    <string name="game_most_likely">Who\'s Most Likely?</string>
+    <string name="game_most_likely_tagline">Point fingers. Lovingly.</string>
+    <string name="game_truth_or_dare">Truth or Dare</string>
+    <string name="game_truth_or_dare_tagline">Spill it or do it.</string>
+    <string name="game_guess_person">Guess the Person</string>
+    <string name="game_guess_person_tagline">Who\'s hiding behind the clues?</string>
+    <string name="game_fastest_finger">Fastest Finger</string>
+    <string name="game_fastest_finger_tagline">Reflexes on trial.</string>
+    <string name="game_would_you_rather">Would You Rather?</string>
+    <string name="game_would_you_rather_tagline">Impossible choices, instant debates.</string>
+    <string name="game_bluff_trivia">Bluff Trivia</string>
+    <string name="game_bluff_trivia_tagline">Fake it till they pick it.</string>
+
+    <!-- Bluff Trivia -->
+    <string name="bluff_write_hint">Fake answer %1$d of %2$d. Everyone else — look away! 👀</string>
+    <string name="bluff_vote_hint">Vote %1$d of %2$d. Pick in secret!</string>
+    <string name="bluff_write_title">%1$s, write a fake answer</string>
+    <string name="bluff_write_body">Make it sound true. You score a point for every friend who falls for it.</string>
+    <string name="bluff_fake_label">Your fake answer</string>
+    <string name="bluff_submit">LOCK IN MY BLUFF</string>
+    <string name="bluff_err_blank">Type an answer first.</string>
+    <string name="bluff_err_long">Keep it under %1$d characters.</string>
+    <string name="bluff_err_truth">That\'s the real answer! Write a fake one.</string>
+    <string name="bluff_err_blocked">Let\'s keep it friendly — try another answer.</string>
+    <string name="bluff_vote_title">%1$s, which answer is real?</string>
+    <string name="bluff_yours">Your bluff</string>
+    <string name="bluff_question">Question</string>
+    <string name="bluff_truth_was">The real answer</string>
+    <string name="bluff_picked_by">Picked by: %1$s</string>
+    <string name="bluff_nobody">Nobody picked this</string>
+    <string name="bluff_written_by">Bluff by %1$s</string>
+    <string name="bluff_round_points">Points this round</string>
+    <string name="bluff_rules">Find the truth: +%1$d · Each player you fool: +%2$d</string>
+
+    <!-- Party setup -->
+    <string name="setup_players">Add Players</string>
+    <string name="setup_type">Party Type</string>
+    <string name="setup_mode">Game Mode</string>
+    <string name="setup_settings">Party Settings</string>
+    <string name="start_party">START PARTY 🎉</string>
+    <string name="whos_playing">Who\'s playing?</string>
+    <string name="whos_playing_body">Add everyone\'s name. You\'ll pass the phone around.</string>
+    <string name="what_party">What kind of party?</string>
+    <string name="what_party_body">We\'ll tune the questions to match.</string>
+    <string name="how_play">How do you want to play?</string>
+    <string name="pick_a_game">Pick a game</string>
+    <string name="needs_players">Needs %1$d+ players</string>
+    <string name="how_many_games">How many games?</string>
+    <string name="n_games">%1$d games</string>
+    <string name="marathon_body">Scores add up across every game. The overall leader is crowned Chaos Champion.</string>
+    <string name="random_body">Chaos will pick a game that fits %1$d players.</string>
+    <string name="fine_tune">Fine-tune the chaos</string>
+    <string name="rounds">Rounds</string>
+    <string name="rounds_body">Per game. In Truth or Dare, everyone gets a turn each round.</string>
+    <string name="skip_limit">Skip limit</string>
+    <string name="skip_limit_body">Skips per player (or per group in voting games)</string>
+    <string name="timer">Timer</string>
+    <string name="timer_body">Countdown for guessing and challenges</string>
+    <string name="timer_length">Timer length</string>
+    <string name="score_tracking">Score tracking</string>
+    <string name="score_tracking_body">Turn off for just-for-fun rounds</string>
+    <string name="punishment_wheel">Punishment wheel</string>
+    <string name="punishment_wheel_body">Offer a spin after a skipped dare</string>
+    <string name="difficulty">Difficulty</string>
+    <string name="voting_privacy">Voting &amp; privacy</string>
+    <string name="privacy_countdown_body_setup">Seconds before secret content appears</string>
+    <string name="audience">Who\'s playing? (age)</string>
+    <string name="audience_body">Filters every pack and game for this party.</string>
+
+    <!-- Age tiers -->
+    <string name="tier_kids">Kids</string>
+    <string name="tier_teens">Teens</string>
+    <string name="tier_adults">Adults</string>
+    <string name="tier_kids_body">Family-safe: no dating, romance or grown-up topics.</string>
+    <string name="tier_teens_body">Adds crushes, dating and relationship prompts.</string>
+    <string name="tier_adults_body">Adds grown-up life: in-laws, salaries, exes and dating apps. Still no explicit content.</string>
+
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="sound_feel">Sound &amp; feel</string>
+    <string name="sound_effects">Sound effects</string>
+    <string name="music">Background music</string>
+    <string name="haptics">Haptic feedback</string>
+    <string name="haptics_body">Vibration on taps and reveals</string>
+    <string name="appearance">Appearance</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_system">System</string>
+    <string name="language">Language</string>
+    <string name="language_system">Phone language</string>
+    <string name="language_note">Tamil and Hindi: menus, Bluff Trivia screens and the Friendship and Funny packs of Who\'s Most Likely, Would You Rather and Truth or Dare. Other packs and trivia questions are in English.</string>
+    <string name="party_defaults">Party defaults</string>
+    <string name="default_players">Default player count</string>
+    <string name="privacy_countdown">Privacy countdown</string>
+    <string name="privacy_countdown_body">Before secret content appears</string>
+    <string name="content_prefs">Content preferences</string>
+    <string name="age_tier">Age tier</string>
+    <string name="include_categories">Include categories</string>
+    <string name="cat_relationship">Relationship truths</string>
+    <string name="cat_personal">Personal truths</string>
+    <string name="cat_embarrassing">Embarrassing truths</string>
+    <string name="cat_singing">Singing dares</string>
+    <string name="cat_dancing">Dancing dares</string>
+    <string name="cat_social">Social dares</string>
+    <string name="my_questions">My questions &amp; dares</string>
+    <string name="premium">Premium</string>
+    <string name="premium_name">Chaos Party Premium</string>
+    <string name="data">Data</string>
+    <string name="reset_stats">Reset statistics</string>
+    <string name="about">About</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="terms">Terms and conditions</string>
+    <string name="about_app">About Chaos Party</string>
+    <string name="app_version">App version</string>
+    <string name="reset_title">Reset statistics?</string>
+    <string name="reset_body">This permanently clears your stats, achievements and past parties. A party in progress is kept. This can\'t be undone.</string>
+    <string name="reset_confirm">Reset everything</string>
+    <string name="about_body">One Phone. Unlimited Fun.\n\nParty games for friends, couples, families and coworkers. Works offline, needs no account, and keeps everything on this phone.</string>
+    <string name="nice">Nice!</string>
 </resources>

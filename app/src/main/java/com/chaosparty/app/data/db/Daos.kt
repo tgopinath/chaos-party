@@ -95,6 +95,8 @@ interface PlayDao {
 interface QuestionDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun insertAll(q: List<QuestionEntity>)
     @Insert suspend fun insert(q: QuestionEntity): Long
+    @Update suspend fun updateAll(q: List<QuestionEntity>)
+    @Query("SELECT * FROM question WHERE isCustom = 0") suspend fun builtIn(): List<QuestionEntity>
     @Query("SELECT COUNT(*) FROM question WHERE isCustom = 0") suspend fun builtInCount(): Int
     @Query("SELECT * FROM question WHERE gameId = :gameId AND isActive = 1") suspend fun forGame(gameId: String): List<QuestionEntity>
     @Query("SELECT * FROM question WHERE isCustom = 1 ORDER BY questionId DESC") fun observeCustom(): Flow<List<QuestionEntity>>

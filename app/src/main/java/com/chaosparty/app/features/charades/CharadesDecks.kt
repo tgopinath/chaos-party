@@ -1,7 +1,9 @@
 package com.chaosparty.app.features.charades
 
+import com.chaosparty.app.domain.model.AgeTier
+
 /** Original word lists for tilt charades. Everyday things only: no brands, films or famous people. */
-data class CharadesDeck(val id: String, val name: String, val emoji: String, val words: List<String>)
+data class CharadesDeck(val id: String, val name: String, val emoji: String, val words: List<String>, val rating: String = AgeTier.KIDS.rating)
 
 object CharadesDecks {
     val all = listOf(
@@ -43,6 +45,9 @@ object CharadesDecks {
             "Kite festival", "Temple car festival", "Jallikattu", "Boat race", "Garba dance", "Exchanging sweets", "Cutting a cake", "Mehendi", "Fireworks", "School sports day",
         )),
     )
+
+    /** Decks allowed for an age tier (every current deck is kids-safe). */
+    fun forTier(tier: AgeTier) = all.filter { tier.allows(it.rating) }
 
     fun get(id: String) = all.firstOrNull { it.id == id } ?: all.first()
 }

@@ -239,8 +239,8 @@ private fun FeaturedCard(g: GameInfo, onClick: () -> Unit) {
     ChaosCard(Modifier.width(220.dp), onClick = onClick, padding = PaddingValues(12.dp)) {
         GameArt(g, Modifier.fillMaxWidth().height(130.dp), emojiSize = 64)
         Spacer(Modifier.height(10.dp))
-        Text(g.name, style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(g.tagline, style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(g.title(), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(g.localTagline(), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { StatPill(g.playerLabel, emoji = "👥"); StatPill("${g.durationMinutes}m", emoji = "⏱") }
     }
@@ -251,7 +251,7 @@ private fun MiniGameCard(g: GameInfo, onClick: () -> Unit) {
     Column(Modifier.width(96.dp).pressable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
         GameArt(g, Modifier.size(96.dp), emojiSize = 40)
         Spacer(Modifier.height(6.dp))
-        Text(g.name, style = MaterialTheme.typography.labelMedium, color = Chaos.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(g.title(), style = MaterialTheme.typography.labelMedium, color = Chaos.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -273,7 +273,7 @@ fun GameListRow(g: GameInfo, trailing: (@Composable () -> Unit)? = null, onClick
             GameArt(g, Modifier.size(72.dp), emojiSize = 34)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(g.name, style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
+                Text(g.title(), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
                 Text(g.description, style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Spacer(Modifier.height(6.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { StatPill(g.playerLabel, emoji = "👥"); StatPill("${g.durationMinutes} min", emoji = "⏱") }

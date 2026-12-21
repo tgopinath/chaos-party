@@ -27,14 +27,15 @@ class ContentRepository @Inject constructor(private val db: ChaosDatabase) {
      * Prompts for a game, filtered by party packs, content rating, categories, difficulty and entitlement.
      * Filters relax step by step so there is always enough content to play.
      */
-    suspend fun promptsFor(game: GameId, party: PartySettings, type: PartyType, premium: Boolean): List<Prompt> {
+    suspend fun promptsFor(game: GameId, party: PartySettings, type: PartyType, premium: Boolean, language: String = "en"): List<Prompt> {
         val all = db.questions().forGame(game.id)
-        return filter(all, game, party, type, premium).map { it.toPrompt() }
+        return preferLanguage(filter(all, game, party, type, premium), game, language).map { it.toPrompt(language) }
     }
 
     fun observeCustom(): Flow<List<Question>> = db.questions().observeCustom().map { l -> l.map { it.toDomain() } }
 
-    suspend fun addCustom(game: GameId, text: String, alt: String?, type: String, premium: Boolean): AddResult {
+    /** Custom prompts are tagged with the tier they were written under, so they never show below it. */
+    suspend fun addCustom(game: GameId, text: String, alt: String?, type: String, premium: Boolean, tier: AgeTier = AgeTier.DEFAULT): AddResult {
         ContentModerator.check(text).let { if (it is ContentModerator.Result.Rejected) return AddResult.Rejected(it.reason) }
         if (alt != null) ContentModerator.check(alt).let { if (it is ContentModerator.Result.Rejected) return AddResult.Rejected(it.reason) }
         if (!premium && db.questions().customCount() >= FREE_CUSTOM_LIMIT) return AddResult.LimitReached
@@ -45,7 +46,7 @@ class ContentRepository @Inject constructor(private val db: ChaosDatabase) {
         db.questions().insert(
             QuestionEntity(
                 gameId = game.id, packId = "custom", category = "custom", type = type, content = cleaned,
-                altContent = alt?.trim().orEmpty(), difficulty = "medium", contentRating = "everyone",
+                altContent = alt?.trim().orEmpty(), difficulty = "medium", contentRating = tier.rating,
                 isPremium = false, isCustom = true,
             )
         )
@@ -63,47 +64,75 @@ class ContentRepository @Inject constructor(private val db: ChaosDatabase) {
         val useDare = random.nextBoolean()
         val pool = if (useDare) db.questions().forGame(GameId.TRUTH_OR_DARE.id).filter { it.type == "dare" }
         else db.questions().forGame(GameId.MOST_LIKELY.id)
-        val safe = pool.filter { !it.isCustom && !it.isPremium && it.contentRating == "everyone" }.sortedBy { it.questionId }
+        val safe = pool.filter { !it.isCustom && !it.isPremium && AgeTier.KIDS.allows(it.contentRating) }.sortedBy { it.questionId }
         if (safe.isEmpty()) return null
         val q = safe[random.nextInt(safe.size)]
         return DailyChallenge(date, if (useDare) "Today's Dare" else "Today's Question", q.content,
             if (useDare) GameId.TRUTH_OR_DARE else GameId.MOST_LIKELY)
     }
 
-    /** One family-safe, free truth or dare for Spin the Bottle. */
-    suspend fun randomTruthOrDare(type: String, random: Random = Random.Default): String? =
-        db.questions().forGame(GameId.TRUTH_OR_DARE.id)
-            .filter { it.type == type && !it.isPremium && it.contentRating == "everyone" }
-            .takeIf { it.isNotEmpty() }?.let { it[random.nextInt(it.size)].content }
+    /** One free truth or dare for Spin the Bottle, within the age tier. */
+    suspend fun randomTruthOrDare(type: String, tier: AgeTier = AgeTier.DEFAULT, language: String = "en", random: Random = Random.Default): String? {
+        val pool = db.questions().forGame(GameId.TRUTH_OR_DARE.id)
+            .filter { it.type == type && !it.isPremium && tier.allows(it.contentRating) }
+        val translated = pool.filter { it.hasTranslation(language) }
+        val pick = translated.ifEmpty { pool }
+        return pick.takeIf { it.isNotEmpty() }?.let { it[random.nextInt(it.size)].toPrompt(language).text }
+    }
 
     companion object {
         const val FREE_CUSTOM_LIMIT = 10
         private const val MIN_POOL = 15
 
         fun filter(all: List<QuestionEntity>, game: GameId, party: PartySettings, type: PartyType, premium: Boolean): List<QuestionEntity> {
-            val packs = (party.packs.ifEmpty { type.packs }) + "custom"
-            val base = all.filter { q ->
-                q.isActive && (premium || !q.isPremium) &&
-                    (party.allowTeenContent || q.contentRating == "everyone") &&
-                    q.category !in party.disabledCategories
-            }
+            val tier = party.ageTier
+            val packs = (party.packs.ifEmpty { type.packs }) + "custom" + "trivia"
+            // The age tier is a hard filter: no relaxation step below ever widens it.
+            val allowed = all.filter { it.isActive && tier.allows(it.contentRating) }
+            val base = allowed.filter { q -> (premium || !q.isPremium) && q.category !in party.disabledCategories }
             val diff = when (party.difficulty) {
                 Difficulty.EASY -> setOf("easy", "medium")
                 Difficulty.MEDIUM -> setOf("easy", "medium", "hard")
                 Difficulty.HARD -> setOf("medium", "hard")
             }
-            fun enough(l: List<QuestionEntity>) = if (game == GameId.TRUTH_OR_DARE)
-                l.count { it.type == "truth" } >= 5 && l.count { it.type == "dare" } >= 5 else l.size >= MIN_POOL
+            fun enough(l: List<QuestionEntity>) = enough(l, game)
             val strict = base.filter { it.packId in packs && (it.isCustom || it.difficulty in diff) }
             if (enough(strict)) return strict
             val noPack = base.filter { it.isCustom || it.difficulty in diff }
             if (enough(noPack)) return noPack
             if (enough(base)) return base
-            // Last resort: everything safe and free, ignoring disabled categories.
-            return all.filter { it.isActive && (premium || !it.isPremium) && it.contentRating == "everyone" }
+            // Last resort: everything free in this tier, ignoring disabled categories.
+            return allowed.filter { premium || !it.isPremium }
+        }
+
+        fun enough(l: List<QuestionEntity>, game: GameId) = if (game == GameId.TRUTH_OR_DARE)
+            l.count { it.type == "truth" } >= 5 && l.count { it.type == "dare" } >= 5 else l.size >= MIN_POOL
+
+        /**
+         * In Tamil or Hindi, play only translated prompts when there are enough of them;
+         * otherwise mix in English so the game can still start.
+         */
+        fun preferLanguage(l: List<QuestionEntity>, game: GameId, language: String): List<QuestionEntity> {
+            if (language == "en") return l
+            val translated = l.filter { it.hasTranslation(language) }
+            return if (enough(translated, game)) translated else l
         }
     }
 }
 
-fun QuestionEntity.toPrompt() = Prompt(questionId, content, altContent.ifBlank { null }, category, type, difficulty)
+fun QuestionEntity.hasTranslation(language: String) = when (language) {
+    "ta" -> contentTa.isNotBlank()
+    "hi" -> contentHi.isNotBlank()
+    else -> language == "en"
+}
+
+/** Prompt text in [language] when translated, English otherwise. */
+fun QuestionEntity.toPrompt(language: String = "en"): Prompt {
+    val (text, alt) = when {
+        language == "ta" && contentTa.isNotBlank() -> contentTa to altTa.ifBlank { altContent }
+        language == "hi" && contentHi.isNotBlank() -> contentHi to altHi.ifBlank { altContent }
+        else -> content to altContent
+    }
+    return Prompt(questionId, text, alt.ifBlank { null }, category, type, difficulty)
+}
 fun QuestionEntity.toDomain() = Question(questionId, gameId, packId, category, content, altContent.ifBlank { null }, difficulty, contentRating, isPremium, isCustom)

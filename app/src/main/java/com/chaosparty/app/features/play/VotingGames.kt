@@ -1,5 +1,7 @@
 package com.chaosparty.app.features.play
 
+import com.chaosparty.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
@@ -83,9 +85,10 @@ private fun GroupVote(engine: MostLikelyEngine, s: MostLikelyState, q: String) {
 }
 
 @Composable
-fun SkipButton(left: Int, label: String = "Skip question", onSkip: () -> Unit) {
+fun SkipButton(left: Int, label: String? = null, onSkip: () -> Unit) {
+    val text = label ?: stringResource(R.string.skip_question)
     TextButton(onClick = onSkip, enabled = left > 0, modifier = Modifier.fillMaxWidth()) {
-        Text(if (left > 0) "$label ($left left)" else "No skips left", color = Chaos.colors.textSecondary)
+        Text(if (left > 0) stringResource(R.string.skip_left, text, left) else stringResource(R.string.no_skips_left), color = Chaos.colors.textSecondary)
     }
 }
 

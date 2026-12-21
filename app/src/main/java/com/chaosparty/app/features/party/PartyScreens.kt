@@ -201,7 +201,7 @@ private fun HistoryCard(g: RoundGroup, players: List<Player>) {
     ChaosCard(Modifier.fillMaxWidth(), padding = PaddingValues(14.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(game.emoji, fontSize = 22.sp); Spacer(Modifier.width(8.dp))
-            Text(game.name, style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
+            Text(game.title(), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
         }
         Spacer(Modifier.height(6.dp))
         g.rounds.forEach { r ->

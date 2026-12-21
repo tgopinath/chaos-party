@@ -188,11 +188,15 @@ fun AchievementsScreen(nav: NavHostController, vm: ProfileViewModel = hiltViewMo
 // ===================== CUSTOM CONTENT =====================
 
 @HiltViewModel
-class CustomContentViewModel @Inject constructor(private val content: ContentRepository, private val entitlements: EntitlementRepository) : ViewModel() {
+class CustomContentViewModel @Inject constructor(
+    private val content: ContentRepository,
+    private val entitlements: EntitlementRepository,
+    private val settings: com.chaosparty.app.data.prefs.SettingsRepository,
+) : ViewModel() {
     val custom = content.observeCustom().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     val premium = entitlements.isPremium
     fun add(game: GameId, text: String, alt: String?, type: String, done: (AddResult) -> Unit) = viewModelScope.launch {
-        done(content.addCustom(game, text, alt, type, entitlements.isPremium.value))
+        done(content.addCustom(game, text, alt, type, entitlements.isPremium.value, settings.current().ageTier))
     }
     fun delete(id: Long) = viewModelScope.launch { content.deleteCustom(id) }
 }

@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
+import com.chaosparty.app.core.locale.LocaleStore
 import com.chaosparty.app.data.prefs.SettingsRepository
 import com.chaosparty.app.data.repository.*
 import com.chaosparty.app.domain.engine.*
@@ -33,6 +34,7 @@ class PlayViewModel @Inject constructor(
     private val settings: SettingsRepository,
     private val achievements: AchievementRepository,
     private val entitlements: EntitlementRepository,
+    private val locale: LocaleStore,
 ) : ViewModel() {
     private val route = handle.toRoute<PlayRoute>()
     val gameId = GameId.from(route.gameId)
@@ -71,7 +73,7 @@ class PlayViewModel @Inject constructor(
 
     private suspend fun build(session: PartySession, players: List<Player>, fixedMode: FingerMode?, snapshot: String?) {
         val prompts = if (gameId == GameId.FASTEST_FINGER) emptyList()
-        else content.promptsFor(gameId, session.settings, session.type, entitlements.isPremium.value)
+        else content.promptsFor(gameId, session.settings, session.type, entitlements.isPremium.value, locale.contentLanguage())
         if (gameId != GameId.FASTEST_FINGER && prompts.isEmpty()) return fail("No questions available. Check your content settings.")
         val st = session.settings
         val engine: BaseGameEngine<*> = when (gameId) {
@@ -80,6 +82,7 @@ class PlayViewModel @Inject constructor(
             GameId.GUESS_PERSON -> GuessPersonEngine(players, st, prompts)
             GameId.FASTEST_FINGER -> FastestFingerEngine(players, st, fixedMode)
             GameId.WOULD_YOU_RATHER -> WouldYouRatherEngine(players, st, prompts)
+            GameId.BLUFF_TRIVIA -> BluffTriviaEngine(players, st, prompts)
         }
         val restored = snapshot != null && engine.restore(snapshot)
         if (!restored) { engine.initializeGame(); engine.startGame() }
@@ -105,7 +108,7 @@ class PlayViewModel @Inject constructor(
 
     private suspend fun recordStats(rec: RoundRecord) {
         val values = rec.answers.values
-        val questions = if (gameId == GameId.MOST_LIKELY || gameId == GameId.WOULD_YOU_RATHER) 1 else 0
+        val questions = if (gameId == GameId.MOST_LIKELY || gameId == GameId.WOULD_YOU_RATHER || gameId == GameId.BLUFF_TRIVIA) 1 else 0
         val best = values.filter { it.startsWith("reaction:") }.mapNotNull { it.removePrefix("reaction:").toLongOrNull() }.minOrNull()
         settings.recordAnswers(values.count { it == "truth:done" }, values.count { it == "dare:done" }, questions, best)
         achievements.check()

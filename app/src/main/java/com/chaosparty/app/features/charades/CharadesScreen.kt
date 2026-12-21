@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -36,8 +37,10 @@ private data class Guess(val word: String, val correct: Boolean)
 
 /** Tilt charades: phone on your forehead, friends act or describe, nod down if you got it, tilt up to pass. */
 @Composable
-fun CharadesScreen(nav: NavHostController) {
+fun CharadesScreen(nav: NavHostController, settingsVm: com.chaosparty.app.features.settings.SettingsViewModel = androidx.hilt.navigation.compose.hiltViewModel()) {
     val feedback = LocalFeedback.current
+    val appSettings by settingsVm.state.collectAsStateWithLifecycle()
+    val decks = CharadesDecks.forTier(appSettings.ageTier)
     var phase by remember { mutableStateOf(Phase.PICK) }
     var deck by remember { mutableStateOf(CharadesDecks.all.first()) }
     var seconds by remember { mutableIntStateOf(60) }
@@ -95,7 +98,7 @@ fun CharadesScreen(nav: NavHostController) {
                             listOf(45, 60, 90).forEach { s -> ChaosChip("${s}s", seconds == s, { seconds = s }) }
                         }
                     }
-                    items(CharadesDecks.all, key = { it.id }) { d ->
+                    items(decks, key = { it.id }) { d ->
                         ChaosCard(Modifier.fillMaxWidth(), onClick = { deck = d }, glow = if (deck.id == d.id) Palette.Pink else null) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(d.emoji, fontSize = 30.sp)

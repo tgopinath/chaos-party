@@ -68,10 +68,15 @@ data class QuestionEntity(
     val altContent: String = "",
     val difficulty: String,
     val language: String = "en",
+    /** "kids", "teen" or "adult" — see AgeTier. */
     val contentRating: String,
     val isPremium: Boolean,
     val isActive: Boolean = true,
     val isCustom: Boolean = false,
+    @ColumnInfo(defaultValue = "") val contentTa: String = "",
+    @ColumnInfo(defaultValue = "") val altTa: String = "",
+    @ColumnInfo(defaultValue = "") val contentHi: String = "",
+    @ColumnInfo(defaultValue = "") val altHi: String = "",
 )
 
 /** One play-through of a mini-game inside a session. */

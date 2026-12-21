@@ -55,6 +55,8 @@ android {
         compose = true
         buildConfig = true
     }
+    // Room schema history for the migration unit test (Robolectric reads the debug variant's assets; release is unaffected).
+    sourceSets.getByName("debug").assets.srcDir("$projectDir/schemas")
     testOptions {
         unitTests.isIncludeAndroidResources = true
         unitTests.isReturnDefaultValues = true

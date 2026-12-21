@@ -1,2594 +1,342 @@
 [
- {
-  "type": "truth",
-  "pack": "ultimate",
-  "category": "funny",
-  "text": "What is the silliest nickname anyone has ever given you?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "funny",
-  "text": "If you could have any animal as a pet for a day, which would you pick and why?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "funny",
-  "text": "What is the funniest thing you have ever said by accident?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "funny",
-  "text": "What is the weirdest food combination you secretly enjoy?",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "funny",
-  "text": "Which cartoon character do you think you are most like?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "funny",
-  "text": "What would your clown name be?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "funny",
-  "text": "What is the funniest autocorrect mistake you have ever sent?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "funny",
-  "text": "If you were a superhero, what would your most useless superpower be?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "funny",
-  "text": "What is the silliest thing you have ever cried over?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "funny",
-  "text": "What is the funniest costume you have ever worn?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "funny",
-  "text": "What is the worst joke you know by heart?",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "funny",
-  "text": "If you had to wear one silly outfit every day for a month, what would it be?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "funny",
-  "text": "What is the strangest thing you have ever said in your sleep, as far as you know?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "ultimate",
-  "category": "funny",
-  "text": "Which childhood show would you still happily watch today?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "funny",
-  "text": "What is the most ridiculous excuse you have ever used to get out of plans?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "funny",
-  "text": "What is the funniest name you have ever heard for a pet?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "funny",
-  "text": "If your life had a theme song, what would it be?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "funny",
-  "text": "What is your funniest dance move?",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "funny",
-  "text": "What is the silliest argument you have ever had with someone?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "funny",
-  "text": "What would be the title of your comedy special?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "funny",
-  "text": "What is the most random thing you have ever laughed at during a serious moment?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "funny",
-  "text": "Which emoji do you overuse the most?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "funny",
-  "text": "What is the funniest thing a kid has ever said to you?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "funny",
-  "text": "If you could swap voices with anyone for a day, who would it be?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "funny",
-  "text": "What is the goofiest thing you do when you think nobody is watching?",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "funny",
-  "text": "What fake accent are you secretly best at?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "ultimate",
-  "category": "funny",
-  "text": "What is the funniest thing you have ever tripped over?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "friendship",
-  "text": "Who in this room have you known the longest, and what is your first memory of them?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "friendship",
-  "text": "What is your favorite memory with a friend in this room?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "friendship",
-  "text": "What is one thing you admire about the person on your left?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "friendship",
-  "text": "Have you ever lied to your best friend?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "friendship",
-  "text": "What is the nicest thing a friend has ever done for you?",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "friendship",
-  "text": "What is one thing you wish your friends knew about you?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "friendship",
-  "text": "Who is the friend you text the most, and what do you talk about?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "friendship",
-  "text": "What is a friendship quality you value above all others?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "friendship",
-  "text": "Have you ever kept a surprise secret for a friend? What was it?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "friendship",
-  "text": "Which friend would you call first in an emergency?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "friendship",
-  "text": "What is the funniest trip or outing you have shared with a friend?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "friendship",
-  "text": "What is one thing a friend has taught you?",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "ultimate",
-  "category": "friendship",
-  "text": "Have you ever forgotten an important date for a friend?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "friendship",
-  "text": "Who is the most generous person in this room?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "friendship",
-  "text": "What is one thing you would like to do together with the group someday?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "friendship",
-  "text": "Which friend makes you laugh the hardest?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "friendship",
-  "text": "What is the best advice a friend has ever given you?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "friendship",
-  "text": "Have you ever felt left out in a friend group? How did you handle it?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "friendship",
-  "text": "What is a small habit of a friend that you secretly find adorable?",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "friendship",
-  "text": "Who in this room would you trust to plan your birthday?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "friendship",
-  "text": "What is the most meaningful gift you have ever given a friend?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "friendship",
-  "text": "Who in this room gives the best hugs-in-words, meaning the kindest pep talks?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "friendship",
-  "text": "What is one thing you would thank your friends for?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "friendship",
-  "text": "If you could relive one day with your friends, which would it be?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "friendship",
-  "text": "Have you ever pretended to like a gift from a friend?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "ultimate",
-  "category": "friendship",
-  "text": "Which friend would survive longest on a desert island?",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "friendship",
-  "text": "What nickname would you give the person on your right?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "embarrassing",
-  "text": "What is your most embarrassing moment?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "embarrassing",
-  "text": "What is the most embarrassing song on your playlist?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "embarrassing",
-  "text": "What is the most embarrassing thing you have done in public?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "embarrassing",
-  "text": "Have you ever waved back at someone who was not waving at you?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "embarrassing",
-  "text": "What is the most awkward thing that has happened to you at school or work?",
-  "difficulty": "easy",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "embarrassing",
-  "text": "What is the most embarrassing nickname you have ever had?",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "embarrassing",
-  "text": "Have you ever walked into the wrong room and stayed anyway?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "embarrassing",
-  "text": "What is the most embarrassing thing you have said to a teacher or boss?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "embarrassing",
-  "text": "Have you ever laughed at the wrong moment and could not stop?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "embarrassing",
-  "text": "What is an embarrassing thing you did as a kid that your family still brings up?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "embarrassing",
-  "text": "Have you ever called someone by the wrong name?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "ultimate",
-  "category": "embarrassing",
-  "text": "What is the most embarrassing outfit you have ever worn out of the house?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "embarrassing",
-  "text": "What is the most embarrassing thing you have done while trying to impress someone?",
-  "difficulty": "hard",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "embarrassing",
-  "text": "Have you ever tripped in front of a crowd?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "embarrassing",
-  "text": "What is the most embarrassing thing in your room right now?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "embarrassing",
-  "text": "Have you ever pretended to know a song or movie you had never heard of?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "embarrassing",
-  "text": "What is the most awkward compliment you have ever given?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "embarrassing",
-  "text": "Have you ever sent a message to the wrong person?",
-  "difficulty": "medium",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "embarrassing",
-  "text": "What is the most embarrassing haircut you have ever had?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "embarrassing",
-  "text": "What embarrassing thing do you still do that you hope nobody notices?",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "embarrassing",
-  "text": "Have you ever fallen asleep somewhere you should not have?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "embarrassing",
-  "text": "What is the most embarrassing thing you have said in a meeting or class?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "embarrassing",
-  "text": "What is the most embarrassing thing that has ever happened at a family event?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "embarrassing",
-  "text": "Have you ever mispronounced a word for years before someone corrected you?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "ultimate",
-  "category": "embarrassing",
-  "text": "What is your most embarrassing dance memory?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "embarrassing",
-  "text": "Have you ever gotten stuck in a situation you were too shy to get out of?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "embarrassing",
-  "text": "What is the most embarrassing thing you have ever worn to a costume party?",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "personal",
-  "text": "What is a fear you have never told anyone?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "personal",
-  "text": "What is something you are proud of that few people know?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "personal",
-  "text": "What is your biggest dream for the next five years?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "personal",
-  "text": "What is one habit you wish you could change?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "personal",
-  "text": "What is the best day of your life so far?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "personal",
-  "text": "What is one thing you would tell your younger self?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "personal",
-  "text": "What is your biggest pet peeve?",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "personal",
-  "text": "What is a skill you wish you had?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "personal",
-  "text": "What is the bravest thing you have ever done?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "personal",
-  "text": "What is something you are currently worried about?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "ultimate",
-  "category": "personal",
-  "text": "What is the best compliment you have ever received?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "personal",
-  "text": "What is a goal you have given up on?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "personal",
-  "text": "What makes you feel the most calm?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "personal",
-  "text": "What is a childhood dream you still think about?",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "personal",
-  "text": "What is the hardest decision you have ever made?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "personal",
-  "text": "What is something you are grateful for today?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "personal",
-  "text": "What is one thing you would change about your daily routine?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "personal",
-  "text": "What is the most useful lesson you learned the hard way?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "personal",
-  "text": "What is a place you have always wanted to visit and why?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "personal",
-  "text": "What do you do when you are feeling down?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "personal",
-  "text": "What is your biggest regret, and what did you learn from it?",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "personal",
-  "text": "What is something you secretly want to try?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "personal",
-  "text": "What is the kindest thing a stranger has done for you?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "ultimate",
-  "category": "personal",
-  "text": "What is one thing you wish you were more confident about?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "personal",
-  "text": "What is a memory that always makes you smile?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "personal",
-  "text": "Who has influenced your life the most?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "personal",
-  "text": "What would you do with a free year and no responsibilities?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "couples",
-  "category": "relationship",
-  "text": "Who was your first crush?",
-  "difficulty": "hard",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "couples",
-  "category": "relationship",
-  "text": "What is your idea of a perfect first date?",
-  "difficulty": "medium",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "couples",
-  "category": "relationship",
-  "text": "What is the sweetest thing someone has ever done for you?",
-  "difficulty": "easy",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "couples",
-  "category": "relationship",
-  "text": "What quality do you find most attractive in a person's personality?",
-  "difficulty": "medium",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "couples",
-  "category": "relationship",
-  "text": "Have you ever had a crush on a friend's sibling?",
-  "difficulty": "easy",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "couples",
-  "category": "relationship",
-  "text": "What is the most romantic movie you secretly love?",
-  "difficulty": "medium",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "couples",
-  "category": "relationship",
-  "text": "What is the cutest nickname someone has called you?",
-  "difficulty": "easy",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "couples",
-  "category": "relationship",
-  "text": "What is the best date you have ever been on?",
-  "difficulty": "hard",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "couples",
-  "category": "relationship",
-  "text": "What is a small gesture that instantly melts your heart?",
-  "difficulty": "medium",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "couples",
-  "category": "relationship",
-  "text": "Have you ever written a love letter or poem for someone?",
-  "difficulty": "easy",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "couples",
-  "category": "relationship",
-  "text": "What song reminds you of a crush?",
-  "difficulty": "medium",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "couples",
-  "category": "relationship",
-  "text": "What is your biggest green flag in a partner?",
-  "difficulty": "easy",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "couples",
-  "category": "relationship",
-  "text": "Have you ever had a crush on a teacher or coworker?",
-  "difficulty": "medium",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "couples",
-  "category": "relationship",
-  "text": "What is the funniest thing that has happened on a date?",
-  "difficulty": "easy",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "relationship",
-  "text": "What is the best way someone could ask you out?",
-  "difficulty": "hard",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "relationship",
-  "text": "What is your love language?",
-  "difficulty": "medium",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "ultimate",
-  "category": "relationship",
-  "text": "What is the most thoughtful gift you have received from someone special?",
-  "difficulty": "easy",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "relationship",
-  "text": "Have you ever had a secret admirer?",
-  "difficulty": "medium",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "relationship",
-  "text": "What is one thing you would never compromise on in a relationship?",
-  "difficulty": "easy",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "ultimate",
-  "category": "relationship",
-  "text": "What is the most embarrassing thing you have done to impress a crush?",
-  "difficulty": "medium",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "relationship",
-  "text": "What is your dream vacation with someone special?",
-  "difficulty": "easy",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "relationship",
-  "text": "What is the cheesiest pick-up line you have ever heard?",
-  "difficulty": "hard",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "relationship",
-  "text": "Do you believe in love at first sight?",
-  "difficulty": "medium",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "relationship",
-  "text": "What is a relationship dealbreaker for you?",
-  "difficulty": "easy",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "relationship",
-  "text": "What is the most romantic place you have ever been?",
-  "difficulty": "medium",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "relationship",
-  "text": "Who here would you say is the biggest romantic at heart?",
-  "difficulty": "easy",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "ultimate",
-  "category": "relationship",
-  "text": "What is the nicest thing you have ever said about someone behind their back?",
-  "difficulty": "medium",
-  "rating": "teen"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "random",
-  "text": "What is the strangest thing you have searched online?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "random",
-  "text": "If you could only eat one food for a year, what would it be?",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "random",
-  "text": "Would you rather be able to fly or turn invisible, and why?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "random",
-  "text": "What is the weirdest dream you can remember?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "random",
-  "text": "If you could live in any fictional world, which would you pick?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "random",
-  "text": "What is the most useless fact you know?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "random",
-  "text": "What would you buy first if you won a lottery?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "random",
-  "text": "If you could have dinner with anyone from history, who would it be?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "ultimate",
-  "category": "random",
-  "text": "What is the oddest job you have ever wanted?",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "random",
-  "text": "Which famous person would you swap lives with for a week?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "random",
-  "text": "What is the strangest thing in your bag or pocket right now?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "random",
-  "text": "If you were stuck in a lift with any celebrity, who would you hope for?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "random",
-  "text": "What is a conspiracy theory you find funny rather than true?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "random",
-  "text": "What would you name a boat if you owned one?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "random",
-  "text": "If you could instantly master one instrument, which would it be?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "friendship",
-  "category": "random",
-  "text": "What is the most unusual place you have ever fallen asleep?",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "random",
-  "text": "Which two foods should never be combined, in your opinion?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "random",
-  "text": "If animals could talk, which would be the rudest?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "random",
-  "text": "What would your autobiography be called?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "random",
-  "text": "What is the oddest talent you have?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "random",
-  "text": "If you could time travel once, would you go to the past or the future?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "ultimate",
-  "category": "random",
-  "text": "What is the most interesting place you have ever visited?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "funny",
-  "category": "random",
-  "text": "What is your most unpopular opinion about food?",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "crazy",
-  "category": "random",
-  "text": "If you could erase one word from the dictionary, which would it be?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "family",
-  "category": "random",
-  "text": "What would your perfect lazy Sunday look like?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "college",
-  "category": "random",
-  "text": "What is the weirdest thing you believed as a child?",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "truth",
-  "pack": "office",
-  "category": "random",
-  "text": "If you had to teach a class on any topic, what would it be?",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "funny",
-  "text": "Talk like a robot for one round.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "funny",
-  "text": "Make everyone laugh in 30 seconds.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "funny",
-  "text": "Speak in a funny accent until your next turn.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "funny",
-  "text": "Walk like a penguin across the room and back.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "funny",
-  "text": "Pretend to be a news reporter and announce what the person on your left is doing.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "funny",
-  "text": "Balance a spoon on your nose for 10 seconds.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "funny",
-  "text": "Say the alphabet backwards as fast as you can.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "ultimate",
-  "category": "funny",
-  "text": "Make the funniest face you can and hold it for 15 seconds.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "funny",
-  "text": "Talk without moving your lips for one minute.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "funny",
-  "text": "Act like a cat for 20 seconds.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "funny",
-  "text": "Do your best evil villain laugh.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "funny",
-  "text": "Pretend you are a waiter and take everyone's imaginary order.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "funny",
-  "text": "Speak only in questions until your next turn.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "funny",
-  "text": "Wear a pair of socks on your hands until your next turn.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "funny",
-  "text": "Tell the worst joke you know with a totally straight face.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "funny",
-  "text": "Hop around the room on one foot while saying your own name.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "funny",
-  "text": "Pretend to be a chicken laying an egg.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "funny",
-  "text": "Stack three random objects on your head and walk three steps.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "funny",
-  "text": "Speak in rhymes for the next two minutes.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "funny",
-  "text": "Narrate everything you do like a nature documentary until your next turn.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "ultimate",
-  "category": "funny",
-  "text": "Pretend to be a very slow sloth for 20 seconds.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "funny",
-  "text": "Do a dramatic slow-motion run across the room.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "funny",
-  "text": "Give a serious speech about why pizza should be a national treasure.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "funny",
-  "text": "Make up a silly name for every player in the room.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "funny",
-  "text": "Pretend you are a talking toaster for 20 seconds.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "funny",
-  "text": "Say your favorite word in five different funny voices.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "funny",
-  "text": "Pretend you are stuck inside an invisible box for 20 seconds.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "crazy",
-  "text": "Spin around ten times and then try to walk in a straight line.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "crazy",
-  "text": "Do ten jumping jacks while reciting the alphabet.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "crazy",
-  "text": "Hold a plank for 20 seconds while telling a joke.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "crazy",
-  "text": "Let the group invent a silly hat for you from household items and wear it for one round.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "crazy",
-  "text": "Build the tallest tower you can from cushions or cups in 30 seconds.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "crazy",
-  "text": "Pretend the floor is lava and cross the room without touching the ground.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "ultimate",
-  "category": "crazy",
-  "text": "Do your best impression of a rocket launching.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "crazy",
-  "text": "Shout \"I love chaos!\" out of the nearest window or door.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "crazy",
-  "text": "Try to touch your nose with your tongue for ten seconds.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "crazy",
-  "text": "Walk backwards around the room with your eyes closed, with a friend guiding you by voice.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "crazy",
-  "text": "Balance a book on your head and walk across the room.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "crazy",
-  "text": "Do five slow-motion squats while singing the happy birthday song.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "crazy",
-  "text": "Say a tongue twister three times fast.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "crazy",
-  "text": "Pick an object and give it a dramatic award speech.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "crazy",
-  "text": "Recite the words of a nursery rhyme as dramatically as possible.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "crazy",
-  "text": "Do ten silly walks across the room.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "crazy",
-  "text": "Blow a paper ball across the table using only your breath.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "crazy",
-  "text": "Wear your clothes backwards for the next three rounds.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "crazy",
-  "text": "Try to juggle three soft items for 15 seconds.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "ultimate",
-  "category": "crazy",
-  "text": "Draw a portrait of the player across from you with your non-dominant hand.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "crazy",
-  "text": "Make a paper airplane and fly it into a target chosen by the group.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "crazy",
-  "text": "Mime climbing a mountain for 20 seconds.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "crazy",
-  "text": "Do your best superhero landing pose.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "crazy",
-  "text": "Try to lick your elbow, giving it three real attempts.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "crazy",
-  "text": "Let the group choose a silly pose, then hold it for 20 seconds.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "crazy",
-  "text": "Hold your breath and pat your head while rubbing your tummy for 15 seconds.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "crazy",
-  "text": "Pretend you are a statue until someone makes you laugh.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "acting",
-  "text": "Imitate another player.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "acting",
-  "text": "Act out your favorite movie scene.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "acting",
-  "text": "Pretend to be a famous chef cooking an imaginary dish.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "acting",
-  "text": "Act like a character from a cartoon until the group guesses who.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "acting",
-  "text": "Mime a sport and let the group guess it.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "ultimate",
-  "category": "acting",
-  "text": "Pretend you are a lost tourist asking for directions to the moon.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "acting",
-  "text": "Give a dramatic movie trailer voiceover about your day.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "acting",
-  "text": "Act like a sleepy toddler who does not want to go to bed.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "acting",
-  "text": "Perform a one-person scene where you play both a hero and a villain.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "acting",
-  "text": "Pretend you are a game show host introducing the player on your right.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "acting",
-  "text": "Act like you just won a gold medal and give your speech.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "acting",
-  "text": "Mime getting ready for a big party.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "acting",
-  "text": "Act out a scene as a detective solving the case of the missing snack.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "acting",
-  "text": "Pretend you are a pirate captain giving orders to your crew.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "acting",
-  "text": "Act like a robot learning to show feelings.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "acting",
-  "text": "Pretend you are an astronaut floating in space.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "acting",
-  "text": "Perform a dramatic death scene as slowly as you can.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "acting",
-  "text": "Act like a nervous magician whose tricks keep failing.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "ultimate",
-  "category": "acting",
-  "text": "Pretend to be a grumpy old person complaining about modern times.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "acting",
-  "text": "Act like a dog that has just seen its owner come home.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "acting",
-  "text": "Pretend to be a fashion model strutting down the runway.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "acting",
-  "text": "Act like an overexcited sports commentator describing someone sipping water.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "acting",
-  "text": "Pretend you are a superhero whose only power is being extremely polite.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "acting",
-  "text": "Mime a morning routine in fast forward.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "acting",
-  "text": "Act like a tour guide describing the room as a historic museum.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "acting",
-  "text": "Pretend to be a weather reporter forecasting a storm of confetti.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "acting",
-  "text": "Perform a scene as a customer returning a very strange gift.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "singing",
-  "text": "Sing your favorite song.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "singing",
-  "text": "Sing the happy birthday song in an opera voice.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "singing",
-  "text": "Sing a song using only the word \"la\".",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "singing",
-  "text": "Make up a short song about the person on your left.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "ultimate",
-  "category": "singing",
-  "text": "Sing the chorus of a song while holding your nose.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "singing",
-  "text": "Hum a song and let the group guess it.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "singing",
-  "text": "Sing a nursery rhyme like a heavy metal star.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "singing",
-  "text": "Sing the alphabet song in the slowest voice you can.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "singing",
-  "text": "Sing a song in the style of a very sleepy lullaby.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "singing",
-  "text": "Make up a jingle for your favorite snack.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "singing",
-  "text": "Sing the first line of three different songs, one right after another.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "singing",
-  "text": "Sing a popular song but swap every word with \"meow\".",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "singing",
-  "text": "Perform a short rap about your day.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "singing",
-  "text": "Sing a song while pretending to be a cat.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "singing",
-  "text": "Sing a love song to an object in the room.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "singing",
-  "text": "Sing a song in your most dramatic opera voice.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "singing",
-  "text": "Make up a short song about what everyone had for lunch.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "ultimate",
-  "category": "singing",
-  "text": "Sing a song while walking in slow motion.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "singing",
-  "text": "Sing a well-known song entirely in a whisper.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "singing",
-  "text": "Pretend to be a boy band and sing a chorus with sound effects.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "singing",
-  "text": "Sing the weather forecast as if it were a pop song.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "singing",
-  "text": "Sing a song using only your best robot voice.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "singing",
-  "text": "Make up a victory song for the person on your right.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "singing",
-  "text": "Sing a lullaby to a cushion.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "singing",
-  "text": "Sing a song while the group chooses a silly dance for you to do.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "singing",
-  "text": "Sing a song using only vowel sounds.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "singing",
-  "text": "Make up a country song about losing your socks.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "dancing",
-  "text": "Dance without music for 20 seconds.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "dancing",
-  "text": "Do your best robot dance for 15 seconds.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "dancing",
-  "text": "Dance like nobody is watching, while everyone watches, for 20 seconds.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "ultimate",
-  "category": "dancing",
-  "text": "Do the slowest dance you can for 20 seconds.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "dancing",
-  "text": "Dance like a chicken for 15 seconds.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "dancing",
-  "text": "Invent a new dance move and teach it to the group.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "dancing",
-  "text": "Dance with only your elbows for 20 seconds.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "dancing",
-  "text": "Freestyle a dance as if you were on a talent show stage.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "dancing",
-  "text": "Dance like you are standing on a hot pavement for 15 seconds.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "dancing",
-  "text": "Do a dramatic ballet routine for 20 seconds.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "dancing",
-  "text": "Dance like a jellyfish for 15 seconds.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "dancing",
-  "text": "Do your best disco dance for 20 seconds.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "dancing",
-  "text": "Dance in slow motion as if underwater.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "dancing",
-  "text": "Dance using only your shoulders for 15 seconds.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "dancing",
-  "text": "Perform a dance that tells the story of making a sandwich.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "dancing",
-  "text": "Do the funniest victory dance you can think of.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "ultimate",
-  "category": "dancing",
-  "text": "Dance as if you are a puppet on strings for 15 seconds.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "dancing",
-  "text": "Do a dance battle with the player across from you, with no touching.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "dancing",
-  "text": "Dance like a cartoon character of your choice for 20 seconds.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "dancing",
-  "text": "Dance as if the floor is covered in marbles for 15 seconds.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "dancing",
-  "text": "Dance with only your hands for 20 seconds.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "dancing",
-  "text": "Do a salsa-style dance on your own for 15 seconds.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "dancing",
-  "text": "Perform a dance as a superhero saving the day.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "dancing",
-  "text": "Dance like a robot that is running out of battery.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "dancing",
-  "text": "Do a tiny dance in the smallest space you can find.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "dancing",
-  "text": "Dance like a wave moving across the sea for 20 seconds.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "dancing",
-  "text": "Lead a copy-me dance and have the whole group follow your moves.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "couples",
-  "category": "social",
-  "text": "Give every player a sincere compliment.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "couples",
-  "category": "social",
-  "text": "Tell the group one thing you appreciate about each person here.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "couples",
-  "category": "social",
-  "text": "Share a happy memory you have with the person on your right.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "couples",
-  "category": "social",
-  "text": "Let the group pick a nickname for you and use it for the rest of the game.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "couples",
-  "category": "social",
-  "text": "Name one thing you admire about the person across from you.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "couples",
-  "category": "social",
-  "text": "Say something kind about each person in the room in 10 seconds.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "couples",
-  "category": "social",
-  "text": "Teach the group a fun fact in under 30 seconds.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "couples",
-  "category": "social",
-  "text": "Ask the group a would-you-rather question and count the votes.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "couples",
-  "category": "social",
-  "text": "Start a group round of everyone sharing a favorite memory from this year.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "couples",
-  "category": "social",
-  "text": "Tell everyone one thing you are looking forward to this month.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "couples",
-  "category": "social",
-  "text": "Let the group ask you any one polite question, and answer honestly.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "social",
-  "text": "Thank someone in the room for something specific.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "social",
-  "text": "Lead a group round of two truths and a lie about yourself.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "social",
-  "text": "Describe each person in the room with one positive word.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "social",
-  "text": "Give a toast to the group about friendship.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "ultimate",
-  "category": "social",
-  "text": "Pick someone and tell them what makes them a great friend.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "social",
-  "text": "Share your favorite movie recommendation with a reason.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "social",
-  "text": "Tell the group the best piece of advice you have ever been given.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "social",
-  "text": "Choose the next game or song for the group.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "social",
-  "text": "Tell a funny but harmless story from your childhood.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "social",
-  "text": "Share one small goal you want to reach this year.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "friendship",
-  "category": "social",
-  "text": "Describe the group as if you were a proud coach.",
-  "difficulty": "hard",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "funny",
-  "category": "social",
-  "text": "Give the person on your left a made-up award and a speech.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "crazy",
-  "category": "social",
-  "text": "Share a talent most people here do not know you have.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "family",
-  "category": "social",
-  "text": "Invite someone to teach the group a quick trick or skill.",
-  "difficulty": "medium",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "college",
-  "category": "social",
-  "text": "Pass a compliment around the circle, each person adding one.",
-  "difficulty": "easy",
-  "rating": "everyone"
- },
- {
-  "type": "dare",
-  "pack": "office",
-  "category": "social",
-  "text": "Say one hopeful wish for each person in the room.",
-  "difficulty": "medium",
-  "rating": "everyone"
- }
+{"type":"truth","pack":"ultimate","category":"funny","text":"What is the silliest nickname anyone has ever given you?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"funny","category":"funny","text":"If you could have any animal as a pet for a day, which would you pick and why?","difficulty":"medium","rating":"kids","ta":"ஒரு நாளைக்கு எந்த மிருகத்தை வேணாலும் செல்லப்பிராணியா வெச்சுக்கலாம்னா, எதை எடுப்ப? ஏன்?","hi":"अगर एक दिन के लिए कोई भी जानवर पालतू बना सकते, तो कौन-सा चुनते और क्यों?"},
+{"type":"truth","pack":"crazy","category":"funny","text":"What is the funniest thing you have ever said by accident?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"family","category":"funny","text":"What is the weirdest food combination you secretly enjoy?","difficulty":"hard","rating":"kids"},
+{"type":"truth","pack":"college","category":"funny","text":"Which cartoon character do you think you are most like?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"office","category":"funny","text":"What would your clown name be?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"funny","text":"What is the funniest autocorrect mistake you have ever sent?","difficulty":"medium","rating":"kids","ta":"நீ அனுப்புன மெசேஜ்லயே ரொம்ப காமெடியான ஆட்டோகரெக்ட் தப்பு எது?","hi":"तुमने अब तक सबसे मज़ेदार ऑटोकरेक्ट गलती वाला कौन-सा मैसेज भेजा है?"},
+{"type":"truth","pack":"funny","category":"funny","text":"If you were a superhero, what would your most useless superpower be?","difficulty":"easy","rating":"kids","ta":"நீ ஒரு சூப்பர் ஹீரோவா இருந்தா, உன்னோட ரொம்ப உபயோகமில்லாத சூப்பர் பவர் என்னவா இருக்கும்?","hi":"अगर तुम सुपरहीरो होते, तो तुम्हारी सबसे बेकार सुपरपावर क्या होती?"},
+{"type":"truth","pack":"crazy","category":"funny","text":"What is the silliest thing you have ever cried over?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"family","category":"funny","text":"What is the funniest costume you have ever worn?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"college","category":"funny","text":"What is the worst joke you know by heart?","difficulty":"hard","rating":"kids"},
+{"type":"truth","pack":"office","category":"funny","text":"If you had to wear one silly outfit every day for a month, what would it be?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"funny","text":"What is the strangest thing you have ever said in your sleep, as far as you know?","difficulty":"easy","rating":"kids","ta":"உனக்குத் தெரிஞ்ச வரைக்கும், தூக்கத்துல நீ சொன்னதுலயே ரொம்ப வினோதமான விஷயம் என்ன?","hi":"जहां तक तुम्हें पता है, तुमने नींद में अब तक सबसे अजीब बात क्या बोली है?"},
+{"type":"truth","pack":"ultimate","category":"funny","text":"Which childhood show would you still happily watch today?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"crazy","category":"funny","text":"What is the most ridiculous excuse you have ever used to get out of plans?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"family","category":"funny","text":"What is the funniest name you have ever heard for a pet?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"college","category":"funny","text":"If your life had a theme song, what would it be?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"office","category":"funny","text":"What is your funniest dance move?","difficulty":"hard","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"funny","text":"What is the silliest argument you have ever had with someone?","difficulty":"medium","rating":"kids","ta":"யார்கூடயாவது நீ போட்ட ரொம்ப அர்த்தமில்லாத சண்டை எது?","hi":"किसी के साथ तुम्हारी अब तक की सबसे बेतुकी बहस किस बात पर हुई है?"},
+{"type":"truth","pack":"funny","category":"funny","text":"What would be the title of your comedy special?","difficulty":"easy","rating":"kids","ta":"உன்னோட காமெடி ஷோவுக்கு என்ன டைட்டில் வைப்ப?","hi":"तुम्हारे कॉमेडी शो का टाइटल क्या होगा?"},
+{"type":"truth","pack":"crazy","category":"funny","text":"What is the most random thing you have ever laughed at during a serious moment?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"family","category":"funny","text":"Which emoji do you overuse the most?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"college","category":"funny","text":"What is the funniest thing a kid has ever said to you?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"office","category":"funny","text":"If you could swap voices with anyone for a day, who would it be?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"funny","text":"What is the goofiest thing you do when you think nobody is watching?","difficulty":"hard","rating":"kids","ta":"யாருமே பார்க்கலைன்னு நினைக்கும்போது நீ பண்ற ரொம்ப லூசுத்தனமான விஷயம் என்ன?","hi":"जब तुम्हें लगता है कि कोई नहीं देख रहा, तब तुम सबसे बचकानी हरकत क्या करते हो?"},
+{"type":"truth","pack":"funny","category":"funny","text":"What fake accent are you secretly best at?","difficulty":"medium","rating":"kids","ta":"நீ ரகசியமா நல்லா பேசுற டூப் ஆக்சென்ட் எது?","hi":"कौन-सा नकली एक्सेंट तुम चुपके से सबसे अच्छा बोल लेते हो?"},
+{"type":"truth","pack":"ultimate","category":"funny","text":"What is the funniest thing you have ever tripped over?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"family","category":"friendship","text":"Who in this room have you known the longest, and what is your first memory of them?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"college","category":"friendship","text":"What is your favorite memory with a friend in this room?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"office","category":"friendship","text":"What is one thing you admire about the person on your left?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"friendship","text":"Have you ever lied to your best friend?","difficulty":"easy","rating":"kids","ta":"நீ எப்பவாவது உன் பெஸ்ட் ஃப்ரெண்ட் கிட்ட பொய் சொல்லியிருக்கியா?","hi":"क्या तुमने कभी अपने बेस्ट फ़्रेंड से झूठ बोला है?"},
+{"type":"truth","pack":"funny","category":"friendship","text":"What is the nicest thing a friend has ever done for you?","difficulty":"hard","rating":"kids","ta":"ஒரு ஃப்ரெண்ட் உனக்காக பண்ணின ரொம்ப நல்ல விஷயம் என்ன?","hi":"किसी दोस्त ने तुम्हारे लिए अब तक सबसे अच्छा काम क्या किया है?"},
+{"type":"truth","pack":"crazy","category":"friendship","text":"What is one thing you wish your friends knew about you?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"family","category":"friendship","text":"Who is the friend you text the most, and what do you talk about?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"college","category":"friendship","text":"What is a friendship quality you value above all others?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"office","category":"friendship","text":"Have you ever kept a surprise secret for a friend? What was it?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"friendship","text":"Which friend would you call first in an emergency?","difficulty":"medium","rating":"kids","ta":"எமர்ஜென்சின்னா எந்த ஃப்ரெண்டுக்கு முதல்ல போன் பண்ணுவ?","hi":"इमरजेंसी में तुम सबसे पहले किस दोस्त को फ़ोन करोगे?"},
+{"type":"truth","pack":"funny","category":"friendship","text":"What is the funniest trip or outing you have shared with a friend?","difficulty":"easy","rating":"kids","ta":"ஃப்ரெண்ட் கூட போன ட்ரிப்லயோ அவுட்டிங்லயோ ரொம்ப காமெடியானது எது?","hi":"किसी दोस्त के साथ तुम्हारी सबसे मज़ेदार ट्रिप या आउटिंग कौन-सी रही है?"},
+{"type":"truth","pack":"crazy","category":"friendship","text":"What is one thing a friend has taught you?","difficulty":"hard","rating":"kids"},
+{"type":"truth","pack":"ultimate","category":"friendship","text":"Have you ever forgotten an important date for a friend?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"college","category":"friendship","text":"Who is the most generous person in this room?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"office","category":"friendship","text":"What is one thing you would like to do together with the group someday?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"friendship","text":"Which friend makes you laugh the hardest?","difficulty":"easy","rating":"kids","ta":"எந்த ஃப்ரெண்ட் உன்னை வயிறு வலிக்க சிரிக்க வைப்பாங்க?","hi":"कौन-सा दोस्त तुम्हें सबसे ज़्यादा हंसाता है?"},
+{"type":"truth","pack":"funny","category":"friendship","text":"What is the best advice a friend has ever given you?","difficulty":"medium","rating":"kids","ta":"ஒரு ஃப்ரெண்ட் உனக்கு குடுத்ததுலயே பெஸ்ட் அட்வைஸ் என்ன?","hi":"किसी दोस्त ने तुम्हें अब तक की सबसे अच्छी सलाह क्या दी है?"},
+{"type":"truth","pack":"crazy","category":"friendship","text":"Have you ever felt left out in a friend group? How did you handle it?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"family","category":"friendship","text":"What is a small habit of a friend that you secretly find adorable?","difficulty":"hard","rating":"kids"},
+{"type":"truth","pack":"college","category":"friendship","text":"Who in this room would you trust to plan your birthday?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"office","category":"friendship","text":"What is the most meaningful gift you have ever given a friend?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"friendship","text":"Who in this room gives the best hugs-in-words, meaning the kindest pep talks?","difficulty":"medium","rating":"kids","ta":"இந்த ரூம்ல யாரு வார்த்தையாலயே கட்டிப்பிடிச்ச மாதிரி, அதாவது ரொம்ப அன்பா தைரியம் சொல்லுவாங்க?","hi":"इस कमरे में कौन सबसे प्यारे शब्दों वाली 'झप्पी' देता है, मतलब सबसे अच्छा हौसला बढ़ाता है?"},
+{"type":"truth","pack":"funny","category":"friendship","text":"What is one thing you would thank your friends for?","difficulty":"easy","rating":"kids","ta":"உன் ஃப்ரெண்ட்ஸுக்கு நீ நன்றி சொல்ல நினைக்கிற ஒரு விஷயம் என்ன?","hi":"ऐसी एक बात बताओ जिसके लिए तुम अपने दोस्तों को थैंक यू कहना चाहोगे।"},
+{"type":"truth","pack":"crazy","category":"friendship","text":"If you could relive one day with your friends, which would it be?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"family","category":"friendship","text":"Have you ever pretended to like a gift from a friend?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"ultimate","category":"friendship","text":"Which friend would survive longest on a desert island?","difficulty":"hard","rating":"kids"},
+{"type":"truth","pack":"office","category":"friendship","text":"What nickname would you give the person on your right?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"embarrassing","text":"What is your most embarrassing moment?","difficulty":"easy","rating":"kids","ta":"உன் வாழ்க்கையிலயே ரொம்ப அவமானமான தருணம் எது?","hi":"तुम्हारा सबसे शर्मनाक पल कौन-सा है?"},
+{"type":"truth","pack":"funny","category":"embarrassing","text":"What is the most embarrassing song on your playlist?","difficulty":"medium","rating":"kids","ta":"உன் பிளேலிஸ்ட்ல இருக்கிற ரொம்ப வெட்கப்பட வைக்கிற பாட்டு எது?","hi":"तुम्हारी प्लेलिस्ट का सबसे शर्मनाक गाना कौन-सा है?"},
+{"type":"truth","pack":"crazy","category":"embarrassing","text":"What is the most embarrassing thing you have done in public?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"family","category":"embarrassing","text":"Have you ever waved back at someone who was not waving at you?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"college","category":"embarrassing","text":"What is the most awkward thing that has happened to you at school or work?","difficulty":"easy","rating":"teen"},
+{"type":"truth","pack":"office","category":"embarrassing","text":"What is the most embarrassing nickname you have ever had?","difficulty":"hard","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"embarrassing","text":"Have you ever walked into the wrong room and stayed anyway?","difficulty":"medium","rating":"kids","ta":"எப்பவாவது தப்பான ரூமுக்குள்ள போயிட்டு, அப்படியே அங்கயே இருந்திருக்கியா?","hi":"क्या तुम कभी ग़लत कमरे में घुस गए और फिर भी वहीं रुके रहे?"},
+{"type":"truth","pack":"funny","category":"embarrassing","text":"What is the most embarrassing thing you have said to a teacher or boss?","difficulty":"easy","rating":"kids","ta":"டீச்சர்கிட்டயோ பாஸ்கிட்டயோ நீ சொன்னதுலயே ரொம்ப அவமானமான விஷயம் என்ன?","hi":"तुमने किसी टीचर या बॉस से अब तक सबसे शर्मनाक बात क्या कही है?"},
+{"type":"truth","pack":"crazy","category":"embarrassing","text":"Have you ever laughed at the wrong moment and could not stop?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"family","category":"embarrassing","text":"What is an embarrassing thing you did as a kid that your family still brings up?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"college","category":"embarrassing","text":"Have you ever called someone by the wrong name?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"ultimate","category":"embarrassing","text":"What is the most embarrassing outfit you have ever worn out of the house?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"embarrassing","text":"What is the most embarrassing thing you have done while trying to impress someone?","difficulty":"hard","rating":"teen","ta":"யாரையாவது இம்ப்ரெஸ் பண்ணப் போய் நீ பண்ணின ரொம்ப அவமானமான விஷயம் என்ன?","hi":"किसी को इम्प्रेस करने के चक्कर में तुमने अब तक सबसे शर्मनाक काम क्या किया है?"},
+{"type":"truth","pack":"funny","category":"embarrassing","text":"Have you ever tripped in front of a crowd?","difficulty":"medium","rating":"kids","ta":"எப்பவாவது கூட்டத்துக்கு முன்னாடி தடுக்கி விழுந்திருக்கியா?","hi":"क्या तुम कभी भीड़ के सामने ठोकर खाकर गिरे हो?"},
+{"type":"truth","pack":"crazy","category":"embarrassing","text":"What is the most embarrassing thing in your room right now?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"family","category":"embarrassing","text":"Have you ever pretended to know a song or movie you had never heard of?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"college","category":"embarrassing","text":"What is the most awkward compliment you have ever given?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"embarrassing","text":"Have you ever sent a message to the wrong person?","difficulty":"medium","rating":"teen","ta":"எப்பவாவது தப்பான ஆளுக்கு மெசேஜ் அனுப்பியிருக்கியா?","hi":"क्या तुमने कभी ग़लत इंसान को मैसेज भेज दिया है?"},
+{"type":"truth","pack":"friendship","category":"embarrassing","text":"What is the most embarrassing haircut you have ever had?","difficulty":"easy","rating":"kids","ta":"உனக்கு இருந்த ஹேர்கட்லயே ரொம்ப அவமானமானது எது?","hi":"तुम्हारा अब तक का सबसे शर्मनाक हेयरकट कौन-सा रहा है?"},
+{"type":"truth","pack":"funny","category":"embarrassing","text":"What embarrassing thing do you still do that you hope nobody notices?","difficulty":"hard","rating":"kids","ta":"யாரும் கவனிக்கக் கூடாதுன்னு நினைச்சுக்கிட்டே நீ இன்னும் பண்ற அவமானமான விஷயம் என்ன?","hi":"ऐसी कौन-सी शर्मनाक आदत है जो तुम अब भी करते हो और चाहते हो कि किसी का ध्यान न जाए?"},
+{"type":"truth","pack":"crazy","category":"embarrassing","text":"Have you ever fallen asleep somewhere you should not have?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"family","category":"embarrassing","text":"What is the most embarrassing thing you have said in a meeting or class?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"college","category":"embarrassing","text":"What is the most embarrassing thing that has ever happened at a family event?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"office","category":"embarrassing","text":"Have you ever mispronounced a word for years before someone corrected you?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"ultimate","category":"embarrassing","text":"What is your most embarrassing dance memory?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"funny","category":"embarrassing","text":"Have you ever gotten stuck in a situation you were too shy to get out of?","difficulty":"easy","rating":"kids","ta":"வெட்கத்துல வெளிய வர முடியாம ஏதாவது சூழ்நிலையில மாட்டிக்கிட்டிருக்கியா?","hi":"क्या तुम कभी ऐसी सिचुएशन में फंसे हो जिससे शर्म के मारे निकल ही नहीं पाए?"},
+{"type":"truth","pack":"crazy","category":"embarrassing","text":"What is the most embarrassing thing you have ever worn to a costume party?","difficulty":"hard","rating":"kids"},
+{"type":"truth","pack":"family","category":"personal","text":"What is a fear you have never told anyone?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"college","category":"personal","text":"What is something you are proud of that few people know?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"office","category":"personal","text":"What is your biggest dream for the next five years?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"personal","text":"What is one habit you wish you could change?","difficulty":"easy","rating":"kids","ta":"மாத்திக்கணும்னு நீ ஆசைப்படுற ஒரு பழக்கம் என்ன?","hi":"ऐसी कौन-सी एक आदत है जिसे तुम बदलना चाहते हो?"},
+{"type":"truth","pack":"funny","category":"personal","text":"What is the best day of your life so far?","difficulty":"medium","rating":"kids","ta":"இதுவரைக்கும் உன் வாழ்க்கையிலயே பெஸ்ட் நாள் எது?","hi":"अब तक तुम्हारी ज़िंदगी का सबसे अच्छा दिन कौन-सा रहा है?"},
+{"type":"truth","pack":"crazy","category":"personal","text":"What is one thing you would tell your younger self?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"family","category":"personal","text":"What is your biggest pet peeve?","difficulty":"hard","rating":"kids"},
+{"type":"truth","pack":"college","category":"personal","text":"What is a skill you wish you had?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"office","category":"personal","text":"What is the bravest thing you have ever done?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"personal","text":"What is something you are currently worried about?","difficulty":"medium","rating":"kids","ta":"இப்போ நீ கவலைப்படுற ஒரு விஷயம் என்ன?","hi":"आजकल तुम्हें किस बात की टेंशन है?"},
+{"type":"truth","pack":"ultimate","category":"personal","text":"What is the best compliment you have ever received?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"crazy","category":"personal","text":"What is a goal you have given up on?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"family","category":"personal","text":"What makes you feel the most calm?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"college","category":"personal","text":"What is a childhood dream you still think about?","difficulty":"hard","rating":"kids"},
+{"type":"truth","pack":"office","category":"personal","text":"What is the hardest decision you have ever made?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"personal","text":"What is something you are grateful for today?","difficulty":"easy","rating":"kids","ta":"இன்னைக்கு நீ நன்றியோட நினைக்கிற ஒரு விஷயம் என்ன?","hi":"आज तुम किस चीज़ के लिए शुक्रगुज़ार हो?"},
+{"type":"truth","pack":"funny","category":"personal","text":"What is one thing you would change about your daily routine?","difficulty":"medium","rating":"kids","ta":"உன் தினசரி வழக்கத்துல நீ மாத்த நினைக்கிற ஒரு விஷயம் என்ன?","hi":"अपने रोज़ के रूटीन में तुम कौन-सी एक चीज़ बदलना चाहोगे?"},
+{"type":"truth","pack":"crazy","category":"personal","text":"What is the most useful lesson you learned the hard way?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"family","category":"personal","text":"What is a place you have always wanted to visit and why?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"college","category":"personal","text":"What do you do when you are feeling down?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"office","category":"personal","text":"What is your biggest regret, and what did you learn from it?","difficulty":"hard","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"personal","text":"What is something you secretly want to try?","difficulty":"medium","rating":"kids","ta":"ரகசியமா நீ ட்ரை பண்ணிப் பார்க்க ஆசைப்படுற ஒரு விஷயம் என்ன?","hi":"ऐसी कौन-सी चीज़ है जिसे तुम चुपके-चुपके ट्राई करना चाहते हो?"},
+{"type":"truth","pack":"funny","category":"personal","text":"What is the kindest thing a stranger has done for you?","difficulty":"easy","rating":"kids","ta":"ஒரு தெரியாத ஆள் உனக்கு பண்ணின ரொம்ப அன்பான விஷயம் என்ன?","hi":"किसी अजनबी ने तुम्हारे लिए अब तक सबसे अच्छा काम क्या किया है?"},
+{"type":"truth","pack":"ultimate","category":"personal","text":"What is one thing you wish you were more confident about?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"family","category":"personal","text":"What is a memory that always makes you smile?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"college","category":"personal","text":"Who has influenced your life the most?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"office","category":"personal","text":"What would you do with a free year and no responsibilities?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"couples","category":"relationship","text":"Who was your first crush?","difficulty":"hard","rating":"teen"},
+{"type":"truth","pack":"couples","category":"relationship","text":"What is your idea of a perfect first date?","difficulty":"medium","rating":"teen"},
+{"type":"truth","pack":"couples","category":"relationship","text":"What is the sweetest thing someone has ever done for you?","difficulty":"easy","rating":"teen"},
+{"type":"truth","pack":"couples","category":"relationship","text":"What quality do you find most attractive in a person's personality?","difficulty":"medium","rating":"teen"},
+{"type":"truth","pack":"couples","category":"relationship","text":"Have you ever had a crush on a friend's sibling?","difficulty":"easy","rating":"teen"},
+{"type":"truth","pack":"couples","category":"relationship","text":"What is the most romantic movie you secretly love?","difficulty":"medium","rating":"teen"},
+{"type":"truth","pack":"couples","category":"relationship","text":"What is the cutest nickname someone has called you?","difficulty":"easy","rating":"teen"},
+{"type":"truth","pack":"couples","category":"relationship","text":"What is the best date you have ever been on?","difficulty":"hard","rating":"teen"},
+{"type":"truth","pack":"couples","category":"relationship","text":"What is a small gesture that instantly melts your heart?","difficulty":"medium","rating":"teen"},
+{"type":"truth","pack":"couples","category":"relationship","text":"Have you ever written a love letter or poem for someone?","difficulty":"easy","rating":"teen"},
+{"type":"truth","pack":"couples","category":"relationship","text":"What song reminds you of a crush?","difficulty":"medium","rating":"teen"},
+{"type":"truth","pack":"couples","category":"relationship","text":"What is your biggest green flag in a partner?","difficulty":"easy","rating":"teen"},
+{"type":"truth","pack":"couples","category":"relationship","text":"Have you ever had a crush on a teacher or coworker?","difficulty":"medium","rating":"teen"},
+{"type":"truth","pack":"couples","category":"relationship","text":"What is the funniest thing that has happened on a date?","difficulty":"easy","rating":"teen"},
+{"type":"truth","pack":"college","category":"relationship","text":"What is the best way someone could ask you out?","difficulty":"hard","rating":"teen"},
+{"type":"truth","pack":"friendship","category":"relationship","text":"What is your love language?","difficulty":"medium","rating":"teen","ta":"உன்னோட லவ் லாங்குவேஜ் என்ன?","hi":"तुम्हारी लव लैंग्वेज क्या है?"},
+{"type":"truth","pack":"ultimate","category":"relationship","text":"What is the most thoughtful gift you have received from someone special?","difficulty":"easy","rating":"teen"},
+{"type":"truth","pack":"crazy","category":"relationship","text":"Have you ever had a secret admirer?","difficulty":"medium","rating":"teen"},
+{"type":"truth","pack":"funny","category":"relationship","text":"What is one thing you would never compromise on in a relationship?","difficulty":"easy","rating":"teen","ta":"ஒரு உறவுல நீ எப்பவுமே விட்டுக்குடுக்க மாட்டேங்கிற ஒரு விஷயம் என்ன?","hi":"रिश्ते में ऐसी कौन-सी एक चीज़ है जिस पर तुम कभी समझौता नहीं करोगे?"},
+{"type":"truth","pack":"ultimate","category":"relationship","text":"What is the most embarrassing thing you have done to impress a crush?","difficulty":"medium","rating":"teen"},
+{"type":"truth","pack":"college","category":"relationship","text":"What is your dream vacation with someone special?","difficulty":"easy","rating":"teen"},
+{"type":"truth","pack":"friendship","category":"relationship","text":"What is the cheesiest pick-up line you have ever heard?","difficulty":"hard","rating":"teen","ta":"நீ கேட்டதுலயே ரொம்ப மொக்கையான பிக்-அப் லைன் எது?","hi":"तुमने अब तक की सबसे घिसी-पिटी फ़्लर्टिंग वाली लाइन कौन-सी सुनी है?"},
+{"type":"truth","pack":"funny","category":"relationship","text":"Do you believe in love at first sight?","difficulty":"medium","rating":"teen","ta":"பார்த்த உடனே காதல்ங்கிறதை நீ நம்புறியா?","hi":"क्या तुम पहली नज़र के प्यार पर यक़ीन करते हो?"},
+{"type":"truth","pack":"crazy","category":"relationship","text":"What is a relationship dealbreaker for you?","difficulty":"easy","rating":"teen"},
+{"type":"truth","pack":"college","category":"relationship","text":"What is the most romantic place you have ever been?","difficulty":"medium","rating":"teen"},
+{"type":"truth","pack":"friendship","category":"relationship","text":"Who here would you say is the biggest romantic at heart?","difficulty":"easy","rating":"teen","ta":"இங்க இருக்கிறவங்கள்ல மனசுக்குள்ள ரொம்ப ரொமான்டிக்கான ஆள் யாருன்னு சொல்லுவ?","hi":"तुम्हारे हिसाब से यहां दिल से सबसे बड़ा रोमांटिक कौन है?"},
+{"type":"truth","pack":"ultimate","category":"relationship","text":"What is the nicest thing you have ever said about someone behind their back?","difficulty":"medium","rating":"teen"},
+{"type":"truth","pack":"family","category":"random","text":"What is the strangest thing you have searched online?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"college","category":"random","text":"If you could only eat one food for a year, what would it be?","difficulty":"hard","rating":"kids"},
+{"type":"truth","pack":"office","category":"random","text":"Would you rather be able to fly or turn invisible, and why?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"random","text":"What is the weirdest dream you can remember?","difficulty":"easy","rating":"kids","ta":"உனக்கு ஞாபகம் இருக்கிற ரொம்ப வினோதமான கனவு எது?","hi":"तुम्हें याद सबसे अजीब सपना कौन-सा है?"},
+{"type":"truth","pack":"funny","category":"random","text":"If you could live in any fictional world, which would you pick?","difficulty":"medium","rating":"kids","ta":"ஏதாவது ஒரு கற்பனை உலகத்துல வாழலாம்னா, எதை தேர்ந்தெடுப்ப?","hi":"अगर किसी काल्पनिक दुनिया में रह सकते, तो कौन-सी चुनते?"},
+{"type":"truth","pack":"crazy","category":"random","text":"What is the most useless fact you know?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"family","category":"random","text":"What would you buy first if you won a lottery?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"college","category":"random","text":"If you could have dinner with anyone from history, who would it be?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"ultimate","category":"random","text":"What is the oddest job you have ever wanted?","difficulty":"hard","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"random","text":"Which famous person would you swap lives with for a week?","difficulty":"medium","rating":"kids","ta":"ஒரு வாரத்துக்கு எந்த பிரபலத்தோட வாழ்க்கையை மாத்திக்குவ?","hi":"एक हफ़्ते के लिए किस मशहूर इंसान से ज़िंदगी बदलना चाहोगे?"},
+{"type":"truth","pack":"funny","category":"random","text":"What is the strangest thing in your bag or pocket right now?","difficulty":"easy","rating":"kids","ta":"இப்போ உன் பையிலயோ பாக்கெட்லயோ இருக்கிற ரொம்ப வினோதமான பொருள் எது?","hi":"अभी तुम्हारे बैग या जेब में सबसे अजीब चीज़ क्या है?"},
+{"type":"truth","pack":"crazy","category":"random","text":"If you were stuck in a lift with any celebrity, who would you hope for?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"family","category":"random","text":"What is a conspiracy theory you find funny rather than true?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"college","category":"random","text":"What would you name a boat if you owned one?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"office","category":"random","text":"If you could instantly master one instrument, which would it be?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"friendship","category":"random","text":"What is the most unusual place you have ever fallen asleep?","difficulty":"hard","rating":"kids","ta":"நீ தூங்கிப்போன ரொம்ப வித்தியாசமான இடம் எது?","hi":"तुम अब तक सबसे अजीब जगह पर कहां सो गए हो?"},
+{"type":"truth","pack":"funny","category":"random","text":"Which two foods should never be combined, in your opinion?","difficulty":"medium","rating":"kids","ta":"உன்னைப் பொறுத்தவரை, எந்த ரெண்டு சாப்பாட்டை சேர்த்து சாப்பிடவே கூடாது?","hi":"तुम्हारे हिसाब से कौन-सी दो चीज़ें कभी साथ में नहीं खानी चाहिए?"},
+{"type":"truth","pack":"crazy","category":"random","text":"If animals could talk, which would be the rudest?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"family","category":"random","text":"What would your autobiography be called?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"college","category":"random","text":"What is the oddest talent you have?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"office","category":"random","text":"If you could time travel once, would you go to the past or the future?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"ultimate","category":"random","text":"What is the most interesting place you have ever visited?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"funny","category":"random","text":"What is your most unpopular opinion about food?","difficulty":"hard","rating":"kids","ta":"சாப்பாட்டைப் பத்தி யாருமே ஒத்துக்காத உன்னோட கருத்து என்ன?","hi":"खाने को लेकर तुम्हारी ऐसी कौन-सी राय है जिससे ज़्यादातर लोग सहमत नहीं होते?"},
+{"type":"truth","pack":"crazy","category":"random","text":"If you could erase one word from the dictionary, which would it be?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"family","category":"random","text":"What would your perfect lazy Sunday look like?","difficulty":"easy","rating":"kids"},
+{"type":"truth","pack":"college","category":"random","text":"What is the weirdest thing you believed as a child?","difficulty":"medium","rating":"kids"},
+{"type":"truth","pack":"office","category":"random","text":"If you had to teach a class on any topic, what would it be?","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"funny","text":"Talk like a robot for one round.","difficulty":"medium","rating":"kids","ta":"ஒரு ரவுண்டுக்கு ரோபோ மாதிரி பேசு.","hi":"एक राउंड तक रोबोट की तरह बात करो।"},
+{"type":"dare","pack":"funny","category":"funny","text":"Make everyone laugh in 30 seconds.","difficulty":"easy","rating":"kids","ta":"30 வினாடிக்குள்ள எல்லாரையும் சிரிக்க வை.","hi":"30 सेकंड में सबको हंसाकर दिखाओ।"},
+{"type":"dare","pack":"crazy","category":"funny","text":"Speak in a funny accent until your next turn.","difficulty":"hard","rating":"kids"},
+{"type":"dare","pack":"family","category":"funny","text":"Walk like a penguin across the room and back.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"college","category":"funny","text":"Pretend to be a news reporter and announce what the person on your left is doing.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"office","category":"funny","text":"Balance a spoon on your nose for 10 seconds.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"funny","text":"Say the alphabet backwards as fast as you can.","difficulty":"easy","rating":"kids","ta":"ABCD-யை Z-ல இருந்து A வரைக்கும் தலைகீழா எவ்வளவு வேகமா முடியுமோ அவ்வளவு வேகமா சொல்லு.","hi":"जितनी तेज़ हो सके, ABCD उल्टी बोलो।"},
+{"type":"dare","pack":"ultimate","category":"funny","text":"Make the funniest face you can and hold it for 15 seconds.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"crazy","category":"funny","text":"Talk without moving your lips for one minute.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"family","category":"funny","text":"Act like a cat for 20 seconds.","difficulty":"hard","rating":"kids"},
+{"type":"dare","pack":"college","category":"funny","text":"Do your best evil villain laugh.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"office","category":"funny","text":"Pretend you are a waiter and take everyone's imaginary order.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"funny","text":"Speak only in questions until your next turn.","difficulty":"medium","rating":"kids","ta":"உன் அடுத்த டர்ன் வரைக்கும் கேள்வியா மட்டும் பேசு.","hi":"अपनी अगली बारी तक सिर्फ़ सवालों में बात करो।"},
+{"type":"dare","pack":"funny","category":"funny","text":"Wear a pair of socks on your hands until your next turn.","difficulty":"easy","rating":"kids","ta":"உன் அடுத்த டர்ன் வரைக்கும் கையில ஒரு ஜோடி சாக்ஸை மாட்டிக்கோ.","hi":"अपनी अगली बारी तक हाथों में मोज़े पहनकर रखो।"},
+{"type":"dare","pack":"crazy","category":"funny","text":"Tell the worst joke you know with a totally straight face.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"family","category":"funny","text":"Hop around the room on one foot while saying your own name.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"college","category":"funny","text":"Pretend to be a chicken laying an egg.","difficulty":"hard","rating":"kids"},
+{"type":"dare","pack":"office","category":"funny","text":"Stack three random objects on your head and walk three steps.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"funny","text":"Speak in rhymes for the next two minutes.","difficulty":"easy","rating":"kids","ta":"அடுத்த ரெண்டு நிமிஷத்துக்கு எதுகை மோனையில பேசு.","hi":"अगले दो मिनट तक तुकबंदी में बात करो।"},
+{"type":"dare","pack":"funny","category":"funny","text":"Narrate everything you do like a nature documentary until your next turn.","difficulty":"medium","rating":"kids","ta":"உன் அடுத்த டர்ன் வரைக்கும் நீ பண்ற எல்லாத்தையும் வைல்ட்லைஃப் டாக்குமென்ட்ரி மாதிரி வர்ணனை பண்ணு.","hi":"अपनी अगली बारी तक अपना हर काम नेचर डॉक्यूमेंट्री की तरह बताते रहो।"},
+{"type":"dare","pack":"ultimate","category":"funny","text":"Pretend to be a very slow sloth for 20 seconds.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"family","category":"funny","text":"Do a dramatic slow-motion run across the room.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"college","category":"funny","text":"Give a serious speech about why pizza should be a national treasure.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"office","category":"funny","text":"Make up a silly name for every player in the room.","difficulty":"hard","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"funny","text":"Pretend you are a talking toaster for 20 seconds.","difficulty":"medium","rating":"kids","ta":"20 வினாடிக்கு பேசுற டோஸ்டர் மாதிரி நடி.","hi":"20 सेकंड तक ऐसे बनो जैसे तुम बोलने वाला टोस्टर हो।"},
+{"type":"dare","pack":"funny","category":"funny","text":"Say your favorite word in five different funny voices.","difficulty":"easy","rating":"kids","ta":"உனக்குப் பிடிச்ச வார்த்தையை அஞ்சு வெவ்வேறு காமெடி குரல்ல சொல்லு.","hi":"अपना फ़ेवरेट शब्द पांच अलग-अलग मज़ेदार आवाज़ों में बोलो।"},
+{"type":"dare","pack":"crazy","category":"funny","text":"Pretend you are stuck inside an invisible box for 20 seconds.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"family","category":"crazy","text":"Spin around ten times and then try to walk in a straight line.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"college","category":"crazy","text":"Do ten jumping jacks while reciting the alphabet.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"office","category":"crazy","text":"Hold a plank for 20 seconds while telling a joke.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"crazy","text":"Let the group invent a silly hat for you from household items and wear it for one round.","difficulty":"hard","rating":"kids","ta":"வீட்டுல இருக்கிற பொருள்களை வெச்சு குரூப் உனக்கு ஒரு லூசுத்தனமான தொப்பி செய்யட்டும், அதை ஒரு ரவுண்டுக்கு போட்டுக்கோ.","hi":"ग्रुप को घर की चीज़ों से तुम्हारे लिए एक मज़ेदार टोपी बनाने दो और उसे एक राउंड तक पहनो।"},
+{"type":"dare","pack":"funny","category":"crazy","text":"Build the tallest tower you can from cushions or cups in 30 seconds.","difficulty":"medium","rating":"kids","ta":"30 வினாடிக்குள்ள தலையணை அல்லது கப்புகளை வெச்சு முடிஞ்ச அளவு உயரமான டவர் கட்டு.","hi":"30 सेकंड में कुशन या कप से जितना ऊंचा हो सके उतना टावर बनाओ।"},
+{"type":"dare","pack":"crazy","category":"crazy","text":"Pretend the floor is lava and cross the room without touching the ground.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"ultimate","category":"crazy","text":"Do your best impression of a rocket launching.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"college","category":"crazy","text":"Shout \"I love chaos!\" out of the nearest window or door.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"office","category":"crazy","text":"Try to touch your nose with your tongue for ten seconds.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"crazy","text":"Walk backwards around the room with your eyes closed, with a friend guiding you by voice.","difficulty":"easy","rating":"kids","ta":"கண்ணை மூடிக்கிட்டு ரூமை சுத்தி பின்னாடியே நட, ஒரு ஃப்ரெண்ட் குரல் குடுத்து வழிகாட்டுவாங்க.","hi":"आंखें बंद करके कमरे में उल्टा चलो, और एक दोस्त बोलकर तुम्हें रास्ता बताए।"},
+{"type":"dare","pack":"funny","category":"crazy","text":"Balance a book on your head and walk across the room.","difficulty":"hard","rating":"kids","ta":"தலையில ஒரு புத்தகத்தை பேலன்ஸ் பண்ணிக்கிட்டு ரூமோட அந்தப் பக்கம் வரைக்கும் நட.","hi":"सिर पर किताब रखकर बैलेंस करते हुए कमरे के उस पार चलो।"},
+{"type":"dare","pack":"crazy","category":"crazy","text":"Do five slow-motion squats while singing the happy birthday song.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"family","category":"crazy","text":"Say a tongue twister three times fast.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"college","category":"crazy","text":"Pick an object and give it a dramatic award speech.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"office","category":"crazy","text":"Recite the words of a nursery rhyme as dramatically as possible.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"crazy","text":"Do ten silly walks across the room.","difficulty":"medium","rating":"kids","ta":"ரூமோட குறுக்கே பத்து விதமான காமெடி நடை நடந்து காட்டு.","hi":"कमरे में दस बार अलग-अलग अजीब चाल में चलकर दिखाओ।"},
+{"type":"dare","pack":"funny","category":"crazy","text":"Blow a paper ball across the table using only your breath.","difficulty":"easy","rating":"kids","ta":"மூச்சுக் காத்தால மட்டும் ஊதி ஒரு பேப்பர் உருண்டையை டேபிளோட அந்தப் பக்கம் தள்ளு.","hi":"सिर्फ़ फूंक मारकर काग़ज़ की गेंद को टेबल के उस पार पहुंचाओ।"},
+{"type":"dare","pack":"crazy","category":"crazy","text":"Wear your clothes backwards for the next three rounds.","difficulty":"hard","rating":"kids"},
+{"type":"dare","pack":"family","category":"crazy","text":"Try to juggle three soft items for 15 seconds.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"ultimate","category":"crazy","text":"Draw a portrait of the player across from you with your non-dominant hand.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"office","category":"crazy","text":"Make a paper airplane and fly it into a target chosen by the group.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"crazy","text":"Mime climbing a mountain for 20 seconds.","difficulty":"easy","rating":"kids","ta":"20 வினாடிக்கு மலை ஏறுற மாதிரி மைம் பண்ணு.","hi":"20 सेकंड तक बिना बोले पहाड़ चढ़ने की ऐक्टिंग करो।"},
+{"type":"dare","pack":"funny","category":"crazy","text":"Do your best superhero landing pose.","difficulty":"medium","rating":"kids","ta":"உன்னோட பெஸ்ட் சூப்பர் ஹீரோ லேண்டிங் போஸ் குடு.","hi":"अपना सबसे बढ़िया सुपरहीरो लैंडिंग पोज़ करके दिखाओ।"},
+{"type":"dare","pack":"crazy","category":"crazy","text":"Try to lick your elbow, giving it three real attempts.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"family","category":"crazy","text":"Let the group choose a silly pose, then hold it for 20 seconds.","difficulty":"hard","rating":"kids"},
+{"type":"dare","pack":"college","category":"crazy","text":"Hold your breath and pat your head while rubbing your tummy for 15 seconds.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"office","category":"crazy","text":"Pretend you are a statue until someone makes you laugh.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"acting","text":"Imitate another player.","difficulty":"medium","rating":"kids","ta":"இன்னொரு பிளேயர் மாதிரி இமிடேட் பண்ணு.","hi":"किसी दूसरे प्लेयर की नक़ल करो।"},
+{"type":"dare","pack":"funny","category":"acting","text":"Act out your favorite movie scene.","difficulty":"easy","rating":"kids","ta":"உனக்குப் பிடிச்ச சினிமா சீனை நடிச்சுக் காட்டு.","hi":"अपनी फ़ेवरेट मूवी का कोई सीन ऐक्ट करके दिखाओ।"},
+{"type":"dare","pack":"crazy","category":"acting","text":"Pretend to be a famous chef cooking an imaginary dish.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"family","category":"acting","text":"Act like a character from a cartoon until the group guesses who.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"college","category":"acting","text":"Mime a sport and let the group guess it.","difficulty":"hard","rating":"kids"},
+{"type":"dare","pack":"ultimate","category":"acting","text":"Pretend you are a lost tourist asking for directions to the moon.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"acting","text":"Give a dramatic movie trailer voiceover about your day.","difficulty":"easy","rating":"kids","ta":"உன் இன்னைய நாளைப் பத்தி ஒரு டிராமாட்டிக்கான சினிமா ட்ரெய்லர் வாய்ஸ் ஓவர் குடு.","hi":"अपने दिन के बारे में ड्रामैटिक मूवी ट्रेलर जैसा वॉइसओवर दो।"},
+{"type":"dare","pack":"funny","category":"acting","text":"Act like a sleepy toddler who does not want to go to bed.","difficulty":"medium","rating":"kids","ta":"தூங்கப் போக மாட்டேன்னு அடம் பிடிக்கிற தூக்கக் கலக்கத்துல இருக்கிற குழந்தை மாதிரி நடி.","hi":"ऐसे नींद में ऊंघते छोटे बच्चे की ऐक्टिंग करो जो सोने नहीं जाना चाहता।"},
+{"type":"dare","pack":"crazy","category":"acting","text":"Perform a one-person scene where you play both a hero and a villain.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"family","category":"acting","text":"Pretend you are a game show host introducing the player on your right.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"college","category":"acting","text":"Act like you just won a gold medal and give your speech.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"office","category":"acting","text":"Mime getting ready for a big party.","difficulty":"hard","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"acting","text":"Act out a scene as a detective solving the case of the missing snack.","difficulty":"medium","rating":"kids","ta":"காணாமப் போன ஸ்நாக்ஸ் கேஸை துப்பு துலக்குற டிடெக்டிவ் மாதிரி ஒரு சீன் நடிச்சுக் காட்டு.","hi":"ऐसे जासूस बनकर सीन करो जो ग़ायब हुए स्नैक का केस सुलझा रहा है।"},
+{"type":"dare","pack":"funny","category":"acting","text":"Pretend you are a pirate captain giving orders to your crew.","difficulty":"easy","rating":"kids","ta":"நீ ஒரு கடற்கொள்ளையர் கேப்டன், உன் ஆட்களுக்கு ஆர்டர் போடுற மாதிரி நடி.","hi":"ऐसे बनो जैसे तुम समुद्री डाकुओं के कैप्टन हो और अपनी टीम को ऑर्डर दे रहे हो।"},
+{"type":"dare","pack":"crazy","category":"acting","text":"Act like a robot learning to show feelings.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"family","category":"acting","text":"Pretend you are an astronaut floating in space.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"college","category":"acting","text":"Perform a dramatic death scene as slowly as you can.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"office","category":"acting","text":"Act like a nervous magician whose tricks keep failing.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"ultimate","category":"acting","text":"Pretend to be a grumpy old person complaining about modern times.","difficulty":"hard","rating":"kids"},
+{"type":"dare","pack":"funny","category":"acting","text":"Act like a dog that has just seen its owner come home.","difficulty":"medium","rating":"kids","ta":"ஓனர் வீட்டுக்கு வர்றதை இப்போதான் பார்த்த நாய் மாதிரி நடி.","hi":"ऐसे कुत्ते की ऐक्टिंग करो जिसने अभी-अभी अपने मालिक को घर आते देखा है।"},
+{"type":"dare","pack":"crazy","category":"acting","text":"Pretend to be a fashion model strutting down the runway.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"family","category":"acting","text":"Act like an overexcited sports commentator describing someone sipping water.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"college","category":"acting","text":"Pretend you are a superhero whose only power is being extremely polite.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"office","category":"acting","text":"Mime a morning routine in fast forward.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"acting","text":"Act like a tour guide describing the room as a historic museum.","difficulty":"easy","rating":"kids","ta":"இந்த ரூமை ஒரு வரலாற்று மியூசியமா நினைச்சு டூர் கைடு மாதிரி விளக்கு.","hi":"टूर गाइड बनकर इस कमरे को किसी ऐतिहासिक म्यूज़ियम की तरह समझाओ।"},
+{"type":"dare","pack":"funny","category":"acting","text":"Pretend to be a weather reporter forecasting a storm of confetti.","difficulty":"hard","rating":"kids","ta":"கான்ஃபெட்டி புயல் வரப்போகுதுன்னு அறிவிக்கிற வானிலை ரிப்போர்ட்டர் மாதிரி நடி.","hi":"मौसम रिपोर्टर बनकर कॉन्फ़ेटी के तूफ़ान का फ़ोरकास्ट दो।"},
+{"type":"dare","pack":"crazy","category":"acting","text":"Perform a scene as a customer returning a very strange gift.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"family","category":"singing","text":"Sing your favorite song.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"college","category":"singing","text":"Sing the happy birthday song in an opera voice.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"office","category":"singing","text":"Sing a song using only the word \"la\".","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"singing","text":"Make up a short song about the person on your left.","difficulty":"medium","rating":"kids","ta":"உன் இடது பக்கம் இருக்கிறவங்களைப் பத்தி ஒரு குட்டிப் பாட்டு கட்டிப் பாடு.","hi":"अपनी बाईं तरफ़ बैठे इंसान पर एक छोटा-सा गाना बनाओ।"},
+{"type":"dare","pack":"ultimate","category":"singing","text":"Sing the chorus of a song while holding your nose.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"crazy","category":"singing","text":"Hum a song and let the group guess it.","difficulty":"hard","rating":"kids"},
+{"type":"dare","pack":"family","category":"singing","text":"Sing a nursery rhyme like a heavy metal star.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"college","category":"singing","text":"Sing the alphabet song in the slowest voice you can.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"office","category":"singing","text":"Sing a song in the style of a very sleepy lullaby.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"singing","text":"Make up a jingle for your favorite snack.","difficulty":"easy","rating":"kids","ta":"உனக்குப் பிடிச்ச ஸ்நாக்ஸுக்கு ஒரு விளம்பர ஜிங்கிள் கட்டிப் பாடு.","hi":"अपने फ़ेवरेट स्नैक के लिए एक जिंगल बनाओ।"},
+{"type":"dare","pack":"funny","category":"singing","text":"Sing the first line of three different songs, one right after another.","difficulty":"medium","rating":"kids","ta":"மூணு வெவ்வேறு பாட்டோட முதல் வரியை ஒண்ணு முடிஞ்ச உடனே அடுத்தது பாடு.","hi":"एक के बाद एक, तीन अलग-अलग गानों की पहली लाइन गाओ।"},
+{"type":"dare","pack":"crazy","category":"singing","text":"Sing a popular song but swap every word with \"meow\".","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"family","category":"singing","text":"Perform a short rap about your day.","difficulty":"hard","rating":"kids"},
+{"type":"dare","pack":"college","category":"singing","text":"Sing a song while pretending to be a cat.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"office","category":"singing","text":"Sing a love song to an object in the room.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"singing","text":"Sing a song in your most dramatic opera voice.","difficulty":"medium","rating":"kids","ta":"உன்னோட ரொம்ப டிராமாட்டிக்கான ஓபரா குரல்ல ஒரு பாட்டு பாடு.","hi":"अपनी सबसे ड्रामैटिक ओपेरा वाली आवाज़ में एक गाना गाओ।"},
+{"type":"dare","pack":"funny","category":"singing","text":"Make up a short song about what everyone had for lunch.","difficulty":"easy","rating":"kids","ta":"எல்லாரும் மதியம் என்ன சாப்பிட்டாங்கன்னு ஒரு குட்டிப் பாட்டு கட்டிப் பாடு.","hi":"सबने लंच में क्या खाया, इस पर एक छोटा-सा गाना बनाओ।"},
+{"type":"dare","pack":"ultimate","category":"singing","text":"Sing a song while walking in slow motion.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"family","category":"singing","text":"Sing a well-known song entirely in a whisper.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"college","category":"singing","text":"Pretend to be a boy band and sing a chorus with sound effects.","difficulty":"hard","rating":"kids"},
+{"type":"dare","pack":"office","category":"singing","text":"Sing the weather forecast as if it were a pop song.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"singing","text":"Sing a song using only your best robot voice.","difficulty":"easy","rating":"kids","ta":"உன்னோட பெஸ்ட் ரோபோ குரல்ல மட்டும் ஒரு பாட்டு பாடு.","hi":"अपनी सबसे बढ़िया रोबोट वाली आवाज़ में ही एक गाना गाओ।"},
+{"type":"dare","pack":"funny","category":"singing","text":"Make up a victory song for the person on your right.","difficulty":"medium","rating":"kids","ta":"உன் வலது பக்கம் இருக்கிறவங்களுக்கு ஒரு வெற்றிப் பாட்டு கட்டிப் பாடு.","hi":"अपनी दाईं तरफ़ बैठे इंसान के लिए एक जीत का गाना बनाओ।"},
+{"type":"dare","pack":"crazy","category":"singing","text":"Sing a lullaby to a cushion.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"family","category":"singing","text":"Sing a song while the group chooses a silly dance for you to do.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"college","category":"singing","text":"Sing a song using only vowel sounds.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"office","category":"singing","text":"Make up a country song about losing your socks.","difficulty":"hard","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"dancing","text":"Dance without music for 20 seconds.","difficulty":"medium","rating":"kids","ta":"20 வினாடிக்கு மியூசிக் இல்லாம டான்ஸ் ஆடு.","hi":"20 सेकंड तक बिना म्यूज़िक के डांस करो।"},
+{"type":"dare","pack":"funny","category":"dancing","text":"Do your best robot dance for 15 seconds.","difficulty":"easy","rating":"kids","ta":"15 வினாடிக்கு உன்னோட பெஸ்ட் ரோபோ டான்ஸ் ஆடு.","hi":"15 सेकंड तक अपना सबसे बढ़िया रोबोट डांस करो।"},
+{"type":"dare","pack":"crazy","category":"dancing","text":"Dance like nobody is watching, while everyone watches, for 20 seconds.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"ultimate","category":"dancing","text":"Do the slowest dance you can for 20 seconds.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"college","category":"dancing","text":"Dance like a chicken for 15 seconds.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"office","category":"dancing","text":"Invent a new dance move and teach it to the group.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"dancing","text":"Dance with only your elbows for 20 seconds.","difficulty":"hard","rating":"kids","ta":"20 வினாடிக்கு முழங்கையை மட்டும் வெச்சு டான்ஸ் ஆடு.","hi":"20 सेकंड तक सिर्फ़ कोहनियों से डांस करो।"},
+{"type":"dare","pack":"funny","category":"dancing","text":"Freestyle a dance as if you were on a talent show stage.","difficulty":"medium","rating":"kids","ta":"டேலண்ட் ஷோ மேடையில இருக்கிற மாதிரி ஒரு ஃப்ரீஸ்டைல் டான்ஸ் ஆடு.","hi":"ऐसे फ़्रीस्टाइल डांस करो जैसे किसी टैलेंट शो के स्टेज पर हो।"},
+{"type":"dare","pack":"crazy","category":"dancing","text":"Dance like you are standing on a hot pavement for 15 seconds.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"family","category":"dancing","text":"Do a dramatic ballet routine for 20 seconds.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"college","category":"dancing","text":"Dance like a jellyfish for 15 seconds.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"office","category":"dancing","text":"Do your best disco dance for 20 seconds.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"dancing","text":"Dance in slow motion as if underwater.","difficulty":"easy","rating":"kids","ta":"தண்ணிக்குள்ள இருக்கிற மாதிரி ஸ்லோ மோஷன்ல டான்ஸ் ஆடு.","hi":"ऐसे स्लो मोशन में डांस करो जैसे पानी के अंदर हो।"},
+{"type":"dare","pack":"funny","category":"dancing","text":"Dance using only your shoulders for 15 seconds.","difficulty":"hard","rating":"kids","ta":"15 வினாடிக்கு தோளை மட்டும் வெச்சு டான்ஸ் ஆடு.","hi":"15 सेकंड तक सिर्फ़ कंधों से डांस करो।"},
+{"type":"dare","pack":"crazy","category":"dancing","text":"Perform a dance that tells the story of making a sandwich.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"family","category":"dancing","text":"Do the funniest victory dance you can think of.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"ultimate","category":"dancing","text":"Dance as if you are a puppet on strings for 15 seconds.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"office","category":"dancing","text":"Do a dance battle with the player across from you, with no touching.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"dancing","text":"Dance like a cartoon character of your choice for 20 seconds.","difficulty":"medium","rating":"kids","ta":"20 வினாடிக்கு உனக்குப் பிடிச்ச ஒரு கார்ட்டூன் கேரக்டர் மாதிரி டான்ஸ் ஆடு.","hi":"20 सेकंड तक अपनी पसंद के किसी कार्टून कैरेक्टर की तरह डांस करो।"},
+{"type":"dare","pack":"funny","category":"dancing","text":"Dance as if the floor is covered in marbles for 15 seconds.","difficulty":"easy","rating":"kids","ta":"15 வினாடிக்கு தரை முழுக்க கோலிக்குண்டு கொட்டிக் கிடக்கிற மாதிரி டான்ஸ் ஆடு.","hi":"15 सेकंड तक ऐसे डांस करो जैसे फ़र्श पर कंचे बिखरे हों।"},
+{"type":"dare","pack":"crazy","category":"dancing","text":"Dance with only your hands for 20 seconds.","difficulty":"hard","rating":"kids"},
+{"type":"dare","pack":"family","category":"dancing","text":"Do a salsa-style dance on your own for 15 seconds.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"college","category":"dancing","text":"Perform a dance as a superhero saving the day.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"office","category":"dancing","text":"Dance like a robot that is running out of battery.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"dancing","text":"Do a tiny dance in the smallest space you can find.","difficulty":"easy","rating":"kids","ta":"உன்னால கண்டுபிடிக்க முடிஞ்ச ரொம்ப சின்ன இடத்துல ஒரு குட்டி டான்ஸ் ஆடு.","hi":"सबसे छोटी जगह ढूंढकर उसमें एक छोटा-सा डांस करो।"},
+{"type":"dare","pack":"funny","category":"dancing","text":"Dance like a wave moving across the sea for 20 seconds.","difficulty":"medium","rating":"kids","ta":"20 வினாடிக்கு கடல்ல நகர்ற அலை மாதிரி டான்ஸ் ஆடு.","hi":"20 सेकंड तक ऐसे डांस करो जैसे समुद्र में लहर चल रही हो।"},
+{"type":"dare","pack":"crazy","category":"dancing","text":"Lead a copy-me dance and have the whole group follow your moves.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"couples","category":"social","text":"Give every player a sincere compliment.","difficulty":"hard","rating":"teen"},
+{"type":"dare","pack":"couples","category":"social","text":"Tell the group one thing you appreciate about each person here.","difficulty":"medium","rating":"teen"},
+{"type":"dare","pack":"couples","category":"social","text":"Share a happy memory you have with the person on your right.","difficulty":"easy","rating":"teen"},
+{"type":"dare","pack":"couples","category":"social","text":"Let the group pick a nickname for you and use it for the rest of the game.","difficulty":"medium","rating":"teen"},
+{"type":"dare","pack":"couples","category":"social","text":"Name one thing you admire about the person across from you.","difficulty":"easy","rating":"teen"},
+{"type":"dare","pack":"couples","category":"social","text":"Say something kind about each person in the room in 10 seconds.","difficulty":"medium","rating":"teen"},
+{"type":"dare","pack":"couples","category":"social","text":"Teach the group a fun fact in under 30 seconds.","difficulty":"easy","rating":"teen"},
+{"type":"dare","pack":"couples","category":"social","text":"Ask the group a would-you-rather question and count the votes.","difficulty":"hard","rating":"teen"},
+{"type":"dare","pack":"couples","category":"social","text":"Start a group round of everyone sharing a favorite memory from this year.","difficulty":"medium","rating":"teen"},
+{"type":"dare","pack":"couples","category":"social","text":"Tell everyone one thing you are looking forward to this month.","difficulty":"easy","rating":"teen"},
+{"type":"dare","pack":"couples","category":"social","text":"Let the group ask you any one polite question, and answer honestly.","difficulty":"medium","rating":"teen"},
+{"type":"dare","pack":"crazy","category":"social","text":"Thank someone in the room for something specific.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"family","category":"social","text":"Lead a group round of two truths and a lie about yourself.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"college","category":"social","text":"Describe each person in the room with one positive word.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"office","category":"social","text":"Give a toast to the group about friendship.","difficulty":"hard","rating":"kids"},
+{"type":"dare","pack":"ultimate","category":"social","text":"Pick someone and tell them what makes them a great friend.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"funny","category":"social","text":"Share your favorite movie recommendation with a reason.","difficulty":"easy","rating":"kids","ta":"உனக்குப் பிடிச்ச ஒரு படத்தை காரணத்தோட எல்லாருக்கும் ரெகமெண்ட் பண்ணு.","hi":"अपनी फ़ेवरेट मूवी रेकमेंड करो और वजह भी बताओ।"},
+{"type":"dare","pack":"crazy","category":"social","text":"Tell the group the best piece of advice you have ever been given.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"family","category":"social","text":"Choose the next game or song for the group.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"college","category":"social","text":"Tell a funny but harmless story from your childhood.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"office","category":"social","text":"Share one small goal you want to reach this year.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"friendship","category":"social","text":"Describe the group as if you were a proud coach.","difficulty":"hard","rating":"kids","ta":"ஒரு பெருமையான கோச் மாதிரி இந்த குரூப்பைப் பத்தி விவரி.","hi":"ग्रुप के बारे में ऐसे बोलो जैसे तुम एक गर्व करने वाले कोच हो।"},
+{"type":"dare","pack":"funny","category":"social","text":"Give the person on your left a made-up award and a speech.","difficulty":"medium","rating":"kids","ta":"உன் இடது பக்கம் இருக்கிறவங்களுக்கு நீயே ஒரு அவார்டை கற்பனை பண்ணிக் குடுத்து, ஒரு ஸ்பீச்சும் குடு.","hi":"अपनी बाईं तरफ़ बैठे इंसान को एक मनगढ़ंत अवॉर्ड दो और साथ में स्पीच भी।"},
+{"type":"dare","pack":"crazy","category":"social","text":"Share a talent most people here do not know you have.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"family","category":"social","text":"Invite someone to teach the group a quick trick or skill.","difficulty":"medium","rating":"kids"},
+{"type":"dare","pack":"college","category":"social","text":"Pass a compliment around the circle, each person adding one.","difficulty":"easy","rating":"kids"},
+{"type":"dare","pack":"office","category":"social","text":"Say one hopeful wish for each person in the room.","difficulty":"medium","rating":"kids"},
+{"pack":"friendship","category":"relationship","type":"truth","text":"What is the worst date you have been on from a dating app?","difficulty":"medium","rating":"adult"},
+{"pack":"couples","category":"relationship","type":"truth","text":"What is something you have never told your partner's parents?","difficulty":"medium","rating":"adult"},
+{"pack":"funny","category":"personal","type":"truth","text":"What is the most money you have wasted on something you never used?","difficulty":"medium","rating":"adult"},
+{"pack":"office","category":"personal","type":"truth","text":"Have you ever called in sick to work when you were not sick?","difficulty":"medium","rating":"adult"},
+{"pack":"couples","category":"relationship","type":"truth","text":"What made you end your last relationship?","difficulty":"medium","rating":"adult"},
+{"pack":"friendship","category":"personal","type":"truth","text":"What is the biggest lie you have told on a resume or job interview?","difficulty":"medium","rating":"adult"},
+{"pack":"college","category":"relationship","type":"truth","text":"Who was the last person you flirted with?","difficulty":"medium","rating":"adult"},
+{"pack":"crazy","category":"embarrassing","type":"truth","text":"What is the most embarrassing thing you have done at a wedding reception?","difficulty":"medium","rating":"adult"},
+{"pack":"funny","category":"personal","type":"truth","text":"What is your monthly spending habit that would shock your parents?","difficulty":"medium","rating":"adult"},
+{"pack":"ultimate","category":"relationship","type":"truth","text":"Have you ever gone on a date just for the free dinner?","difficulty":"medium","rating":"adult"},
+{"pack":"friendship","category":"social","type":"dare","text":"Read out the last message you sent to your boss, in a dramatic voice.","difficulty":"medium","rating":"adult"},
+{"pack":"couples","category":"acting","type":"dare","text":"Act out how you would propose to someone, using a spoon as the ring.","difficulty":"medium","rating":"adult"},
+{"pack":"funny","category":"acting","type":"dare","text":"Act out your worst ever job interview for 30 seconds.","difficulty":"medium","rating":"adult"},
+{"pack":"office","category":"acting","type":"dare","text":"Do your best impression of someone negotiating rent with a landlord.","difficulty":"medium","rating":"adult"},
+{"pack":"crazy","category":"social","type":"dare","text":"Show the group the last thing you searched for on a shopping app.","difficulty":"medium","rating":"adult"},
+{"pack":"ultimate","category":"acting","type":"dare","text":"Give a 20-second wedding toast for the two players on your left.","difficulty":"medium","rating":"adult"}
 ]

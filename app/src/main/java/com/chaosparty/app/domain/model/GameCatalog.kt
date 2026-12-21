@@ -5,7 +5,8 @@ enum class GameId(val id: String) {
     TRUTH_OR_DARE("truth_or_dare"),
     GUESS_PERSON("guess_person"),
     FASTEST_FINGER("fastest_finger"),
-    WOULD_YOU_RATHER("would_you_rather");
+    WOULD_YOU_RATHER("would_you_rather"),
+    BLUFF_TRIVIA("bluff_trivia");
 
     companion object {
         fun from(id: String): GameId = entries.first { it.id == id }
@@ -120,6 +121,23 @@ object GameCatalog {
             minPlayers = 2, maxPlayers = 20, durationMinutes = 10, type = GameType.VOTING,
             categories = setOf(LibraryCategory.FRIENDS, LibraryCategory.COUPLES, LibraryCategory.FAMILY, LibraryCategory.QUICK, LibraryCategory.FUNNY),
             homeCategories = setOf("Funny", "Couples", "Icebreakers", "Family", "Office"),
+        ),
+        GameInfo(
+            id = GameId.BLUFF_TRIVIA,
+            name = "Bluff Trivia",
+            tagline = "Fake it till they pick it.",
+            description = "A real trivia question, everyone's fake answers, one truth. Find the truth and fool your friends.",
+            howToPlay = listOf(
+                "A real trivia question appears.",
+                "Pass the phone: everyone secretly types a fake answer that sounds true.",
+                "All the fakes and the real answer are shuffled together.",
+                "Pass the phone again and pick the answer you think is real.",
+                "Find the truth: +2. Each player your fake fools: +1.",
+            ),
+            emoji = "🎭", gradient = listOf(0xFF4ADE80, 0xFF8B5CF6),
+            minPlayers = 3, maxPlayers = 8, durationMinutes = 20, type = GameType.GUESSING,
+            categories = setOf(LibraryCategory.FRIENDS, LibraryCategory.FAMILY, LibraryCategory.BRAIN, LibraryCategory.FUNNY),
+            homeCategories = setOf("Icebreakers", "Friendship", "Family", "Office"),
         ),
     )
 

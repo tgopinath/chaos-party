@@ -118,7 +118,7 @@ fun ResultsScreen(nav: NavHostController, vm: ResultsViewModel = hiltViewModel()
 
     ChaosBackground {
         Column(Modifier.fillMaxSize()) {
-            ChaosTopBar("${vm.game.name} — results", onBack = { nav.goTab(PartyRoute) })
+            ChaosTopBar("${vm.game.title()} — results", onBack = { nav.goTab(PartyRoute) })
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 marathon?.let { MarathonProgress(it.index + 1, it.games.size) }
                 Text(vm.game.emoji, fontSize = 64.sp)

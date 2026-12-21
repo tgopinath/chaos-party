@@ -26,10 +26,15 @@ object ContentModerator {
         if (t.length < MIN_LENGTH) return Result.Rejected("Too short — write at least $MIN_LENGTH characters.")
         if (t.length > MAX_LENGTH) return Result.Rejected("Keep it under $MAX_LENGTH characters.")
         if (t.none { it.isLetter() }) return Result.Rejected("Use some words, not just symbols.")
-        val lower = t.lowercase()
-        val hit = blocked.firstOrNull { word -> Regex("\\b${Regex.escape(word)}(s|es|ed|d|ing|er|ers)?\\b").containsMatchIn(lower) }
+        val hit = blockedWord(t)
         if (hit != null) return Result.Rejected("Let's keep it safe and friendly — \"$hit\" isn't allowed.")
         return Result.Ok
+    }
+
+    /** The first blocked word in [text], ignoring length rules (used for short inputs like bluff answers). */
+    fun blockedWord(text: String): String? {
+        val lower = text.lowercase()
+        return blocked.firstOrNull { word -> Regex("\\b${Regex.escape(word)}(s|es|ed|d|ing|er|ers)?\\b").containsMatchIn(lower) }
     }
 
     fun isSafe(text: String) = check(text) is Result.Ok

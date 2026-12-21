@@ -2,6 +2,7 @@ package com.chaosparty.app.data.prefs
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.*
+import com.chaosparty.app.domain.model.AgeTier
 import com.chaosparty.app.domain.rules.Stats
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -22,9 +23,9 @@ data class AppSettings(
     val music: Boolean = false,
     val haptics: Boolean = true,
     val theme: ThemeMode = ThemeMode.DARK,
-    val language: String = "en",
     val defaultPlayerCount: Int = 4,
-    val allowTeenContent: Boolean = false,
+    /** Kids / Teens / Adults. Kids-safe until someone changes it. */
+    val ageTier: AgeTier = AgeTier.DEFAULT,
     val disabledCategories: Set<String> = emptySet(),
     val privacyCountdown: Int = 3,
     val onboardingDone: Boolean = false,
@@ -41,9 +42,9 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
         val music = booleanPreferencesKey("music")
         val haptics = booleanPreferencesKey("haptics")
         val theme = stringPreferencesKey("theme")
-        val language = stringPreferencesKey("language")
         val defaultPlayers = intPreferencesKey("default_players")
-        val teen = booleanPreferencesKey("teen")
+        val teen = booleanPreferencesKey("teen") // v1 toggle, read once to pick the initial tier
+        val ageTier = stringPreferencesKey("age_tier")
         val disabledCats = stringSetPreferencesKey("disabled_categories")
         val privacyCountdown = intPreferencesKey("privacy_countdown")
         val onboarding = booleanPreferencesKey("onboarding_done")
@@ -72,9 +73,8 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
             music = p[K.music] ?: false,
             haptics = p[K.haptics] ?: true,
             theme = p[K.theme]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.DARK,
-            language = p[K.language] ?: "en",
             defaultPlayerCount = p[K.defaultPlayers] ?: 4,
-            allowTeenContent = p[K.teen] ?: false,
+            ageTier = p[K.ageTier]?.let(AgeTier::fromName) ?: if (p[K.teen] == true) AgeTier.TEENS else AgeTier.DEFAULT,
             disabledCategories = p[K.disabledCats] ?: emptySet(),
             privacyCountdown = p[K.privacyCountdown] ?: 3,
             onboardingDone = p[K.onboarding] ?: false,
@@ -106,9 +106,8 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
     suspend fun setMusic(v: Boolean) = store.edit { it[K.music] = v }
     suspend fun setHaptics(v: Boolean) = store.edit { it[K.haptics] = v }
     suspend fun setTheme(v: ThemeMode) = store.edit { it[K.theme] = v.name }
-    suspend fun setLanguage(v: String) = store.edit { it[K.language] = v }
     suspend fun setDefaultPlayers(v: Int) = store.edit { it[K.defaultPlayers] = v.coerceIn(2, 20) }
-    suspend fun setTeen(v: Boolean) = store.edit { it[K.teen] = v }
+    suspend fun setAgeTier(v: AgeTier) = store.edit { it[K.ageTier] = v.name }
     suspend fun setPrivacyCountdown(v: Int) = store.edit { it[K.privacyCountdown] = v.coerceIn(0, 5) }
     suspend fun toggleCategory(cat: String) = store.edit {
         val cur = it[K.disabledCats] ?: emptySet()

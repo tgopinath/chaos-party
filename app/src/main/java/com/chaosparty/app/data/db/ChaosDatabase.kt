@@ -3,6 +3,7 @@ package com.chaosparty.app.data.db
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [
@@ -10,7 +11,7 @@ import androidx.room.migration.Migration
         QuestionEntity::class, GamePlayEntity::class, GameRoundEntity::class, PlayerAnswerEntity::class,
         AchievementEntity::class, UserAchievementEntity::class, FavoriteGameEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 abstract class ChaosDatabase : RoomDatabase() {
@@ -30,6 +31,16 @@ abstract class ChaosDatabase : RoomDatabase() {
          * bump [version], add a Migration(old, new) here and list it in ALL_MIGRATIONS.
          * Destructive fallback is never used, so players never lose parties or stats.
          */
-        val ALL_MIGRATIONS: Array<Migration> = emptyArray()
+        /** v2: Tamil/Hindi prompt text and Kids/Teens/Adults tiers ("everyone" becomes "kids"). */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                listOf("contentTa", "altTa", "contentHi", "altHi").forEach {
+                    db.execSQL("ALTER TABLE question ADD COLUMN $it TEXT NOT NULL DEFAULT ''")
+                }
+                db.execSQL("UPDATE question SET contentRating = 'kids' WHERE contentRating = 'everyone'")
+            }
+        }
+
+        val ALL_MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_1_2)
     }
 }

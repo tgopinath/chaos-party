@@ -28,7 +28,16 @@ data class RawPrompt(
     val b: String = "",
     val type: String = "",
     val difficulty: String = "medium",
-    val rating: String = "everyone",
+    /** "kids", "teen" or "adult" — see AgeTier. */
+    val rating: String = "kids",
+    /** Bluff Trivia: the true answer and other accepted spellings. */
+    val answer: String = "",
+    val alts: List<String> = emptyList(),
+    /** Translations (Tamil, Hindi). Would-you-rather option B uses the _b fields. */
+    val ta: String = "",
+    val hi: String = "",
+    val ta_b: String = "",
+    val hi_b: String = "",
 )
 
 /** Loads the bundled question packs from assets into Room. Idempotent and versioned. */
@@ -47,9 +56,17 @@ class ContentSeeder @Inject constructor(
             addAll(load("truth_or_dare.json", GameId.TRUTH_OR_DARE))
             addAll(load("would_you_rather.json", GameId.WOULD_YOU_RATHER))
             addAll(load("guess_clues.json", GameId.GUESS_PERSON))
+            addAll(load("trivia.json", GameId.BLUFF_TRIVIA))
         }
         db.withTransaction {
-            db.questions().insertAll(rows)
+            // Existing built-in rows get the current tags and translations; rows dropped from the packs are retired.
+            val fresh = rows.associateBy { it.key }
+            val existing = db.questions().builtIn()
+            db.questions().updateAll(existing.map { old ->
+                fresh[old.key]?.copy(questionId = old.questionId, isActive = true) ?: old.copy(isActive = false)
+            })
+            val known = existing.map { it.key }.toSet()
+            db.questions().insertAll(rows.filter { it.key !in known })
             db.games().upsert(GameCatalog.all.map {
                 GameEntity(it.id.id, it.name, it.description, it.type.name, it.minPlayers, it.maxPlayers, it.durationMinutes, it.isPremium)
             })
@@ -65,15 +82,21 @@ class ContentSeeder @Inject constructor(
     }
 
     companion object {
-        const val SEED_VERSION = 1
+        const val SEED_VERSION = 2
+
+        private val QuestionEntity.key get() = Triple(gameId, content, altContent)
 
         fun parse(raw: List<RawPrompt>, game: GameId): List<QuestionEntity> = raw.mapNotNull { r ->
             val content = if (game == GameId.WOULD_YOU_RATHER) r.a else r.text
             if (content.isBlank()) return@mapNotNull null
+            val alt = if (game == GameId.BLUFF_TRIVIA) (listOf(r.answer) + r.alts).map { it.trim() }.filter { it.isNotEmpty() }.distinct().joinToString("|")
+            else r.b.trim()
+            if (game == GameId.BLUFF_TRIVIA && r.answer.isBlank()) return@mapNotNull null
             QuestionEntity(
                 gameId = game.id, packId = r.pack, category = r.category, type = r.type,
-                content = content.trim(), altContent = r.b.trim(), difficulty = r.difficulty,
+                content = content.trim(), altContent = alt, difficulty = r.difficulty,
                 contentRating = r.rating, isPremium = Packs.byId(r.pack)?.isPremium == true,
+                contentTa = r.ta.trim(), altTa = r.ta_b.trim(), contentHi = r.hi.trim(), altHi = r.hi_b.trim(),
             )
         }
     }

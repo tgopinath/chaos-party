@@ -28,6 +28,23 @@ class ContentAssetsTest {
         assertTrue(td.count { it.type == "truth" } >= 150 && td.count { it.type == "dare" } >= 150)
         assertTrue(load("would_you_rather.json").size >= 200)
         assertTrue(load("guess_clues.json").size >= 100)
+        val trivia = load("trivia.json")
+        assertTrue(trivia.size >= 150)
+        assertTrue(trivia.count { it.category == "india" } >= 30 && trivia.count { it.category == "tamil_nadu" } >= 25)
+        assertTrue(trivia.map { it.category }.toSet().size >= 8)
+    }
+
+    @Test fun `trivia answers are short, present, not given away by the question and unique`() {
+        val trivia = load("trivia.json")
+        trivia.forEach { t ->
+            assertTrue(t.text, t.answer.isNotBlank() && t.answer.length <= 30)
+            assertFalse(t.text, t.text.lowercase().contains(t.answer.lowercase()))
+            assertTrue(t.text, ContentModerator.isSafe(t.text) && ContentModerator.blockedWord(t.answer) == null)
+        }
+        assertEquals(trivia.size, trivia.map { it.text.lowercase() }.toSet().size)
+        val rows = ContentSeeder.parse(trivia, GameId.BLUFF_TRIVIA)
+        assertEquals(trivia.size, rows.size)
+        assertTrue(rows.all { it.altContent.startsWith(it.altContent.split('|').first()) && it.altContent.isNotBlank() })
     }
 
     @Test fun `every bundled prompt passes moderation and parses`() {
@@ -38,7 +55,7 @@ class ContentAssetsTest {
             rows.forEach { r ->
                 assertTrue("$f unsafe: ${r.content}", ContentModerator.isSafe(r.content))
                 if (g == GameId.WOULD_YOU_RATHER) assertTrue(r.altContent.isNotBlank())
-                assertTrue(r.contentRating in setOf("everyone", "teen"))
+                assertTrue(r.contentRating in setOf("kids", "teen", "adult"))
             }
             assertEquals("$f has duplicates", rows.size, rows.map { it.content + "|" + it.altContent }.toSet().size)
         }

@@ -1,5 +1,7 @@
 package com.chaosparty.app.navigation
 
+import com.chaosparty.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -53,13 +55,13 @@ import com.chaosparty.app.features.bottle.BottleScreen
 import com.chaosparty.app.features.charades.CharadesScreen
 import kotlinx.coroutines.delay
 
-private data class Tab(val label: String, val icon: ImageVector, val route: Any)
+private data class Tab(@androidx.annotation.StringRes val label: Int, val icon: ImageVector, val route: Any)
 
 private val tabs = listOf(
-    Tab("Home", Icons.Rounded.Home, HomeRoute),
-    Tab("Games", Icons.Rounded.SportsEsports, GamesRoute()),
-    Tab("Party", Icons.Rounded.Celebration, PartyRoute),
-    Tab("Profile", Icons.Rounded.Person, ProfileRoute),
+    Tab(R.string.tab_home, Icons.Rounded.Home, HomeRoute),
+    Tab(R.string.tab_games, Icons.Rounded.SportsEsports, GamesRoute()),
+    Tab(R.string.tab_party, Icons.Rounded.Celebration, PartyRoute),
+    Tab(R.string.tab_profile, Icons.Rounded.Person, ProfileRoute),
 )
 
 @Composable
@@ -144,8 +146,8 @@ private fun BottomBar(nav: NavHostController, dest: androidx.navigation.NavDesti
             NavigationBarItem(
                 selected = selected,
                 onClick = { if (!selected) nav.navigate(tab.route) { popUpTo(HomeRoute) { saveState = true }; launchSingleTop = true; restoreState = true } },
-                icon = { Icon(tab.icon, tab.label) },
-                label = { Text(tab.label, style = MaterialTheme.typography.labelMedium) },
+                icon = { Icon(tab.icon, stringResource(tab.label)) },
+                label = { Text(stringResource(tab.label), style = MaterialTheme.typography.labelMedium) },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = Color.White, selectedTextColor = Palette.Pink,
                     indicatorColor = Palette.Purple, unselectedIconColor = c.textSecondary, unselectedTextColor = c.textSecondary,
@@ -164,7 +166,7 @@ private fun AchievementToast(def: AchievementDef) {
     ) {
         Text(def.icon, fontSize = 32.sp)
         Column {
-            Text("ACHIEVEMENT UNLOCKED", style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.85f))
+            Text(stringResource(R.string.achievement_unlocked), style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.85f))
             Text(def.title, style = MaterialTheme.typography.titleLarge, color = Color.White)
         }
     }

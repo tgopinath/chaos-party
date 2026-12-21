@@ -185,7 +185,7 @@ fun GameDetailScreen(nav: NavHostController, vm: GamesViewModel = hiltViewModel(
 
     ChaosBackground {
         Column(Modifier.fillMaxSize()) {
-            ChaosTopBar(game.name, onBack = { nav.popBackStack() }) {
+            ChaosTopBar(game.title(), onBack = { nav.popBackStack() }) {
                 IconButton(onClick = { vm.toggleFavorite(game.id) }) {
                     Icon(if (game.id in favorites) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, "Favorite",
                         tint = if (game.id in favorites) Palette.Pink else Chaos.colors.text)
@@ -194,8 +194,8 @@ fun GameDetailScreen(nav: NavHostController, vm: GamesViewModel = hiltViewModel(
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
                 GameArt(game, Modifier.fillMaxWidth().height(220.dp), emojiSize = 110)
                 Spacer(Modifier.height(16.dp))
-                GradientText(game.name, MaterialTheme.typography.displaySmall)
-                Text(game.tagline, style = MaterialTheme.typography.titleMedium, color = Chaos.colors.textSecondary)
+                GradientText(game.title(), MaterialTheme.typography.displaySmall)
+                Text(game.localTagline(), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.textSecondary)
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     StatPill(game.playerLabel, emoji = "👥"); StatPill("${game.durationMinutes} min", emoji = "⏱"); StatPill(game.type.label, emoji = "🏷")

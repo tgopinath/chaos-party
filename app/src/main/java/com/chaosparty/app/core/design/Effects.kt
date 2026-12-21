@@ -1,5 +1,7 @@
 package com.chaosparty.app.core.design
 
+import com.chaosparty.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
@@ -99,9 +101,11 @@ fun PassPhoneCover(
     player: Player,
     countdownSeconds: Int,
     onReveal: () -> Unit,
-    message: String = "Pass the phone to",
-    hint: String = "Everyone else — no peeking! 👀",
+    message: String? = null,
+    hint: String? = null,
 ) {
+    val messageText = message ?: stringResource(R.string.pass_phone_to)
+    val hintText = hint ?: stringResource(R.string.no_peeking)
     val feedback = LocalFeedback.current
     var counting by remember(player.id) { mutableStateOf(false) }
     var remaining by remember(player.id) { mutableIntStateOf(countdownSeconds) }
@@ -122,18 +126,18 @@ fun PassPhoneCover(
         ) {
             Text("📱", fontSize = 72.sp, modifier = Modifier.rotate(swing))
             Spacer(Modifier.height(24.dp))
-            Text(message.uppercase(), style = MaterialTheme.typography.labelLarge, color = Chaos.colors.textSecondary)
+            Text(messageText.uppercase(), style = MaterialTheme.typography.labelLarge, color = Chaos.colors.textSecondary)
             Spacer(Modifier.height(12.dp))
             PlayerAvatar(player, size = 96.dp, ring = Palette.Pink, modifier = Modifier.scale(pulse))
             Spacer(Modifier.height(12.dp))
             GradientText(player.name, MaterialTheme.typography.displayMedium, textAlign = TextAlign.Center)
             Spacer(Modifier.height(8.dp))
-            Text(hint, style = MaterialTheme.typography.bodyLarge, color = Chaos.colors.textSecondary, textAlign = TextAlign.Center)
+            Text(hintText, style = MaterialTheme.typography.bodyLarge, color = Chaos.colors.textSecondary, textAlign = TextAlign.Center)
             Spacer(Modifier.height(40.dp))
             if (counting && remaining > 0) {
                 Text("$remaining", style = MaterialTheme.typography.displayLarge.copy(fontSize = 96.sp), color = Palette.Yellow)
             } else {
-                GradientButton("I'M ${player.name.uppercase()} — SHOW ME", onClick = {
+                GradientButton(stringResource(R.string.show_me, player.name.uppercase()), onClick = {
                     if (countdownSeconds <= 0) onReveal() else counting = true
                 }, modifier = Modifier.fillMaxWidth())
             }

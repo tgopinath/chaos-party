@@ -1,5 +1,7 @@
 package com.chaosparty.app.features.play
 
+import com.chaosparty.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -54,19 +56,19 @@ fun PlayScreen(nav: NavHostController, vm: PlayViewModel = hiltViewModel()) {
     ChaosBackground {
         when (val s = ui) {
             PlayUi.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Palette.Pink) }
-            is PlayUi.Error -> EmptyState("😵", "Can't start ${info.name}", s.message, Modifier.align(Alignment.Center)) {
-                GradientButton("BACK TO PARTY", onClick = { nav.goTab(PartyRoute) })
+            is PlayUi.Error -> EmptyState("😵", stringResource(R.string.cant_start, info.title()), s.message, Modifier.align(Alignment.Center)) {
+                GradientButton(stringResource(R.string.back_to_party), onClick = { nav.goTab(PartyRoute) })
             }
             is PlayUi.PickMode -> FingerModePicker(onPick = vm::pickMode, onBack = { nav.popBackStack() })
             is PlayUi.Ready -> {
                 val engineState by s.engine.state.collectAsStateWithLifecycle()
                 val paused = engineState.let { s.engine.core.paused }
                 Column(Modifier.fillMaxSize()) {
-                    ChaosTopBar(info.name, onBack = { confirmLeave = true }) {
+                    ChaosTopBar(info.title(), onBack = { confirmLeave = true }) {
                         Text("${s.engine.core.round.coerceAtLeast(1)}/${s.engine.core.totalRounds}", style = MaterialTheme.typography.labelLarge,
                             color = Chaos.colors.textSecondary)
-                        IconButton(onClick = { showScores = true }) { Icon(Icons.Rounded.Leaderboard, "Scores", tint = Chaos.colors.text) }
-                        IconButton(onClick = { vm.pause() }) { Icon(Icons.Rounded.Pause, "Pause", tint = Chaos.colors.text) }
+                        IconButton(onClick = { showScores = true }) { Icon(Icons.Rounded.Leaderboard, stringResource(R.string.scores), tint = Chaos.colors.text) }
+                        IconButton(onClick = { vm.pause() }) { Icon(Icons.Rounded.Pause, stringResource(R.string.pause), tint = Chaos.colors.text) }
                     }
                     s.session.marathon?.let { m ->
                         MarathonProgress(m.index, m.games.size, Modifier.padding(horizontal = 16.dp))
@@ -82,13 +84,13 @@ fun PlayScreen(nav: NavHostController, vm: PlayViewModel = hiltViewModel()) {
 
     if (confirmLeave) AlertDialog(
         onDismissRequest = { confirmLeave = false }, containerColor = Chaos.colors.surface,
-        title = { Text("Leave ${info.name}?") },
-        text = { Text("Points from finished rounds are already saved. You can end the game now to see the results.") },
-        confirmButton = { TextButton(onClick = { confirmLeave = false; vm.endEarly() }) { Text("End game & see results") } },
+        title = { Text(stringResource(R.string.leave_game_title, info.title())) },
+        text = { Text(stringResource(R.string.leave_game_body)) },
+        confirmButton = { TextButton(onClick = { confirmLeave = false; vm.endEarly() }) { Text(stringResource(R.string.end_and_results)) } },
         dismissButton = {
             Row {
-                TextButton(onClick = { confirmLeave = false; nav.goTab(PartyRoute) }) { Text("Leave") }
-                TextButton(onClick = { confirmLeave = false }) { Text("Keep playing") }
+                TextButton(onClick = { confirmLeave = false; nav.goTab(PartyRoute) }) { Text(stringResource(R.string.leave)) }
+                TextButton(onClick = { confirmLeave = false }) { Text(stringResource(R.string.keep_playing)) }
             }
         },
     )
@@ -104,13 +106,14 @@ private fun GameRouter(engine: BaseGameEngine<*>, session: PartySession, nav: Na
         is TruthOrDareEngine -> TruthOrDareGame(engine, session) { name -> nav.navigate(WheelRoute(name)) }
         is GuessPersonEngine -> GuessPersonGame(engine, session, vm::moderate)
         is FastestFingerEngine -> FastestFingerGame(engine)
+        is BluffTriviaEngine -> BluffTriviaGame(engine, session)
     }
 }
 
 @Composable
 fun MarathonProgress(index: Int, total: Int, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth().padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text("🏁 Marathon", style = MaterialTheme.typography.labelMedium, color = Palette.Yellow)
+        Text(stringResource(R.string.marathon), style = MaterialTheme.typography.labelMedium, color = Palette.Yellow)
         Spacer(Modifier.width(8.dp))
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             repeat(total) { i ->
@@ -128,7 +131,7 @@ fun MarathonProgress(index: Int, total: Int, modifier: Modifier = Modifier) {
 private fun ScoresSheet(engine: BaseGameEngine<*>, onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Chaos.colors.surface) {
         Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 32.dp)) {
-            Text("This game", style = MaterialTheme.typography.headlineSmall, color = Chaos.colors.text)
+            Text(stringResource(R.string.this_game), style = MaterialTheme.typography.headlineSmall, color = Chaos.colors.text)
             Spacer(Modifier.height(12.dp))
             engine.standings().forEachIndexed { i, (p, score) ->
                 Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {

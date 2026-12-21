@@ -68,7 +68,8 @@ data class PartySettings(
     val votingMode: VotingMode = VotingMode.PASS_PHONE,
     val privacyCountdown: Int = 3,
     val wheelEnabled: Boolean = true,
-    val allowTeenContent: Boolean = false,
+    /** Audience tier: filters every pack and mode. Kids-safe by default. */
+    val ageTier: AgeTier = AgeTier.DEFAULT,
     val disabledCategories: Set<String> = emptySet(),
     val packs: Set<String> = emptySet(),
 ) {
@@ -92,7 +93,7 @@ data class Question(
     val content: String,
     val alt: String? = null,
     val difficulty: String = "medium",
-    val rating: String = "everyone",
+    val rating: String = "kids",
     val isPremium: Boolean = false,
     val isCustom: Boolean = false,
 )

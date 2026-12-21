@@ -27,7 +27,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavHostController
 import androidx.navigation.toRoute
+import com.chaosparty.app.R
+import androidx.compose.ui.res.stringResource
 import com.chaosparty.app.core.design.*
+import com.chaosparty.app.features.settings.AgeTierPicker
 import com.chaosparty.app.data.prefs.SettingsRepository
 import com.chaosparty.app.data.repository.*
 import com.chaosparty.app.domain.model.*
@@ -89,7 +92,7 @@ class PartySetupViewModel @Inject constructor(
                 it.copy(
                     players = DraftFactory.defaults(s.defaultPlayerCount.coerceIn(1, PlayerRules.MAX_PLAYERS)),
                     settings = it.settings.copy(
-                        soundEffects = s.soundEffects, allowTeenContent = s.allowTeenContent,
+                        soundEffects = s.soundEffects, ageTier = s.ageTier,
                         disabledCategories = s.disabledCategories, privacyCountdown = s.privacyCountdown,
                     ),
                     type = interestToType(s.interests) ?: it.type,
@@ -156,7 +159,7 @@ class PartySetupViewModel @Inject constructor(
     }
 }
 
-private val stepTitles = listOf("Add Players", "Party Type", "Game Mode", "Party Settings")
+private val stepTitles = listOf(R.string.setup_players, R.string.setup_type, R.string.setup_mode, R.string.setup_settings)
 
 @Composable
 fun PartySetupScreen(nav: NavHostController, vm: PartySetupViewModel = hiltViewModel()) {
@@ -173,7 +176,7 @@ fun PartySetupScreen(nav: NavHostController, vm: PartySetupViewModel = hiltViewM
 
     ChaosBackground {
         Column(Modifier.fillMaxSize()) {
-            ChaosTopBar(stepTitles[s.step], onBack = { back() }) {
+            ChaosTopBar(stringResource(stepTitles[s.step]), onBack = { back() }) {
                 Text("${s.step + 1}/4", style = MaterialTheme.typography.labelLarge, color = Chaos.colors.textSecondary, modifier = Modifier.padding(end = 16.dp))
             }
             LinearProgressIndicator(
@@ -196,7 +199,7 @@ fun PartySetupScreen(nav: NavHostController, vm: PartySetupViewModel = hiltViewM
             Column(Modifier.navigationBarsPadding().imePadding().padding(16.dp)) {
                 s.message?.let { Text(it, color = Palette.Orange, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 8.dp)) }
                 GradientButton(
-                    if (s.step == 3) "START PARTY 🎉" else "NEXT", onClick = vm::next, modifier = Modifier.fillMaxWidth(),
+                    stringResource(if (s.step == 3) R.string.start_party else R.string.next), onClick = vm::next, modifier = Modifier.fillMaxWidth(),
                     brush = if (s.step == 3) Palette.sun else Palette.primary,
                 )
             }
@@ -207,16 +210,16 @@ fun PartySetupScreen(nav: NavHostController, vm: PartySetupViewModel = hiltViewM
 
 @Composable
 private fun PlayersStep(s: SetupState, vm: PartySetupViewModel) {
-    Text("Who's playing?", style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
-    Text("Add everyone's name. You'll pass the phone around.", style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.textSecondary)
+    Text(stringResource(R.string.whos_playing), style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
+    Text(stringResource(R.string.whos_playing_body), style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.textSecondary)
     Spacer(Modifier.height(16.dp))
     PlayerListEditor(s.players, s.errors, vm::setPlayers)
 }
 
 @Composable
 private fun TypeStep(s: SetupState, vm: PartySetupViewModel) {
-    Text("What kind of party?", style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
-    Text("We'll tune the questions to match.", style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.textSecondary)
+    Text(stringResource(R.string.what_party), style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
+    Text(stringResource(R.string.what_party_body), style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.textSecondary)
     Spacer(Modifier.height(16.dp))
     PartyType.entries.chunked(2).forEach { row ->
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(vertical = 6.dp)) {
@@ -235,7 +238,7 @@ private fun TypeStep(s: SetupState, vm: PartySetupViewModel) {
 
 @Composable
 private fun ModeStep(s: SetupState, vm: PartySetupViewModel, premium: Boolean, onPremium: () -> Unit) {
-    Text("How do you want to play?", style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
+    Text(stringResource(R.string.how_play), style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
     Spacer(Modifier.height(16.dp))
     GameMode.entries.forEach { m ->
         val on = m == s.mode
@@ -255,7 +258,7 @@ private fun ModeStep(s: SetupState, vm: PartySetupViewModel, premium: Boolean, o
     Spacer(Modifier.height(12.dp))
     when (s.mode) {
         GameMode.CHOOSE -> {
-            Text("Pick a game", style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
+            Text(stringResource(R.string.pick_a_game), style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
             Spacer(Modifier.height(8.dp))
             GameCatalog.all.forEach { g ->
                 val on = g.id == s.game
@@ -267,8 +270,8 @@ private fun ModeStep(s: SetupState, vm: PartySetupViewModel, premium: Boolean, o
                     GameArt(g, Modifier.size(52.dp), emojiSize = 26)
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(g.name, style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
-                        Text(if (ok) g.playerLabel else "Needs ${g.minPlayers}+ players", style = MaterialTheme.typography.bodySmall,
+                        Text(g.title(), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
+                        Text(if (ok) g.playerLabel else stringResource(R.string.needs_players, g.minPlayers), style = MaterialTheme.typography.bodySmall,
                             color = if (ok) Chaos.colors.textSecondary else Palette.Orange)
                     }
                     RadioButton(selected = on, onClick = { vm.setGame(g.id) }, colors = RadioButtonDefaults.colors(selectedColor = Palette.Yellow))
@@ -276,48 +279,56 @@ private fun ModeStep(s: SetupState, vm: PartySetupViewModel, premium: Boolean, o
             }
         }
         GameMode.MARATHON -> {
-            Text("How many games?", style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
+            Text(stringResource(R.string.how_many_games), style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 listOf(3, 5, 10).forEach { n ->
-                    ChaosChip(if (n == 10 && !premium) "$n 🔒" else "$n games", s.marathonLength == n, {
+                    ChaosChip(if (n == 10 && !premium) "$n 🔒" else stringResource(R.string.n_games, n), s.marathonLength == n, {
                         if (n == 10 && !premium) onPremium() else vm.setMarathon(n)
                     })
                 }
             }
             Spacer(Modifier.height(8.dp))
-            Text("Scores add up across every game. The overall leader is crowned Chaos Champion.", style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
+            Text(stringResource(R.string.marathon_body), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
         }
-        GameMode.RANDOM -> Text("Chaos will pick a game that fits ${s.count} players.", style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.textSecondary)
+        GameMode.RANDOM -> Text(stringResource(R.string.random_body, s.count), style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.textSecondary)
     }
 }
 
 @Composable
 private fun SettingsStep(s: SetupState, vm: PartySetupViewModel) {
     val st = s.settings
-    Text("Fine-tune the chaos", style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
+    val secs = stringResource(R.string.seconds_short)
+    Text(stringResource(R.string.fine_tune), style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
     Spacer(Modifier.height(8.dp))
     ChaosCard(Modifier.fillMaxWidth()) {
-        StepperRow("Rounds", st.rounds, PartySettings.MIN_ROUNDS..PartySettings.MAX_ROUNDS, { v -> vm.updateSettings { it.copy(rounds = v) } },
-            subtitle = "Per game. In Truth or Dare, everyone gets a turn each round.")
+        Text(stringResource(R.string.audience), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
+        Text(stringResource(R.string.audience_body), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
+        Spacer(Modifier.height(8.dp))
+        AgeTierPicker(st.ageTier) { t -> vm.updateSettings { it.copy(ageTier = t) } }
+    }
+    Spacer(Modifier.height(12.dp))
+    ChaosCard(Modifier.fillMaxWidth()) {
+        StepperRow(stringResource(R.string.rounds), st.rounds, PartySettings.MIN_ROUNDS..PartySettings.MAX_ROUNDS, { v -> vm.updateSettings { it.copy(rounds = v) } },
+            subtitle = stringResource(R.string.rounds_body))
         HorizontalDivider(color = Chaos.colors.outline)
-        StepperRow("Skip limit", st.skipLimit, 0..10, { v -> vm.updateSettings { it.copy(skipLimit = v) } }, subtitle = "Skips per player (or per group in voting games)")
+        StepperRow(stringResource(R.string.skip_limit), st.skipLimit, 0..10, { v -> vm.updateSettings { it.copy(skipLimit = v) } }, subtitle = stringResource(R.string.skip_limit_body))
         HorizontalDivider(color = Chaos.colors.outline)
-        ToggleRow("Timer", "Countdown for guessing and challenges", st.timerEnabled, { v -> vm.updateSettings { it.copy(timerEnabled = v) } }, "⏱")
-        if (st.timerEnabled) StepperRow("Timer length", st.timerSeconds, 10..120, { v -> vm.updateSettings { it.copy(timerSeconds = v) } }, format = { "${it}s" })
+        ToggleRow(stringResource(R.string.timer), stringResource(R.string.timer_body), st.timerEnabled, { v -> vm.updateSettings { it.copy(timerEnabled = v) } }, "⏱")
+        if (st.timerEnabled) StepperRow(stringResource(R.string.timer_length), st.timerSeconds, 10..120, { v -> vm.updateSettings { it.copy(timerSeconds = v) } }, format = { secs.format(it) })
         HorizontalDivider(color = Chaos.colors.outline)
-        ToggleRow("Sound effects", null, st.soundEffects, { v -> vm.updateSettings { it.copy(soundEffects = v) } }, "🔊")
-        ToggleRow("Score tracking", "Turn off for just-for-fun rounds", st.scoreTracking, { v -> vm.updateSettings { it.copy(scoreTracking = v) } }, "🏆")
-        ToggleRow("Punishment wheel", "Offer a spin after a skipped dare", st.wheelEnabled, { v -> vm.updateSettings { it.copy(wheelEnabled = v) } }, "🎡")
+        ToggleRow(stringResource(R.string.sound_effects), null, st.soundEffects, { v -> vm.updateSettings { it.copy(soundEffects = v) } }, "🔊")
+        ToggleRow(stringResource(R.string.score_tracking), stringResource(R.string.score_tracking_body), st.scoreTracking, { v -> vm.updateSettings { it.copy(scoreTracking = v) } }, "🏆")
+        ToggleRow(stringResource(R.string.punishment_wheel), stringResource(R.string.punishment_wheel_body), st.wheelEnabled, { v -> vm.updateSettings { it.copy(wheelEnabled = v) } }, "🎡")
     }
     Spacer(Modifier.height(16.dp))
-    Text("Difficulty", style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
+    Text(stringResource(R.string.difficulty), style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
     Spacer(Modifier.height(8.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Difficulty.entries.forEach { d -> ChaosChip(d.label, st.difficulty == d, { vm.updateSettings { it.copy(difficulty = d) } }) }
     }
     Spacer(Modifier.height(16.dp))
-    Text("Voting & privacy", style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
+    Text(stringResource(R.string.voting_privacy), style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
     Spacer(Modifier.height(8.dp))
     VotingMode.entries.forEach { m ->
         Row(Modifier.fillMaxWidth().pressable { vm.updateSettings { it.copy(votingMode = m) } }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -329,8 +340,8 @@ private fun SettingsStep(s: SetupState, vm: PartySetupViewModel) {
         }
     }
     if (st.votingMode == VotingMode.PASS_PHONE) {
-        StepperRow("Privacy countdown", st.privacyCountdown, 0..5, { v -> vm.updateSettings { it.copy(privacyCountdown = v) } },
-            subtitle = "Seconds before secret content appears", format = { "${it}s" })
+        StepperRow(stringResource(R.string.privacy_countdown), st.privacyCountdown, 0..5, { v -> vm.updateSettings { it.copy(privacyCountdown = v) } },
+            subtitle = stringResource(R.string.privacy_countdown_body_setup), format = { secs.format(it) })
     }
     Spacer(Modifier.height(24.dp))
 }
