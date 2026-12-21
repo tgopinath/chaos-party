@@ -12,8 +12,8 @@ Kotlin · Jetpack Compose · MVVM + Clean Architecture · Hilt · Room · DataSt
 | Party | 4-step setup (players → type → mode → settings), 3‑2‑1 countdown, Random / Choose / Marathon (3, 5, 10 games) |
 | Privacy | Pass-the-phone cover screens with configurable countdown; votes and clues stay hidden until the reveal |
 | Scoring | Real-time animated scoreboard, gold/silver/bronze, tie-aware ranking, round-by-round history, Chaos Champion screen with confetti |
-| Extras | Spin the Bottle (players seated round the bottle, then a family-safe truth or dare), Tilt Charades (phone on your forehead: nod down for correct, tilt up to pass, or tap; 7 original decks incl. Indian food and festivals, 45/60/90 s rounds), punishment wheel (custom options, 4 themes), achievements, daily challenge, shareable result cards (PNG via share sheet) |
-| Content | 1,004 curated prompts in 8 packs plus 254 Bluff Trivia questions (`app/src/main/assets/content/*.json`), custom questions with on-device moderation |
+| Extras | Spin the Bottle (players seated round the bottle, then a family-safe truth or dare), Tilt Charades (phone on your forehead: nod down for correct, tilt up to pass, or tap; 11 original decks incl. Indian food, festivals, cricket, school days, road trips and weddings, 45/60/90 s rounds), punishment wheel (custom options, 4 themes), achievements, daily challenge, shareable result cards (PNG via share sheet) |
+| Content | 1,004 curated prompts in 8 core packs, 745 more in 7 opt-in themed decks (see below), plus 254 general Bluff Trivia questions (`app/src/main/assets/content/*.json`), custom questions with on-device moderation |
 | Age tiers | Kids / Teens / Adults (Settings, and per party in setup). Kids by default. Every prompt is tagged and the tier filters every pack and mode |
 | Languages | English, Tamil (தமிழ்), Hindi (हिन्दी): UI strings plus translated prompt packs (see below) |
 | Monetization | Freemium entitlement (Play Billing one-time product `chaos_party_premium`). No ads. |
@@ -28,15 +28,33 @@ A pass-the-phone bluffing game for 3–8 players on one phone. Each round shows 
 - The first writer rotates each round. One group skip per skip limit, allowed only before anyone has written.
 - **Questions:** 254 original, fact-checked questions across 11 categories: Tamil Nadu (55), India (43), and inventions, science, history, sports, geography, animals, space, food and words. They use stable facts only (no "current" records or populations) and are all rated Kids. Engine: `domain/engine/games/BluffTriviaEngine.kt` (`BluffRules` holds the matching and scoring).
 
+### Themed decks
+
+Party setup → Settings step → **Themed decks**. Pick one or more and the party plays only those prompts in Who's Most Likely, Truth or Dare, Would You Rather and Guess the Person (and Bluff Trivia, for decks that have trivia). Leave it on *Party type mix* to use the party type's packs as before. Themes are opt-in: no party type includes them by default, except Custom.
+
+| Deck | ML | ToD (truth / dare) | WYR | Clues | Trivia | Total | Teen / Adult |
+|---|---|---|---|---|---|---|---|
+| 🏏 Cricket | 28 | 15 / 15 | 24 | 16 | 16 | 114 | 0 / 0 |
+| 🎬 Bollywood | 29 | 16 / 15 | 24 | 16 | – | 100 | 4 / 0 |
+| 🍛 Desi Food | 28 | 15 / 15 | 24 | 16 | 16 | 114 | 0 / 0 |
+| 🎒 School Days | 29 | 15 / 15 | 24 | 16 | – | 99 | 2 / 0 |
+| 💐 Shaadi Season (weddings) | 31 | 16 / 15 | 24 | 16 | – | 102 | 7 / 8 |
+| 🚗 Road Trips | 30 | 16 / 15 | 24 | 16 | – | 101 | 2 / 2 |
+| 🪔 Festivals | 28 | 16 / 15 | 24 | 16 | 16 | 115 | 1 / 1 |
+
+- Every deck has enough Kids prompts at every difficulty to play each game on its own; `ThemedPacksTest` checks this, the exact counts and the tier tags. Wedding prompts that mention marriage or in-laws are Teens or Adults only.
+- The 48 themed trivia questions (cricket, Indian food, festivals) use stable facts only and are all Kids. When a picked deck has too little content for a game (for example Bollywood in Bluff Trivia), the game falls back to the full pool.
+- **English only** for now: in Tamil or Hindi, themed decks play in English.
+
 ### Age tiers
 
 Every prompt carries `"rating": "kids" | "teen" | "adult"`. A tier shows its own rating and everything below it. An unknown rating counts as adult, so a mistagged prompt can never leak down.
 
 | Tier | Includes | Prompts (ML / ToD / WYR) |
 |---|---|---|
-| Kids (default) | Family-safe. No dating, romance or morbid themes. The whole Couples pack is Teens and up. | 200 / 283 / 242, all Guess the Person clues, all trivia, all charades decks |
-| Teens | Adds crushes, dating and relationship prompts | +21 / +41 / +48 |
-| Adults | Adds grown-up life: in-laws, salaries, exes, dating apps. Still passes the same moderation, so no explicit content. | +12 / +16 / +10 |
+| Kids (default) | Family-safe. No dating, romance or morbid themes. The whole Couples pack is Teens and up. | 394 / 484 / 405, all Guess the Person clues, all trivia, all charades decks |
+| Teens | Adds crushes, dating and relationship prompts | +26 / +49 / +51 |
+| Adults | Adds grown-up life: in-laws, salaries, exes, dating apps. Still passes the same moderation, so no explicit content. | +16 / +21 / +12 |
 
 The tier is a hard filter. When a pool is too small, `ContentRepository.filter` relaxes the pack, difficulty and category filters, but never the tier. Spin the Bottle, the daily challenge (always Kids), Tilt Charades decks and custom questions (tagged with the tier they were written under) follow the tier too. The v1 "Teen-rated prompts" toggle becomes the initial tier (on → Teens), and the v1 `everyone` tag is migrated to `kids`.
 

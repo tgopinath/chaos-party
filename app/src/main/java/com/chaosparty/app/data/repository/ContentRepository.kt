@@ -86,7 +86,8 @@ class ContentRepository @Inject constructor(private val db: ChaosDatabase) {
 
         fun filter(all: List<QuestionEntity>, game: GameId, party: PartySettings, type: PartyType, premium: Boolean): List<QuestionEntity> {
             val tier = party.ageTier
-            val packs = (party.packs.ifEmpty { type.packs }) + "custom" + "trivia"
+            // Picked themed decks replace the party type's packs (and the general trivia pool) while they have enough content.
+            val packs = party.packs.ifEmpty { type.packs + "trivia" } + "custom"
             // The age tier is a hard filter: no relaxation step below ever widens it.
             val allowed = all.filter { it.isActive && tier.allows(it.contentRating) }
             val base = allowed.filter { q -> (premium || !q.isPremium) && q.category !in party.disabledCategories }

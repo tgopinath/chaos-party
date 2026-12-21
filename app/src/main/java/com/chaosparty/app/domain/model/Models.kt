@@ -98,7 +98,8 @@ data class Question(
     val isCustom: Boolean = false,
 )
 
-data class QuestionPack(val id: String, val name: String, val emoji: String, val isPremium: Boolean)
+/** [themed] packs are opt-in decks picked per party (Party setup → Themed decks); the rest follow the party type. */
+data class QuestionPack(val id: String, val name: String, val emoji: String, val isPremium: Boolean, val themed: Boolean = false)
 
 object Packs {
     val all = listOf(
@@ -111,7 +112,16 @@ object Packs {
         QuestionPack("office", "Office Pack", "💼", false),
         QuestionPack("ultimate", "Ultimate Party Pack", "👑", true),
         QuestionPack("custom", "My Questions", "✍️", false),
+        // Themed decks (English only for now).
+        QuestionPack("cricket", "Cricket", "🏏", false, themed = true),
+        QuestionPack("bollywood", "Bollywood", "🎬", false, themed = true),
+        QuestionPack("desi_food", "Desi Food", "🍛", false, themed = true),
+        QuestionPack("school", "School Days", "🎒", false, themed = true),
+        QuestionPack("wedding", "Shaadi Season", "💐", false, themed = true),
+        QuestionPack("road_trip", "Road Trips", "🚗", false, themed = true),
+        QuestionPack("festivals", "Festivals", "🪔", false, themed = true),
     )
+    val themed get() = all.filter { it.themed }
     fun byId(id: String) = all.firstOrNull { it.id == id }
 }
 

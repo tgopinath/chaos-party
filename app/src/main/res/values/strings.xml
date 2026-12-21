@@ -107,6 +107,9 @@
     <string name="privacy_countdown_body_setup">Seconds before secret content appears</string>
     <string name="audience">Who\'s playing? (age)</string>
     <string name="audience_body">Filters every pack and game for this party.</string>
+    <string name="themed_decks">Themed decks</string>
+    <string name="themed_decks_body">Pick one or more to play only those prompts. English only for now.</string>
+    <string name="themed_decks_none">Party type mix</string>
 
     <!-- Age tiers -->
     <string name="tier_kids">Kids</string>

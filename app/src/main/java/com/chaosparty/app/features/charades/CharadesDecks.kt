@@ -44,6 +44,30 @@ object CharadesDecks {
             "Baisakhi", "Bihu", "Lohri", "Makar Sankranti", "Janmashtami", "Birthday party", "Wedding", "New Year countdown", "Bursting crackers", "Lighting lamps",
             "Kite festival", "Temple car festival", "Jallikattu", "Boat race", "Garba dance", "Exchanging sweets", "Cutting a cake", "Mehendi", "Fireworks", "School sports day",
         )),
+        CharadesDeck("cricket", "Cricket", "🏏", listOf(
+            "Batter", "Fast bowler", "Spin bowler", "Wicketkeeper", "Umpire", "Third umpire", "Cover drive", "Helicopter shot", "Sweep shot", "Yorker",
+            "Bouncer", "Run out", "Stumping", "Clean bowled", "Diving catch", "Catch on the boundary", "No-ball", "Wide ball", "Coin toss", "Super over",
+            "Out for a duck", "Century celebration", "Drinks break", "Commentator", "Mexican wave", "Gully cricket", "Rain delay", "Lifting the trophy",
+            "Howzat appeal", "Hit wicket", "Sightscreen", "Padding up", "Scoreboard",
+        )),
+        CharadesDeck("school", "School Days", "🎒", listOf(
+            "Morning assembly", "Homework", "Exam hall", "School bus", "Lunch box", "Blackboard", "Chalk dust", "Taking attendance", "Raising your hand", "Sack race",
+            "Lemon and spoon race", "Science experiment", "Library", "Report card", "School bell", "PT period", "Tying a school tie", "School bag", "Pencil sharpener",
+            "Geometry box", "Parent-teacher meeting", "Annual day", "Fancy dress", "Class photo", "Last bench", "Paper boat", "Paper plane", "Spelling bee",
+            "Summer vacation", "Covering notebooks", "Copying from the board", "Wobbly tooth",
+        )),
+        CharadesDeck("travel", "Road Trips & Travel", "🚗", listOf(
+            "Toll booth", "Flat tyre", "Petrol pump", "Traffic jam", "Speed breaker", "Hairpin bend", "Highway dhaba", "Roadside tea stall", "Reading a map",
+            "Seat belt", "Honking horn", "Car sickness", "Packing a suitcase", "Ticket checker", "Railway platform", "Upper berth", "Auto rickshaw",
+            "Airport security check", "Window seat", "Pitching a tent", "Campfire", "Sunrise point", "Houseboat", "Toy train", "Mountain trek",
+            "Tour guide", "Souvenir shop", "Monkey grabbing snacks", "Selfie point", "Roasted corn seller", "Boarding pass", "Luggage trolley",
+        )),
+        CharadesDeck("wedding", "Wedding Day", "💐", listOf(
+            "Baraat", "Haldi ceremony", "Sangeet dance", "Garland exchange", "Wedding band", "Dhol player", "Groom on a horse", "Bride's entry",
+            "Wedding photographer", "Wedding buffet", "Hiding the groom's shoes", "Showering flower petals", "Bidaai", "Gift envelope", "Reception stage",
+            "Invitation card", "Draping a saree", "Wearing a sherwani", "Flower decorations", "Wedding DJ", "Nadaswaram player", "Banana-leaf feast",
+            "Cousins dancing", "Wedding car", "Sweet box", "Tying a safa", "Wedding cake", "Group photo", "Wedding pandal", "Return gift",
+        )),
     )
 
     /** Decks allowed for an age tier (every current deck is kids-safe). */

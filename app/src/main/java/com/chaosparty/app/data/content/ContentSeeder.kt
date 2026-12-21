@@ -82,7 +82,7 @@ class ContentSeeder @Inject constructor(
     }
 
     companion object {
-        const val SEED_VERSION = 2
+        const val SEED_VERSION = 3
 
         private val QuestionEntity.key get() = Triple(gameId, content, altContent)
 

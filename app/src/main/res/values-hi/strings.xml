@@ -99,6 +99,9 @@
     <string name="privacy_countdown_body_setup">सीक्रेट चीज़ दिखने से पहले कितने सेकंड</string>
     <string name="audience">कौन खेल रहा है? (उम्र)</string>
     <string name="audience_body">इस पार्टी के हर पैक और गेम पर यह फ़िल्टर लगेगा.</string>
+    <string name="themed_decks">थीम डेक</string>
+    <string name="themed_decks_body">एक या ज़्यादा चुनें, फिर सिर्फ़ उन्हीं के सवाल आएँगे. अभी सिर्फ़ अंग्रेज़ी में.</string>
+    <string name="themed_decks_none">पार्टी टाइप का मिक्स</string>
 
     <string name="tier_kids">बच्चे</string>
     <string name="tier_teens">टीनएजर</string>

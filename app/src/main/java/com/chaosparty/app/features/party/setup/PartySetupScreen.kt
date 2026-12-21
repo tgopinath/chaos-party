@@ -309,6 +309,19 @@ private fun SettingsStep(s: SetupState, vm: PartySetupViewModel) {
     }
     Spacer(Modifier.height(12.dp))
     ChaosCard(Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.themed_decks), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
+        Text(stringResource(R.string.themed_decks_body), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
+        Spacer(Modifier.height(8.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            ChaosChip(stringResource(R.string.themed_decks_none), st.packs.isEmpty(), { vm.updateSettings { it.copy(packs = emptySet()) } })
+            Packs.themed.forEach { p ->
+                val on = p.id in st.packs
+                ChaosChip(p.name, on, { vm.updateSettings { it.copy(packs = if (on) it.packs - p.id else it.packs + p.id) } }, emoji = p.emoji)
+            }
+        }
+    }
+    Spacer(Modifier.height(12.dp))
+    ChaosCard(Modifier.fillMaxWidth()) {
         StepperRow(stringResource(R.string.rounds), st.rounds, PartySettings.MIN_ROUNDS..PartySettings.MAX_ROUNDS, { v -> vm.updateSettings { it.copy(rounds = v) } },
             subtitle = stringResource(R.string.rounds_body))
         HorizontalDivider(color = Chaos.colors.outline)

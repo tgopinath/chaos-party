@@ -99,6 +99,9 @@
     <string name="privacy_countdown_body_setup">ரகசிய விஷயம் காட்டுறதுக்கு முன்னாடி எத்தனை வினாடி</string>
     <string name="audience">யாரெல்லாம் விளையாடுறாங்க? (வயசு)</string>
     <string name="audience_body">இந்த பார்ட்டியோட எல்லா பேக்கையும் கேமையும் இது ஃபில்டர் பண்ணும்.</string>
+    <string name="themed_decks">தீம் டெக்குகள்</string>
+    <string name="themed_decks_body">ஒண்ணோ அதுக்கு மேலயோ தேர்ந்தெடுத்தா, அந்த கேள்விகள் மட்டும் வரும். இப்போதைக்கு ஆங்கிலத்தில் மட்டும்.</string>
+    <string name="themed_decks_none">பார்ட்டி வகை கலவை</string>
 
     <string name="tier_kids">குழந்தைகள்</string>
     <string name="tier_teens">டீன்ஸ்</string>
