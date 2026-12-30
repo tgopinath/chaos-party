@@ -1,13 +1,18 @@
 package com.chaosparty.app.features.charades
 
+import android.Manifest
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.pm.ActivityInfo
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -26,11 +31,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.NavHostController
 import com.chaosparty.app.core.audio.HapticKind
 import com.chaosparty.app.core.audio.Sfx
 import com.chaosparty.app.core.design.*
+import com.chaosparty.app.features.charades.record.*
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 private enum class Phase { PICK, READY, PLAY, DONE }
 private data class Guess(val word: String, val correct: Boolean)
@@ -49,6 +58,8 @@ fun CharadesScreen(nav: NavHostController, settingsVm: com.chaosparty.app.featur
     var flash by remember { mutableStateOf<Boolean?>(null) }
     var left by remember { mutableIntStateOf(0) }
     var countdown by remember { mutableIntStateOf(3) }
+    val clips = rememberRoundClips()
+    val rec by clips.recorder.state.collectAsStateWithLifecycle()
 
     fun record(correct: Boolean) {
         if (phase != Phase.PLAY || queue.isEmpty() || flash != null) return
@@ -67,6 +78,8 @@ fun CharadesScreen(nav: NavHostController, settingsVm: com.chaosparty.app.featur
     LaunchedEffect(phase) {
         when (phase) {
             Phase.READY -> {
+                // Give the forced landscape a moment to settle so the clip is recorded the right way up.
+                launch { delay(400); clips.recorder.roundStarted() }
                 for (n in 3 downTo 1) { countdown = n; feedback.sfx(Sfx.TICK); delay(1000) }
                 feedback.sfx(Sfx.GO); left = seconds; phase = Phase.PLAY
             }
@@ -75,10 +88,24 @@ fun CharadesScreen(nav: NavHostController, settingsVm: com.chaosparty.app.featur
                 if (left in 1..5) feedback.sfx(Sfx.TICK)
                 if (left == 0) { feedback.sfx(Sfx.WIN); feedback.haptic(HapticKind.HEAVY); phase = Phase.DONE }
             }
-            else -> Unit
+            else -> clips.recorder.roundEnded()
         }
     }
     LaunchedEffect(flash) { if (flash != null) { delay(650); flash = null } }
+
+    // Mirror what's on screen into the clip overlay (read on the camera's draw thread).
+    SideEffect {
+        clips.overlay.value = ClipOverlay(
+            deck = deck.name,
+            countdown = if (phase == Phase.READY) countdown else null,
+            word = queue.firstOrNull().orEmpty(),
+            secondsLeft = left,
+            correct = guesses.count { it.correct },
+            passed = guesses.count { !it.correct },
+            flash = flash,
+            finished = phase == Phase.DONE,
+        )
+    }
 
     val bg by animateColorAsState(when (flash) { true -> Palette.Green; false -> Palette.Orange; null -> Color.Transparent }, label = "flash")
 
@@ -97,6 +124,8 @@ fun CharadesScreen(nav: NavHostController, settingsVm: com.chaosparty.app.featur
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             listOf(45, 60, 90).forEach { s -> ChaosChip("${s}s", seconds == s, { seconds = s }) }
                         }
+                        Spacer(Modifier.height(12.dp))
+                        RecordOptIn(rec, onToggle = clips::toggle, onOpenSettings = clips::openSettings)
                     }
                     items(decks, key = { it.id }) { d ->
                         ChaosCard(Modifier.fillMaxWidth(), onClick = { deck = d }, glow = if (deck.id == d.id) Palette.Pink else null) {
@@ -122,6 +151,7 @@ fun CharadesScreen(nav: NavHostController, settingsVm: com.chaosparty.app.featur
                     Text("Put it on your forehead", style = MaterialTheme.typography.headlineSmall, color = Chaos.colors.text)
                     GradientText("$countdown", MaterialTheme.typography.displayLarge)
                 }
+                if (rec.live) RecBadge(clips.recorder::cancel, Modifier.align(Alignment.TopStart).padding(12.dp))
             }
 
             Phase.PLAY -> Box(Modifier.fillMaxSize().background(bg)) {
@@ -131,6 +161,7 @@ fun CharadesScreen(nav: NavHostController, settingsVm: com.chaosparty.app.featur
                 }
                 Text("⏭️ Pass", Modifier.align(Alignment.BottomStart).padding(20.dp), color = Chaos.colors.textSecondary)
                 Text("Got it ✅", Modifier.align(Alignment.BottomEnd).padding(20.dp), color = Chaos.colors.textSecondary)
+                if (rec.live) RecBadge(clips.recorder::cancel, Modifier.align(Alignment.TopStart).padding(12.dp))
                 Text("$left", Modifier.align(Alignment.TopCenter).padding(16.dp), style = MaterialTheme.typography.headlineSmall,
                     color = if (left <= 5) Palette.Red else Chaos.colors.text)
                 Text(
@@ -148,11 +179,14 @@ fun CharadesScreen(nav: NavHostController, settingsVm: com.chaosparty.app.featur
                     Text("${deck.emoji} ${deck.name}", color = Chaos.colors.textSecondary)
                 }
                 LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 16.dp)) {
+                    item { ClipPanel(rec, clips.savedTo, onSave = clips::save, onShare = clips::share, onDelete = clips::delete, modifier = Modifier.padding(bottom = 12.dp)) }
                     items(guesses) { g ->
                         Text("${if (g.correct) "✅" else "⏭️"}  ${g.word}", style = MaterialTheme.typography.bodyLarge,
                             color = if (g.correct) Chaos.colors.text else Chaos.colors.textSecondary, modifier = Modifier.padding(vertical = 4.dp))
                     }
                 }
+                RecordOptIn(rec, onToggle = clips::toggle, onOpenSettings = clips::openSettings, title = "Record next round", compact = true,
+                    modifier = Modifier.padding(horizontal = 16.dp).padding(top = 8.dp))
                 Row(Modifier.padding(16.dp).navigationBarsPadding(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     GhostButton("Change deck", onClick = { phase = Phase.PICK }, modifier = Modifier.weight(1f), height = 52.dp)
                     GradientButton("NEXT PLAYER", onClick = {
@@ -191,4 +225,76 @@ private fun TiltSensor(active: Boolean, onGesture: (TiltDetector.Gesture) -> Uni
         if (active && sensor != null) sm?.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_GAME)
         onDispose { sm?.unregisterListener(listener) }
     }
+}
+
+/** Owns the round recorder for the screen: permissions, save / share / delete, and clean-up on exit. */
+private class RoundClips(
+    private val context: Context,
+    val recorder: RoundRecorder,
+    val overlay: ClipOverlayHolder,
+    private val requestPermissions: () -> Unit,
+    private val createDocument: (String) -> Unit,
+) {
+    var savedTo by mutableStateOf<String?>(null)
+
+    private fun granted(p: String) = ContextCompat.checkSelfPermission(context, p) == PackageManager.PERMISSION_GRANTED
+
+    fun toggle(on: Boolean) {
+        val camera = granted(Manifest.permission.CAMERA)
+        val mic = granted(Manifest.permission.RECORD_AUDIO)
+        recorder.setOptIn(on, camera, mic)
+        if (recorder.state.value.phase == RoundRecorder.Phase.AWAITING_PERMISSION) requestPermissions()
+    }
+
+    fun onPermissions() = recorder.onPermissionResult(granted(Manifest.permission.CAMERA), granted(Manifest.permission.RECORD_AUDIO))
+
+    fun openSettings() {
+        context.startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", context.packageName, null)))
+    }
+
+    fun save() {
+        val clip = recorder.state.value.clip ?: return
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+            savedTo = if (ClipFiles.saveToGallery(context, clip) != null) "Movies/${ClipFiles.ALBUM}" else null
+            if (savedTo == null) android.widget.Toast.makeText(context, "Couldn't save the clip", android.widget.Toast.LENGTH_SHORT).show()
+        } else createDocument(ClipFiles.displayName(clip))
+    }
+
+    fun onDocument(uri: android.net.Uri?) {
+        val clip = recorder.state.value.clip ?: return
+        if (uri != null && ClipFiles.copyTo(context, clip, uri)) savedTo = "your files"
+    }
+
+    fun share() {
+        val clip = recorder.state.value.clip ?: return
+        runCatching { context.startActivity(ClipFiles.shareIntent(context, clip)) }
+    }
+
+    fun delete() { recorder.deleteClip(); savedTo = null }
+}
+
+@Composable
+private fun rememberRoundClips(): RoundClips {
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val view = LocalView.current
+    var holder: RoundClips? = null
+    val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { holder?.onPermissions() }
+    val document = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(ClipFiles.MIME)) { holder?.onDocument(it) }
+    val clips = remember {
+        val dir = CacheClipStore.dir(context)
+        val store = CacheClipStore(dir).also { it.clearAll() }
+        val overlay = ClipOverlayHolder()
+        val backend = CameraXClipBackend(context, lifecycleOwner, overlay) { CameraXClipBackend.landscape(view.display?.rotation) }
+        RoundClips(
+            context, RoundRecorder(backend, store), overlay,
+            requestPermissions = { permissions.launch(arrayOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO)) },
+            createDocument = { document.launch(it) },
+        )
+    }
+    holder = clips
+    val clip = clips.recorder.state.collectAsStateWithLifecycle().value.clip
+    LaunchedEffect(clip) { clips.savedTo = null }
+    DisposableEffect(Unit) { onDispose { clips.recorder.release() } }
+    return clips
 }

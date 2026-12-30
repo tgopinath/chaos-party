@@ -95,6 +95,13 @@ dependencies {
 
     implementation(libs.billing.ktx)
 
+    // Tilt Charades "Record this round": front camera + mic, word/timer overlay, MP4 (H.264/AAC).
+    implementation(libs.camera.core)
+    implementation(libs.camera.camera2)
+    implementation(libs.camera.lifecycle)
+    implementation(libs.camera.video)
+    implementation(libs.camera.effects)
+
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
 
