@@ -24,12 +24,20 @@ object BluffRules {
     const val TRUTH_POINTS = 2
     const val FOOL_POINTS = 1
     const val MAX_FAKE_LENGTH = 40
-    private val articles = Regex("^(the|a|an) ")
+    /** Leading articles in the shipped Latin-script languages (English, Spanish, Portuguese, French). */
+    private val articles = Regex("^(the|a|an|el|la|los|las|un|una|unos|unas|o|os|as|um|uma|le|les|l|une|des) ")
 
-    /** Case, accent, punctuation, spacing and leading-article insensitive form of an answer. */
+    /**
+     * Case, accent, punctuation, spacing and leading-article insensitive form of an answer.
+     * Accents are dropped only from Latin letters: in Indic scripts the vowel signs are combining marks that carry
+     * meaning, so they are kept.
+     */
     fun normalize(text: String): String {
-        val noMarks = Normalizer.normalize(text, Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "")
-        val words = noMarks.lowercase().replace(Regex("[^\\p{L}\\p{N}]+"), " ").trim()
+        val noMarks = Normalizer.normalize(
+            Normalizer.normalize(text, Normalizer.Form.NFD).replace(Regex("(?<=\\p{IsLatin})\\p{Mn}+"), ""),
+            Normalizer.Form.NFC,
+        )
+        val words = noMarks.lowercase().replace(Regex("[^\\p{L}\\p{M}\\p{N}]+"), " ").trim()
         return words.replace(articles, "")
     }
 

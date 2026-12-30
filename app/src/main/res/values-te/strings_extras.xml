@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <!-- Punishment wheel -->
+    <string name="wheel_title">శిక్ష చక్రం</string>
+    <string name="wheel_edit">మార్చు</string>
+    <string name="wheel_done">అయింది</string>
+    <string name="wheel_player_fate">%1$s, నీ భవిష్యత్తు చక్రం నిర్ణయిస్తుంది…</string>
+    <string name="wheel_spin_prompt">(హాని లేని) శిక్ష కోసం తిప్పు!</string>
+    <string name="wheel_spin">తిప్పు!</string>
+    <string name="wheel_spinning">తిరుగుతోంది…</string>
+    <string name="wheel_spin_again">మళ్లీ తిప్పు</string>
+    <string name="wheel_back_to_game">గేమ్‌కి తిరిగి</string>
+    <string name="wheel_theme">థీమ్</string>
+    <string name="wheel_theme_locked">%1$s 🔒</string>
+    <string name="wheel_theme_neon">నియాన్</string>
+    <string name="wheel_theme_candy">క్యాండీ</string>
+    <string name="wheel_theme_gold">గోల్డ్ రష్</string>
+    <string name="wheel_theme_galaxy">గెలాక్సీ</string>
+    <string name="wheel_options_count">ఆప్షన్లు (%1$d/%2$d)</string>
+    <string name="wheel_option_item">• %1$s</string>
+    <string name="wheel_remove_option">%1$s తీసేయి</string>
+    <string name="wheel_add_placeholder">సేఫ్, సరదా శిక్ష ఒకటి చేర్చు</string>
+    <string name="wheel_reset">డిఫాల్ట్‌కి రీసెట్ చేయి</string>
+    <string name="wheel_err_full">చక్రంలో గరిష్ఠంగా %1$d ఆప్షన్లు ఉంటాయి.</string>
+    <string name="wheel_err_duplicate">ఆ ఆప్షన్ ఇప్పటికే చక్రంలో ఉంది.</string>
+    <!-- Same order as SettingsRepository.DEFAULT_WHEEL (stored in English; shown translated). -->
+    <string-array name="wheel_default_options">
+        <item>ఒక పాట పాడు</item>
+        <item>20 సెకన్లు డాన్స్ చేయి</item>
+        <item>ఒక జోక్ చెప్పు</item>
+        <item>10 జంపింగ్ జాక్స్ చేయి</item>
+        <item>ఫన్నీ యాసలో మాట్లాడు</item>
+        <item>ఒక సెలబ్రిటీని అనుకరించు</item>
+        <item>ఒక సరదా కథ చెప్పు</item>
+        <item>తర్వాతి ప్లేయర్‌ని ఎంచుకో</item>
+        <item>నీ టర్న్ స్కిప్ చేయి</item>
+        <item>ఫన్నీ ముఖం పెట్టు</item>
+    </string-array>
+
+    <!-- Spin the bottle -->
+    <string name="bottle_title">బాటిల్ తిప్పు</string>
+    <string name="bottle_truth_or_dare">%1$s, నిజమా సవాలా?</string>
+    <string name="bottle_hint_players">ఫోన్‌ని మధ్యలో పెట్టి తిప్పు.</string>
+    <string name="bottle_hint_no_players">గుండ్రంగా కూర్చోండి, ఫోన్‌ని మధ్యలో పెట్టి తిప్పండి. అది ఎవరి వైపు ఆగితే వాళ్లదే తర్వాతి టర్న్.</string>
+    <string name="bottle_truth">నిజం</string>
+    <string name="bottle_dare">సవాల్</string>
+    <string name="bottle_add_players">బాటిల్ చుట్టూ పేర్లు చూపడానికి ప్లేయర్లను చేర్చు</string>
+
+    <!-- Tilt charades -->
+    <string name="charades_title">టిల్ట్ షరాడ్స్</string>
+    <string name="charades_how_to">ఫోన్‌ని నుదుటిపై పెట్టుకో, స్క్రీన్ ఫ్రెండ్స్ వైపు ఉండాలి. వాళ్లు ఆ పదం చెప్పకుండా నటించి లేదా వివరించి చూపిస్తారు.</string>
+    <string name="charades_gestures">తెలిస్తే కిందకి వంచు ✅ · పాస్ చేయాలంటే పైకి వంచు ⏭️ · లేదా స్క్రీన్ పక్కలు నొక్కు.</string>
+    <plurals name="charades_words">
+        <item quantity="one">%1$d పదం</item>
+        <item quantity="other">%1$d పదాలు</item>
+    </plurals>
+    <string name="charades_start">మొదలుపెట్టు</string>
+    <string name="charades_forehead">నుదుటిపై పెట్టుకో</string>
+    <string name="charades_pass_hint">⏭️ పాస్</string>
+    <string name="charades_got_it_hint">తెలిసింది ✅</string>
+    <string name="charades_correct">సరైనది!</string>
+    <string name="charades_pass">పాస్</string>
+    <string name="charades_times_up">టైమ్ అయిపోయింది!</string>
+    <plurals name="charades_correct_guesses">
+        <item quantity="one">%1$d సరైన అంచనా</item>
+        <item quantity="other">%1$d సరైన అంచనాలు</item>
+    </plurals>
+    <string name="charades_change_deck">డెక్ మార్చు</string>
+    <string name="charades_next_player">తర్వాతి ప్లేయర్</string>
+
+    <!-- Round recording -->
+    <string name="record_this_round">ఈ రౌండ్ రికార్డ్ చేయి</string>
+    <string name="record_next_round">తర్వాతి రౌండ్ రికార్డ్ చేయి</string>
+    <string name="record_subtitle">ఫ్రెండ్స్ నటిస్తుంటే ముందు కెమెరా వీడియో తీస్తుంది. పదం, టైమర్, స్కోర్ వీడియోలో కనిపిస్తాయి.</string>
+    <string name="record_privacy_note">క్లిప్‌లు ఈ ఫోన్‌లోనే ఉంటాయి, ఎప్పుడూ అప్‌లోడ్ కావు.</string>
+    <string name="record_privacy_full">🔒 క్లిప్‌లు ఈ ఫోన్‌లోనే ఉంటాయి, ఎప్పుడూ అప్‌లోడ్ కావు. రౌండ్ అయ్యాక మళ్లీ చూడు, సేవ్ చేయి లేదా షేర్ చేయి.</string>
+    <string name="record_privacy_compact">🔒 క్లిప్‌లు ఈ ఫోన్‌లోనే ఉంటాయి, ఎప్పుడూ అప్‌లోడ్ కావు.</string>
+    <string name="record_notice_permission_denied">కెమెరా అనుమతి ఆఫ్‌లో ఉంది, కాబట్టి రౌండ్లు రికార్డింగ్ లేకుండా సాగుతాయి.</string>
+    <string name="record_notice_no_mic">మైక్ ఆఫ్‌లో ఉంది, కాబట్టి క్లిప్‌లో సౌండ్ ఉండదు.</string>
+    <string name="record_notice_no_camera">ఈ ఫోన్‌కి ముందు కెమెరా లేదు, కాబట్టి రౌండ్లు రికార్డ్ చేయలేం.</string>
+    <string name="record_notice_failed">ఆ రౌండ్‌ని కెమెరా రికార్డ్ చేయలేకపోయింది. గేమ్‌పై ప్రభావం లేదు.</string>
+    <string name="record_notice_cancelled">రికార్డింగ్ ఆగిపోయింది. ఆ రౌండ్‌లోది ఏదీ ఉంచలేదు.</string>
+    <string name="record_notice_too_short">ఆ క్లిప్ ఉంచడానికి చాలా చిన్నది.</string>
+    <string name="record_badge_description">రికార్డ్ అవుతోంది. ఆపి తొలగించడానికి నొక్కు</string>
+    <string name="record_rec">రికార్డ్</string>
+    <string name="record_stop">✕ ఆపు</string>
+
+    <!-- Recorded clip -->
+    <string name="clip_info">🎬 రౌండ్ క్లిప్ · %1$s · %2$s · ఎంపీ4</string>
+    <string name="clip_info_no_sound">🎬 రౌండ్ క్లిప్ · %1$s · %2$s · ఎంపీ4 · సౌండ్ లేదు</string>
+    <string name="clip_save">సేవ్</string>
+    <string name="clip_saved">సేవ్ అయింది</string>
+    <string name="clip_share">షేర్</string>
+    <string name="clip_delete">తొలగించు</string>
+    <string name="clip_keep">ఉంచు</string>
+    <string name="clip_only_on_phone">🔒 ఈ ఫోన్‌లో మాత్రమే. సేవ్ చేయని క్లిప్‌లు తర్వాతి రౌండ్ మొదలవగానే తొలగిపోతాయి.</string>
+    <string name="clip_saved_to_note">%1$sలో సేవ్ అయింది. 🔒 ఈ ఫోన్‌లో మాత్రమే. సేవ్ చేయని క్లిప్‌లు తర్వాతి రౌండ్ మొదలవగానే తొలగిపోతాయి.</string>
+    <string name="clip_delete_title">ఈ క్లిప్ తొలగించాలా?</string>
+    <string name="clip_delete_saved_body">%1$sలో సేవ్ చేసిన కాపీ అలాగే ఉంటుంది.</string>
+    <string name="clip_delete_unsaved_body">ఇది సేవ్ కాలేదు, కాబట్టి శాశ్వతంగా పోతుంది.</string>
+    <string name="clip_finishing">నీ క్లిప్ సిద్ధమవుతోంది…</string>
+    <string name="clip_play">క్లిప్ ప్లే చేయి</string>
+    <string name="clip_pause">క్లిప్ ఆపు</string>
+    <string name="clip_save_failed">క్లిప్ సేవ్ కాలేదు</string>
+    <string name="clip_saved_your_files">నీ ఫైల్స్</string>
+    <string name="clip_share_text">Chaos Partyలో మా టిల్ట్ షరాడ్స్ రౌండ్ 🎉</string>
+    <string name="clip_share_chooser">క్లిప్ షేర్ చేయి</string>
+    <string name="clip_saved_title">టిల్ట్ షరాడ్స్ క్లిప్ %1$s</string>
+    <string name="clip_size_mb">%1$.1f ఎంబీ</string>
+    <string name="clip_size_kb">%1$d కేబీ</string>
+    <!-- Drawn into the recorded video -->
+    <string name="clip_overlay_correct">సరైనది! ✅</string>
+    <string name="clip_overlay_pass">పాస్ ⏭</string>
+    <string name="clip_overlay_get_ready">సిద్ధంగా ఉండు…</string>
+    <plurals name="clip_overlay_finished">
+        <item quantity="one">టైమ్ అయిపోయింది! %1$d సరైనది</item>
+        <item quantity="other">టైమ్ అయిపోయింది! %1$d సరైనవి</item>
+    </plurals>
+
+    <!-- Google Play billing -->
+    <string name="billing_unavailable">Google Play బిల్లింగ్ అందుబాటులో లేదు.</string>
+    <string name="billing_disconnected">Google Playతో కనెక్షన్ తెగిపోయింది.</string>
+    <string name="billing_not_ready">ప్రీమియం ఇప్పుడు అందుబాటులో లేదు. కనెక్షన్ చూసి మళ్లీ ప్రయత్నించు.</string>
+    <string name="billing_launch_failed">కొనుగోలు మొదలుపెట్టలేకపోయాం.</string>
+</resources>

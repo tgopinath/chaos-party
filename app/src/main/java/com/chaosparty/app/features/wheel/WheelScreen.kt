@@ -3,6 +3,8 @@ package com.chaosparty.app.features.wheel
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
+import androidx.annotation.StringRes
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -21,6 +23,8 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -29,6 +33,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavHostController
+import com.chaosparty.app.R
 import com.chaosparty.app.core.audio.HapticKind
 import com.chaosparty.app.core.audio.Sfx
 import com.chaosparty.app.core.design.*
@@ -44,14 +49,37 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
 
-data class WheelTheme(val id: String, val name: String, val colors: List<Color>, val premium: Boolean)
+data class WheelTheme(val id: String, @StringRes val nameRes: Int, val colors: List<Color>, val premium: Boolean)
 
 val WheelThemes = listOf(
-    WheelTheme("neon", "Neon", listOf(Palette.Purple, Palette.Pink, Palette.Orange, Palette.Cyan, Palette.Yellow), false),
-    WheelTheme("candy", "Candy", listOf(Color(0xFFFF8FAB), Color(0xFFFFC2D1), Color(0xFFA0E7E5), Color(0xFFB4F8C8), Color(0xFFFBE7C6)), false),
-    WheelTheme("gold", "Gold Rush", listOf(Color(0xFFB8860B), Color(0xFFFFD166), Color(0xFF7C5B12), Color(0xFFE6B422)), true),
-    WheelTheme("galaxy", "Galaxy", listOf(Color(0xFF1E1B4B), Color(0xFF4C1D95), Color(0xFF0E7490), Color(0xFF831843)), true),
+    WheelTheme("neon", R.string.wheel_theme_neon, listOf(Palette.Purple, Palette.Pink, Palette.Orange, Palette.Cyan, Palette.Yellow), false),
+    WheelTheme("candy", R.string.wheel_theme_candy, listOf(Color(0xFFFF8FAB), Color(0xFFFFC2D1), Color(0xFFA0E7E5), Color(0xFFB4F8C8), Color(0xFFFBE7C6)), false),
+    WheelTheme("gold", R.string.wheel_theme_gold, listOf(Color(0xFFB8860B), Color(0xFFFFD166), Color(0xFF7C5B12), Color(0xFFE6B422)), true),
+    WheelTheme("galaxy", R.string.wheel_theme_galaxy, listOf(Color(0xFF1E1B4B), Color(0xFF4C1D95), Color(0xFF0E7490), Color(0xFF831843)), true),
 )
+
+/** Why an option couldn't be added; the screen turns it into text. */
+sealed interface WheelAddError {
+    /** Moderator's own reason. */
+    data class Rejected(val reason: String) : WheelAddError
+    data object Full : WheelAddError
+    data object Duplicate : WheelAddError
+}
+
+/**
+ * Default options are stored in English (SettingsRepository.DEFAULT_WHEEL) and shown translated;
+ * options the players typed themselves are shown as typed.
+ */
+@Composable
+fun rememberWheelLabel(): (String) -> String {
+    val translated = stringArrayResource(R.array.wheel_default_options)
+    return remember(translated) {
+        { option ->
+            val i = SettingsRepository.DEFAULT_WHEEL.indexOf(option)
+            if (i >= 0 && i < translated.size) translated[i] else option
+        }
+    }
+}
 
 object WheelMath {
     /** Index of the segment under the top pointer for a wheel rotated by [rotationDeg]. */
@@ -78,11 +106,12 @@ class WheelViewModel @Inject constructor(private val settings: SettingsRepositor
         .stateIn(viewModelScope, SharingStarted.Eagerly, WheelThemes[0])
     val premium = entitlements.isPremium
 
-    fun add(text: String): String? {
+    /** [shown] is how each option currently reads on screen (translated defaults), so duplicates are caught in any language. */
+    fun add(text: String, shown: List<String> = emptyList()): WheelAddError? {
         val r = ContentModerator.check(text)
-        if (r is ContentModerator.Result.Rejected) return r.reason
-        if (options.value.size >= MAX) return "The wheel holds up to $MAX options."
-        if (options.value.any { it.equals(text.trim(), true) }) return "That option is already on the wheel."
+        if (r is ContentModerator.Result.Rejected) return WheelAddError.Rejected(r.reason)
+        if (options.value.size >= MAX) return WheelAddError.Full
+        if ((options.value + shown).any { it.equals(text.trim(), true) }) return WheelAddError.Duplicate
         viewModelScope.launch { settings.setWheelOptions(options.value + text.trim()) }
         return null
     }
@@ -104,6 +133,8 @@ fun WheelScreen(nav: NavHostController, playerName: String?, vm: WheelViewModel 
     var winner by remember { mutableStateOf<Int?>(null) }
     var editing by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val label = rememberWheelLabel()
+    val shown = options.map(label)
 
     // Tick each time a segment boundary passes the pointer.
     var lastSeg by remember { mutableIntStateOf(-1) }
@@ -128,16 +159,18 @@ fun WheelScreen(nav: NavHostController, playerName: String?, vm: WheelViewModel 
 
     ChaosBackground {
         Column(Modifier.fillMaxSize()) {
-            ChaosTopBar("Punishment Wheel", onBack = { nav.popBackStack() }) {
-                TextButton(onClick = { editing = !editing }, enabled = !spinning) { Text(if (editing) "Done" else "Edit") }
+            ChaosTopBar(stringResource(R.string.wheel_title), onBack = { nav.popBackStack() }) {
+                TextButton(onClick = { editing = !editing }, enabled = !spinning) {
+                    Text(stringResource(if (editing) R.string.wheel_done else R.string.wheel_edit), maxLines = 1)
+                }
             }
-            if (editing) WheelEditor(vm, options, theme, premium) { nav.navigate(PremiumRoute) }
+            if (editing) WheelEditor(vm, options, shown, theme, premium) { nav.navigate(PremiumRoute) }
             else Column(Modifier.weight(1f).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(playerName?.let { "$it, the wheel decides your fate…" } ?: "Spin for a (harmless) punishment!",
+                Text(playerName?.let { stringResource(R.string.wheel_player_fate, it) } ?: stringResource(R.string.wheel_spin_prompt),
                     style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text, textAlign = TextAlign.Center)
                 Spacer(Modifier.height(16.dp))
                 Box(Modifier.fillMaxWidth().aspectRatio(1f).weight(1f, fill = false), contentAlignment = Alignment.Center) {
-                    Wheel(options, theme, winner, Modifier.fillMaxSize().rotate(rotation.value))
+                    Wheel(shown, theme, winner, Modifier.fillMaxSize().rotate(rotation.value))
                     // Pointer
                     Canvas(Modifier.fillMaxSize()) {
                         val p = Path().apply { moveTo(center.x - 22f, 0f); lineTo(center.x + 22f, 0f); lineTo(center.x, 52f); close() }
@@ -148,13 +181,14 @@ fun WheelScreen(nav: NavHostController, playerName: String?, vm: WheelViewModel 
                 }
                 Spacer(Modifier.height(16.dp))
                 Box(Modifier.height(72.dp), contentAlignment = Alignment.Center) {
-                    winner?.let { GradientText("🎉 ${options.getOrNull(it) ?: ""}", MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center) }
+                    winner?.let { GradientText("🎉 ${shown.getOrNull(it) ?: ""}", MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center) }
                 }
-                GradientButton(if (spinning) "SPINNING…" else if (winner != null) "SPIN AGAIN" else "SPIN!", onClick = ::spin,
+                GradientButton(
+                    stringResource(if (spinning) R.string.wheel_spinning else if (winner != null) R.string.wheel_spin_again else R.string.wheel_spin), onClick = ::spin,
                     enabled = !spinning, brush = Palette.sun, modifier = Modifier.fillMaxWidth())
                 if (playerName != null && winner != null) {
                     Spacer(Modifier.height(8.dp))
-                    GhostButton("Back to the game", onClick = { nav.popBackStack() }, modifier = Modifier.fillMaxWidth(), height = 48.dp)
+                    GhostButton(stringResource(R.string.wheel_back_to_game), onClick = { nav.popBackStack() }, modifier = Modifier.fillMaxWidth(), height = 48.dp)
                 }
                 Spacer(Modifier.navigationBarsPadding())
             }
@@ -194,32 +228,43 @@ private fun Wheel(options: List<String>, theme: WheelTheme, winner: Int?, modifi
 }
 
 @Composable
-private fun WheelEditor(vm: WheelViewModel, options: List<String>, theme: WheelTheme, premium: Boolean, onPremium: () -> Unit) {
+private fun WheelEditor(vm: WheelViewModel, options: List<String>, shown: List<String>, theme: WheelTheme, premium: Boolean, onPremium: () -> Unit) {
     var text by remember { mutableStateOf("") }
-    var error by remember { mutableStateOf<String?>(null) }
+    var error by remember { mutableStateOf<WheelAddError?>(null) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
-        Text("Theme", style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
+        Text(stringResource(R.string.wheel_theme), style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
         Spacer(Modifier.height(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Scrolls sideways so longer theme names in other languages never get squeezed.
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             WheelThemes.forEach { t ->
                 val locked = t.premium && !premium
-                ChaosChip(if (locked) "${t.name} 🔒" else t.name, t.id == theme.id, { if (locked) onPremium() else vm.setTheme(t) })
+                val name = stringResource(t.nameRes)
+                ChaosChip(if (locked) stringResource(R.string.wheel_theme_locked, name) else name, t.id == theme.id, { if (locked) onPremium() else vm.setTheme(t) })
             }
         }
         Spacer(Modifier.height(20.dp))
-        Text("Options (${options.size}/${WheelViewModel.MAX})", style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
-        options.forEach { o ->
+        Text(stringResource(R.string.wheel_options_count, options.size, WheelViewModel.MAX), style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
+        options.forEachIndexed { i, o ->
+            val s = shown.getOrElse(i) { o }
             Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("• $o", style = MaterialTheme.typography.bodyLarge, color = Chaos.colors.text, modifier = Modifier.weight(1f))
-                IconButton(onClick = { vm.remove(o) }, enabled = options.size > WheelViewModel.MIN) { Icon(Icons.Rounded.Close, "Remove $o", tint = Palette.Red) }
+                Text(stringResource(R.string.wheel_option_item, s), style = MaterialTheme.typography.bodyLarge, color = Chaos.colors.text, modifier = Modifier.weight(1f))
+                IconButton(onClick = { vm.remove(o) }, enabled = options.size > WheelViewModel.MIN) {
+                    Icon(Icons.Rounded.Close, stringResource(R.string.wheel_remove_option, s), tint = Palette.Red)
+                }
             }
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            OutlinedTextField(text, { text = it.take(40); error = null }, Modifier.weight(1f), placeholder = { Text("Add a safe, silly punishment") },
-                singleLine = true, isError = error != null, supportingText = error?.let { e -> { Text(e) } })
-            Spacer(Modifier.width(8.dp))
-            RoundIconButton("+", enabled = text.isNotBlank()) { error = vm.add(text); if (error == null) text = "" }
+        val errorText = when (val e = error) {
+            is WheelAddError.Rejected -> com.chaosparty.app.core.design.localModerationReason(e.reason)
+            WheelAddError.Full -> stringResource(R.string.wheel_err_full, WheelViewModel.MAX)
+            WheelAddError.Duplicate -> stringResource(R.string.wheel_err_duplicate)
+            null -> null
         }
-        TextButton(onClick = { vm.reset() }) { Text("Reset to defaults") }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            OutlinedTextField(text, { text = it.take(40); error = null }, Modifier.weight(1f), placeholder = { Text(stringResource(R.string.wheel_add_placeholder)) },
+                singleLine = true, isError = error != null, supportingText = errorText?.let { e -> { Text(e) } })
+            Spacer(Modifier.width(8.dp))
+            RoundIconButton("+", enabled = text.isNotBlank()) { error = vm.add(text, shown); if (error == null) text = "" }
+        }
+        TextButton(onClick = { vm.reset() }) { Text(stringResource(R.string.wheel_reset)) }
     }
 }

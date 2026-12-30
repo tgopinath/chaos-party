@@ -61,6 +61,9 @@ android {
         unitTests.isIncludeAndroidResources = true
         unitTests.isReturnDefaultValues = true
     }
+    // The in-app language picker switches to any of the 12 languages at runtime, so every language ships in the base APK
+    // (no per-language App Bundle splits that might not be installed).
+    bundle { language { enableSplit = false } }
     packaging.resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
 }
 

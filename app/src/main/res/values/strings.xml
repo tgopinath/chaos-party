@@ -132,7 +132,7 @@
     <string name="theme_system">System</string>
     <string name="language">Language</string>
     <string name="language_system">Phone language</string>
-    <string name="language_note">Tamil and Hindi: menus, Bluff Trivia screens and the Friendship and Funny packs of Who\'s Most Likely, Would You Rather and Truth or Dare. Other packs and trivia questions are in English.</string>
+    <string name="language_note">Menus and every prompt pack, trivia question and charades deck are translated. Translations are machine-written and still need review by native speakers. You can also change this in your phone\'s app language settings.</string>
     <string name="party_defaults">Party defaults</string>
     <string name="default_players">Default player count</string>
     <string name="privacy_countdown">Privacy countdown</string>

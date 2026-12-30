@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
 <resources>
     <string name="tagline">एक फ़ोन. बेहिसाब मस्ती.</string>
 
@@ -122,7 +123,7 @@
     <string name="theme_system">सिस्टम</string>
     <string name="language">भाषा</string>
     <string name="language_system">फ़ोन की भाषा</string>
-    <string name="language_note">तमिल और हिंदी में: मेन्यू, ब्लफ़ ट्रिविया की स्क्रीन, और सबसे ज़्यादा कौन, तुम क्या चुनोगे, सच या हिम्मत के फ़्रेंडशिप और फ़नी पैक. बाक़ी पैक और ट्रिविया के सवाल अंग्रेज़ी में हैं.</string>
+    <string name="language_note">मेन्यू, हर सवालों का पैक, ट्रिविया सवाल और डम्ब शराड्स डेक का अनुवाद हो चुका है. अनुवाद मशीन से किए गए हैं और अभी इन्हें हिंदी बोलने वालों से जाँचना बाक़ी है. तुम इसे फ़ोन की ऐप भाषा सेटिंग्स में भी बदल सकते हो.</string>
     <string name="party_defaults">पार्टी के डिफ़ॉल्ट</string>
     <string name="default_players">आमतौर पर कितने खिलाड़ी</string>
     <string name="privacy_countdown">प्राइवेसी काउंटडाउन</string>

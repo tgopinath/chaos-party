@@ -64,7 +64,7 @@ fun Confetti(modifier: Modifier = Modifier, count: Int = 90, durationMs: Int = 3
 
 /** "3… 2… 1… LET'S GO!" with sound and haptics. */
 @Composable
-fun CountdownOverlay(onDone: () -> Unit, steps: List<String> = listOf("3", "2", "1", "LET'S GO!")) {
+fun CountdownOverlay(onDone: () -> Unit, steps: List<String> = listOf("3", "2", "1", stringResource(R.string.ui_lets_go))) {
     val feedback = LocalFeedback.current
     var index by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) {
@@ -167,7 +167,7 @@ fun TimerBar(totalSeconds: Int, key: Any, paused: Boolean, onTimeout: () -> Unit
     val frac = remainingMs / (totalSeconds * 1000f)
     Column(modifier) {
         Row(Modifier.fillMaxWidth()) {
-            Text("⏱ ${((remainingMs + 999) / 1000)}s", style = MaterialTheme.typography.labelMedium,
+            Text("⏱ " + stringResource(R.string.seconds_short, ((remainingMs + 999) / 1000).toInt()), style = MaterialTheme.typography.labelMedium,
                 color = if (frac < 0.25f) Palette.Red else Chaos.colors.textSecondary)
         }
         Spacer(Modifier.height(4.dp))
@@ -220,9 +220,9 @@ fun PausedOverlay(onResume: () -> Unit) {
     Box(Modifier.fillMaxSize().background(Palette.Midnight.copy(alpha = 0.92f)), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text("⏸️", fontSize = 64.sp)
-            Text("Game paused", style = MaterialTheme.typography.headlineLarge, color = Color.White)
-            Text("Your progress is saved.", style = MaterialTheme.typography.bodyLarge, color = Palette.Secondary)
-            GradientButton("RESUME", onClick = onResume, modifier = Modifier.width(220.dp))
+            Text(stringResource(R.string.ui_game_paused), style = MaterialTheme.typography.headlineLarge, color = Color.White)
+            Text(stringResource(R.string.ui_progress_saved), style = MaterialTheme.typography.bodyLarge, color = Palette.Secondary)
+            GradientButton(stringResource(R.string.ui_resume), onClick = onResume, modifier = Modifier.width(220.dp))
         }
     }
 }

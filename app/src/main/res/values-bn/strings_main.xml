@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <!-- ===== Shared UI (core/design) ===== -->
+    <string name="ui_back">পিছনে</string>
+    <string name="ui_see_all">সব দেখো</string>
+    <string name="ui_lets_go">চলো শুরু!</string>
+    <string name="ui_game_paused">গেম থামানো</string>
+    <string name="ui_progress_saved">তোমার অগ্রগতি সেভ হয়েছে।</string>
+    <string name="ui_resume">আবার চালাও</string>
+    <string name="ui_minutes">%1$d মিনিট</string>
+    <string name="ui_minutes_short">%1$d মি.</string>
+    <!-- Player range of a game, e.g. "2–8 players". Quantity = max players. -->
+    <plurals name="ui_player_range">
+        <item quantity="one">%1$d–%2$d জন খেলোয়াড়</item>
+        <item quantity="other">%1$d–%2$d জন খেলোয়াড়</item>
+    </plurals>
+
+    <!-- ===== Share sheets ===== -->
+    <string name="share_title">শেয়ার</string>
+    <string name="share_result">ফল শেয়ার করো</string>
+
+    <!-- ===== Home ===== -->
+    <string name="home_greeting">একটু হইচই হয়ে যাক?</string>
+    <string name="home_hero_title">কেওস শুরু হোক!</string>
+    <string name="home_hero_body">বন্ধুদের ডাকো। গেম বাছো। মজা শুরু হোক।</string>
+    <string name="home_resume_party">%1$s আবার চালাও</string>
+    <!-- "4 players · 3 games played" -->
+    <string name="home_party_summary">%1$s · %2$s</string>
+    <plurals name="home_players_count">
+        <item quantity="one">%1$d জন খেলোয়াড়</item>
+        <item quantity="other">%1$d জন খেলোয়াড়</item>
+    </plurals>
+    <plurals name="home_games_played">
+        <item quantity="one">%1$dটা গেম খেলা হয়েছে</item>
+        <item quantity="other">%1$dটা গেম খেলা হয়েছে</item>
+    </plurals>
+    <string name="home_new_party">নতুন পার্টি</string>
+    <string name="home_play_solo">একা খেলো</string>
+    <string name="home_play_solo_caps">একা খেলো</string>
+    <string name="home_start_party">পার্টি শুরু করো</string>
+    <string name="home_featured">বাছাই করা</string>
+    <string name="home_quick_actions">ঝটপট</string>
+    <string name="home_random_game">র‍্যান্ডম গেম</string>
+    <string name="home_spin_wheel">চাকা ঘোরাও</string>
+    <string name="home_spin_bottle">বোতল ঘোরাও</string>
+    <string name="home_tilt_charades">টিল্ট শারাডস</string>
+    <string name="home_continue_playing">খেলা চালিয়ে যাও</string>
+    <string name="home_popular_categories">জনপ্রিয় বিভাগ</string>
+    <string name="home_daily_challenge">আজকের পার্টি চ্যালেঞ্জ</string>
+    <string name="home_daily_dare">আজকের সাহস</string>
+    <string name="home_daily_question">আজকের প্রশ্ন</string>
+    <!-- %1$s = "Today's Dare"/"Today's Question", %2$s = the challenge text -->
+    <string name="home_daily_share_text">🎉 Chaos Party %1$s: %2$s\nবন্ধুদের সঙ্গে খেলো — একটা ফোন। অফুরন্ত মজা।</string>
+    <string name="home_share_challenge">চ্যালেঞ্জ শেয়ার করো</string>
+    <string name="home_most_played">সবচেয়ে বেশি খেলা</string>
+    <string name="home_end_party_title">চলতি পার্টি শেষ করবে?</string>
+    <string name="home_end_party_body">একা খেললে “%1$s” শেষ হয়ে যাবে। স্কোর পার্টির ইতিহাসে সেভ থাকবে।</string>
+    <string name="home_keep_party">পার্টি রাখো</string>
+    <!-- Home category chips -->
+    <string name="home_cat_funny">মজার</string>
+    <string name="home_cat_crazy">পাগলামি</string>
+    <string name="home_cat_friendship">বন্ধুত্ব</string>
+    <string name="home_cat_couples">জুটি</string>
+    <string name="home_cat_family">পরিবার</string>
+    <string name="home_cat_office">অফিস</string>
+    <string name="home_cat_challenge">চ্যালেঞ্জ</string>
+    <string name="home_cat_icebreakers">আলাপ জমানো</string>
+
+    <!-- ===== Games library / detail ===== -->
+    <string name="games_library_title">গেম লাইব্রেরি</string>
+    <plurals name="games_library_subtitle">
+        <item quantity="one">%1$dটা গেম · ৯৬০+ প্রশ্ন</item>
+        <item quantity="other">%1$dটা গেম · ৯৬০+ প্রশ্ন</item>
+    </plurals>
+    <string name="games_search">গেম খোঁজো</string>
+    <string name="games_favorite">প্রিয়</string>
+    <string name="games_no_favorites">এখনও কোনো প্রিয় নেই</string>
+    <string name="games_no_favorites_body">যেকোনো গেমের হার্টে ট্যাপ করে এখানে রাখো।</string>
+    <string name="games_no_match">কোনো গেম মিলল না</string>
+    <string name="games_no_match_body">অন্যভাবে খোঁজো বা ফিল্টার সরাও।</string>
+    <string name="games_clear_filters">ফিল্টার সরাও</string>
+    <string name="games_filters">ফিল্টার</string>
+    <string name="games_number_of_players">খেলোয়াড় সংখ্যা</string>
+    <string name="games_any">যেকোনো</string>
+    <string name="games_duration">সময়</string>
+    <string name="games_max_minutes">≤ %1$d মিনিট</string>
+    <string name="games_game_type">গেমের ধরন</string>
+    <string name="games_reset">রিসেট</string>
+    <string name="games_show_count">%1$dটা দেখাও</string>
+    <string name="games_how_to_play">কীভাবে খেলবে</string>
+    <string name="games_needs_players_party">%1$d+ খেলোয়াড় লাগবে — তোমার পার্টিতে %2$d জন।</string>
+    <string name="games_play_with">%1$s-এর সঙ্গে খেলো</string>
+    <string name="games_new_party_instead">বরং নতুন পার্টি শুরু করো</string>
+    <string name="games_play_now">এখনই খেলো</string>
+    <string name="games_pick_next">পরের গেম বাছো</string>
+    <string name="games_surprise">চমকে দাও!</string>
+    <string name="games_surprise_body">কেওসই একটা র‍্যান্ডম গেম বাছুক</string>
+    <!-- Library categories -->
+    <string name="games_cat_all">সব গেম</string>
+    <string name="games_cat_favorites">প্রিয়</string>
+    <string name="games_cat_friends">বন্ধুরা</string>
+    <string name="games_cat_couples">জুটি</string>
+    <string name="games_cat_family">পরিবার</string>
+    <string name="games_cat_funny">মজার</string>
+    <string name="games_cat_party_challenges">পার্টি চ্যালেঞ্জ</string>
+    <string name="games_cat_brain">মাথার খেলা</string>
+    <string name="games_cat_quick">ঝটপট গেম</string>
+    <!-- Game types -->
+    <string name="games_type_voting">ভোট</string>
+    <string name="games_type_challenge">চ্যালেঞ্জ</string>
+    <string name="games_type_guessing">আন্দাজ</string>
+    <string name="games_type_skill">দক্ষতা</string>
+    <!-- How to play steps -->
+    <string-array name="games_howto_most_likely">
+        <item>একটা প্রশ্ন আসবে — যেমন কে সবচেয়ে বেশি বিখ্যাত হতে পারে।</item>
+        <item>সবাই একজন খেলোয়াড়কে ভোট দেয়, গোপনে বা দল মিলে।</item>
+        <item>নাটকীয় ঘোষণা পর্যন্ত ভোট লুকোনো থাকে।</item>
+        <item>বেশিরভাগের সঙ্গে ভোট মিললে এক পয়েন্ট।</item>
+    </string-array>
+    <string-array name="games_howto_truth_or_dare">
+        <item>র‍্যান্ডমভাবে একজন খেলোয়াড় বাছা হয়।</item>
+        <item>সে সত্যি বা সাহস বাছে।</item>
+        <item>চ্যালেঞ্জ পূরণ করে “হয়ে গেছে” ট্যাপ করো — বা স্কিপ ব্যবহার করো।</item>
+        <item>সত্যিতে ১ পয়েন্ট, সাহসে ২।</item>
+    </string-array>
+    <string-array name="games_howto_guess_person">
+        <item>ফোনটা গোপনে গোপন খেলোয়াড়ের হাতে যায়।</item>
+        <item>সে নিজের সম্পর্কে সত্যি সূত্রগুলো বাছে।</item>
+        <item>একটা একটা করে সূত্র খোলে, তারপর সবাই আন্দাজ করে।</item>
+        <item>ঠিক আন্দাজে ২ পয়েন্ট। প্রতিটা ঠিক আন্দাজে গোপন খেলোয়াড়ও পয়েন্ট পায় — যদি না সবাই ধরে ফেলে।</item>
+    </string-array>
+    <string-array name="games_howto_fastest_finger">
+        <item>সবাই পালা করে একই ফোনে খেলে।</item>
+        <item>প্রতি রাউন্ড একটা ঝটপট রিফ্লেক্স চ্যালেঞ্জ।</item>
+        <item>সবচেয়ে দ্রুত (বা নির্ভুল) জন পায় ৩ পয়েন্ট, তারপর ২, তারপর ১।</item>
+        <item>একাও খেলা যায় — নিজের সেরা রিঅ্যাকশন টাইম ভাঙো।</item>
+    </string-array>
+    <string-array name="games_howto_would_you_rather">
+        <item>দুটো বিকল্প আসে।</item>
+        <item>সবাই A বা B বাছে — গোপনে বা দল মিলে।</item>
+        <item>অ্যানিমেটেড শতাংশে ভাগটা দেখো।</item>
+        <item>জনপ্রিয় দিক বাছলে এক পয়েন্ট।</item>
+    </string-array>
+    <string-array name="games_howto_bluff_trivia">
+        <item>একটা আসল কুইজ প্রশ্ন আসে।</item>
+        <item>ফোন ঘোরাও: সবাই গোপনে সত্যির মতো শোনায় এমন একটা ভুয়া উত্তর লেখে।</item>
+        <item>সব ভুয়া আর আসল উত্তর একসঙ্গে মিশিয়ে দেওয়া হয়।</item>
+        <item>আবার ফোন ঘোরাও, যেটা আসল মনে হয় সেটা বাছো।</item>
+        <item>সত্যি খুঁজলে: +২। তোমার ভুয়া উত্তরে প্রতিজন বোকা বনলে: +১।</item>
+    </string-array>
+
+    <!-- ===== Onboarding ===== -->
+    <string name="onb_skip">বাদ দাও</string>
+    <string name="onb_welcome_title">তোমার পার্টি এখান থেকেই শুরু!</string>
+    <string name="onb_welcome_body">বন্ধুদের একসঙ্গে ডাকো, যেকোনো আড্ডাকে ভুলতে না পারা গেম নাইট বানাও।</string>
+    <string name="onb_lets_play">চলো খেলি</string>
+    <string name="onb_how_it_works">কীভাবে চলে</string>
+    <string name="onb_interests_title">কাদের সঙ্গে পার্টি করছ?</string>
+    <string name="onb_interests_body">যা যা মেলে সব বাছো। সেরা গেমগুলো সাজেস্ট করব।</string>
+    <string name="onb_interest_friends">বন্ধুরা</string>
+    <string name="onb_interest_couples">জুটি</string>
+    <string name="onb_interest_family">পরিবার</string>
+    <string name="onb_interest_college">কলেজ</string>
+    <string name="onb_interest_office">অফিস পার্টি</string>
+    <string name="onb_skip_for_now">এখন থাক</string>
+    <string name="onb_continue">এগিয়ে চলো</string>
+    <string name="onb_privacy_title">সাইন-আপ নেই। অনুমতি নেই।</string>
+    <string name="onb_privacy_offline">পুরো অফলাইনে চলে — যেখানে খুশি খেলো।</string>
+    <string name="onb_privacy_no_account">অ্যাকাউন্ট নেই, লগইন নেই, কনট্যাক্ট দেখা নেই।</string>
+    <string name="onb_privacy_local">নাম আর স্কোর এই ফোনেই থাকে।</string>
+    <string name="onb_privacy_safe">প্রতিটা প্রশ্ন বাছাই করা, নিরাপদ আর বাদ দেওয়া যায়।</string>
+    <string name="onb_start_chaos">কেওস শুরু করো</string>
+    <string name="onb_how_title">Chaos Party কীভাবে চলে</string>
+    <string name="onb_how_step1">সবার নাম লেখো — সর্বোচ্চ %1$d জন।</string>
+    <string name="onb_how_step2">গেম বাছো, কেওসকে বাছতে দাও, বা ম্যারাথন চালাও।</string>
+    <string name="onb_how_step3">ফোন ঘোরাও। গোপন উত্তর প্রাইভেসি স্ক্রিনের আড়ালে থাকে।</string>
+    <string name="onb_how_step4">পয়েন্ট জেতো, বোর্ডে ওঠো, কেওস চ্যাম্পিয়নকে মুকুট পরাও!</string>
+    <string name="onb_got_it">বুঝেছি</string>
+
+    <!-- ===== Profile ===== -->
+    <string name="profile_party_host">পার্টির হোস্ট</string>
+    <string name="profile_free_plan">ফ্রি প্ল্যান</string>
+    <string name="profile_stat_parties">পার্টি</string>
+    <string name="profile_stat_games_played">খেলা গেম</string>
+    <string name="profile_stat_winners">বিজয়ী ঘোষণা</string>
+    <string name="profile_stat_best_reaction">সেরা রিঅ্যাকশন</string>
+    <string name="profile_stat_highest_score">সর্বোচ্চ স্কোর</string>
+    <string name="profile_stat_favorite_game">প্রিয় গেম</string>
+    <string name="profile_ms_value">%1$d মি.সে.</string>
+    <string name="profile_achievements">অ্যাচিভমেন্ট</string>
+    <string name="profile_achievements_count">অ্যাচিভমেন্ট · %1$d/%2$d</string>
+    <string name="profile_go_premium">প্রিমিয়াম নাও</string>
+    <string name="profile_go_premium_body">আল্টিমেট পার্টি প্যাক, প্রিমিয়াম চাকা, ১০-গেমের ম্যারাথন।</string>
+    <string name="profile_invite_friends">বন্ধুদের ডাকো</string>
+    <!-- %1$s = store URL -->
+    <string name="profile_invite_text">🎉 চলো Chaos Party খেলি — একটা ফোনেই পার্টি গেম! %1$s</string>
+    <string name="profile_unlocked_on">আনলক হয়েছে %1$s</string>
+    <!-- Custom content -->
+    <string name="profile_my_questions">আমার প্রশ্ন</string>
+    <string name="profile_add_your_own">নিজের যোগ করো</string>
+    <string name="profile_custom_unlimited">যত খুশি নিজের প্রশ্ন</string>
+    <!-- "3/10 free custom questions"; quantity = the limit -->
+    <plurals name="profile_custom_free_count">
+        <item quantity="one">%1$d/%2$dটা ফ্রি নিজের প্রশ্ন</item>
+        <item quantity="other">%1$d/%2$dটা ফ্রি নিজের প্রশ্ন</item>
+    </plurals>
+    <string name="profile_truth">সত্যি</string>
+    <string name="profile_dare">সাহস</string>
+    <string name="profile_hint_most_likely">কার সবচেয়ে বেশি সম্ভাবনা…</string>
+    <string name="profile_hint_guess_person">এই মানুষটা…</string>
+    <string name="profile_option_a">বিকল্প A</string>
+    <string name="profile_option_b">বিকল্প B</string>
+    <string name="profile_your_truth">তোমার সত্যি</string>
+    <string name="profile_your_dare">তোমার সাহস</string>
+    <string name="profile_add">যোগ করো</string>
+    <string name="profile_custom_added">যোগ হয়েছে! পরের গেমেই দেখা যাবে।</string>
+    <string name="profile_custom_empty">এখনও নিজের কোনো প্রশ্ন নেই</string>
+    <string name="profile_custom_empty_body">নিজেদের মজার কথা চলবে — শুধু ভদ্রভাবে।</string>
+    <string name="profile_delete">মুছে দাও</string>
+    <!-- Premium / billing -->
+    <string name="profile_premium_active">তুমি প্রিমিয়াম!</string>
+    <string name="profile_premium_title">পুরো কেওস আনলক করো</string>
+    <string name="profile_perk_pack">আল্টিমেট পার্টি প্যাক — প্রতিটা গেমের সেরা প্রশ্ন</string>
+    <string name="profile_perk_wheels">সোনার খোঁজ ও গ্যালাক্সি চাকার থিম</string>
+    <string name="profile_perk_scoreboard">পুরো রাউন্ডের ইতিহাসসহ উন্নত স্কোরবোর্ড</string>
+    <string name="profile_perk_marathon">এক্সক্লুসিভ ১০-গেমের ম্যারাথন মোড</string>
+    <string name="profile_debug_premium">ডিবাগ: জোর করে প্রিমিয়াম</string>
+    <string name="profile_debug_premium_body">শুধু ডিবাগ বিল্ডে — লক টেস্ট করার জন্য</string>
+    <!-- %1$s = localized price from Google Play -->
+    <string name="profile_unlock_for">%1$s-এ আনলক করো</string>
+    <string name="profile_unlock_premium">প্রিমিয়াম আনলক করো</string>
+    <string name="profile_buy_failed">Google Play খোলা গেল না।</string>
+    <string name="profile_restoring">Google Play-এ তোমার কেনাকাটা খোঁজা হচ্ছে…</string>
+    <string name="profile_restore">কেনাকাটা ফিরিয়ে আনো</string>
+
+    <!-- ===== Results / champion ===== -->
+    <string name="results_title">%1$s — ফলাফল</string>
+    <string name="results_tie">টাই হয়েছে!</string>
+    <string name="results_game_winner">গেমের বিজয়ী</string>
+    <string name="results_everyone_winner">সবাই বিজয়ী?</string>
+    <!-- Joins winner names: "Ana & Ben". Keep the quotes so the spaces survive. -->
+    <string name="results_name_separator">" ও "</string>
+    <string name="results_party_leaderboard">পার্টির লিডারবোর্ড</string>
+    <string name="results_crown_champion">চ্যাম্পিয়নকে মুকুট পরাও 👑</string>
+    <string name="results_next_game">পরের গেম: %1$s</string>
+    <string name="results_play_again">আবার খেলো</string>
+    <string name="results_random">র‍্যান্ডম</string>
+    <string name="results_choose">বাছো</string>
+    <string name="results_end_party">পার্টি শেষ, চ্যাম্পিয়ন ঘোষণা</string>
+    <string name="results_champion_title">কেওস চ্যাম্পিয়ন!</string>
+    <!-- Shown under the champion's animated score: "points · 2 game wins" -->
+    <string name="results_points_wins">পয়েন্ট · %1$s</string>
+    <plurals name="results_game_wins">
+        <item quantity="one">%1$dটা গেম জয়</item>
+        <item quantity="other">%1$dটা গেম জয়</item>
+    </plurals>
+    <string name="results_no_points">কেউ পয়েন্ট পায়নি — আসল জয় হলো বন্ধুত্বের। 💜</string>
+    <string name="results_party_awards">পার্টির পুরস্কার</string>
+    <!-- %1$s = player, %2$s = award detail -->
+    <string name="results_award_line">%1$s · %2$s</string>
+    <string name="results_share_award">পুরস্কার শেয়ার করো</string>
+    <!-- %1$s = player, %2$s = award title, %3$s = award emoji -->
+    <string name="results_award_share">%1$s আমাদের “%2$s” %3$s — Chaos Party</string>
+    <string name="results_share_result">ফল শেয়ার করো</string>
+    <string name="results_everyone">সবাই</string>
+    <string name="results_co_champions">যুগ্ম চ্যাম্পিয়ন</string>
+    <string name="results_chaos_champion">কেওস চ্যাম্পিয়ন</string>
+    <plurals name="results_points">
+        <item quantity="one">%1$d পয়েন্ট</item>
+        <item quantity="other">%1$d পয়েন্ট</item>
+    </plurals>
+    <plurals name="results_pts">
+        <item quantity="one">%1$d পয়েন্ট</item>
+        <item quantity="other">%1$d পয়েন্ট</item>
+    </plurals>
+    <!-- Share card standings line: "#1 Ana — 12 pts" -->
+    <string name="results_share_line">#%1$d %2$s — %3$s</string>
+    <string name="results_share_message">👑 আমাদের Chaos Party জিতল %1$s! একটা ফোন। অফুরন্ত মজা।</string>
+    <string name="results_share_message_all">👑 আমাদের Chaos Party-তে আমরা সবাই জিতেছি! একটা ফোন। অফুরন্ত মজা।</string>
+</resources>

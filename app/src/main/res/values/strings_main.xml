@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Shared UI (core/design) ===== -->
+    <string name="ui_back">Back</string>
+    <string name="ui_see_all">See all</string>
+    <string name="ui_lets_go">LET\'S GO!</string>
+    <string name="ui_game_paused">Game paused</string>
+    <string name="ui_progress_saved">Your progress is saved.</string>
+    <string name="ui_resume">RESUME</string>
+    <string name="ui_minutes">%1$d min</string>
+    <string name="ui_minutes_short">%1$dm</string>
+    <!-- Player range of a game, e.g. "2–8 players". Quantity = max players. -->
+    <plurals name="ui_player_range">
+        <item quantity="one">%1$d–%2$d player</item>
+        <item quantity="other">%1$d–%2$d players</item>
+    </plurals>
+
+    <!-- ===== Share sheets ===== -->
+    <string name="share_title">Share</string>
+    <string name="share_result">Share result</string>
+
+    <!-- ===== Home ===== -->
+    <string name="home_greeting">Ready to cause some chaos?</string>
+    <string name="home_hero_title">LET THE CHAOS BEGIN!</string>
+    <string name="home_hero_body">Gather your friends. Pick a game. Let the fun begin.</string>
+    <string name="home_resume_party">RESUME %1$s</string>
+    <!-- "4 players · 3 games played" -->
+    <string name="home_party_summary">%1$s · %2$s</string>
+    <plurals name="home_players_count">
+        <item quantity="one">%1$d player</item>
+        <item quantity="other">%1$d players</item>
+    </plurals>
+    <plurals name="home_games_played">
+        <item quantity="one">%1$d game played</item>
+        <item quantity="other">%1$d games played</item>
+    </plurals>
+    <string name="home_new_party">New party</string>
+    <string name="home_play_solo">Play solo</string>
+    <string name="home_play_solo_caps">PLAY SOLO</string>
+    <string name="home_start_party">START A PARTY</string>
+    <string name="home_featured">Featured</string>
+    <string name="home_quick_actions">Quick Actions</string>
+    <string name="home_random_game">Random Game</string>
+    <string name="home_spin_wheel">Spin the Wheel</string>
+    <string name="home_spin_bottle">Spin the Bottle</string>
+    <string name="home_tilt_charades">Tilt Charades</string>
+    <string name="home_continue_playing">Continue Playing</string>
+    <string name="home_popular_categories">Popular Categories</string>
+    <string name="home_daily_challenge">Daily Party Challenge</string>
+    <string name="home_daily_dare">Today\'s Dare</string>
+    <string name="home_daily_question">Today\'s Question</string>
+    <!-- %1$s = "Today's Dare"/"Today's Question", %2$s = the challenge text -->
+    <string name="home_daily_share_text">🎉 Chaos Party %1$s: %2$s\nPlay with your friends — One Phone. Unlimited Fun.</string>
+    <string name="home_share_challenge">Share challenge</string>
+    <string name="home_most_played">Most Played</string>
+    <string name="home_end_party_title">End current party?</string>
+    <string name="home_end_party_body">Playing solo ends “%1$s”. Scores are saved in your party history.</string>
+    <string name="home_keep_party">Keep party</string>
+    <!-- Home category chips -->
+    <string name="home_cat_funny">Funny</string>
+    <string name="home_cat_crazy">Crazy</string>
+    <string name="home_cat_friendship">Friendship</string>
+    <string name="home_cat_couples">Couples</string>
+    <string name="home_cat_family">Family</string>
+    <string name="home_cat_office">Office</string>
+    <string name="home_cat_challenge">Challenge</string>
+    <string name="home_cat_icebreakers">Icebreakers</string>
+
+    <!-- ===== Games library / detail ===== -->
+    <string name="games_library_title">Game Library</string>
+    <plurals name="games_library_subtitle">
+        <item quantity="one">%1$d game · 960+ prompts</item>
+        <item quantity="other">%1$d games · 960+ prompts</item>
+    </plurals>
+    <string name="games_search">Search games</string>
+    <string name="games_favorite">Favorite</string>
+    <string name="games_no_favorites">No favorites yet</string>
+    <string name="games_no_favorites_body">Tap the heart on any game to save it here.</string>
+    <string name="games_no_match">No games match</string>
+    <string name="games_no_match_body">Try a different search or clear the filters.</string>
+    <string name="games_clear_filters">Clear filters</string>
+    <string name="games_filters">Filters</string>
+    <string name="games_number_of_players">Number of players</string>
+    <string name="games_any">Any</string>
+    <string name="games_duration">Duration</string>
+    <string name="games_max_minutes">≤ %1$d min</string>
+    <string name="games_game_type">Game type</string>
+    <string name="games_reset">Reset</string>
+    <string name="games_show_count">SHOW %1$d</string>
+    <string name="games_how_to_play">How to play</string>
+    <string name="games_needs_players_party">Needs %1$d+ players — your party has %2$d.</string>
+    <string name="games_play_with">PLAY WITH %1$s</string>
+    <string name="games_new_party_instead">Start a new party instead</string>
+    <string name="games_play_now">PLAY NOW</string>
+    <string name="games_pick_next">Pick the next game</string>
+    <string name="games_surprise">Surprise us!</string>
+    <string name="games_surprise_body">Let chaos pick a random game</string>
+    <!-- Library categories -->
+    <string name="games_cat_all">All Games</string>
+    <string name="games_cat_favorites">Favorites</string>
+    <string name="games_cat_friends">Friends</string>
+    <string name="games_cat_couples">Couples</string>
+    <string name="games_cat_family">Family</string>
+    <string name="games_cat_funny">Funny</string>
+    <string name="games_cat_party_challenges">Party Challenges</string>
+    <string name="games_cat_brain">Brain Games</string>
+    <string name="games_cat_quick">Quick Games</string>
+    <!-- Game types -->
+    <string name="games_type_voting">Voting</string>
+    <string name="games_type_challenge">Challenge</string>
+    <string name="games_type_guessing">Guessing</string>
+    <string name="games_type_skill">Skill</string>
+    <!-- How to play steps -->
+    <string-array name="games_howto_most_likely">
+        <item>A question appears — like who is most likely to become famous.</item>
+        <item>Everyone votes for a player, secretly or as a group.</item>
+        <item>Votes stay hidden until the dramatic reveal.</item>
+        <item>Voting with the majority earns a point.</item>
+    </string-array>
+    <string-array name="games_howto_truth_or_dare">
+        <item>A random player is chosen.</item>
+        <item>They pick TRUTH or DARE.</item>
+        <item>Complete the challenge, then tap Done — or use a skip.</item>
+        <item>Truths earn 1 point, dares earn 2.</item>
+    </string-array>
+    <string-array name="games_howto_guess_person">
+        <item>The phone goes privately to the secret player.</item>
+        <item>They choose clues that are true about them.</item>
+        <item>Clues are revealed one by one, then everyone guesses.</item>
+        <item>Correct guesses score 2. The secret player scores for each correct guess — unless everyone gets it.</item>
+    </string-array>
+    <string-array name="games_howto_fastest_finger">
+        <item>Players take turns on the same phone.</item>
+        <item>Each round is a quick reflex challenge.</item>
+        <item>Fastest (or most accurate) player earns 3 points, then 2, then 1.</item>
+        <item>Works solo too — chase your best reaction time.</item>
+    </string-array>
+    <string-array name="games_howto_would_you_rather">
+        <item>Two options appear.</item>
+        <item>Everyone picks A or B — secretly or as a group.</item>
+        <item>See the split as animated percentages.</item>
+        <item>Picking the popular side earns a point.</item>
+    </string-array>
+    <string-array name="games_howto_bluff_trivia">
+        <item>A real trivia question appears.</item>
+        <item>Pass the phone: everyone secretly types a fake answer that sounds true.</item>
+        <item>All the fakes and the real answer are shuffled together.</item>
+        <item>Pass the phone again and pick the answer you think is real.</item>
+        <item>Find the truth: +2. Each player your fake fools: +1.</item>
+    </string-array>
+
+    <!-- ===== Onboarding ===== -->
+    <string name="onb_skip">Skip</string>
+    <string name="onb_welcome_title">Your Party Starts Here!</string>
+    <string name="onb_welcome_body">Bring your friends together and turn any gathering into an unforgettable game night.</string>
+    <string name="onb_lets_play">LET\'S PLAY</string>
+    <string name="onb_how_it_works">How It Works</string>
+    <string name="onb_interests_title">Who are you partying with?</string>
+    <string name="onb_interests_body">Pick all that fit. We\'ll recommend the best games.</string>
+    <string name="onb_interest_friends">Friends</string>
+    <string name="onb_interest_couples">Couples</string>
+    <string name="onb_interest_family">Family</string>
+    <string name="onb_interest_college">College</string>
+    <string name="onb_interest_office">Office Parties</string>
+    <string name="onb_skip_for_now">SKIP FOR NOW</string>
+    <string name="onb_continue">CONTINUE</string>
+    <string name="onb_privacy_title">No sign-up. No permissions.</string>
+    <string name="onb_privacy_offline">Works fully offline — play anywhere.</string>
+    <string name="onb_privacy_no_account">No account, no login, no contacts access.</string>
+    <string name="onb_privacy_local">Names and scores stay on this phone.</string>
+    <string name="onb_privacy_safe">Every prompt is curated to be safe and skippable.</string>
+    <string name="onb_start_chaos">START THE CHAOS</string>
+    <string name="onb_how_title">How Chaos Party works</string>
+    <string name="onb_how_step1">Add everyone\'s names — up to %1$d players.</string>
+    <string name="onb_how_step2">Pick a game, let chaos choose, or run a marathon.</string>
+    <string name="onb_how_step3">Pass the phone. Secret answers stay hidden behind a privacy screen.</string>
+    <string name="onb_how_step4">Score points, climb the board, crown the Chaos Champion!</string>
+    <string name="onb_got_it">GOT IT</string>
+
+    <!-- ===== Profile ===== -->
+    <string name="profile_party_host">Party Host</string>
+    <string name="profile_free_plan">Free plan</string>
+    <string name="profile_stat_parties">Parties</string>
+    <string name="profile_stat_games_played">Games played</string>
+    <string name="profile_stat_winners">Winners crowned</string>
+    <string name="profile_stat_best_reaction">Best reaction</string>
+    <string name="profile_stat_highest_score">Highest score</string>
+    <string name="profile_stat_favorite_game">Favorite game</string>
+    <string name="profile_ms_value">%1$dms</string>
+    <string name="profile_achievements">Achievements</string>
+    <string name="profile_achievements_count">Achievements · %1$d/%2$d</string>
+    <string name="profile_go_premium">Go Premium</string>
+    <string name="profile_go_premium_body">Ultimate Party Pack, premium wheels, 10-game marathons.</string>
+    <string name="profile_invite_friends">Invite friends</string>
+    <!-- %1$s = store URL -->
+    <string name="profile_invite_text">🎉 Let\'s play Chaos Party — party games on one phone! %1$s</string>
+    <string name="profile_unlocked_on">Unlocked %1$s</string>
+    <!-- Custom content -->
+    <string name="profile_my_questions">My questions</string>
+    <string name="profile_add_your_own">Add your own</string>
+    <string name="profile_custom_unlimited">Unlimited custom questions</string>
+    <!-- "3/10 free custom questions"; quantity = the limit -->
+    <plurals name="profile_custom_free_count">
+        <item quantity="one">%1$d/%2$d free custom question</item>
+        <item quantity="other">%1$d/%2$d free custom questions</item>
+    </plurals>
+    <string name="profile_truth">Truth</string>
+    <string name="profile_dare">Dare</string>
+    <string name="profile_hint_most_likely">Who is most likely to…</string>
+    <string name="profile_hint_guess_person">This person…</string>
+    <string name="profile_option_a">Option A</string>
+    <string name="profile_option_b">Option B</string>
+    <string name="profile_your_truth">Your truth</string>
+    <string name="profile_your_dare">Your dare</string>
+    <string name="profile_add">ADD</string>
+    <string name="profile_custom_added">Added! It\'ll show up in your next game.</string>
+    <string name="profile_custom_empty">No custom questions yet</string>
+    <string name="profile_custom_empty_body">Inside jokes welcome — keep them kind.</string>
+    <string name="profile_delete">Delete</string>
+    <!-- Premium / billing -->
+    <string name="profile_premium_active">You\'re Premium!</string>
+    <string name="profile_premium_title">Unlock the full chaos</string>
+    <string name="profile_perk_pack">Ultimate Party Pack — the best prompts in every game</string>
+    <string name="profile_perk_wheels">Gold Rush &amp; Galaxy wheel themes</string>
+    <string name="profile_perk_scoreboard">Advanced scoreboard with full round history</string>
+    <string name="profile_perk_marathon">Exclusive 10-game Marathon mode</string>
+    <string name="profile_debug_premium">Debug: force Premium</string>
+    <string name="profile_debug_premium_body">Debug builds only — for testing gating</string>
+    <!-- %1$s = localized price from Google Play -->
+    <string name="profile_unlock_for">UNLOCK FOR %1$s</string>
+    <string name="profile_unlock_premium">UNLOCK PREMIUM</string>
+    <string name="profile_buy_failed">Couldn\'t open Google Play.</string>
+    <string name="profile_restoring">Checking Google Play for your purchases…</string>
+    <string name="profile_restore">Restore purchases</string>
+
+    <!-- ===== Results / champion ===== -->
+    <string name="results_title">%1$s — results</string>
+    <string name="results_tie">IT\'S A TIE!</string>
+    <string name="results_game_winner">GAME WINNER</string>
+    <string name="results_everyone_winner">Everyone\'s a winner?</string>
+    <!-- Joins winner names: "Ana & Ben". Keep the quotes so the spaces survive. -->
+    <string name="results_name_separator">" &amp; "</string>
+    <string name="results_party_leaderboard">Party leaderboard</string>
+    <string name="results_crown_champion">CROWN THE CHAMPION 👑</string>
+    <string name="results_next_game">NEXT GAME: %1$s</string>
+    <string name="results_play_again">PLAY AGAIN</string>
+    <string name="results_random">Random</string>
+    <string name="results_choose">Choose</string>
+    <string name="results_end_party">End party &amp; crown champion</string>
+    <string name="results_champion_title">CHAOS CHAMPION!</string>
+    <!-- Shown under the champion's animated score: "points · 2 game wins" -->
+    <string name="results_points_wins">points · %1$s</string>
+    <plurals name="results_game_wins">
+        <item quantity="one">%1$d game win</item>
+        <item quantity="other">%1$d game wins</item>
+    </plurals>
+    <string name="results_no_points">No points scored — the real winner was friendship. 💜</string>
+    <string name="results_party_awards">Party awards</string>
+    <!-- %1$s = player, %2$s = award detail -->
+    <string name="results_award_line">%1$s · %2$s</string>
+    <string name="results_share_award">Share award</string>
+    <!-- %1$s = player, %2$s = award title, %3$s = award emoji -->
+    <string name="results_award_share">%1$s is our “%2$s” %3$s — Chaos Party</string>
+    <string name="results_share_result">SHARE RESULT</string>
+    <string name="results_everyone">Everyone</string>
+    <string name="results_co_champions">CO-CHAMPIONS</string>
+    <string name="results_chaos_champion">CHAOS CHAMPION</string>
+    <plurals name="results_points">
+        <item quantity="one">%1$d point</item>
+        <item quantity="other">%1$d points</item>
+    </plurals>
+    <plurals name="results_pts">
+        <item quantity="one">%1$d pt</item>
+        <item quantity="other">%1$d pts</item>
+    </plurals>
+    <!-- Share card standings line: "#1 Ana — 12 pts" -->
+    <string name="results_share_line">#%1$d %2$s — %3$s</string>
+    <string name="results_share_message">👑 %1$s won our Chaos Party! One Phone. Unlimited Fun.</string>
+    <string name="results_share_message_all">👑 We all won our Chaos Party! One Phone. Unlimited Fun.</string>
+</resources>

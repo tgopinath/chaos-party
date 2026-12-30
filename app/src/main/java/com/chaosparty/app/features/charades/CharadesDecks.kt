@@ -70,8 +70,17 @@ object CharadesDecks {
         )),
     )
 
-    /** Decks allowed for an age tier (every current deck is kids-safe). */
-    fun forTier(tier: AgeTier) = all.filter { tier.allows(it.rating) }
+    /** Decks allowed for an age tier (every current deck is kids-safe), in [language] when translated. */
+    fun forTier(tier: AgeTier, language: String = "en") = all.filter { tier.allows(it.rating) }.map { localized(it, language) }
+
+    /**
+     * The deck with its name and words in [language] (assets/content/i18n/<lang>/charades.json, machine-written,
+     * needs native review). Words are adapted, not literal, so a translation may swap an item; it keeps the count.
+     */
+    fun localized(deck: CharadesDeck, language: String): CharadesDeck {
+        val t = com.chaosparty.app.data.content.PromptI18n.deck(deck.id, language) ?: return deck
+        return deck.copy(name = t.name, words = t.words.ifEmpty { deck.words })
+    }
 
     fun get(id: String) = all.firstOrNull { it.id == id } ?: all.first()
 }

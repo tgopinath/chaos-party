@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <!-- Punishment wheel -->
+    <string name="wheel_title">Ruleta de castigos</string>
+    <string name="wheel_edit">Editar</string>
+    <string name="wheel_done">Listo</string>
+    <string name="wheel_player_fate">%1$s, la ruleta decide tu destino…</string>
+    <string name="wheel_spin_prompt">¡Gira para un castigo (inofensivo)!</string>
+    <string name="wheel_spin">¡GIRAR!</string>
+    <string name="wheel_spinning">GIRANDO…</string>
+    <string name="wheel_spin_again">GIRAR DE NUEVO</string>
+    <string name="wheel_back_to_game">Volver al juego</string>
+    <string name="wheel_theme">Tema</string>
+    <string name="wheel_theme_locked">%1$s 🔒</string>
+    <string name="wheel_theme_neon">Neón</string>
+    <string name="wheel_theme_candy">Dulces</string>
+    <string name="wheel_theme_gold">Fiebre del oro</string>
+    <string name="wheel_theme_galaxy">Galaxia</string>
+    <string name="wheel_options_count">Opciones (%1$d/%2$d)</string>
+    <string name="wheel_option_item">• %1$s</string>
+    <string name="wheel_remove_option">Quitar %1$s</string>
+    <string name="wheel_add_placeholder">Agrega un castigo seguro y gracioso</string>
+    <string name="wheel_reset">Restablecer</string>
+    <string name="wheel_err_full">La ruleta admite hasta %1$d opciones.</string>
+    <string name="wheel_err_duplicate">Esa opción ya está en la ruleta.</string>
+    <!-- Same order as SettingsRepository.DEFAULT_WHEEL (stored in English; shown translated). -->
+    <string-array name="wheel_default_options">
+        <item>Canta una canción</item>
+        <item>Baila 20 segundos</item>
+        <item>Cuenta un chiste</item>
+        <item>Haz 10 saltos de tijera</item>
+        <item>Habla con un acento chistoso</item>
+        <item>Imita a una celebridad</item>
+        <item>Cuenta una historia graciosa</item>
+        <item>Elige al siguiente jugador</item>
+        <item>Pierdes tu turno</item>
+        <item>Pon una cara chistosa</item>
+    </string-array>
+
+    <!-- Spin the bottle -->
+    <string name="bottle_title">Gira la botella</string>
+    <string name="bottle_truth_or_dare">%1$s, ¿verdad o reto?</string>
+    <string name="bottle_hint_players">Pon el celular en el centro y gira.</string>
+    <string name="bottle_hint_no_players">Siéntense en círculo, pongan el celular en el centro y giren. A quien apunte, le toca.</string>
+    <string name="bottle_truth">Verdad</string>
+    <string name="bottle_dare">Reto</string>
+    <string name="bottle_add_players">Agrega jugadores para ver sus nombres alrededor de la botella</string>
+
+    <!-- Tilt charades -->
+    <string name="charades_title">Charadas en la frente</string>
+    <string name="charades_how_to">Pon el celular en tu frente, con la pantalla hacia tus amigos. Ellos actúan o describen la palabra sin decirla.</string>
+    <string name="charades_gestures">Inclina hacia abajo si aciertas ✅ · Hacia arriba para pasar ⏭️ · O toca los lados de la pantalla.</string>
+    <plurals name="charades_words">
+        <item quantity="one">%1$d palabra</item>
+        <item quantity="other">%1$d palabras</item>
+        <item quantity="many">%1$d palabras</item>
+    </plurals>
+    <string name="charades_start">EMPEZAR</string>
+    <string name="charades_forehead">Ponlo en tu frente</string>
+    <string name="charades_pass_hint">⏭️ Pasar</string>
+    <string name="charades_got_it_hint">Acierto ✅</string>
+    <string name="charades_correct">¡Correcto!</string>
+    <string name="charades_pass">Pasar</string>
+    <string name="charades_times_up">¡Se acabó el tiempo!</string>
+    <plurals name="charades_correct_guesses">
+        <item quantity="one">%1$d acierto</item>
+        <item quantity="other">%1$d aciertos</item>
+        <item quantity="many">%1$d aciertos</item>
+    </plurals>
+    <string name="charades_change_deck">Cambiar mazo</string>
+    <string name="charades_next_player">SIGUIENTE JUGADOR</string>
+
+    <!-- Round recording -->
+    <string name="record_this_round">Grabar esta ronda</string>
+    <string name="record_next_round">Grabar la siguiente ronda</string>
+    <string name="record_subtitle">La cámara frontal graba a tus amigos actuando. La palabra, el tiempo y los puntos salen en el video.</string>
+    <string name="record_privacy_note">Los clips se quedan en este celular y nunca se suben.</string>
+    <string name="record_privacy_full">🔒 Los clips se quedan en este celular y nunca se suben. Míralo, guárdalo o compártelo al terminar la ronda.</string>
+    <string name="record_privacy_compact">🔒 Los clips se quedan en este celular y nunca se suben.</string>
+    <string name="record_notice_permission_denied">El acceso a la cámara está desactivado, así que las rondas se juegan sin grabar.</string>
+    <string name="record_notice_no_mic">El micrófono está desactivado, así que el clip no tendrá sonido.</string>
+    <string name="record_notice_no_camera">Este celular no tiene cámara frontal, así que no se pueden grabar las rondas.</string>
+    <string name="record_notice_failed">La cámara no pudo grabar esa ronda. El juego no se vio afectado.</string>
+    <string name="record_notice_cancelled">Grabación detenida. No se guardó nada de esa ronda.</string>
+    <string name="record_notice_too_short">Ese clip era muy corto para guardarlo.</string>
+    <string name="record_badge_description">Grabando. Toca para detener y descartar</string>
+    <string name="record_rec">GRAB</string>
+    <string name="record_stop">✕ Detener</string>
+
+    <!-- Recorded clip -->
+    <string name="clip_info">🎬 Clip de la ronda · %1$s · %2$s · MP4</string>
+    <string name="clip_info_no_sound">🎬 Clip de la ronda · %1$s · %2$s · MP4 · sin sonido</string>
+    <string name="clip_save">Guardar</string>
+    <string name="clip_saved">Guardado</string>
+    <string name="clip_share">Compartir</string>
+    <string name="clip_delete">Borrar</string>
+    <string name="clip_keep">Conservar</string>
+    <string name="clip_only_on_phone">🔒 Solo en este celular. Los clips sin guardar se borran al empezar la siguiente ronda.</string>
+    <string name="clip_saved_to_note">Guardado en %1$s. 🔒 Solo en este celular. Los clips sin guardar se borran al empezar la siguiente ronda.</string>
+    <string name="clip_delete_title">¿Borrar este clip?</string>
+    <string name="clip_delete_saved_body">La copia guardada en %1$s se conserva.</string>
+    <string name="clip_delete_unsaved_body">No se ha guardado, así que se perderá para siempre.</string>
+    <string name="clip_finishing">Terminando tu clip…</string>
+    <string name="clip_play">Reproducir clip</string>
+    <string name="clip_pause">Pausar clip</string>
+    <string name="clip_save_failed">No se pudo guardar el clip</string>
+    <string name="clip_saved_your_files">tus archivos</string>
+    <string name="clip_share_text">Nuestra ronda de Charadas en la frente en Chaos Party 🎉</string>
+    <string name="clip_share_chooser">Compartir clip</string>
+    <string name="clip_saved_title">Clip de Charadas en la frente %1$s</string>
+    <string name="clip_size_mb">%1$.1f MB</string>
+    <string name="clip_size_kb">%1$d KB</string>
+    <!-- Drawn into the recorded video -->
+    <string name="clip_overlay_correct">¡Correcto! ✅</string>
+    <string name="clip_overlay_pass">Pasa ⏭</string>
+    <string name="clip_overlay_get_ready">Prepárate…</string>
+    <plurals name="clip_overlay_finished">
+        <item quantity="one">¡Se acabó el tiempo! %1$d acierto</item>
+        <item quantity="other">¡Se acabó el tiempo! %1$d aciertos</item>
+        <item quantity="many">¡Se acabó el tiempo! %1$d aciertos</item>
+    </plurals>
+
+    <!-- Google Play billing -->
+    <string name="billing_unavailable">La facturación de Google Play no está disponible.</string>
+    <string name="billing_disconnected">Desconectado de Google Play.</string>
+    <string name="billing_not_ready">Prémium no está disponible ahora. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="billing_launch_failed">No se pudo iniciar la compra.</string>
+</resources>

@@ -1,5 +1,6 @@
 package com.chaosparty.app.data.repository
 
+import com.chaosparty.app.data.content.PromptI18n
 import com.chaosparty.app.data.db.ChaosDatabase
 import com.chaosparty.app.data.db.QuestionEntity
 import com.chaosparty.app.domain.engine.Prompt
@@ -58,7 +59,7 @@ class ContentRepository @Inject constructor(private val db: ChaosDatabase) {
     suspend fun counts(): Map<String, Int> = db.questions().countsByGame().associate { it.gameId to it.plays }
 
     /** Same challenge for everyone on a given day; works offline. */
-    suspend fun dailyChallenge(date: LocalDate = LocalDate.now()): DailyChallenge? {
+    suspend fun dailyChallenge(date: LocalDate = LocalDate.now(), language: String = "en"): DailyChallenge? {
         val seed = date.toEpochDay()
         val random = Random(seed)
         val useDare = random.nextBoolean()
@@ -67,7 +68,7 @@ class ContentRepository @Inject constructor(private val db: ChaosDatabase) {
         val safe = pool.filter { !it.isCustom && !it.isPremium && AgeTier.KIDS.allows(it.contentRating) }.sortedBy { it.questionId }
         if (safe.isEmpty()) return null
         val q = safe[random.nextInt(safe.size)]
-        return DailyChallenge(date, if (useDare) "Today's Dare" else "Today's Question", q.content,
+        return DailyChallenge(date, if (useDare) "Today's Dare" else "Today's Question", q.toPrompt(language).text,
             if (useDare) GameId.TRUTH_OR_DARE else GameId.MOST_LIKELY)
     }
 
@@ -110,7 +111,8 @@ class ContentRepository @Inject constructor(private val db: ChaosDatabase) {
             l.count { it.type == "truth" } >= 5 && l.count { it.type == "dare" } >= 5 else l.size >= MIN_POOL
 
         /**
-         * In Tamil or Hindi, play only translated prompts when there are enough of them;
+         * In a non-English language, play only translated prompts when there are enough of them
+         * (every bundled prompt is translated; custom questions stay as written);
          * otherwise mix in English so the game can still start.
          */
         fun preferLanguage(l: List<QuestionEntity>, game: GameId, language: String): List<QuestionEntity> {
@@ -121,15 +123,20 @@ class ContentRepository @Inject constructor(private val db: ChaosDatabase) {
     }
 }
 
-fun QuestionEntity.hasTranslation(language: String) = when (language) {
-    "ta" -> contentTa.isNotBlank()
-    "hi" -> contentHi.isNotBlank()
-    else -> language == "en"
+fun QuestionEntity.hasTranslation(language: String) = when {
+    language == "en" -> true
+    PromptI18n.translate(this, language) != null -> true
+    // Legacy v2 columns (only Tamil and Hindi existed then).
+    language == "ta" -> contentTa.isNotBlank()
+    language == "hi" -> contentHi.isNotBlank()
+    else -> false
 }
 
-/** Prompt text in [language] when translated, English otherwise. */
+/** Prompt text in [language] when translated, English otherwise. Custom questions are shown as written. */
 fun QuestionEntity.toPrompt(language: String = "en"): Prompt {
+    val tr = if (language == "en") null else PromptI18n.translate(this, language)
     val (text, alt) = when {
+        tr != null -> tr.text to tr.alt.ifBlank { altContent }
         language == "ta" && contentTa.isNotBlank() -> contentTa to altTa.ifBlank { altContent }
         language == "hi" && contentHi.isNotBlank() -> contentHi to altHi.ifBlank { altContent }
         else -> content to altContent

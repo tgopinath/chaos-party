@@ -18,6 +18,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -26,6 +31,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavHostController
+import com.chaosparty.app.R
 import com.chaosparty.app.core.design.*
 import com.chaosparty.app.data.prefs.SettingsRepository
 import com.chaosparty.app.data.repository.*
@@ -51,9 +57,10 @@ class HomeViewModel @Inject constructor(
     private val launcher: PartyLauncher,
     content: ContentRepository,
     settings: SettingsRepository,
+    locale: com.chaosparty.app.core.locale.LocaleStore,
 ) : ViewModel() {
     private val daily = MutableStateFlow<DailyChallenge?>(null)
-    init { viewModelScope.launch { daily.value = content.dailyChallenge() } }
+    init { viewModelScope.launch { daily.value = content.dailyChallenge(language = locale.contentLanguage()) } }
 
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
     private val activeWithCount = parties.observeActive().flatMapLatest { s ->
@@ -106,32 +113,32 @@ fun HomeScreen(nav: NavHostController, vm: HomeViewModel = hiltViewModel()) {
                 )
             }
             item {
-                SectionHeader("Featured", Modifier.padding(horizontal = 16.dp, vertical = 8.dp), "See all") { nav.goTab(GamesRoute()) }
+                SectionHeader(stringResource(R.string.home_featured), Modifier.padding(horizontal = 16.dp, vertical = 8.dp), stringResource(R.string.ui_see_all)) { nav.goTab(GamesRoute()) }
                 LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(state.recommended, key = { it.id }) { g -> FeaturedCard(g) { nav.navigate(GameDetailRoute(g.id.id)) } }
                 }
             }
             item {
-                SectionHeader("Quick Actions", Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp))
+                SectionHeader(stringResource(R.string.home_quick_actions), Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp))
                 Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    QuickAction("👥", "Add Players", Palette.Cyan, Modifier.weight(1f)) {
+                    QuickAction("👥", stringResource(R.string.setup_players), Palette.Cyan, Modifier.weight(1f)) {
                         state.activeParty?.let { nav.navigate(EditPlayersRoute(it.id)) } ?: nav.navigate(PartySetupRoute())
                     }
-                    QuickAction("🎲", "Random Game", Palette.Pink, Modifier.weight(1f)) {
+                    QuickAction("🎲", stringResource(R.string.home_random_game), Palette.Pink, Modifier.weight(1f)) {
                         val active = state.activeParty
                         if (active != null) vm.randomInParty(active.id) { l -> l?.let(playLaunch) }
                         else nav.navigate(PartySetupRoute(mode = GameMode.RANDOM.name))
                     }
-                    QuickAction("🎡", "Spin the Wheel", Palette.Yellow, Modifier.weight(1f)) { nav.navigate(WheelRoute()) }
+                    QuickAction("🎡", stringResource(R.string.home_spin_wheel), Palette.Yellow, Modifier.weight(1f)) { nav.navigate(WheelRoute()) }
                 }
                 Spacer(Modifier.height(12.dp))
                 Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    QuickAction("🍾", "Spin the Bottle", Palette.Green, Modifier.weight(1f)) { nav.navigate(BottleRoute) }
-                    QuickAction("🤳", "Tilt Charades", Palette.Purple, Modifier.weight(1f)) { nav.navigate(CharadesRoute) }
+                    QuickAction("🍾", stringResource(R.string.home_spin_bottle), Palette.Green, Modifier.weight(1f)) { nav.navigate(BottleRoute) }
+                    QuickAction("🤳", stringResource(R.string.home_tilt_charades), Palette.Purple, Modifier.weight(1f)) { nav.navigate(CharadesRoute) }
                 }
             }
             if (state.recent.isNotEmpty()) item {
-                SectionHeader("Continue Playing", Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp))
+                SectionHeader(stringResource(R.string.home_continue_playing), Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp))
                 LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(state.recent) { id ->
                         val g = GameCatalog.get(id)
@@ -140,32 +147,35 @@ fun HomeScreen(nav: NavHostController, vm: HomeViewModel = hiltViewModel()) {
                 }
             }
             item {
-                SectionHeader("Popular Categories", Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp))
+                SectionHeader(stringResource(R.string.home_popular_categories), Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp))
                 LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(GameCatalog.homeCategories) { c ->
-                        ChaosChip(c, selected = false, emoji = categoryEmoji(c), onClick = { nav.goTab(GamesRoute(category = c)) })
+                        ChaosChip(homeCategoryLabel(c), selected = false, emoji = categoryEmoji(c), onClick = { nav.goTab(GamesRoute(category = c)) })
                     }
                 }
             }
             state.daily?.let { d ->
                 item {
-                    SectionHeader("Daily Party Challenge", Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp))
+                    SectionHeader(stringResource(R.string.home_daily_challenge), Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp))
+                    val dailyTitle = stringResource(if (d.gameId == GameId.TRUTH_OR_DARE) R.string.home_daily_dare else R.string.home_daily_question)
+                    val shareText = stringResource(R.string.home_daily_share_text, dailyTitle, d.text)
+                    val shareTitle = stringResource(R.string.home_share_challenge)
                     ChaosCard(Modifier.padding(horizontal = 16.dp).fillMaxWidth(), brush = Brush.linearGradient(listOf(Palette.Cyan.copy(alpha = 0.35f), Palette.Purple.copy(alpha = 0.35f)))) {
-                        Text(d.title.uppercase(), style = MaterialTheme.typography.labelMedium, color = Palette.Cyan)
+                        Text(dailyTitle.uppercase(), style = MaterialTheme.typography.labelMedium, color = Palette.Cyan)
                         Spacer(Modifier.height(6.dp))
                         Text(d.text, style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
                         Spacer(Modifier.height(12.dp))
-                        GhostButton("Share challenge", icon = Icons.Rounded.Share, height = 44.dp, onClick = {
+                        GhostButton(shareTitle, icon = Icons.Rounded.Share, height = 44.dp, onClick = {
                             context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
                                 type = "text/plain"
-                                putExtra(Intent.EXTRA_TEXT, "🎉 Chaos Party ${d.title}: ${d.text}\nPlay with your friends — One Phone. Unlimited Fun.")
-                            }, "Share challenge"))
+                                putExtra(Intent.EXTRA_TEXT, shareText)
+                            }, shareTitle))
                         })
                     }
                 }
             }
             item {
-                SectionHeader("Most Played", Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp))
+                SectionHeader(stringResource(R.string.home_most_played), Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp))
                 Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     state.popular.take(3).forEach { g -> GameListRow(g) { nav.navigate(GameDetailRoute(g.id.id)) } }
                 }
@@ -175,12 +185,26 @@ fun HomeScreen(nav: NavHostController, vm: HomeViewModel = hiltViewModel()) {
 
     if (confirmSolo) AlertDialog(
         onDismissRequest = { confirmSolo = false },
-        title = { Text("End current party?") },
-        text = { Text("Playing solo ends “${state.activeParty?.name}”. Scores are saved in your party history.") },
-        confirmButton = { TextButton(onClick = { confirmSolo = false; vm.startSolo(playLaunch) }) { Text("Play solo") } },
-        dismissButton = { TextButton(onClick = { confirmSolo = false }) { Text("Keep party") } },
+        title = { Text(stringResource(R.string.home_end_party_title)) },
+        text = { Text(stringResource(R.string.home_end_party_body, state.activeParty?.name.orEmpty())) },
+        confirmButton = { TextButton(onClick = { confirmSolo = false; vm.startSolo(playLaunch) }) { Text(stringResource(R.string.home_play_solo)) } },
+        dismissButton = { TextButton(onClick = { confirmSolo = false }) { Text(stringResource(R.string.home_keep_party)) } },
         containerColor = Chaos.colors.surface,
     )
+}
+
+/** Localized label for a home category key ("Funny", "Crazy", …). The key itself stays English: it is a filter id. */
+@Composable
+fun homeCategoryLabel(c: String): String = when (c) {
+    "Funny" -> stringResource(R.string.home_cat_funny)
+    "Crazy" -> stringResource(R.string.home_cat_crazy)
+    "Friendship" -> stringResource(R.string.home_cat_friendship)
+    "Couples" -> stringResource(R.string.home_cat_couples)
+    "Family" -> stringResource(R.string.home_cat_family)
+    "Office" -> stringResource(R.string.home_cat_office)
+    "Challenge" -> stringResource(R.string.home_cat_challenge)
+    "Icebreakers" -> stringResource(R.string.home_cat_icebreakers)
+    else -> c
 }
 
 fun categoryEmoji(c: String) = when (c) {
@@ -194,11 +218,13 @@ private fun HomeHeader(onProfile: () -> Unit, onSettings: () -> Unit) {
         ChaosLogo(size = 44.dp, animated = false)
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
-            GradientText("Chaos Party", MaterialTheme.typography.titleLarge)
-            Text("Ready to cause some chaos?", style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
+            GradientText(stringResource(R.string.app_name), MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.home_greeting), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
         }
-        IconButton(onClick = onSettings) { Icon(Icons.Rounded.Settings, "Settings", tint = Chaos.colors.text) }
-        Box(Modifier.size(40.dp).clip(CircleShape).background(Palette.primary).pressable(onClick = onProfile), contentAlignment = Alignment.Center) {
+        IconButton(onClick = onSettings) { Icon(Icons.Rounded.Settings, stringResource(R.string.settings), tint = Chaos.colors.text) }
+        val profileDesc = stringResource(R.string.tab_profile)
+        Box(Modifier.size(40.dp).clip(CircleShape).background(Palette.primary).pressable(onClick = onProfile)
+            .semantics { contentDescription = profileDesc }, contentAlignment = Alignment.Center) {
             Text("😎", fontSize = 20.sp)
         }
     }
@@ -213,23 +239,25 @@ private fun HeroCard(active: PartySession?, players: Int, onStart: () -> Unit, o
     ) {
         Text("🎉 🎲 🎤", fontSize = 24.sp)
         Spacer(Modifier.height(12.dp))
-        Text("LET THE CHAOS BEGIN!", style = MaterialTheme.typography.headlineLarge, color = Color.White)
+        Text(stringResource(R.string.home_hero_title), style = MaterialTheme.typography.headlineLarge, color = Color.White)
         Spacer(Modifier.height(6.dp))
-        Text("Gather your friends. Pick a game. Let the fun begin.", style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.85f))
+        Text(stringResource(R.string.home_hero_body), style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.85f))
         Spacer(Modifier.height(20.dp))
         if (active != null) {
-            GradientButton("RESUME ${active.name.uppercase()}", onClick = onResume, brush = Palette.sun, modifier = Modifier.fillMaxWidth(), icon = Icons.Rounded.PlayArrow)
-            Text("$players players · ${active.totalGames} games played", style = MaterialTheme.typography.bodySmall,
+            GradientButton(stringResource(R.string.home_resume_party, active.name.uppercase()), onClick = onResume, brush = Palette.sun, modifier = Modifier.fillMaxWidth(), icon = Icons.Rounded.PlayArrow)
+            Text(stringResource(R.string.home_party_summary,
+                pluralStringResource(R.plurals.home_players_count, players, players),
+                pluralStringResource(R.plurals.home_games_played, active.totalGames, active.totalGames)), style = MaterialTheme.typography.bodySmall,
                 color = Color.White.copy(alpha = 0.8f), modifier = Modifier.padding(top = 8.dp, start = 8.dp))
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                GhostButton("New party", onClick = onStart, color = Color.White, modifier = Modifier.weight(1f), height = 48.dp)
-                GhostButton("Play solo", onClick = onSolo, color = Color.White, modifier = Modifier.weight(1f), height = 48.dp)
+                GhostButton(stringResource(R.string.home_new_party), onClick = onStart, color = Color.White, modifier = Modifier.weight(1f), height = 48.dp)
+                GhostButton(stringResource(R.string.home_play_solo), onClick = onSolo, color = Color.White, modifier = Modifier.weight(1f), height = 48.dp)
             }
         } else {
-            GradientButton("START A PARTY", onClick = onStart, brush = Palette.sun, modifier = Modifier.fillMaxWidth(), icon = Icons.Rounded.Celebration)
+            GradientButton(stringResource(R.string.home_start_party), onClick = onStart, brush = Palette.sun, modifier = Modifier.fillMaxWidth(), icon = Icons.Rounded.Celebration)
             Spacer(Modifier.height(12.dp))
-            GhostButton("PLAY SOLO", onClick = onSolo, color = Color.White, modifier = Modifier.fillMaxWidth(), height = 48.dp)
+            GhostButton(stringResource(R.string.home_play_solo_caps), onClick = onSolo, color = Color.White, modifier = Modifier.fillMaxWidth(), height = 48.dp)
         }
     }
 }
@@ -239,10 +267,10 @@ private fun FeaturedCard(g: GameInfo, onClick: () -> Unit) {
     ChaosCard(Modifier.width(220.dp), onClick = onClick, padding = PaddingValues(12.dp)) {
         GameArt(g, Modifier.fillMaxWidth().height(130.dp), emojiSize = 64)
         Spacer(Modifier.height(10.dp))
-        Text(g.title(), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(g.title(), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(g.localTagline(), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Spacer(Modifier.height(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { StatPill(g.playerLabel, emoji = "👥"); StatPill("${g.durationMinutes}m", emoji = "⏱") }
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { StatPill(g.localPlayerLabel(), emoji = "👥"); StatPill(stringResource(R.string.ui_minutes_short, g.durationMinutes), emoji = "⏱") }
     }
 }
 
@@ -251,7 +279,7 @@ private fun MiniGameCard(g: GameInfo, onClick: () -> Unit) {
     Column(Modifier.width(96.dp).pressable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
         GameArt(g, Modifier.size(96.dp), emojiSize = 40)
         Spacer(Modifier.height(6.dp))
-        Text(g.title(), style = MaterialTheme.typography.labelMedium, color = Chaos.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(g.title(), style = MaterialTheme.typography.labelMedium, color = Chaos.colors.text, maxLines = 2, textAlign = TextAlign.Center, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -261,7 +289,8 @@ private fun QuickAction(emoji: String, label: String, color: Color, modifier: Mo
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.size(48.dp).clip(RoundedCornerShape(16.dp)).background(color.copy(alpha = 0.2f)), contentAlignment = Alignment.Center) { Text(emoji, fontSize = 24.sp) }
             Spacer(Modifier.height(8.dp))
-            Text(label, style = MaterialTheme.typography.labelMedium, color = Chaos.colors.text, maxLines = 1)
+            Text(label, style = MaterialTheme.typography.labelMedium, color = Chaos.colors.text, maxLines = 2,
+                textAlign = TextAlign.Center, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -274,9 +303,9 @@ fun GameListRow(g: GameInfo, trailing: (@Composable () -> Unit)? = null, onClick
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(g.title(), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
-                Text(g.description, style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(g.localDescription(), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Spacer(Modifier.height(6.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { StatPill(g.playerLabel, emoji = "👥"); StatPill("${g.durationMinutes} min", emoji = "⏱") }
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { StatPill(g.localPlayerLabel(), emoji = "👥"); StatPill(stringResource(R.string.ui_minutes, g.durationMinutes), emoji = "⏱") }
             }
             trailing?.invoke()
         }

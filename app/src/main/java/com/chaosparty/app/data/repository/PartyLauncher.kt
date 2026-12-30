@@ -1,6 +1,10 @@
 package com.chaosparty.app.data.repository
 
+import android.content.Context
+import com.chaosparty.app.R
+import com.chaosparty.app.core.locale.AppLocale
 import com.chaosparty.app.domain.model.*
+import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -10,7 +14,10 @@ data class Launch(val sessionId: Long, val gameId: GameId, val playId: String)
 
 /** Shared "what do we play next" logic for Home, Party, Results and Marathon. */
 @Singleton
-class PartyLauncher @Inject constructor(private val parties: PartyRepository) {
+class PartyLauncher @Inject constructor(
+    private val parties: PartyRepository,
+    @ApplicationContext private val context: Context,
+) {
 
     fun newPlayId(): String = UUID.randomUUID().toString()
 
@@ -24,11 +31,12 @@ class PartyLauncher @Inject constructor(private val parties: PartyRepository) {
         return launch(sessionId, choice)
     }
 
-    /** Solo run: one player, Fastest Finger. */
-    suspend fun startSolo(name: String = "You"): Launch {
+    /** Solo run: one player, Fastest Finger. [name] defaults to the localized "You". */
+    suspend fun startSolo(name: String? = null): Launch {
+        val res = AppLocale.wrap(context) // app context ignores the in-app language; wrap it like MainActivity does
         val id = parties.createParty(
-            name = "Solo Run", type = PartyType.CUSTOM,
-            players = listOf(PlayerDraft(name, Avatars.all[12], AvatarColors.all[4])),
+            name = res.getString(R.string.party_name_solo), type = PartyType.CUSTOM,
+            players = listOf(PlayerDraft(name ?: res.getString(R.string.party_solo_player), Avatars.all[12], AvatarColors.all[4])),
             settings = PartySettings(rounds = 5), marathon = null,
         )
         return launch(id, GameId.FASTEST_FINGER)

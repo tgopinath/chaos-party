@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <!-- Party types -->
+    <string name="party_type_friends">Amigos</string>
+    <string name="party_type_couples">Parejas</string>
+    <string name="party_type_family">Familia</string>
+    <string name="party_type_college">Universidad</string>
+    <string name="party_type_office">Oficina</string>
+    <string name="party_type_custom">Personalizada</string>
+
+    <!-- Game modes -->
+    <string name="mode_random">Juego al azar</string>
+    <string name="mode_random_desc">Deja que el caos elija</string>
+    <string name="mode_choose">Elegir juego</string>
+    <string name="mode_choose_desc">Elige qué jugar</string>
+    <string name="mode_marathon">Maratón de juegos</string>
+    <string name="mode_marathon_desc">Varios juegos, un campeón</string>
+
+    <!-- Difficulty -->
+    <string name="diff_easy">Fácil</string>
+    <string name="diff_medium">Media</string>
+    <string name="diff_hard">Difícil</string>
+
+    <!-- Voting modes -->
+    <string name="vote_mode_pass_phone">Pasar el celular</string>
+    <string name="vote_mode_pass_phone_desc">Todos votan en secreto</string>
+    <string name="vote_mode_group">Voto grupal</string>
+    <string name="vote_mode_group_desc">Un jugador anota los votos del grupo</string>
+
+    <!-- Question packs -->
+    <string name="pack_friendship">Paquete Amistad</string>
+    <string name="pack_funny">Paquete Divertido</string>
+    <string name="pack_crazy">Paquete Locura</string>
+    <string name="pack_couples">Paquete Parejas</string>
+    <string name="pack_family">Paquete Familia</string>
+    <string name="pack_college">Paquete Universidad</string>
+    <string name="pack_office">Paquete Oficina</string>
+    <string name="pack_ultimate">Paquete Fiesta Total</string>
+    <string name="pack_custom">Mis preguntas</string>
+    <string name="pack_cricket">Críquet</string>
+    <string name="pack_bollywood">Bollywood</string>
+    <string name="pack_desi_food">Comida india</string>
+    <string name="pack_school">Días de escuela</string>
+    <string name="pack_wedding">Temporada de bodas</string>
+    <string name="pack_road_trip">Viajes en carretera</string>
+    <string name="pack_festivals">Festivales</string>
+
+    <!-- Achievements -->
+    <string name="ach_first_party_title">Primera fiesta</string>
+    <string name="ach_first_party_desc">Empieza tu primera fiesta.</string>
+    <string name="ach_first_victory_title">Primera victoria</string>
+    <string name="ach_first_victory_desc">Corona a un ganador en cualquier juego.</string>
+    <string name="ach_chaos_starter_title">Inicia el caos</string>
+    <string name="ach_chaos_starter_desc">Organiza 5 fiestas.</string>
+    <string name="ach_truth_master_title">Maestro de la verdad</string>
+    <string name="ach_truth_master_desc">Responde 25 verdades.</string>
+    <string name="ach_dare_champion_title">Campeón de retos</string>
+    <string name="ach_dare_champion_desc">Cumple 25 retos.</string>
+    <string name="ach_speed_demon_title">Rayo veloz</string>
+    <string name="ach_speed_demon_desc">Reacciona en menos de 250 ms.</string>
+    <string name="ach_question_master_title">Maestro de preguntas</string>
+    <string name="ach_question_master_desc">Juega 100 preguntas de votación.</string>
+    <string name="ach_party_legend_title">Leyenda de la fiesta</string>
+    <string name="ach_party_legend_desc">Organiza 25 fiestas.</string>
+    <string name="ach_games_100_title">100 juegos jugados</string>
+    <string name="ach_games_100_desc">Termina 100 minijuegos.</string>
+    <string name="ach_ultimate_champion_title">Gran Campeón del Caos</string>
+    <string name="ach_ultimate_champion_desc">Termina un Maratón de juegos.</string>
+
+    <!-- Fun awards (end of party) -->
+    <string name="award_famous_title">Futura celebridad</string>
+    <plurals name="award_famous_detail">
+        <item quantity="one">%1$d voto</item>
+        <item quantity="other">%1$d votos</item>
+        <item quantity="many">%1$d votos</item>
+    </plurals>
+    <string name="award_drama_title">Rey o reina del drama</string>
+    <plurals name="award_drama_detail">
+        <item quantity="one">%1$d reto cumplido</item>
+        <item quantity="other">%1$d retos cumplidos</item>
+        <item quantity="many">%1$d retos cumplidos</item>
+    </plurals>
+    <string name="award_truth_title">Sincericida total</string>
+    <plurals name="award_truth_detail">
+        <item quantity="one">%1$d verdad dicha</item>
+        <item quantity="other">%1$d verdades dichas</item>
+        <item quantity="many">%1$d verdades dichas</item>
+    </plurals>
+    <string name="award_fastest_title">Dedo más rápido</string>
+    <string name="award_fastest_detail">%1$d ms</string>
+    <string name="award_detective_title">Gran detective</string>
+    <plurals name="award_detective_detail">
+        <item quantity="one">%1$d acierto</item>
+        <item quantity="other">%1$d aciertos</item>
+        <item quantity="many">%1$d aciertos</item>
+    </plurals>
+    <string name="award_hive_mind_title">Mente colmena</string>
+    <plurals name="award_hive_mind_detail">
+        <item quantity="one">votó con la mayoría %1$d×</item>
+        <item quantity="other">votó con la mayoría %1$d×</item>
+        <item quantity="many">votó con la mayoría %1$d×</item>
+    </plurals>
+
+    <!-- Prompt categories -->
+    <string name="cat_name_acting">Actuación</string>
+    <string name="cat_name_animals">Animales</string>
+    <string name="cat_name_bollywood">Bollywood</string>
+    <string name="cat_name_challenge">Retos</string>
+    <string name="cat_name_college">Universidad</string>
+    <string name="cat_name_couples">Parejas</string>
+    <string name="cat_name_crazy">Locuras</string>
+    <string name="cat_name_cricket">Críquet</string>
+    <string name="cat_name_custom">Mis preguntas</string>
+    <string name="cat_name_dancing">Baile</string>
+    <string name="cat_name_deep">Charla profunda</string>
+    <string name="cat_name_desi_food">Comida india</string>
+    <string name="cat_name_embarrassing">Vergüenzas</string>
+    <string name="cat_name_entertainment">Entretenimiento</string>
+    <string name="cat_name_family">Familia</string>
+    <string name="cat_name_festivals">Festivales</string>
+    <string name="cat_name_food">Comida</string>
+    <string name="cat_name_friendship">Amistad</string>
+    <string name="cat_name_funny">Divertido</string>
+    <string name="cat_name_geography">Geografía</string>
+    <string name="cat_name_habits">Hábitos</string>
+    <string name="cat_name_history">Historia</string>
+    <string name="cat_name_hobbies">Pasatiempos</string>
+    <string name="cat_name_icebreakers">Para romper el hielo</string>
+    <string name="cat_name_india">India</string>
+    <string name="cat_name_inventions">Inventos</string>
+    <string name="cat_name_lifestyle">Estilo de vida</string>
+    <string name="cat_name_office">Oficina</string>
+    <string name="cat_name_personal">Personal</string>
+    <string name="cat_name_personality">Personalidad</string>
+    <string name="cat_name_preferences">Preferencias</string>
+    <string name="cat_name_quirks">Manías</string>
+    <string name="cat_name_random">Al azar</string>
+    <string name="cat_name_relationship">Pareja</string>
+    <string name="cat_name_road_trip">Viajes en carretera</string>
+    <string name="cat_name_school">Escuela</string>
+    <string name="cat_name_science">Ciencia</string>
+    <string name="cat_name_singing">Canto</string>
+    <string name="cat_name_social">Social</string>
+    <string name="cat_name_space">Espacio</string>
+    <string name="cat_name_sports">Deportes</string>
+    <string name="cat_name_superpowers">Superpoderes</string>
+    <string name="cat_name_tamil_nadu">Tamil Nadu (India)</string>
+    <string name="cat_name_travel">Viajes</string>
+    <string name="cat_name_wedding">Bodas</string>
+    <string name="cat_name_words">Palabras</string>
+    <string name="cat_name_work">Trabajo</string>
+
+    <!-- Game descriptions -->
+    <string name="game_desc_most_likely">Voten qué amigo encaja mejor con cada pregunta loca y luego revelen a quién eligió el grupo.</string>
+    <string name="game_desc_truth_or_dare">El clásico, bien elegido: más de 300 verdades y retos seguros, con categorías que tú controlas.</string>
+    <string name="game_desc_guess_person">Un jugador elige en secreto pistas sobre sí mismo. Los demás adivinan quién es.</string>
+    <string name="game_desc_fastest_finger">Cinco retos de reflejos: prueba de reacción, carrera de toques, caza de números, reacción de colores y toque de memoria.</string>
+    <string name="game_desc_would_you_rather">Dos opciones, una elección. Mira cómo se divide el grupo con porcentajes en vivo.</string>
+    <string name="game_desc_bluff_trivia">Una pregunta de trivia real, las respuestas falsas de todos y una sola verdad. Encuentra la verdad y engaña a tus amigos.</string>
+
+    <!-- Fastest Finger modes -->
+    <string name="ff_reaction">Prueba de reacción</string>
+    <string name="ff_reaction_instructions">Espera a que salga ¡TOCA YA! y toca lo más rápido que puedas. Tocar antes es salida en falso.</string>
+    <string name="ff_tap_race">Carrera de toques</string>
+    <string name="ff_tap_race_instructions">Toca tantas veces como puedas en 10 segundos.</string>
+    <string name="ff_number">Reto de números</string>
+    <string name="ff_number_instructions">Busca y toca cada número objetivo. Cada toque incorrecto suma 1 segundo de castigo.</string>
+    <string name="ff_color">Reacción de colores</string>
+    <string name="ff_color_instructions">Los colores pasan rápido. Toca solo cuando aparezca el color objetivo.</string>
+    <string name="ff_memory">Toque de memoria</string>
+    <string name="ff_memory_instructions">Mira cómo se iluminan las casillas y repite la secuencia.</string>
+
+    <!-- Content moderation -->
+    <plurals name="mod_too_short">
+        <item quantity="one">Muy corto: escribe al menos %1$d carácter.</item>
+        <item quantity="other">Muy corto: escribe al menos %1$d caracteres.</item>
+        <item quantity="many">Muy corto: escribe al menos %1$d caracteres.</item>
+    </plurals>
+    <plurals name="mod_too_long">
+        <item quantity="one">Usa menos de %1$d carácter.</item>
+        <item quantity="other">Usa menos de %1$d caracteres.</item>
+        <item quantity="many">Usa menos de %1$d caracteres.</item>
+    </plurals>
+    <string name="mod_no_letters">Usa algunas palabras, no solo símbolos.</string>
+    <string name="mod_blocked_word">Mantengámoslo sano y amistoso: “%1$s” no está permitido.</string>
+
+    <!-- Player names -->
+    <string name="domain_name_empty">Escribe un nombre</string>
+    <plurals name="domain_name_too_long">
+        <item quantity="one">Máx. %1$d carácter</item>
+        <item quantity="other">Máx. %1$d caracteres</item>
+        <item quantity="many">Máx. %1$d caracteres</item>
+    </plurals>
+    <string name="domain_name_duplicate">Ese nombre ya está en uso</string>
+</resources>

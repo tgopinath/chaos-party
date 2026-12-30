@@ -1,6 +1,34 @@
 package com.chaosparty.app.features.charades.record
 
+import android.content.Context
 import android.graphics.*
+import com.chaosparty.app.R
+
+/**
+ * Translated text the painter draws into the video. Resolved once from [Context] on the UI side
+ * (see [from]) because the painter runs on the camera's draw thread with no Compose or resources.
+ */
+data class ClipOverlayLabels(
+    val brand: String = "",
+    val correct: String = "",
+    val pass: String = "",
+    val getReady: String = "",
+    /** "Time's up! N correct" for a score. */
+    val finished: (Int) -> String = { "" },
+) {
+    companion object {
+        fun from(context: Context): ClipOverlayLabels {
+            val res = context.applicationContext.resources
+            return ClipOverlayLabels(
+                brand = res.getString(R.string.app_name),
+                correct = res.getString(R.string.clip_overlay_correct),
+                pass = res.getString(R.string.clip_overlay_pass),
+                getReady = res.getString(R.string.clip_overlay_get_ready),
+                finished = { n -> res.getQuantityString(R.plurals.clip_overlay_finished, n, n) },
+            )
+        }
+    }
+}
 
 /** What the recorded clip shows on top of the camera picture, so it makes sense on its own when shared. */
 data class ClipOverlay(
@@ -14,6 +42,7 @@ data class ClipOverlay(
     /** true = just got one, false = just passed, null = neither. */
     val flash: Boolean? = null,
     val finished: Boolean = false,
+    val labels: ClipOverlayLabels = ClipOverlayLabels(),
 )
 
 /** Thread-safe hand-off from the Compose screen to the camera's draw thread. */
@@ -60,7 +89,8 @@ object ClipOverlayPainter {
         }
 
         // Top-left: brand + deck.
-        pill(c, "🎉 Chaos Party" + if (o.deck.isNotBlank()) " · ${o.deck}" else "", pad, pad, 4.2f * u, Color.WHITE, alignRight = false, maxWidth = w * 0.62f)
+        val l = o.labels
+        pill(c, "🎉 ${l.brand}" + if (o.deck.isNotBlank()) " · ${o.deck}" else "", pad, pad, 4.2f * u, Color.WHITE, alignRight = false, maxWidth = w * 0.62f)
 
         // Top-right: timer, red in the last five seconds.
         if (o.countdown == null && !o.finished) {
@@ -74,9 +104,9 @@ object ClipOverlayPainter {
         // Lower third: the card (word / countdown / result), leaving faces in the middle visible.
         val (big, color) = when {
             o.countdown != null -> "${o.countdown}" to PINK
-            o.finished -> "Time's up! ${o.correct} correct" to Color.WHITE
-            o.flash == true -> "Correct! ✅" to GREEN
-            o.flash == false -> "Pass ⏭" to ORANGE
+            o.finished -> l.finished(o.correct) to Color.WHITE
+            o.flash == true -> l.correct to GREEN
+            o.flash == false -> l.pass to ORANGE
             else -> o.word to Color.WHITE
         }
         if (big.isNotBlank()) {
@@ -93,7 +123,7 @@ object ClipOverlayPainter {
             c.drawText(label, w / 2, baseline, text)
             if (o.countdown != null) {
                 text.textSize = 5f * u; text.color = Color.WHITE
-                c.drawText("Get ready…", w / 2, top - 3 * u, text)
+                c.drawText(l.getReady, w / 2, top - 3 * u, text)
             }
         }
     }

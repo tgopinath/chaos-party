@@ -96,13 +96,5 @@ class AgeTierTest {
         assertEquals("Q21", english.first().toPrompt("hi").text)
     }
 
-    @Test fun `core packs are fully translated into Tamil and Hindi`() {
-        listOf("most_likely", "truth_or_dare", "would_you_rather").forEach { f ->
-            load(f).filter { it.pack in setOf("friendship", "funny") && it.rating != "adult" }.forEach { r ->
-                assertTrue("$f ta: ${r.allText()}", r.ta.isNotBlank() && r.ta.any { it in '஀'..'௿' })
-                assertTrue("$f hi: ${r.allText()}", r.hi.isNotBlank() && r.hi.any { it in 'ऀ'..'ॿ' })
-                if (f == "would_you_rather") assertTrue(r.ta_b.isNotBlank() && r.hi_b.isNotBlank())
-            }
-        }
-    }
+    // Full pack coverage in all 12 languages is checked by TranslationsTest.
 }

@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <!-- ===== Party tab ===== -->
+    <string name="party_empty_title">सध्या कोणतीही पार्टी चालू नाही</string>
+    <string name="party_empty_body">मित्रांना जोड, गेम निवड आणि फोन पास कर.</string>
+    <string name="party_start_cta">पार्टी सुरू कर</string>
+    <string name="party_past">जुन्या पार्ट्या</string>
+    <plurals name="party_past_meta">
+        <item quantity="one">%1$s · %2$d गेम</item>
+        <item quantity="other">%1$s · %2$d गेम्स</item>
+    </plurals>
+    <plurals name="party_players_count">
+        <item quantity="one">%d खेळाडू</item>
+        <item quantity="other">%d खेळाडू</item>
+    </plurals>
+    <plurals name="party_games_played">
+        <item quantity="one">%d गेम खेळला</item>
+        <item quantity="other">%d गेम्स खेळले</item>
+    </plurals>
+    <!-- Two stats side by side, e.g. "4 players · 2 games played" -->
+    <string name="party_meta_pair">%1$s · %2$s</string>
+    <string name="party_edit_players">खेळाडू बदल</string>
+    <string name="party_continue_marathon">मॅरेथॉन पुढे चालू · गेम %1$d/%2$d</string>
+    <string name="party_play_next">पुढचा गेम खेळ</string>
+    <string name="party_random">कोणताही</string>
+    <string name="party_wheel">चक्र</string>
+    <string name="party_scoreboard">स्कोअरबोर्ड</string>
+    <string name="party_reset_scores">स्कोअर रीसेट कर</string>
+    <string name="party_end">पार्टी संपव</string>
+    <string name="party_round_by_round">राउंडनुसार</string>
+    <plurals name="party_history_locked">
+        <item quantity="one">🔒 %d गेमचा पूर्ण स्कोअर इतिहास प्रीमियमच्या ॲडव्हान्स्ड स्कोअरबोर्डमध्ये आहे.</item>
+        <item quantity="other">🔒 सगळ्या %d गेम्सचा पूर्ण स्कोअर इतिहास प्रीमियमच्या ॲडव्हान्स्ड स्कोअरबोर्डमध्ये आहे.</item>
+    </plurals>
+    <string name="party_reset_title">सगळे स्कोअर रीसेट करायचे?</string>
+    <string name="party_reset_body">सगळ्यांचे पॉइंट्स परत 0 होतील. राउंड इतिहास तसाच राहील.</string>
+    <string name="party_reset_confirm">रीसेट कर</string>
+    <string name="party_end_title">पार्टी संपवायची?</string>
+    <string name="party_end_body">आम्ही केऑस चॅम्पियन ठरवू. यानंतर आणखी गेम्स जोडता येणार नाहीत.</string>
+    <string name="party_crown">चॅम्पियन ठरव</string>
+    <plurals name="party_games_count">
+        <item quantity="one">%d गेम</item>
+        <item quantity="other">%d गेम्स</item>
+    </plurals>
+    <plurals name="party_wins_count">
+        <item quantity="one">%d विजय</item>
+        <item quantity="other">%d विजय</item>
+    </plurals>
+    <string name="party_players_title">खेळाडू</string>
+    <string name="party_remove_note">खेळाडू काढला तर त्याचे या पार्टीतले पॉइंट्सही जातात.</string>
+    <string name="party_save_players">खेळाडू सेव्ह कर</string>
+
+    <!-- Default party names (saved with the party when it is created) -->
+    <string name="party_name_friends">मित्रांची पार्टी</string>
+    <string name="party_name_couples">जोडप्यांची पार्टी</string>
+    <string name="party_name_family">कौटुंबिक पार्टी</string>
+    <string name="party_name_college">कॉलेज पार्टी</string>
+    <string name="party_name_office">ऑफिस पार्टी</string>
+    <string name="party_name_custom">कस्टम पार्टी</string>
+    <string name="party_name_solo">एकट्याचा खेळ</string>
+    <string name="party_solo_player">तू</string>
+
+    <!-- Party setup -->
+    <string name="party_msg_pick_game">खेळायला एक गेम निवड.</string>
+    <plurals name="party_msg_needs_players">
+        <item quantity="one">यासाठी किमान %1$d खेळाडू हवा — तुमच्याकडे %2$d आहेत.</item>
+        <item quantity="other">यासाठी किमान %1$d खेळाडू हवेत — तुमच्याकडे %2$d आहेत.</item>
+    </plurals>
+    <string name="party_msg_marathon_premium">10 गेम्सची मॅरेथॉन हा प्रीमियम पार्टी मोड आहे.</string>
+
+    <!-- ===== Player editor ===== -->
+    <string name="editor_player_placeholder">खेळाडू %1$d</string>
+    <string name="editor_move_up">वर हलव</string>
+    <string name="editor_move_down">खाली हलव</string>
+    <string name="editor_remove">%1$s काढ</string>
+    <string name="editor_add_player">खेळाडू जोड</string>
+    <string name="editor_random_name">कोणतंही नाव</string>
+    <string name="editor_count_hint">%1$d/%2$d खेळाडू · अवतार बदलायला त्यावर टॅप कर</string>
+    <string name="editor_choose_avatar">अवतार निवड</string>
+    <string name="editor_done">झालं</string>
+
+    <!-- ===== Play screen ===== -->
+    <string name="play_err_party_gone">ही पार्टी आता अस्तित्वात नाही.</string>
+    <plurals name="play_err_needs_players">
+        <item quantity="one">%1$s साठी किमान %2$d खेळाडू हवा.</item>
+        <item quantity="other">%1$s साठी किमान %2$d खेळाडू हवेत.</item>
+    </plurals>
+    <string name="play_err_no_questions">प्रश्न उपलब्ध नाहीत. मजकूर सेटिंग्ज तपास.</string>
+    <string name="play_next_round">पुढचा राउंड</string>
+
+    <!-- ===== Who’s Most Likely ===== -->
+    <string name="ml_default_question">सगळ्यात जास्त धमाल कोण घालेल?</string>
+    <string name="ml_vote_hint">मत %1$d / %2$d. बाकी सगळे — इकडे बघू नका! 👀</string>
+    <string name="ml_vote_secretly">%1$s, गुपचूप मत दे</string>
+    <string name="ml_group_prompt">कोणाकडे तरी बोट दाखवा — मग मतं मोजा</string>
+    <string name="ml_group_counted">%1$d/%2$d मतं मोजली · जोडायला टॅप कर, काढायला −</string>
+    <string name="ml_reveal">निकाल उघड कर</string>
+    <string name="ml_no_votes">एकही मत नाही!</string>
+    <string name="ml_tie">बरोबरी झाली!</string>
+    <string name="ml_read_room">वातावरण ओळखल्याबद्दल +1: %1$s</string>
+    <string name="ml_counting">मतं मोजतोय…</string>
+
+    <!-- ===== Would You Rather ===== -->
+    <string name="wyr_option_a">पर्याय A</string>
+    <string name="wyr_option_b">पर्याय B</string>
+    <string name="wyr_vote_hint">मत %1$d / %2$d. गुपचूप निवड!</string>
+    <string name="wyr_title_named">%1$s, तू काय निवडशील…</string>
+    <string name="wyr_title">तू काय निवडशील…</string>
+    <string name="wyr_or">की</string>
+    <string name="wyr_show_results">निकाल दाखव (%1$d/%2$d)</string>
+    <string name="wyr_spoken">गटाने निर्णय दिला</string>
+    <string name="wyr_most_popular">सगळ्यात लोकप्रिय: %1$s</string>
+    <string name="wyr_split">अगदी बरोबर अर्धे-अर्धे — पूर्ण गोंधळ! 🤯</string>
+    <plurals name="wyr_votes">
+        <item quantity="one">%d मत</item>
+        <item quantity="other">%d मतं</item>
+    </plurals>
+
+    <!-- ===== Truth or Dare ===== -->
+    <string name="tod_ready">मी तयार आहे</string>
+    <string name="tod_choose">%1$s, विचार करून निवड…</string>
+    <string name="tod_truth">खरं</string>
+    <string name="tod_dare">धाडस</string>
+    <plurals name="tod_points">
+        <item quantity="one">%d पॉइंट</item>
+        <item quantity="other">%d पॉइंट्स</item>
+    </plurals>
+    <string name="tod_only_player">फक्त या खेळाडूनेच बघायचं</string>
+    <string name="tod_truth_coming">तुझा खरा प्रश्न आता दिसणार आहे.</string>
+    <string name="tod_dare_coming">तुझं धाडस आता दिसणार आहे.</string>
+    <string name="tod_points_for">%2$s ला +%1$d!</string>
+    <string name="tod_skipped">%1$s ने वगळलं</string>
+    <string name="tod_spin_wheel">🎡 शिक्षेचं चक्र फिरव</string>
+    <string name="tod_next_player">पुढचा खेळाडू</string>
+    <string name="tod_round_turn">राउंड %1$d · पाळी %2$d/%3$d</string>
+    <string name="tod_you_are_up">तुझी पाळी!</string>
+    <string name="tod_choosing">बळीचा बकरा निवडतोय…</string>
+    <string name="tod_dare_label">%1$s चं धाडस · %2$s</string>
+    <string name="tod_truth_label">%1$s चं खरं · %2$s</string>
+    <string name="tod_share_dare">😈 Chaos Party कडून धाडस: %1$s</string>
+    <string name="tod_share_truth">🗣️ Chaos Party कडून खरा प्रश्न: %1$s</string>
+    <string name="tod_share_chooser">चॅलेंज शेअर कर</string>
+    <string name="tod_share_button">हे चॅलेंज शेअर कर</string>
+    <string name="tod_done">झालं ✓</string>
+    <string name="tod_skip">वगळ</string>
+
+    <!-- ===== Guess the Person ===== -->
+    <string name="gp_private_turn">खाजगी पाळी %1$d / %2$d. सगळ्यांना एक मिळते, म्हणजे गुप्त कोण ते कोणालाच कळत नाही 🤫</string>
+    <string name="gp_gather">सगळे जवळ या!</string>
+    <plurals name="gp_gather_body">
+        <item quantity="one">फोन मध्ये ठेवा. तुमच्यापैकी कोणीतरी %d इशाऱ्यामागे लपलंय.</item>
+        <item quantity="other">फोन मध्ये ठेवा. तुमच्यापैकी कोणीतरी %d इशाऱ्यांमागे लपलंय.</item>
+    </plurals>
+    <string name="gp_reveal_first">पहिला इशारा उघड कर</string>
+    <string name="gp_guess_secret">गुपचूप अंदाज लाव.</string>
+    <string name="gp_who_is_it">%1$s, कोण आहे?</string>
+    <string name="gp_who_guess">%1$s चा अंदाज कोण?</string>
+    <string name="gp_secret_title">श्श… गुप्त व्यक्ती तूच आहेस!</string>
+    <plurals name="gp_secret_body">
+        <item quantity="one">तुझ्याबद्दल खरा असलेला %d इशारा निवड.</item>
+        <item quantity="other">तुझ्याबद्दल खरे असलेले %d इशारे निवड.</item>
+    </plurals>
+    <string name="gp_shuffle">🔀 वेगळे इशारे दाखव</string>
+    <string name="gp_write_own">किंवा स्वतः लिही</string>
+    <string name="gp_placeholder">ही व्यक्ती…</string>
+    <string name="gp_lock_in">%1$d/%2$d इशारे पक्के कर</string>
+    <string name="gp_skip_secret">वगळ — नवी गुप्त व्यक्ती निवड</string>
+    <string name="gp_decoy_title">तू गुप्त व्यक्ती नाहीस</string>
+    <plurals name="gp_decoy_body">
+        <item quantity="one">नॉर्मल राहा! कोणताही %d इशारा टॅप कर म्हणजे कोणाला कळणार नाही. 😎</item>
+        <item quantity="other">नॉर्मल राहा! कोणतेही %d इशारे टॅप कर म्हणजे कोणाला कळणार नाही. 😎</item>
+    </plurals>
+    <string name="gp_done">झालं %1$d/%2$d</string>
+    <string name="gp_clue_n">इशारा %1$d</string>
+    <string name="gp_who">कोण असेल बरं? 🤔</string>
+    <string name="gp_next_clue">पुढचा इशारा (%1$d/%2$d)</string>
+    <string name="gp_start_guessing">सगळे तयार — अंदाज सुरू करा</string>
+    <string name="gp_it_was">ती व्यक्ती होती…</string>
+    <string name="gp_nobody">कोणालाच ओळखता आलं नाही! 🕶️ वेषांतराचा बादशहा.</string>
+    <string name="gp_everyone">सगळ्यांनी ओळखलं — फारच सोपं! 😅</string>
+    <string name="gp_some">%2$d पैकी %1$d डिटेक्टिव्हनी ओळखलं</string>
+    <string name="gp_earns">%1$s ला +%2$d</string>
+
+    <!-- ===== Fastest Finger ===== -->
+    <string name="ffui_choose">आव्हान निवड</string>
+    <string name="ffui_mix">मिक्स कर</string>
+    <string name="ffui_mix_body">प्रत्येक राउंडला वेगळं आव्हान</string>
+    <plurals name="ffui_taps">
+        <item quantity="one">%d टॅप</item>
+        <item quantity="other">%d टॅप</item>
+    </plurals>
+    <plurals name="ffui_tiles">
+        <item quantity="one">%d टाइल</item>
+        <item quantity="other">%d टाइल्स</item>
+    </plurals>
+    <string name="ffui_ms">%1$d मि.से.</string>
+    <string name="ffui_turn">%1$s ची पाळी</string>
+    <string name="ffui_ready_go">मी तयार — चल!</string>
+    <plurals name="ffui_sit_out">
+        <item quantity="one">हा राउंड बस (%d संधी उरली)</item>
+        <item quantity="other">हा राउंड बस (%d संधी उरल्या)</item>
+    </plurals>
+    <string name="ffui_false_start">खूप लवकर! फॉल्स स्टार्ट 🚫</string>
+    <string name="ffui_tap_now">आत्ता टॅप कर!</string>
+    <string name="ffui_wait">थांब…</string>
+    <string name="ffui_tap_green">हिरवं होताच टॅप कर</string>
+    <string name="ffui_tap_start">घड्याळ सुरू करायला पॅडवर टॅप कर</string>
+    <string name="ffui_seconds_left">%1$.1f से.</string>
+    <string name="ffui_time">वेळ संपली!</string>
+    <string name="ffui_tap_tap">टॅप टॅप टॅप!</string>
+    <string name="ffui_find">शोध</string>
+    <string name="ffui_found">%1$d/%2$d सापडले · दंड %3$d से.</string>
+    <string name="ffui_tap_only_on">फक्त यावर टॅप कर</string>
+    <string name="ffui_color_purple">जांभळा</string>
+    <string name="ffui_color_pink">गुलाबी</string>
+    <string name="ffui_color_orange">केशरी</string>
+    <string name="ffui_color_yellow">पिवळा</string>
+    <string name="ffui_color_cyan">आकाशी</string>
+    <string name="ffui_hits">बरोबर %1$d/%2$d · चुका %3$d</string>
+    <string name="ffui_done">झालं</string>
+    <string name="ffui_get_ready">तयार राहा…</string>
+    <string name="ffui_watch">नीट बघ 👀</string>
+    <string name="ffui_score">स्कोअर: %1$d/%2$d</string>
+    <string name="ffui_your_turn">तुझी पाळी! %1$d/%2$d</string>
+    <!-- %1$s = emoji, %2$s = challenge name -->
+    <string name="ffui_results">%1$s %2$s निकाल</string>
+    <string name="ffui_dnf">पूर्ण केलं नाही</string>
+    <string name="ffui_best">⚡ या गेममधली बेस्ट रिॲक्शन: %1$d मि.से.</string>
+</resources>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <!-- Punishment wheel -->
+    <string name="wheel_title">Roda Hukuman</string>
+    <string name="wheel_edit">Ubah</string>
+    <string name="wheel_done">Selesai</string>
+    <string name="wheel_player_fate">%1$s, roda akan menentukan nasibmu…</string>
+    <string name="wheel_spin_prompt">Putar untuk hukuman (yang aman)!</string>
+    <string name="wheel_spin">PUTAR!</string>
+    <string name="wheel_spinning">BERPUTAR…</string>
+    <string name="wheel_spin_again">PUTAR LAGI</string>
+    <string name="wheel_back_to_game">Kembali ke game</string>
+    <string name="wheel_theme">Tema</string>
+    <string name="wheel_theme_locked">%1$s 🔒</string>
+    <string name="wheel_theme_neon">Neon</string>
+    <string name="wheel_theme_candy">Permen</string>
+    <string name="wheel_theme_gold">Demam Emas</string>
+    <string name="wheel_theme_galaxy">Galaksi</string>
+    <string name="wheel_options_count">Opsi (%1$d/%2$d)</string>
+    <string name="wheel_option_item">• %1$s</string>
+    <string name="wheel_remove_option">Hapus %1$s</string>
+    <string name="wheel_add_placeholder">Tambah hukuman konyol yang aman</string>
+    <string name="wheel_reset">Kembalikan ke default</string>
+    <string name="wheel_err_full">Roda muat maksimal %1$d opsi.</string>
+    <string name="wheel_err_duplicate">Opsi itu sudah ada di roda.</string>
+    <!-- Same order as SettingsRepository.DEFAULT_WHEEL (stored in English; shown translated). -->
+    <string-array name="wheel_default_options">
+        <item>Nyanyikan satu lagu</item>
+        <item>Joget selama 20 detik</item>
+        <item>Ceritakan lelucon</item>
+        <item>Lakukan 10 lompat bintang</item>
+        <item>Bicara dengan logat lucu</item>
+        <item>Tirukan seorang selebriti</item>
+        <item>Ceritakan kisah lucu</item>
+        <item>Pilih pemain berikutnya</item>
+        <item>Lewati giliranmu</item>
+        <item>Pasang muka lucu</item>
+    </string-array>
+
+    <!-- Spin the bottle -->
+    <string name="bottle_title">Putar Botol</string>
+    <string name="bottle_truth_or_dare">%1$s, jujur atau tantangan?</string>
+    <string name="bottle_hint_players">Taruh HP di tengah lalu putar.</string>
+    <string name="bottle_hint_no_players">Duduk melingkar, taruh HP di tengah lalu putar. Yang ditunjuk main berikutnya.</string>
+    <string name="bottle_truth">Jujur</string>
+    <string name="bottle_dare">Tantangan</string>
+    <string name="bottle_add_players">Tambah pemain agar nama muncul di sekitar botol</string>
+
+    <!-- Tilt charades -->
+    <string name="charades_title">Tebak Kata Miring</string>
+    <string name="charades_how_to">Taruh HP di dahimu, layar menghadap teman. Mereka memperagakan atau menjelaskan kata itu tanpa menyebutnya.</string>
+    <string name="charades_gestures">Angguk ke bawah kalau benar ✅ · Miringkan ke atas untuk lewati ⏭️ · Atau ketuk sisi layar.</string>
+    <plurals name="charades_words">
+        <item quantity="other">%1$d kata</item>
+    </plurals>
+    <string name="charades_start">MULAI</string>
+    <string name="charades_forehead">Taruh di dahimu</string>
+    <string name="charades_pass_hint">⏭️ Lewati</string>
+    <string name="charades_got_it_hint">Benar ✅</string>
+    <string name="charades_correct">Benar!</string>
+    <string name="charades_pass">Lewati</string>
+    <string name="charades_times_up">Waktu habis!</string>
+    <plurals name="charades_correct_guesses">
+        <item quantity="other">%1$d tebakan benar</item>
+    </plurals>
+    <string name="charades_change_deck">Ganti dek</string>
+    <string name="charades_next_player">PEMAIN BERIKUTNYA</string>
+
+    <!-- Round recording -->
+    <string name="record_this_round">Rekam ronde ini</string>
+    <string name="record_next_round">Rekam ronde berikutnya</string>
+    <string name="record_subtitle">Kamera depan merekam teman-temanmu saat memperagakan. Kata, waktu dan skor ikut tampil di video.</string>
+    <string name="record_privacy_note">Klip tetap di HP ini dan tidak pernah diunggah.</string>
+    <string name="record_privacy_full">🔒 Klip tetap di HP ini dan tidak pernah diunggah. Putar ulang, simpan atau bagikan setelah ronde selesai.</string>
+    <string name="record_privacy_compact">🔒 Klip tetap di HP ini dan tidak pernah diunggah.</string>
+    <string name="record_notice_permission_denied">Akses kamera mati, jadi ronde dimainkan tanpa rekaman.</string>
+    <string name="record_notice_no_mic">Mikrofon mati, jadi klip tidak ada suaranya.</string>
+    <string name="record_notice_no_camera">HP ini tidak punya kamera depan, jadi ronde tidak bisa direkam.</string>
+    <string name="record_notice_failed">Kamera gagal merekam ronde itu. Game-nya tidak terganggu.</string>
+    <string name="record_notice_cancelled">Rekaman dihentikan. Tidak ada yang disimpan dari ronde itu.</string>
+    <string name="record_notice_too_short">Klip itu terlalu pendek untuk disimpan.</string>
+    <string name="record_badge_description">Merekam. Ketuk untuk berhenti dan buang</string>
+    <string name="record_rec">REKAM</string>
+    <string name="record_stop">✕ Berhenti</string>
+
+    <!-- Recorded clip -->
+    <string name="clip_info">🎬 Klip ronde · %1$s · %2$s · MP4</string>
+    <string name="clip_info_no_sound">🎬 Klip ronde · %1$s · %2$s · MP4 · tanpa suara</string>
+    <string name="clip_save">Simpan</string>
+    <string name="clip_saved">Tersimpan</string>
+    <string name="clip_share">Bagikan</string>
+    <string name="clip_delete">Hapus</string>
+    <string name="clip_keep">Simpan</string>
+    <string name="clip_only_on_phone">🔒 Hanya di HP ini. Klip yang belum disimpan akan dihapus saat ronde berikutnya mulai.</string>
+    <string name="clip_saved_to_note">Disimpan ke %1$s. 🔒 Hanya di HP ini. Klip yang belum disimpan akan dihapus saat ronde berikutnya mulai.</string>
+    <string name="clip_delete_title">Hapus klip ini?</string>
+    <string name="clip_delete_saved_body">Salinan di %1$s tetap ada.</string>
+    <string name="clip_delete_unsaved_body">Klip ini belum disimpan, jadi akan hilang selamanya.</string>
+    <string name="clip_finishing">Menyelesaikan klipmu…</string>
+    <string name="clip_play">Putar klip</string>
+    <string name="clip_pause">Jeda klip</string>
+    <string name="clip_save_failed">Gagal menyimpan klip</string>
+    <string name="clip_saved_your_files">file kamu</string>
+    <string name="clip_share_text">Ronde Tebak Kata Miring kami di Chaos Party 🎉</string>
+    <string name="clip_share_chooser">Bagikan klip</string>
+    <string name="clip_saved_title">Klip Tebak Kata Miring %1$s</string>
+    <string name="clip_size_mb">%1$.1f MB</string>
+    <string name="clip_size_kb">%1$d KB</string>
+    <!-- Drawn into the recorded video -->
+    <string name="clip_overlay_correct">Benar! ✅</string>
+    <string name="clip_overlay_pass">Lewati ⏭</string>
+    <string name="clip_overlay_get_ready">Bersiap…</string>
+    <plurals name="clip_overlay_finished">
+        <item quantity="other">Waktu habis! %1$d benar</item>
+    </plurals>
+
+    <!-- Google Play billing -->
+    <string name="billing_unavailable">Pembayaran Google Play tidak tersedia.</string>
+    <string name="billing_disconnected">Terputus dari Google Play.</string>
+    <string name="billing_not_ready">Premium belum tersedia sekarang. Cek koneksimu dan coba lagi.</string>
+    <string name="billing_launch_failed">Gagal memulai pembelian.</string>
+</resources>

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <!-- Party types -->
+    <string name="party_type_friends">Teman</string>
+    <string name="party_type_couples">Pasangan</string>
+    <string name="party_type_family">Keluarga</string>
+    <string name="party_type_college">Kampus</string>
+    <string name="party_type_office">Kantor</string>
+    <string name="party_type_custom">Kustom</string>
+
+    <!-- Game modes -->
+    <string name="mode_random">Game Acak</string>
+    <string name="mode_random_desc">Biar chaos yang memilih</string>
+    <string name="mode_choose">Pilih Game</string>
+    <string name="mode_choose_desc">Pilih sendiri mau main apa</string>
+    <string name="mode_marathon">Maraton Game</string>
+    <string name="mode_marathon_desc">Beberapa game, satu juara</string>
+
+    <!-- Difficulty -->
+    <string name="diff_easy">Mudah</string>
+    <string name="diff_medium">Sedang</string>
+    <string name="diff_hard">Sulit</string>
+
+    <!-- Voting modes -->
+    <string name="vote_mode_pass_phone">Oper HP</string>
+    <string name="vote_mode_pass_phone_desc">Semua memilih diam-diam</string>
+    <string name="vote_mode_group">Voting grup</string>
+    <string name="vote_mode_group_desc">Satu pemain mencatat suara grup</string>
+
+    <!-- Question packs -->
+    <string name="pack_friendship">Paket Persahabatan</string>
+    <string name="pack_funny">Paket Lucu</string>
+    <string name="pack_crazy">Paket Gila</string>
+    <string name="pack_couples">Paket Pasangan</string>
+    <string name="pack_family">Paket Keluarga</string>
+    <string name="pack_college">Paket Kampus</string>
+    <string name="pack_office">Paket Kantor</string>
+    <string name="pack_ultimate">Paket Pesta Pamungkas</string>
+    <string name="pack_custom">Pertanyaanku</string>
+    <string name="pack_cricket">Kriket</string>
+    <string name="pack_bollywood">Bollywood</string>
+    <string name="pack_desi_food">Makanan India</string>
+    <string name="pack_school">Masa Sekolah</string>
+    <string name="pack_wedding">Musim Kawinan</string>
+    <string name="pack_road_trip">Jalan-Jalan</string>
+    <string name="pack_festivals">Festival</string>
+
+    <!-- Achievements -->
+    <string name="ach_first_party_title">Pesta Pertama</string>
+    <string name="ach_first_party_desc">Mulai pesta pertamamu.</string>
+    <string name="ach_first_victory_title">Kemenangan Pertama</string>
+    <string name="ach_first_victory_desc">Nobatkan pemenang di game apa pun.</string>
+    <string name="ach_chaos_starter_title">Pemicu Chaos</string>
+    <string name="ach_chaos_starter_desc">Adakan 5 pesta.</string>
+    <string name="ach_truth_master_title">Raja Jujur</string>
+    <string name="ach_truth_master_desc">Jawab 25 pertanyaan jujur.</string>
+    <string name="ach_dare_champion_title">Juara Tantangan</string>
+    <string name="ach_dare_champion_desc">Selesaikan 25 tantangan.</string>
+    <string name="ach_speed_demon_title">Si Kilat</string>
+    <string name="ach_speed_demon_desc">Bereaksi di bawah 250 ms.</string>
+    <string name="ach_question_master_title">Raja Pertanyaan</string>
+    <string name="ach_question_master_desc">Mainkan 100 pertanyaan voting.</string>
+    <string name="ach_party_legend_title">Legenda Pesta</string>
+    <string name="ach_party_legend_desc">Adakan 25 pesta.</string>
+    <string name="ach_games_100_title">100 Game Dimainkan</string>
+    <string name="ach_games_100_desc">Selesaikan 100 game mini.</string>
+    <string name="ach_ultimate_champion_title">Juara Chaos Sejati</string>
+    <string name="ach_ultimate_champion_desc">Selesaikan satu Maraton Game.</string>
+
+    <!-- Fun awards (end of party) -->
+    <string name="award_famous_title">Paling Mungkin Jadi Terkenal</string>
+    <plurals name="award_famous_detail">
+        <item quantity="other">%1$d suara</item>
+    </plurals>
+    <string name="award_drama_title">Ratu Drama Terheboh</string>
+    <plurals name="award_drama_detail">
+        <item quantity="other">%1$d tantangan dilakukan</item>
+    </plurals>
+    <string name="award_truth_title">Paling Jujur</string>
+    <plurals name="award_truth_detail">
+        <item quantity="other">%1$d kejujuran diungkap</item>
+    </plurals>
+    <string name="award_fastest_title">Jari Tercepat</string>
+    <string name="award_fastest_detail">%1$d ms</string>
+    <string name="award_detective_title">Detektif Ulung</string>
+    <plurals name="award_detective_detail">
+        <item quantity="other">%1$d tebakan benar</item>
+    </plurals>
+    <string name="award_hive_mind_title">Sehati dengan Grup</string>
+    <plurals name="award_hive_mind_detail">
+        <item quantity="other">ikut suara terbanyak %1$d×</item>
+    </plurals>
+
+    <!-- Prompt categories -->
+    <string name="cat_name_acting">Akting</string>
+    <string name="cat_name_animals">Hewan</string>
+    <string name="cat_name_bollywood">Bollywood</string>
+    <string name="cat_name_challenge">Tantangan</string>
+    <string name="cat_name_college">Kampus</string>
+    <string name="cat_name_couples">Pasangan</string>
+    <string name="cat_name_crazy">Gila</string>
+    <string name="cat_name_cricket">Kriket</string>
+    <string name="cat_name_custom">Pertanyaanku</string>
+    <string name="cat_name_dancing">Joget</string>
+    <string name="cat_name_deep">Obrolan Dalam</string>
+    <string name="cat_name_desi_food">Makanan India</string>
+    <string name="cat_name_embarrassing">Memalukan</string>
+    <string name="cat_name_entertainment">Hiburan</string>
+    <string name="cat_name_family">Keluarga</string>
+    <string name="cat_name_festivals">Festival</string>
+    <string name="cat_name_food">Makanan</string>
+    <string name="cat_name_friendship">Persahabatan</string>
+    <string name="cat_name_funny">Lucu</string>
+    <string name="cat_name_geography">Geografi</string>
+    <string name="cat_name_habits">Kebiasaan</string>
+    <string name="cat_name_history">Sejarah</string>
+    <string name="cat_name_hobbies">Hobi</string>
+    <string name="cat_name_icebreakers">Pencair Suasana</string>
+    <string name="cat_name_india">India</string>
+    <string name="cat_name_inventions">Penemuan</string>
+    <string name="cat_name_lifestyle">Gaya Hidup</string>
+    <string name="cat_name_office">Kantor</string>
+    <string name="cat_name_personal">Pribadi</string>
+    <string name="cat_name_personality">Kepribadian</string>
+    <string name="cat_name_preferences">Selera</string>
+    <string name="cat_name_quirks">Keanehan</string>
+    <string name="cat_name_random">Acak</string>
+    <string name="cat_name_relationship">Hubungan</string>
+    <string name="cat_name_road_trip">Jalan-Jalan</string>
+    <string name="cat_name_school">Sekolah</string>
+    <string name="cat_name_science">Sains</string>
+    <string name="cat_name_singing">Nyanyi</string>
+    <string name="cat_name_social">Sosial</string>
+    <string name="cat_name_space">Luar Angkasa</string>
+    <string name="cat_name_sports">Olahraga</string>
+    <string name="cat_name_superpowers">Kekuatan Super</string>
+    <string name="cat_name_tamil_nadu">Tamilnadu</string>
+    <string name="cat_name_travel">Wisata</string>
+    <string name="cat_name_wedding">Pernikahan</string>
+    <string name="cat_name_words">Kata-Kata</string>
+    <string name="cat_name_work">Kerja</string>
+
+    <!-- Game descriptions -->
+    <string name="game_desc_most_likely">Pilih teman yang paling cocok dengan tiap pertanyaan seru, lalu lihat siapa pilihan grup.</string>
+    <string name="game_desc_truth_or_dare">Game klasik, dikurasi: 300+ pertanyaan jujur dan tantangan aman dengan kategori yang bisa kamu atur.</string>
+    <string name="game_desc_guess_person">Satu pemain diam-diam memilih petunjuk tentang dirinya. Yang lain menebak siapa dia.</string>
+    <string name="game_desc_fastest_finger">Lima tantangan refleks: tes reaksi, balapan ketuk, cari angka, reaksi warna dan ketuk ingatan.</string>
+    <string name="game_desc_would_you_rather">Dua opsi, satu pilihan. Lihat grup terbelah dengan persentase langsung.</string>
+    <string name="game_desc_bluff_trivia">Satu soal kuis asli, jawaban palsu dari semua, satu kebenaran. Temukan yang asli dan tipu temanmu.</string>
+
+    <!-- Fastest Finger modes -->
+    <string name="ff_reaction">Tes Reaksi</string>
+    <string name="ff_reaction_instructions">Tunggu sampai muncul KETUK SEKARANG!, lalu ketuk secepat mungkin. Ketuk terlalu cepat dihitung curi start.</string>
+    <string name="ff_tap_race">Balapan Ketuk</string>
+    <string name="ff_tap_race_instructions">Ketuk sebanyak mungkin dalam 10 detik.</string>
+    <string name="ff_number">Tantangan Angka</string>
+    <string name="ff_number_instructions">Cari dan ketuk tiap angka target. Salah ketuk kena penalti 1 detik.</string>
+    <string name="ff_color">Reaksi Warna</string>
+    <string name="ff_color_instructions">Warna berkelebat. Ketuk hanya saat warna target muncul.</string>
+    <string name="ff_memory">Ketuk Ingatan</string>
+    <string name="ff_memory_instructions">Perhatikan kotak yang menyala, lalu ulangi urutannya.</string>
+
+    <!-- Content moderation -->
+    <plurals name="mod_too_short">
+        <item quantity="other">Terlalu pendek — tulis minimal %1$d karakter.</item>
+    </plurals>
+    <plurals name="mod_too_long">
+        <item quantity="other">Maksimal %1$d karakter.</item>
+    </plurals>
+    <string name="mod_no_letters">Pakai kata-kata, jangan cuma simbol.</string>
+    <string name="mod_blocked_word">Tetap aman dan ramah, ya — “%1$s” tidak diizinkan.</string>
+
+    <!-- Player names -->
+    <string name="domain_name_empty">Masukkan nama</string>
+    <plurals name="domain_name_too_long">
+        <item quantity="other">Maks %1$d karakter</item>
+    </plurals>
+    <string name="domain_name_duplicate">Nama sudah dipakai</string>
+</resources>

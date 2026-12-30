@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Party types -->
+    <string name="party_type_friends">Friends</string>
+    <string name="party_type_couples">Couples</string>
+    <string name="party_type_family">Family</string>
+    <string name="party_type_college">College</string>
+    <string name="party_type_office">Office</string>
+    <string name="party_type_custom">Custom</string>
+
+    <!-- Game modes -->
+    <string name="mode_random">Random Game</string>
+    <string name="mode_random_desc">Let chaos pick for you</string>
+    <string name="mode_choose">Choose Game</string>
+    <string name="mode_choose_desc">Pick exactly what to play</string>
+    <string name="mode_marathon">Game Marathon</string>
+    <string name="mode_marathon_desc">Several games, one champion</string>
+
+    <!-- Difficulty -->
+    <string name="diff_easy">Easy</string>
+    <string name="diff_medium">Medium</string>
+    <string name="diff_hard">Hard</string>
+
+    <!-- Voting modes -->
+    <string name="vote_mode_pass_phone">Pass the phone</string>
+    <string name="vote_mode_pass_phone_desc">Everyone votes secretly</string>
+    <string name="vote_mode_group">Group vote</string>
+    <string name="vote_mode_group_desc">One player records the group\'s votes</string>
+
+    <!-- Question packs -->
+    <string name="pack_friendship">Friendship Pack</string>
+    <string name="pack_funny">Funny Pack</string>
+    <string name="pack_crazy">Crazy Pack</string>
+    <string name="pack_couples">Couples Pack</string>
+    <string name="pack_family">Family Pack</string>
+    <string name="pack_college">College Pack</string>
+    <string name="pack_office">Office Pack</string>
+    <string name="pack_ultimate">Ultimate Party Pack</string>
+    <string name="pack_custom">My Questions</string>
+    <string name="pack_cricket">Cricket</string>
+    <string name="pack_bollywood">Bollywood</string>
+    <string name="pack_desi_food">Desi Food</string>
+    <string name="pack_school">School Days</string>
+    <string name="pack_wedding">Shaadi Season</string>
+    <string name="pack_road_trip">Road Trips</string>
+    <string name="pack_festivals">Festivals</string>
+
+    <!-- Achievements -->
+    <string name="ach_first_party_title">First Party</string>
+    <string name="ach_first_party_desc">Start your first party.</string>
+    <string name="ach_first_victory_title">First Victory</string>
+    <string name="ach_first_victory_desc">Crown a winner in any game.</string>
+    <string name="ach_chaos_starter_title">Chaos Starter</string>
+    <string name="ach_chaos_starter_desc">Host 5 parties.</string>
+    <string name="ach_truth_master_title">Truth Master</string>
+    <string name="ach_truth_master_desc">Answer 25 truths.</string>
+    <string name="ach_dare_champion_title">Dare Champion</string>
+    <string name="ach_dare_champion_desc">Complete 25 dares.</string>
+    <string name="ach_speed_demon_title">Speed Demon</string>
+    <string name="ach_speed_demon_desc">React in under 250 ms.</string>
+    <string name="ach_question_master_title">Question Master</string>
+    <string name="ach_question_master_desc">Play 100 voting questions.</string>
+    <string name="ach_party_legend_title">Party Legend</string>
+    <string name="ach_party_legend_desc">Host 25 parties.</string>
+    <string name="ach_games_100_title">100 Games Played</string>
+    <string name="ach_games_100_desc">Finish 100 mini-games.</string>
+    <string name="ach_ultimate_champion_title">Ultimate Chaos Champion</string>
+    <string name="ach_ultimate_champion_desc">Finish a Game Marathon.</string>
+
+    <!-- Fun awards (end of party) -->
+    <string name="award_famous_title">Most Likely to Be Famous</string>
+    <plurals name="award_famous_detail">
+        <item quantity="one">%1$d vote</item>
+        <item quantity="other">%1$d votes</item>
+    </plurals>
+    <string name="award_drama_title">Biggest Drama Queen</string>
+    <plurals name="award_drama_detail">
+        <item quantity="one">%1$d dare done</item>
+        <item quantity="other">%1$d dares done</item>
+    </plurals>
+    <string name="award_truth_title">Ultimate Truth Teller</string>
+    <plurals name="award_truth_detail">
+        <item quantity="one">%1$d truth told</item>
+        <item quantity="other">%1$d truths told</item>
+    </plurals>
+    <string name="award_fastest_title">Fastest Finger</string>
+    <string name="award_fastest_detail">%1$d ms</string>
+    <string name="award_detective_title">Master Detective</string>
+    <plurals name="award_detective_detail">
+        <item quantity="one">%1$d correct guess</item>
+        <item quantity="other">%1$d correct guesses</item>
+    </plurals>
+    <string name="award_hive_mind_title">Hive Mind</string>
+    <plurals name="award_hive_mind_detail">
+        <item quantity="one">sided with the crowd %1$d×</item>
+        <item quantity="other">sided with the crowd %1$d×</item>
+    </plurals>
+
+    <!-- Prompt categories -->
+    <string name="cat_name_acting">Acting</string>
+    <string name="cat_name_animals">Animals</string>
+    <string name="cat_name_bollywood">Bollywood</string>
+    <string name="cat_name_challenge">Challenge</string>
+    <string name="cat_name_college">College</string>
+    <string name="cat_name_couples">Couples</string>
+    <string name="cat_name_crazy">Crazy</string>
+    <string name="cat_name_cricket">Cricket</string>
+    <string name="cat_name_custom">My Questions</string>
+    <string name="cat_name_dancing">Dancing</string>
+    <string name="cat_name_deep">Deep Talk</string>
+    <string name="cat_name_desi_food">Desi Food</string>
+    <string name="cat_name_embarrassing">Embarrassing</string>
+    <string name="cat_name_entertainment">Entertainment</string>
+    <string name="cat_name_family">Family</string>
+    <string name="cat_name_festivals">Festivals</string>
+    <string name="cat_name_food">Food</string>
+    <string name="cat_name_friendship">Friendship</string>
+    <string name="cat_name_funny">Funny</string>
+    <string name="cat_name_geography">Geography</string>
+    <string name="cat_name_habits">Habits</string>
+    <string name="cat_name_history">History</string>
+    <string name="cat_name_hobbies">Hobbies</string>
+    <string name="cat_name_icebreakers">Icebreakers</string>
+    <string name="cat_name_india">India</string>
+    <string name="cat_name_inventions">Inventions</string>
+    <string name="cat_name_lifestyle">Lifestyle</string>
+    <string name="cat_name_office">Office</string>
+    <string name="cat_name_personal">Personal</string>
+    <string name="cat_name_personality">Personality</string>
+    <string name="cat_name_preferences">Preferences</string>
+    <string name="cat_name_quirks">Quirks</string>
+    <string name="cat_name_random">Random</string>
+    <string name="cat_name_relationship">Relationship</string>
+    <string name="cat_name_road_trip">Road Trips</string>
+    <string name="cat_name_school">School</string>
+    <string name="cat_name_science">Science</string>
+    <string name="cat_name_singing">Singing</string>
+    <string name="cat_name_social">Social</string>
+    <string name="cat_name_space">Space</string>
+    <string name="cat_name_sports">Sports</string>
+    <string name="cat_name_superpowers">Superpowers</string>
+    <string name="cat_name_tamil_nadu">Tamil Nadu</string>
+    <string name="cat_name_travel">Travel</string>
+    <string name="cat_name_wedding">Wedding</string>
+    <string name="cat_name_words">Words</string>
+    <string name="cat_name_work">Work</string>
+
+    <!-- Game descriptions -->
+    <string name="game_desc_most_likely">Vote on which friend best fits each wild question, then reveal who the group picked.</string>
+    <string name="game_desc_truth_or_dare">The classic, curated: 300+ safe truths and dares with categories you control.</string>
+    <string name="game_desc_guess_person">One player secretly picks clues about themselves. Everyone else guesses who it is.</string>
+    <string name="game_desc_fastest_finger">Five reflex challenges: reaction test, tap race, number hunt, color reaction and memory tap.</string>
+    <string name="game_desc_would_you_rather">Two options, one choice. See how the group splits with live percentages.</string>
+    <string name="game_desc_bluff_trivia">A real trivia question, everyone\'s fake answers, one truth. Find the truth and fool your friends.</string>
+
+    <!-- Fastest Finger modes -->
+    <string name="ff_reaction">Reaction Test</string>
+    <string name="ff_reaction_instructions">Wait for TAP NOW!, then tap as fast as you can. Tapping early is a false start.</string>
+    <string name="ff_tap_race">Tap Race</string>
+    <string name="ff_tap_race_instructions">Tap as many times as you can in 10 seconds.</string>
+    <string name="ff_number">Number Challenge</string>
+    <string name="ff_number_instructions">Find and tap each target number. Wrong taps add a 1-second penalty.</string>
+    <string name="ff_color">Color Reaction</string>
+    <string name="ff_color_instructions">Colors flash by. Tap only when the target color appears.</string>
+    <string name="ff_memory">Memory Tap</string>
+    <string name="ff_memory_instructions">Watch the tiles light up, then repeat the sequence.</string>
+
+    <!-- Content moderation -->
+    <plurals name="mod_too_short">
+        <item quantity="one">Too short — write at least %1$d character.</item>
+        <item quantity="other">Too short — write at least %1$d characters.</item>
+    </plurals>
+    <plurals name="mod_too_long">
+        <item quantity="one">Keep it under %1$d character.</item>
+        <item quantity="other">Keep it under %1$d characters.</item>
+    </plurals>
+    <string name="mod_no_letters">Use some words, not just symbols.</string>
+    <string name="mod_blocked_word">Let\'s keep it safe and friendly — “%1$s” isn\'t allowed.</string>
+
+    <!-- Player names -->
+    <string name="domain_name_empty">Enter a name</string>
+    <plurals name="domain_name_too_long">
+        <item quantity="one">Max %1$d character</item>
+        <item quantity="other">Max %1$d characters</item>
+    </plurals>
+    <string name="domain_name_duplicate">Name already used</string>
+</resources>

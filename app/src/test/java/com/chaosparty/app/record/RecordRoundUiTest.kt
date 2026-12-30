@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.core.app.ApplicationProvider
+import com.chaosparty.app.R
 import com.chaosparty.app.core.design.ChaosBackground
 import com.chaosparty.app.core.design.ChaosTheme
 import com.chaosparty.app.domain.model.AgeTier
@@ -129,7 +130,7 @@ class RecordRoundUiPhoneTest : RecordUiBase() {
 
     @Test fun `opt-in switch shows the privacy note and turns on`() {
         launch()
-        rule.onNodeWithText(PRIVACY_NOTE, substring = true).assertExists()
+        rule.onNodeWithText(app.getString(R.string.record_privacy_note), substring = true).assertExists()
         rule.onNodeWithText("Record this round").performClick()
         rule.mainClock.advanceTimeBy(300)
         shot("phone-360x640-2-pick-on")
@@ -149,7 +150,7 @@ class RecordRoundUiPhoneTest : RecordUiBase() {
         rule.onNodeWithText("Got it ✅").assertExists() // still playing
         rule.mainClock.advanceTimeBy(61_000)
         rule.onNodeWithText("Time's up!").assertExists()
-        rule.onNodeWithText(RoundRecorder.Notice.CANCELLED.message()).assertExists()
+        rule.onNodeWithText(app.getString(RoundRecorder.Notice.CANCELLED.messageRes())).assertExists()
     }
 
     @Test fun `without opting in the camera is never touched`() {
@@ -165,7 +166,7 @@ class RecordRoundUiPhoneTest : RecordUiBase() {
         rule.setContent {
             ChaosTheme { ChaosBackground { RecordOptIn(RoundRecorder.State(notice = RoundRecorder.Notice.PERMISSION_DENIED), {}, {}) } }
         }
-        rule.onNodeWithText(RoundRecorder.Notice.PERMISSION_DENIED.message()).assertExists()
+        rule.onNodeWithText(app.getString(RoundRecorder.Notice.PERMISSION_DENIED.messageRes())).assertExists()
         rule.onNodeWithText("Settings").assertExists()
         shot("phone-360x640-5-denied")
     }

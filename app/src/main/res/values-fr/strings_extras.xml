@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <string name="wheel_title">Roue des gages</string>
+    <string name="wheel_edit">Modifier</string>
+    <string name="wheel_done">OK</string>
+    <string name="wheel_player_fate">%1$s, la roue décide de ton sort…</string>
+    <string name="wheel_spin_prompt">Tourne pour un gage (sans danger) !</string>
+    <string name="wheel_spin">TOURNE !</string>
+    <string name="wheel_spinning">ÇA TOURNE…</string>
+    <string name="wheel_spin_again">ENCORE UN TOUR</string>
+    <string name="wheel_back_to_game">Retour au jeu</string>
+    <string name="wheel_theme">Thème</string>
+    <string name="wheel_theme_locked">%1$s 🔒</string>
+    <string name="wheel_theme_neon">Néon</string>
+    <string name="wheel_theme_candy">Bonbon</string>
+    <string name="wheel_theme_gold">Ruée vers l\'or</string>
+    <string name="wheel_theme_galaxy">Galaxie</string>
+    <string name="wheel_options_count">Choix (%1$d/%2$d)</string>
+    <string name="wheel_option_item">• %1$s</string>
+    <string name="wheel_remove_option">Retirer %1$s</string>
+    <string name="wheel_add_placeholder">Ajoute un gage drôle et sans danger</string>
+    <string name="wheel_reset">Rétablir par défaut</string>
+    <string name="wheel_err_full">La roue contient %1$d options max.</string>
+    <string name="wheel_err_duplicate">Cette option est déjà sur la roue.</string>
+    <string-array name="wheel_default_options">
+        <item>Chante une chanson</item>
+        <item>Danse pendant 20 secondes</item>
+        <item>Raconte une blague</item>
+        <item>Fais 10 jumping jacks</item>
+        <item>Parle avec un accent rigolo</item>
+        <item>Imite une célébrité</item>
+        <item>Raconte une histoire drôle</item>
+        <item>Choisis le prochain joueur</item>
+        <item>Passe ton tour</item>
+        <item>Fais une grimace</item>
+    </string-array>
+    <string name="bottle_title">Jeu de la bouteille</string>
+    <string name="bottle_truth_or_dare">%1$s, action ou vérité ?</string>
+    <string name="bottle_hint_players">Pose le téléphone au milieu et fais tourner.</string>
+    <string name="bottle_hint_no_players">Asseyez-vous en cercle, posez le téléphone au milieu et faites tourner. La personne visée joue ensuite.</string>
+    <string name="bottle_truth">Vérité</string>
+    <string name="bottle_dare">Action</string>
+    <string name="bottle_add_players">Ajoute des joueurs pour afficher les prénoms autour de la bouteille</string>
+    <string name="charades_title">Devine-tête</string>
+    <string name="charades_how_to">Tiens le téléphone sur ton front, écran vers tes amis. Ils miment ou décrivent le mot sans le dire.</string>
+    <string name="charades_gestures">Penche vers le bas si tu trouves ✅ · Vers le haut pour passer ⏭️ · Ou touche les bords de l\'écran.</string>
+    <plurals name="charades_words">
+        <item quantity="one">%1$d mot</item>
+        <item quantity="other">%1$d mots</item>
+        <item quantity="many">%1$d mots</item>
+    </plurals>
+    <string name="charades_start">C\'EST PARTI</string>
+    <string name="charades_forehead">Mets-le sur ton front</string>
+    <string name="charades_pass_hint">⏭️ Passer</string>
+    <string name="charades_got_it_hint">Trouvé ✅</string>
+    <string name="charades_correct">Bravo !</string>
+    <string name="charades_pass">Passer</string>
+    <string name="charades_times_up">Temps écoulé !</string>
+    <plurals name="charades_correct_guesses">
+        <item quantity="one">%1$d bonne réponse</item>
+        <item quantity="other">%1$d bonnes réponses</item>
+        <item quantity="many">%1$d bonnes réponses</item>
+    </plurals>
+    <string name="charades_change_deck">Changer de paquet</string>
+    <string name="charades_next_player">JOUEUR SUIVANT</string>
+    <string name="record_this_round">Filmer cette manche</string>
+    <string name="record_next_round">Filmer la prochaine manche</string>
+    <string name="record_subtitle">La caméra frontale filme tes amis en train de mimer. Le mot, le minuteur et le score s\'affichent sur la vidéo.</string>
+    <string name="record_privacy_note">Les vidéos restent sur ce téléphone et ne sont jamais envoyées.</string>
+    <string name="record_privacy_full">🔒 Les vidéos restent sur ce téléphone et ne sont jamais envoyées. Revois-la, enregistre-la ou partage-la à la fin de la manche.</string>
+    <string name="record_privacy_compact">🔒 Les vidéos restent sur ce téléphone et ne sont jamais envoyées.</string>
+    <string name="record_notice_permission_denied">L\'accès à la caméra est désactivé : les manches se jouent sans vidéo.</string>
+    <string name="record_notice_no_mic">Le micro est désactivé : la vidéo n\'aura pas de son.</string>
+    <string name="record_notice_no_camera">Ce téléphone n\'a pas de caméra frontale : impossible de filmer les manches.</string>
+    <string name="record_notice_failed">La caméra n\'a pas pu filmer cette manche. Le jeu n\'est pas affecté.</string>
+    <string name="record_notice_cancelled">Vidéo arrêtée. Rien de cette manche n\'a été gardé.</string>
+    <string name="record_notice_too_short">Cette vidéo était trop courte pour être gardée.</string>
+    <string name="record_badge_description">Enregistrement. Touche pour arrêter et supprimer</string>
+    <string name="record_rec">REC</string>
+    <string name="record_stop">✕ Arrêter</string>
+    <string name="clip_info">🎬 Vidéo de la manche · %1$s · %2$s · MP4</string>
+    <string name="clip_info_no_sound">🎬 Vidéo de la manche · %1$s · %2$s · MP4 · sans son</string>
+    <string name="clip_save">Enregistrer</string>
+    <string name="clip_saved">Enregistrée</string>
+    <string name="clip_share">Partager</string>
+    <string name="clip_delete">Supprimer</string>
+    <string name="clip_keep">Garder</string>
+    <string name="clip_only_on_phone">🔒 Seulement sur ce téléphone. Les vidéos non enregistrées sont supprimées au début de la manche suivante.</string>
+    <string name="clip_saved_to_note">Enregistrée dans %1$s. 🔒 Seulement sur ce téléphone. Les vidéos non enregistrées sont supprimées au début de la manche suivante.</string>
+    <string name="clip_delete_title">Supprimer cette vidéo ?</string>
+    <string name="clip_delete_saved_body">La copie enregistrée dans %1$s est conservée.</string>
+    <string name="clip_delete_unsaved_body">Elle n\'a pas été enregistrée, elle sera donc perdue pour toujours.</string>
+    <string name="clip_finishing">Finalisation de ta vidéo…</string>
+    <string name="clip_play">Lire la vidéo</string>
+    <string name="clip_pause">Mettre en pause</string>
+    <string name="clip_save_failed">Impossible d\'enregistrer la vidéo</string>
+    <string name="clip_saved_your_files">tes fichiers</string>
+    <string name="clip_share_text">Notre manche de Devine-tête dans Chaos Party 🎉</string>
+    <string name="clip_share_chooser">Partager la vidéo</string>
+    <string name="clip_saved_title">Vidéo Devine-tête %1$s</string>
+    <string name="clip_size_mb">%1$.1f Mo</string>
+    <string name="clip_size_kb">%1$d Ko</string>
+    <string name="clip_overlay_correct">Bravo ! ✅</string>
+    <string name="clip_overlay_pass">Passé ⏭</string>
+    <string name="clip_overlay_get_ready">Prépare-toi…</string>
+    <plurals name="clip_overlay_finished">
+        <item quantity="one">Temps écoulé ! %1$d trouvé</item>
+        <item quantity="other">Temps écoulé ! %1$d trouvés</item>
+        <item quantity="many">Temps écoulé ! %1$d trouvés</item>
+    </plurals>
+    <string name="billing_unavailable">La facturation Google Play n\'est pas disponible.</string>
+    <string name="billing_disconnected">Déconnecté de Google Play.</string>
+    <string name="billing_not_ready">Premium n\'est pas disponible pour le moment. Vérifie ta connexion et réessaie.</string>
+    <string name="billing_launch_failed">Impossible de lancer l\'achat.</string>
+</resources>

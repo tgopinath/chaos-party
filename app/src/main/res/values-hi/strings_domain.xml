@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <!-- Party types -->
+    <string name="party_type_friends">दोस्त</string>
+    <string name="party_type_couples">कपल्स</string>
+    <string name="party_type_family">परिवार</string>
+    <string name="party_type_college">कॉलेज</string>
+    <string name="party_type_office">ऑफ़िस</string>
+    <string name="party_type_custom">अपना</string>
+
+    <!-- Game modes -->
+    <string name="mode_random">कोई भी गेम</string>
+    <string name="mode_random_desc">केऑस को चुनने दो</string>
+    <string name="mode_choose">गेम चुनो</string>
+    <string name="mode_choose_desc">जो खेलना है, ख़ुद चुनो</string>
+    <string name="mode_marathon">गेम मैराथन</string>
+    <string name="mode_marathon_desc">कई गेम, एक चैंपियन</string>
+
+    <!-- Difficulty -->
+    <string name="diff_easy">आसान</string>
+    <string name="diff_medium">मीडियम</string>
+    <string name="diff_hard">मुश्किल</string>
+
+    <!-- Voting modes -->
+    <string name="vote_mode_pass_phone">फ़ोन घुमाओ</string>
+    <string name="vote_mode_pass_phone_desc">सब चुपके से वोट करें</string>
+    <string name="vote_mode_group">ग्रुप वोट</string>
+    <string name="vote_mode_group_desc">एक खिलाड़ी पूरे ग्रुप के वोट डाले</string>
+
+    <!-- Question packs -->
+    <string name="pack_friendship">दोस्ती पैक</string>
+    <string name="pack_funny">मज़ेदार पैक</string>
+    <string name="pack_crazy">पागलपन पैक</string>
+    <string name="pack_couples">कपल्स पैक</string>
+    <string name="pack_family">परिवार पैक</string>
+    <string name="pack_college">कॉलेज पैक</string>
+    <string name="pack_office">ऑफ़िस पैक</string>
+    <string name="pack_ultimate">धमाकेदार पार्टी पैक</string>
+    <string name="pack_custom">मेरे सवाल</string>
+    <string name="pack_cricket">क्रिकेट</string>
+    <string name="pack_bollywood">बॉलीवुड</string>
+    <string name="pack_desi_food">देसी खाना</string>
+    <string name="pack_school">स्कूल के दिन</string>
+    <string name="pack_wedding">शादी का सीज़न</string>
+    <string name="pack_road_trip">रोड ट्रिप</string>
+    <string name="pack_festivals">त्योहार</string>
+
+    <!-- Achievements -->
+    <string name="ach_first_party_title">पहली पार्टी</string>
+    <string name="ach_first_party_desc">अपनी पहली पार्टी शुरू करो.</string>
+    <string name="ach_first_victory_title">पहली जीत</string>
+    <string name="ach_first_victory_desc">किसी भी गेम में विजेता चुनो.</string>
+    <string name="ach_chaos_starter_title">केऑस की शुरुआत</string>
+    <string name="ach_chaos_starter_desc">5 पार्टियाँ करो.</string>
+    <string name="ach_truth_master_title">सच का उस्ताद</string>
+    <string name="ach_truth_master_desc">25 सच के जवाब दो.</string>
+    <string name="ach_dare_champion_title">हिम्मत का चैंपियन</string>
+    <string name="ach_dare_champion_desc">25 डेयर पूरे करो.</string>
+    <string name="ach_speed_demon_title">बिजली की रफ़्तार</string>
+    <string name="ach_speed_demon_desc">250 ms से कम में रिएक्ट करो.</string>
+    <string name="ach_question_master_title">सवालों का उस्ताद</string>
+    <string name="ach_question_master_desc">वोटिंग के 100 सवाल खेलो.</string>
+    <string name="ach_party_legend_title">पार्टी लेजेंड</string>
+    <string name="ach_party_legend_desc">25 पार्टियाँ करो.</string>
+    <string name="ach_games_100_title">100 गेम खेले</string>
+    <string name="ach_games_100_desc">100 मिनी-गेम पूरे करो.</string>
+    <string name="ach_ultimate_champion_title">केऑस का महाचैंपियन</string>
+    <string name="ach_ultimate_champion_desc">एक गेम मैराथन पूरी करो.</string>
+
+    <!-- Fun awards (end of party) -->
+    <string name="award_famous_title">सबसे पहले मशहूर होगा</string>
+    <plurals name="award_famous_detail">
+        <item quantity="one">%1$d वोट</item>
+        <item quantity="other">%1$d वोट</item>
+    </plurals>
+    <string name="award_drama_title">सबसे बड़ा ड्रामेबाज़</string>
+    <plurals name="award_drama_detail">
+        <item quantity="one">%1$d डेयर पूरा</item>
+        <item quantity="other">%1$d डेयर पूरे</item>
+    </plurals>
+    <string name="award_truth_title">सच्चाई का बादशाह</string>
+    <plurals name="award_truth_detail">
+        <item quantity="one">%1$d सच बोला</item>
+        <item quantity="other">%1$d सच बोले</item>
+    </plurals>
+    <string name="award_fastest_title">सबसे तेज़ उंगली</string>
+    <string name="award_fastest_detail">%1$d मि.से.</string>
+    <string name="award_detective_title">मास्टर जासूस</string>
+    <plurals name="award_detective_detail">
+        <item quantity="one">%1$d सही अंदाज़ा</item>
+        <item quantity="other">%1$d सही अंदाज़े</item>
+    </plurals>
+    <string name="award_hive_mind_title">भीड़ के साथ</string>
+    <plurals name="award_hive_mind_detail">
+        <item quantity="one">%1$d बार भीड़ के साथ गए</item>
+        <item quantity="other">%1$d बार भीड़ के साथ गए</item>
+    </plurals>
+
+    <!-- Prompt categories -->
+    <string name="cat_name_acting">एक्टिंग</string>
+    <string name="cat_name_animals">जानवर</string>
+    <string name="cat_name_bollywood">बॉलीवुड</string>
+    <string name="cat_name_challenge">चैलेंज</string>
+    <string name="cat_name_college">कॉलेज</string>
+    <string name="cat_name_couples">कपल्स</string>
+    <string name="cat_name_crazy">पागलपन</string>
+    <string name="cat_name_cricket">क्रिकेट</string>
+    <string name="cat_name_custom">मेरे सवाल</string>
+    <string name="cat_name_dancing">डांस</string>
+    <string name="cat_name_deep">दिल की बातें</string>
+    <string name="cat_name_desi_food">देसी खाना</string>
+    <string name="cat_name_embarrassing">शर्मिंदगी</string>
+    <string name="cat_name_entertainment">मनोरंजन</string>
+    <string name="cat_name_family">परिवार</string>
+    <string name="cat_name_festivals">त्योहार</string>
+    <string name="cat_name_food">खाना</string>
+    <string name="cat_name_friendship">दोस्ती</string>
+    <string name="cat_name_funny">मज़ेदार</string>
+    <string name="cat_name_geography">भूगोल</string>
+    <string name="cat_name_habits">आदतें</string>
+    <string name="cat_name_history">इतिहास</string>
+    <string name="cat_name_hobbies">शौक़</string>
+    <string name="cat_name_icebreakers">जान-पहचान</string>
+    <string name="cat_name_india">भारत</string>
+    <string name="cat_name_inventions">आविष्कार</string>
+    <string name="cat_name_lifestyle">लाइफ़स्टाइल</string>
+    <string name="cat_name_office">ऑफ़िस</string>
+    <string name="cat_name_personal">निजी</string>
+    <string name="cat_name_personality">स्वभाव</string>
+    <string name="cat_name_preferences">पसंद</string>
+    <string name="cat_name_quirks">अजीब आदतें</string>
+    <string name="cat_name_random">कुछ भी</string>
+    <string name="cat_name_relationship">रिश्ते</string>
+    <string name="cat_name_road_trip">रोड ट्रिप</string>
+    <string name="cat_name_school">स्कूल</string>
+    <string name="cat_name_science">विज्ञान</string>
+    <string name="cat_name_singing">गाना</string>
+    <string name="cat_name_social">सोशल</string>
+    <string name="cat_name_space">अंतरिक्ष</string>
+    <string name="cat_name_sports">खेल</string>
+    <string name="cat_name_superpowers">सुपरपावर</string>
+    <string name="cat_name_tamil_nadu">तमिलनाडु</string>
+    <string name="cat_name_travel">घूमना-फिरना</string>
+    <string name="cat_name_wedding">शादी</string>
+    <string name="cat_name_words">शब्द</string>
+    <string name="cat_name_work">काम</string>
+
+    <!-- Game descriptions -->
+    <string name="game_desc_most_likely">हर मज़ेदार सवाल पर वोट करो कि कौन-सा दोस्त सबसे फ़िट है, फिर देखो ग्रुप ने किसे चुना.</string>
+    <string name="game_desc_truth_or_dare">वही पुराना खेल, चुनी हुई चीज़ों के साथ: 300+ सुरक्षित सच और हिम्मत, कैटेगरी तुम चुनो.</string>
+    <string name="game_desc_guess_person">एक खिलाड़ी चुपके से अपने बारे में इशारे चुनता है. बाक़ी सब अंदाज़ा लगाते हैं कि वो कौन है.</string>
+    <string name="game_desc_fastest_finger">फुर्ती के पाँच चैलेंज: रिएक्शन टेस्ट, टैप रेस, नंबर खोज, रंग पहचान और मेमोरी टैप.</string>
+    <string name="game_desc_would_you_rather">दो ऑप्शन, एक चुनाव. लाइव प्रतिशत में देखो ग्रुप कैसे बँटता है.</string>
+    <string name="game_desc_bluff_trivia">एक असली ट्रिविया सवाल, सबके झूठे जवाब, एक सच. सच ढूँढो और दोस्तों को बुद्धू बनाओ.</string>
+
+    <!-- Fastest Finger modes -->
+    <string name="ff_reaction">रिएक्शन टेस्ट</string>
+    <string name="ff_reaction_instructions">अभी टैप करो! का इंतज़ार करो, फिर जितनी जल्दी हो सके टैप करो. पहले टैप किया तो फ़ॉल्स स्टार्ट.</string>
+    <string name="ff_tap_race">टैप रेस</string>
+    <string name="ff_tap_race_instructions">10 सेकंड में जितनी बार हो सके टैप करो.</string>
+    <string name="ff_number">नंबर चैलेंज</string>
+    <string name="ff_number_instructions">हर टारगेट नंबर ढूँढकर टैप करो. ग़लत टैप पर 1 सेकंड की पेनल्टी.</string>
+    <string name="ff_color">रंग पहचानो</string>
+    <string name="ff_color_instructions">रंग तेज़ी से बदलेंगे. सिर्फ़ टारगेट रंग आने पर टैप करो.</string>
+    <string name="ff_memory">मेमोरी टैप</string>
+    <string name="ff_memory_instructions">टाइल्स को जलते देखो, फिर वही क्रम दोहराओ.</string>
+
+    <!-- Content moderation -->
+    <plurals name="mod_too_short">
+        <item quantity="one">बहुत छोटा — कम से कम %1$d अक्षर लिखो.</item>
+        <item quantity="other">बहुत छोटा — कम से कम %1$d अक्षर लिखो.</item>
+    </plurals>
+    <plurals name="mod_too_long">
+        <item quantity="one">%1$d अक्षर से कम रखो.</item>
+        <item quantity="other">%1$d अक्षरों से कम रखो.</item>
+    </plurals>
+    <string name="mod_no_letters">कुछ शब्द लिखो, सिर्फ़ चिह्न नहीं.</string>
+    <string name="mod_blocked_word">थोड़ा तमीज़ से — “%1$s” की इजाज़त नहीं है.</string>
+
+    <!-- Player names -->
+    <string name="domain_name_empty">नाम लिखो</string>
+    <plurals name="domain_name_too_long">
+        <item quantity="one">ज़्यादा से ज़्यादा %1$d अक्षर</item>
+        <item quantity="other">ज़्यादा से ज़्यादा %1$d अक्षर</item>
+    </plurals>
+    <string name="domain_name_duplicate">यह नाम पहले से है</string>
+</resources>

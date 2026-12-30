@@ -27,6 +27,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -34,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.NavHostController
+import com.chaosparty.app.R
 import com.chaosparty.app.core.audio.HapticKind
 import com.chaosparty.app.core.audio.Sfx
 import com.chaosparty.app.core.design.*
@@ -59,9 +62,12 @@ fun CharadesContent(
     clipBackend: ((ClipOverlayHolder) -> ClipBackend)? = null,
 ) {
     val feedback = LocalFeedback.current
-    val decks = CharadesDecks.forTier(ageTier)
+    // Deck text follows the language the UI is shown in.
+    val uiLanguage = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language
+    val language = com.chaosparty.app.core.locale.AppLocale.codeFor(uiLanguage) ?: "en"
+    val decks = remember(ageTier, language) { CharadesDecks.forTier(ageTier, language) }
     var phase by remember { mutableStateOf(Phase.PICK) }
-    var deck by remember { mutableStateOf(CharadesDecks.all.first()) }
+    var deck by remember { mutableStateOf(decks.firstOrNull() ?: CharadesDecks.localized(CharadesDecks.all.first(), language)) }
     var seconds by remember { mutableIntStateOf(60) }
     var queue by remember { mutableStateOf(listOf<String>()) }
     var guesses by remember { mutableStateOf(listOf<Guess>()) }
@@ -70,6 +76,8 @@ fun CharadesContent(
     var countdown by remember { mutableIntStateOf(3) }
     val clips = rememberRoundClips(clipBackend)
     val rec by clips.recorder.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val overlayLabels = remember(context) { ClipOverlayLabels.from(context) }
 
     fun record(correct: Boolean) {
         if (phase != Phase.PLAY || queue.isEmpty() || flash != null) return
@@ -114,6 +122,7 @@ fun CharadesContent(
             passed = guesses.count { !it.correct },
             flash = flash,
             finished = phase == Phase.DONE,
+            labels = overlayLabels,
         )
     }
 
@@ -122,17 +131,17 @@ fun CharadesContent(
     ChaosBackground {
         when (phase) {
             Phase.PICK -> Column(Modifier.fillMaxSize()) {
-                ChaosTopBar("Tilt Charades", onBack = onBack)
+                ChaosTopBar(stringResource(R.string.charades_title), onBack = onBack)
                 LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     item {
-                        Text("Hold the phone on your forehead, screen facing your friends. They act or describe the word without saying it.",
+                        Text(stringResource(R.string.charades_how_to),
                             style = MaterialTheme.typography.bodyLarge, color = Chaos.colors.text)
                         Spacer(Modifier.height(6.dp))
-                        Text("Nod down when you get it ✅ · Tilt up to pass ⏭️ · Or tap the sides of the screen.",
+                        Text(stringResource(R.string.charades_gestures),
                             style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.textSecondary)
                         Spacer(Modifier.height(10.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            listOf(45, 60, 90).forEach { s -> ChaosChip("${s}s", seconds == s, { seconds = s }) }
+                            listOf(45, 60, 90).forEach { s -> ChaosChip(stringResource(R.string.seconds_short, s), seconds == s, { seconds = s }) }
                         }
                         Spacer(Modifier.height(12.dp))
                         RecordOptIn(rec, onToggle = clips::toggle, onOpenSettings = clips::openSettings)
@@ -144,21 +153,22 @@ fun CharadesContent(
                                 Spacer(Modifier.width(12.dp))
                                 Column(Modifier.weight(1f)) {
                                     Text(d.name, style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
-                                    Text(plural(d.words.size, "word"), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
+                                    Text(pluralStringResource(R.plurals.charades_words, d.words.size, d.words.size), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
                                 }
                                 if (deck.id == d.id) Text("✓", color = Palette.Pink, fontSize = 22.sp)
                             }
                         }
                     }
                 }
-                GradientButton("START", onClick = {
+                GradientButton(stringResource(R.string.charades_start), onClick = {
                     queue = deck.words.shuffled(); guesses = emptyList(); phase = Phase.READY
                 }, modifier = Modifier.fillMaxWidth().padding(16.dp).navigationBarsPadding())
             }
 
             Phase.READY -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("Put it on your forehead", style = MaterialTheme.typography.headlineSmall, color = Chaos.colors.text)
+                    Text(stringResource(R.string.charades_forehead), style = MaterialTheme.typography.headlineSmall, color = Chaos.colors.text,
+                        textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 24.dp))
                     GradientText("$countdown", MaterialTheme.typography.displayLarge)
                 }
                 if (rec.live) RecBadge(clips.recorder::cancel, Modifier.align(Alignment.TopStart).padding(12.dp))
@@ -169,23 +179,23 @@ fun CharadesContent(
                     Box(Modifier.weight(1f).fillMaxHeight().clickable { record(false) })
                     Box(Modifier.weight(1f).fillMaxHeight().clickable { record(true) })
                 }
-                Text("⏭️ Pass", Modifier.align(Alignment.BottomStart).padding(20.dp), color = Chaos.colors.textSecondary)
-                Text("Got it ✅", Modifier.align(Alignment.BottomEnd).padding(20.dp), color = Chaos.colors.textSecondary)
+                Text(stringResource(R.string.charades_pass_hint), Modifier.align(Alignment.BottomStart).padding(20.dp), color = Chaos.colors.textSecondary)
+                Text(stringResource(R.string.charades_got_it_hint), Modifier.align(Alignment.BottomEnd).padding(20.dp), color = Chaos.colors.textSecondary)
                 if (rec.live) RecBadge(clips.recorder::cancel, Modifier.align(Alignment.TopStart).padding(12.dp))
                 Text("$left", Modifier.align(Alignment.TopCenter).padding(16.dp), style = MaterialTheme.typography.headlineSmall,
                     color = if (left <= 5) Palette.Red else Chaos.colors.text)
                 Text(
-                    when (flash) { true -> "Correct!"; false -> "Pass"; null -> queue.firstOrNull() ?: "" },
+                    when (flash) { true -> stringResource(R.string.charades_correct); false -> stringResource(R.string.charades_pass); null -> queue.firstOrNull() ?: "" },
                     Modifier.align(Alignment.Center).padding(horizontal = 32.dp),
                     fontSize = 56.sp, lineHeight = 60.sp, fontWeight = FontWeight.Black, color = Color.White, textAlign = TextAlign.Center,
                 )
             }
 
             Phase.DONE -> Column(Modifier.fillMaxSize()) {
-                ChaosTopBar("Time's up!", onBack = { phase = Phase.PICK })
+                ChaosTopBar(stringResource(R.string.charades_times_up), onBack = { phase = Phase.PICK })
                 val score = guesses.count { it.correct }
                 Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    GradientText(plural(score, "correct guess", "correct guesses"), MaterialTheme.typography.headlineMedium)
+                    GradientText(pluralStringResource(R.plurals.charades_correct_guesses, score, score), MaterialTheme.typography.headlineMedium)
                     Text("${deck.emoji} ${deck.name}", color = Chaos.colors.textSecondary)
                 }
                 LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 16.dp)) {
@@ -195,11 +205,11 @@ fun CharadesContent(
                             color = if (g.correct) Chaos.colors.text else Chaos.colors.textSecondary, modifier = Modifier.padding(vertical = 4.dp))
                     }
                 }
-                RecordOptIn(rec, onToggle = clips::toggle, onOpenSettings = clips::openSettings, title = "Record next round", compact = true,
+                RecordOptIn(rec, onToggle = clips::toggle, onOpenSettings = clips::openSettings, title = stringResource(R.string.record_next_round), compact = true,
                     modifier = Modifier.padding(horizontal = 16.dp).padding(top = 8.dp))
                 Row(Modifier.padding(16.dp).navigationBarsPadding(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    GhostButton("Change deck", onClick = { phase = Phase.PICK }, modifier = Modifier.weight(1f), height = 52.dp)
-                    GradientButton("NEXT PLAYER", onClick = {
+                    GhostButton(stringResource(R.string.charades_change_deck), onClick = { phase = Phase.PICK }, modifier = Modifier.weight(1f), height = 52.dp)
+                    GradientButton(stringResource(R.string.charades_next_player), onClick = {
                         queue = deck.words.shuffled(); guesses = emptyList(); phase = Phase.READY
                     }, modifier = Modifier.weight(1f))
                 }
@@ -266,13 +276,13 @@ private class RoundClips(
         val clip = recorder.state.value.clip ?: return
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
             savedTo = if (ClipFiles.saveToGallery(context, clip) != null) "Movies/${ClipFiles.ALBUM}" else null
-            if (savedTo == null) android.widget.Toast.makeText(context, "Couldn't save the clip", android.widget.Toast.LENGTH_SHORT).show()
+            if (savedTo == null) android.widget.Toast.makeText(context, context.getString(R.string.clip_save_failed), android.widget.Toast.LENGTH_SHORT).show()
         } else createDocument(ClipFiles.displayName(clip))
     }
 
     fun onDocument(uri: android.net.Uri?) {
         val clip = recorder.state.value.clip ?: return
-        if (uri != null && ClipFiles.copyTo(context, clip, uri)) savedTo = "your files"
+        if (uri != null && ClipFiles.copyTo(context, clip, uri)) savedTo = context.getString(R.string.clip_saved_your_files)
     }
 
     fun share() {

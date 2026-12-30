@@ -55,8 +55,6 @@ val SensitiveCategories = listOf(
     "singing" to R.string.cat_singing, "dancing" to R.string.cat_dancing, "social" to R.string.cat_social,
 )
 
-/** Language choices, each shown in its own script. */
-private val Languages = listOf("en" to "English", "ta" to "தமிழ்", "hi" to "हिन्दी")
 
 @Composable
 fun SettingsScreen(nav: NavHostController, vm: SettingsViewModel = hiltViewModel()) {
@@ -70,7 +68,8 @@ fun SettingsScreen(nav: NavHostController, vm: SettingsViewModel = hiltViewModel
         if (code == language) return
         language = code
         AppLocale.save(context, code)
-        (context as? Activity)?.recreate()
+        // Android 13+ applies the per-app language itself and recreates the activity.
+        if (android.os.Build.VERSION.SDK_INT < 33) (context as? Activity)?.recreate()
     }
 
     ChaosBackground {
@@ -83,7 +82,7 @@ fun SettingsScreen(nav: NavHostController, vm: SettingsViewModel = hiltViewModel
                     ToggleRow(stringResource(R.string.haptics), stringResource(R.string.haptics_body), s.haptics, { v -> vm.run { setHaptics(v) } }, "📳")
                 }
                 Group(stringResource(R.string.appearance)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         ThemeMode.entries.forEach { t ->
                             val label = stringResource(when (t) { ThemeMode.DARK -> R.string.theme_dark; ThemeMode.LIGHT -> R.string.theme_light; ThemeMode.SYSTEM -> R.string.theme_system })
                             ChaosChip(label, s.theme == t, { vm.run { setTheme(t) } })
@@ -93,7 +92,7 @@ fun SettingsScreen(nav: NavHostController, vm: SettingsViewModel = hiltViewModel
                     Text(stringResource(R.string.language), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         ChaosChip(stringResource(R.string.language_system), language == AppLocale.SYSTEM, { pickLanguage(AppLocale.SYSTEM) })
-                        Languages.forEach { (code, name) -> ChaosChip(name, language == code, { pickLanguage(code) }) }
+                        AppLocale.languages.forEach { l -> ChaosChip(l.nativeName, language == l.tag, { pickLanguage(l.tag) }) }
                     }
                     Text(stringResource(R.string.language_note), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
                 }
@@ -144,7 +143,7 @@ fun SettingsScreen(nav: NavHostController, vm: SettingsViewModel = hiltViewModel
 /** Kids / Teens / Adults selector with a one-line explanation of the selected tier. */
 @Composable
 fun AgeTierPicker(selected: AgeTier, onPick: (AgeTier) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         AgeTier.entries.forEach { t -> ChaosChip(t.label(), selected == t, { onPick(t) }) }
     }
     Text(selected.description(), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary, modifier = Modifier.padding(top = 4.dp))

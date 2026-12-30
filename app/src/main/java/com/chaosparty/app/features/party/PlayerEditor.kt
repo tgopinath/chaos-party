@@ -15,7 +15,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.chaosparty.app.R
 import androidx.compose.ui.unit.sp
 import com.chaosparty.app.core.design.*
 import com.chaosparty.app.domain.model.AvatarColors
@@ -46,7 +48,7 @@ object DraftFactory {
 @Composable
 fun PlayerListEditor(
     players: List<PlayerDraftUi>,
-    errors: Map<Int, String>,
+    errors: Map<Int, PlayerRules.NameError>,
     onChange: (List<PlayerDraftUi>) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -62,8 +64,8 @@ fun PlayerListEditor(
                 OutlinedTextField(
                     value = p.name,
                     onValueChange = { v -> onChange(players.map { if (it.key == p.key) it.copy(name = v.take(PlayerRules.MAX_NAME + 4)) else it }) },
-                    placeholder = { Text("Player ${i + 1}") }, singleLine = true, isError = errors.containsKey(i),
-                    supportingText = errors[i]?.let { e -> { Text(e) } },
+                    placeholder = { Text(stringResource(R.string.editor_player_placeholder, i + 1)) }, singleLine = true, isError = errors.containsKey(i),
+                    supportingText = errors[i]?.let { e -> { Text(e.localMessage()) } },
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Next),
                     modifier = Modifier.weight(1f),
                     colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Palette.Purple, unfocusedBorderColor = Color.Transparent),
@@ -71,24 +73,24 @@ fun PlayerListEditor(
                 )
                 Column {
                     IconButton(onClick = { if (i > 0) onChange(players.toMutableList().apply { add(i - 1, removeAt(i)) }) }, enabled = i > 0, modifier = Modifier.size(32.dp)) {
-                        Icon(Icons.Rounded.KeyboardArrowUp, "Move up", tint = Chaos.colors.textSecondary)
+                        Icon(Icons.Rounded.KeyboardArrowUp, stringResource(R.string.editor_move_up), tint = Chaos.colors.textSecondary)
                     }
                     IconButton(onClick = { if (i < players.lastIndex) onChange(players.toMutableList().apply { add(i + 1, removeAt(i)) }) }, enabled = i < players.lastIndex, modifier = Modifier.size(32.dp)) {
-                        Icon(Icons.Rounded.KeyboardArrowDown, "Move down", tint = Chaos.colors.textSecondary)
+                        Icon(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.editor_move_down), tint = Chaos.colors.textSecondary)
                     }
                 }
                 IconButton(onClick = { onChange(players.filter { it.key != p.key }) }, enabled = players.size > 1) {
-                    Icon(Icons.Rounded.Close, "Remove ${p.name}", tint = Palette.Red.copy(alpha = if (players.size > 1) 1f else 0.3f))
+                    Icon(Icons.Rounded.Close, stringResource(R.string.editor_remove, p.name), tint = Palette.Red.copy(alpha = if (players.size > 1) 1f else 0.3f))
                 }
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            GhostButton("Add player", icon = Icons.Rounded.PersonAdd, enabled = PlayerRules.canAddMore(players.size), modifier = Modifier.weight(1f), height = 48.dp,
+            GhostButton(stringResource(R.string.editor_add_player), icon = Icons.Rounded.PersonAdd, enabled = PlayerRules.canAddMore(players.size), modifier = Modifier.weight(1f), height = 48.dp,
                 onClick = { onChange(players + DraftFactory.next(players)) })
-            GhostButton("Random name", icon = Icons.Rounded.Casino, enabled = PlayerRules.canAddMore(players.size), modifier = Modifier.weight(1f), height = 48.dp,
+            GhostButton(stringResource(R.string.editor_random_name), icon = Icons.Rounded.Casino, enabled = PlayerRules.canAddMore(players.size), modifier = Modifier.weight(1f), height = 48.dp,
                 onClick = { onChange(players + DraftFactory.next(players, PlayerRules.randomName(players.map { it.name }, SampleNames.random, Random))) })
         }
-        Text("${players.size}/${PlayerRules.MAX_PLAYERS} players · tap an avatar to change it", style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
+        Text(stringResource(R.string.editor_count_hint, players.size, PlayerRules.MAX_PLAYERS), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
     }
 
     picking?.let { p ->
@@ -104,7 +106,7 @@ fun AvatarPickerDialog(p: PlayerDraftUi, onDismiss: () -> Unit, onPick: (String,
     var color by remember { mutableLongStateOf(p.color) }
     AlertDialog(
         onDismissRequest = onDismiss, containerColor = Chaos.colors.surface,
-        title = { Text("Choose avatar") },
+        title = { Text(stringResource(R.string.editor_choose_avatar)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { AvatarBubble(avatar, Palette.of(color), 80.dp) }
@@ -125,7 +127,7 @@ fun AvatarPickerDialog(p: PlayerDraftUi, onDismiss: () -> Unit, onPick: (String,
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { onPick(avatar, color) }) { Text("Done") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { TextButton(onClick = { onPick(avatar, color) }) { Text(stringResource(R.string.editor_done)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }

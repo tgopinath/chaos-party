@@ -21,6 +21,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -30,6 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavHostController
 import com.chaosparty.app.BuildConfig
+import com.chaosparty.app.R
 import com.chaosparty.app.core.design.*
 import com.chaosparty.app.core.util.ShareCards
 import com.chaosparty.app.data.prefs.SettingsRepository
@@ -71,6 +75,8 @@ class ProfileViewModel @Inject constructor(
 fun ProfileScreen(nav: NavHostController, vm: ProfileViewModel = hiltViewModel()) {
     val s by vm.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val inviteText = stringResource(R.string.profile_invite_text, BuildConfig.STORE_URL)
+    val inviteTitle = stringResource(R.string.profile_invite_friends)
     ChaosBackground {
         LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
@@ -78,29 +84,29 @@ fun ProfileScreen(nav: NavHostController, vm: ProfileViewModel = hiltViewModel()
                     Box(Modifier.size(64.dp).clip(CircleShape).background(Palette.party), contentAlignment = Alignment.Center) { Text("😎", fontSize = 32.sp) }
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
-                        Text("Party Host", style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
-                        Text(if (s.premium) "👑 Premium" else "Free plan", style = MaterialTheme.typography.bodyMedium, color = if (s.premium) Palette.Yellow else Chaos.colors.textSecondary)
+                        Text(stringResource(R.string.profile_party_host), style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
+                        Text(if (s.premium) "👑 " + stringResource(R.string.premium) else stringResource(R.string.profile_free_plan), style = MaterialTheme.typography.bodyMedium, color = if (s.premium) Palette.Yellow else Chaos.colors.textSecondary)
                     }
-                    IconButton(onClick = { nav.navigate(SettingsRoute) }) { Icon(Icons.Rounded.Settings, "Settings", tint = Chaos.colors.text) }
+                    IconButton(onClick = { nav.navigate(SettingsRoute) }) { Icon(Icons.Rounded.Settings, stringResource(R.string.settings), tint = Chaos.colors.text) }
                 }
             }
             item {
                 val st = s.stats
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        StatTile("🎉", "${st.totalParties}", "Parties", Modifier.weight(1f))
-                        StatTile("🎮", "${st.gamesPlayed}", "Games played", Modifier.weight(1f))
-                        StatTile("🏆", "${st.totalWins}", "Winners crowned", Modifier.weight(1f))
+                        StatTile("🎉", "${st.totalParties}", stringResource(R.string.profile_stat_parties), Modifier.weight(1f))
+                        StatTile("🎮", "${st.gamesPlayed}", stringResource(R.string.profile_stat_games_played), Modifier.weight(1f))
+                        StatTile("🏆", "${st.totalWins}", stringResource(R.string.profile_stat_winners), Modifier.weight(1f))
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        StatTile("⚡", st.bestReactionMs?.let { "${it}ms" } ?: "—", "Best reaction", Modifier.weight(1f))
-                        StatTile("💯", "${st.highestScore}", "Highest score", Modifier.weight(1f))
-                        StatTile(s.favoriteGame?.let { GameCatalog.get(it).emoji } ?: "❔", s.favoriteGame?.let { GameCatalog.get(it).name.substringBefore(" ") } ?: "—", "Favorite game", Modifier.weight(1f))
+                        StatTile("⚡", st.bestReactionMs?.let { stringResource(R.string.profile_ms_value, it) } ?: "—", stringResource(R.string.profile_stat_best_reaction), Modifier.weight(1f))
+                        StatTile("💯", "${st.highestScore}", stringResource(R.string.profile_stat_highest_score), Modifier.weight(1f))
+                        StatTile(s.favoriteGame?.let { GameCatalog.get(it).emoji } ?: "❔", s.favoriteGame?.let { GameCatalog.get(it).title() } ?: "—", stringResource(R.string.profile_stat_favorite_game), Modifier.weight(1f))
                     }
                 }
             }
             item {
-                SectionHeader("Achievements · ${s.unlocked.size}/${Achievements.all.size}", action = "See all") { nav.navigate(AchievementsRoute) }
+                SectionHeader(stringResource(R.string.profile_achievements_count, s.unlocked.size, Achievements.all.size), action = stringResource(R.string.ui_see_all)) { nav.navigate(AchievementsRoute) }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Achievements.all.take(5).forEach { a ->
                         val on = a.id in s.unlocked
@@ -111,21 +117,21 @@ fun ProfileScreen(nav: NavHostController, vm: ProfileViewModel = hiltViewModel()
             }
             if (!s.premium) item {
                 ChaosCard(Modifier.fillMaxWidth(), brush = Palette.sun, onClick = { nav.navigate(PremiumRoute) }) {
-                    Text("👑 Go Premium", style = MaterialTheme.typography.headlineSmall, color = Palette.Midnight)
-                    Text("Ultimate Party Pack, premium wheels, 10-game marathons.", style = MaterialTheme.typography.bodyMedium, color = Palette.Midnight.copy(alpha = 0.8f))
+                    Text("👑 " + stringResource(R.string.profile_go_premium), style = MaterialTheme.typography.headlineSmall, color = Palette.Midnight)
+                    Text(stringResource(R.string.profile_go_premium_body), style = MaterialTheme.typography.bodyMedium, color = Palette.Midnight.copy(alpha = 0.8f))
                 }
             }
-            item { MenuRow(Icons.Rounded.EditNote, "My questions & dares") { nav.navigate(CustomContentRoute) } }
-            item { MenuRow(Icons.Rounded.EmojiEvents, "Achievements") { nav.navigate(AchievementsRoute) } }
-            item { MenuRow(Icons.Rounded.Autorenew, "Punishment wheel") { nav.navigate(WheelRoute()) } }
-            item { MenuRow(Icons.Rounded.Refresh, "Spin the bottle") { nav.navigate(BottleRoute) } }
-            item { MenuRow(Icons.Rounded.ScreenRotation, "Tilt charades") { nav.navigate(CharadesRoute) } }
+            item { MenuRow(Icons.Rounded.EditNote, stringResource(R.string.my_questions)) { nav.navigate(CustomContentRoute) } }
+            item { MenuRow(Icons.Rounded.EmojiEvents, stringResource(R.string.profile_achievements)) { nav.navigate(AchievementsRoute) } }
+            item { MenuRow(Icons.Rounded.Autorenew, stringResource(R.string.punishment_wheel)) { nav.navigate(WheelRoute()) } }
+            item { MenuRow(Icons.Rounded.Refresh, stringResource(R.string.home_spin_bottle)) { nav.navigate(BottleRoute) } }
+            item { MenuRow(Icons.Rounded.ScreenRotation, stringResource(R.string.home_tilt_charades)) { nav.navigate(CharadesRoute) } }
             item {
-                MenuRow(Icons.Rounded.Share, "Invite friends") {
-                    ShareCards.shareText(context, "🎉 Let's play Chaos Party — party games on one phone! ${BuildConfig.STORE_URL}", "Invite friends")
+                MenuRow(Icons.Rounded.Share, inviteTitle) {
+                    ShareCards.shareText(context, inviteText, inviteTitle)
                 }
             }
-            item { MenuRow(Icons.Rounded.Settings, "Settings") { nav.navigate(SettingsRoute) } }
+            item { MenuRow(Icons.Rounded.Settings, stringResource(R.string.settings)) { nav.navigate(SettingsRoute) } }
         }
     }
 }
@@ -134,8 +140,8 @@ fun ProfileScreen(nav: NavHostController, vm: ProfileViewModel = hiltViewModel()
 private fun StatTile(emoji: String, value: String, label: String, modifier: Modifier) {
     ChaosCard(modifier, padding = PaddingValues(12.dp)) {
         Text(emoji, fontSize = 22.sp)
-        Text(value, style = MaterialTheme.typography.headlineSmall, color = Chaos.colors.text, maxLines = 1)
-        Text(label, style = MaterialTheme.typography.labelSmall, color = Chaos.colors.textSecondary, maxLines = 1)
+        Text(value, style = MaterialTheme.typography.headlineSmall, color = Chaos.colors.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(label, style = MaterialTheme.typography.labelSmall, color = Chaos.colors.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -158,7 +164,7 @@ fun AchievementsScreen(nav: NavHostController, vm: ProfileViewModel = hiltViewMo
     val s by vm.state.collectAsStateWithLifecycle()
     ChaosBackground {
         Column(Modifier.fillMaxSize()) {
-            ChaosTopBar("Achievements", onBack = { nav.popBackStack() })
+            ChaosTopBar(stringResource(R.string.profile_achievements), onBack = { nav.popBackStack() })
             LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(Achievements.all, key = { it.id }) { a ->
                     val at = s.unlocked[a.id]
@@ -169,10 +175,10 @@ fun AchievementsScreen(nav: NavHostController, vm: ProfileViewModel = hiltViewMo
                                 contentAlignment = Alignment.Center) { Text(if (at != null) a.icon else "🔒", fontSize = 26.sp) }
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(a.title, style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
-                                Text(a.description, style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
+                                Text(a.localTitle(), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
+                                Text(a.localDescription(), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
                                 Spacer(Modifier.height(6.dp))
-                                if (at != null) Text("Unlocked ${DateFormat.getDateInstance().format(Date(at))}", style = MaterialTheme.typography.labelSmall, color = Palette.Yellow)
+                                if (at != null) Text(stringResource(R.string.profile_unlocked_on, DateFormat.getDateInstance().format(Date(at))), style = MaterialTheme.typography.labelSmall, color = Palette.Yellow)
                                 else LinearProgressIndicator(progress = { (v.toFloat() / goal).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().height(6.dp).clip(CircleShape),
                                     color = Palette.Pink, trackColor = Chaos.colors.text.copy(alpha = 0.1f))
                             }
@@ -210,51 +216,58 @@ fun CustomContentScreen(nav: NavHostController, vm: CustomContentViewModel = hil
     var text by remember { mutableStateOf("") }
     var alt by remember { mutableStateOf("") }
     var message by remember { mutableStateOf<String?>(null) }
+    var rejectedReason by remember { mutableStateOf<String?>(null) }
     val games = listOf(GameId.MOST_LIKELY, GameId.TRUTH_OR_DARE, GameId.WOULD_YOU_RATHER, GameId.GUESS_PERSON)
+    val addedMessage = stringResource(R.string.profile_custom_added)
     ChaosBackground {
         Column(Modifier.fillMaxSize()) {
-            ChaosTopBar("My questions", onBack = { nav.popBackStack() })
+            ChaosTopBar(stringResource(R.string.profile_my_questions), onBack = { nav.popBackStack() })
             LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 item {
                     ChaosCard(Modifier.fillMaxWidth()) {
-                        Text("Add your own", style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
-                        Text(if (premium) "Unlimited custom questions" else "${items.size}/${ContentRepository.FREE_CUSTOM_LIMIT} free custom questions",
+                        Text(stringResource(R.string.profile_add_your_own), style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
+                        Text(if (premium) stringResource(R.string.profile_custom_unlimited) else pluralStringResource(R.plurals.profile_custom_free_count, ContentRepository.FREE_CUSTOM_LIMIT, items.size, ContentRepository.FREE_CUSTOM_LIMIT),
                             style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
                         Spacer(Modifier.height(10.dp))
                         Row(Modifier.horizontalScrollCompat(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            games.forEach { g -> ChaosChip(GameCatalog.get(g).name, g == game, { game = g; message = null }, emoji = GameCatalog.get(g).emoji) }
+                            games.forEach { g -> ChaosChip(GameCatalog.get(g).title(), g == game, { game = g; message = null; rejectedReason = null }, emoji = GameCatalog.get(g).emoji) }
                         }
                         Spacer(Modifier.height(10.dp))
                         if (game == GameId.TRUTH_OR_DARE) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            ChaosChip("Truth", tdType == "truth", { tdType = "truth" }); ChaosChip("Dare", tdType == "dare", { tdType = "dare" })
+                            ChaosChip(stringResource(R.string.profile_truth), tdType == "truth", { tdType = "truth" }); ChaosChip(stringResource(R.string.profile_dare), tdType == "dare", { tdType = "dare" })
                         }
-                        OutlinedTextField(text, { text = it.take(160); message = null }, Modifier.fillMaxWidth(), label = {
-                            Text(when (game) { GameId.MOST_LIKELY -> "Who is most likely to…"; GameId.WOULD_YOU_RATHER -> "Option A"; GameId.GUESS_PERSON -> "This person…"; else -> "Your ${tdType}" })
+                        OutlinedTextField(text, { text = it.take(160); message = null; rejectedReason = null }, Modifier.fillMaxWidth(), label = {
+                            Text(stringResource(when (game) {
+                                GameId.MOST_LIKELY -> R.string.profile_hint_most_likely
+                                GameId.WOULD_YOU_RATHER -> R.string.profile_option_a
+                                GameId.GUESS_PERSON -> R.string.profile_hint_guess_person
+                                else -> if (tdType == "dare") R.string.profile_your_dare else R.string.profile_your_truth
+                            }))
                         })
-                        if (game == GameId.WOULD_YOU_RATHER) OutlinedTextField(alt, { alt = it.take(160) }, Modifier.fillMaxWidth(), label = { Text("Option B") })
-                        message?.let { Text(it, color = Palette.Orange, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
+                        if (game == GameId.WOULD_YOU_RATHER) OutlinedTextField(alt, { alt = it.take(160) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.profile_option_b)) })
+                        (rejectedReason?.let { localModerationReason(it) } ?: message)?.let { Text(it, color = Palette.Orange, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 6.dp)) }
                         Spacer(Modifier.height(10.dp))
-                        GradientButton("ADD", height = 48.dp, enabled = text.isNotBlank() && (game != GameId.WOULD_YOU_RATHER || alt.isNotBlank()), modifier = Modifier.fillMaxWidth(), onClick = {
+                        GradientButton(stringResource(R.string.profile_add), height = 48.dp, enabled = text.isNotBlank() && (game != GameId.WOULD_YOU_RATHER || alt.isNotBlank()), modifier = Modifier.fillMaxWidth(), onClick = {
                             vm.add(game, text, if (game == GameId.WOULD_YOU_RATHER) alt else null, if (game == GameId.TRUTH_OR_DARE) tdType else "") { r ->
                                 when (r) {
-                                    AddResult.Added -> { text = ""; alt = ""; message = "Added! It'll show up in your next game." }
+                                    AddResult.Added -> { text = ""; alt = ""; message = addedMessage; rejectedReason = null }
                                     AddResult.LimitReached -> nav.navigate(PremiumRoute)
-                                    is AddResult.Rejected -> message = r.reason
+                                    is AddResult.Rejected -> { message = null; rejectedReason = r.reason }
                                 }
                             }
                         })
                     }
                 }
-                if (items.isEmpty()) item { EmptyState("✍️", "No custom questions yet", "Inside jokes welcome — keep them kind.") }
+                if (items.isEmpty()) item { EmptyState("✍️", stringResource(R.string.profile_custom_empty), stringResource(R.string.profile_custom_empty_body)) }
                 items(items, key = { it.id }) { q ->
                     ChaosCard(Modifier.fillMaxWidth(), padding = PaddingValues(12.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(GameId.fromOrNull(q.gameId)?.let { GameCatalog.get(it).emoji } ?: "✍️", fontSize = 22.sp); Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(q.content + (q.alt?.let { " / $it" } ?: ""), style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.text)
-                                Text(GameId.fromOrNull(q.gameId)?.let { GameCatalog.get(it).name } ?: "", style = MaterialTheme.typography.labelSmall, color = Chaos.colors.textSecondary)
+                                Text(GameId.fromOrNull(q.gameId)?.let { GameCatalog.get(it).title() } ?: "", style = MaterialTheme.typography.labelSmall, color = Chaos.colors.textSecondary)
                             }
-                            IconButton(onClick = { vm.delete(q.id) }) { Icon(Icons.Rounded.Delete, "Delete", tint = Palette.Red) }
+                            IconButton(onClick = { vm.delete(q.id) }) { Icon(Icons.Rounded.Delete, stringResource(R.string.profile_delete), tint = Palette.Red) }
                         }
                     }
                 }
@@ -275,7 +288,8 @@ class PremiumViewModel @Inject constructor(private val billing: BillingManager, 
     val status = billing.status
     val debugPremium = entitlements.debugPremium
     init { billing.connect() }
-    fun buy(activity: android.app.Activity?): String? = activity?.let { billing.launchPurchase(it) } ?: "Couldn't open Google Play."
+    /** Starts the purchase; returns an (already localized) error message, or null on success. */
+    fun buy(activity: android.app.Activity): String? = billing.launchPurchase(activity)
     fun restore() = billing.refresh()
     fun setDebug(on: Boolean) = entitlements.setDebugPremium(on)
 }
@@ -288,20 +302,22 @@ fun PremiumScreen(nav: NavHostController, vm: PremiumViewModel = hiltViewModel()
     val debug by vm.debugPremium.collectAsStateWithLifecycle()
     val activity = LocalActivity.current
     var message by remember { mutableStateOf<String?>(null) }
+    val buyFailed = stringResource(R.string.profile_buy_failed)
+    val restoring = stringResource(R.string.profile_restoring)
     ChaosBackground {
         Column(Modifier.fillMaxSize()) {
-            ChaosTopBar("Chaos Party Premium", onBack = { nav.popBackStack() })
+            ChaosTopBar(stringResource(R.string.premium_name), onBack = { nav.popBackStack() })
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("👑", fontSize = 80.sp)
-                GradientText(if (premium) "You're Premium!" else "Unlock the full chaos", MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center,
+                GradientText(stringResource(if (premium) R.string.profile_premium_active else R.string.profile_premium_title), MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center,
                     brush = androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Palette.Yellow, Palette.Orange, Palette.Pink)))
                 Spacer(Modifier.height(20.dp))
                 listOf(
-                    "👑" to "Ultimate Party Pack — the best prompts in every game",
-                    "✍️" to "Unlimited custom questions",
-                    "🎡" to "Gold Rush & Galaxy wheel themes",
-                    "📊" to "Advanced scoreboard with full round history",
-                    "🏁" to "Exclusive 10-game Marathon mode",
+                    "👑" to stringResource(R.string.profile_perk_pack),
+                    "✍️" to stringResource(R.string.profile_custom_unlimited),
+                    "🎡" to stringResource(R.string.profile_perk_wheels),
+                    "📊" to stringResource(R.string.profile_perk_scoreboard),
+                    "🏁" to stringResource(R.string.profile_perk_marathon),
                 ).forEach { (e, t) ->
                     Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(e, fontSize = 24.sp); Spacer(Modifier.width(14.dp))
@@ -311,17 +327,17 @@ fun PremiumScreen(nav: NavHostController, vm: PremiumViewModel = hiltViewModel()
                 message?.let { Text(it, color = Palette.Orange, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 12.dp)) }
                 if (BuildConfig.DEBUG) {
                     Spacer(Modifier.height(16.dp))
-                    ToggleRow("Debug: force Premium", "Debug builds only — for testing gating", debug, vm::setDebug, "🧪")
+                    ToggleRow(stringResource(R.string.profile_debug_premium), stringResource(R.string.profile_debug_premium_body), debug, vm::setDebug, "🧪")
                 }
             }
             Column(Modifier.navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!premium) {
-                    GradientButton(price?.let { "UNLOCK FOR $it" } ?: "UNLOCK PREMIUM", brush = Palette.sun, modifier = Modifier.fillMaxWidth(),
-                        enabled = status is BillingStatus.Ready, onClick = { message = vm.buy(activity) })
+                    GradientButton(price?.let { stringResource(R.string.profile_unlock_for, it) } ?: stringResource(R.string.profile_unlock_premium), brush = Palette.sun, modifier = Modifier.fillMaxWidth(),
+                        enabled = status is BillingStatus.Ready, onClick = { message = if (activity == null) buyFailed else vm.buy(activity) })
                     if (status is BillingStatus.Unavailable) Text((status as BillingStatus.Unavailable).message, color = Chaos.colors.textSecondary,
                         style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 }
-                TextButton(onClick = { vm.restore(); message = "Checking Google Play for your purchases…" }, modifier = Modifier.fillMaxWidth()) { Text("Restore purchases") }
+                TextButton(onClick = { vm.restore(); message = restoring }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.profile_restore)) }
             }
         }
     }

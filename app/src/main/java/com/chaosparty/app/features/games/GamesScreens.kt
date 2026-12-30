@@ -14,7 +14,11 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.annotation.ArrayRes
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -25,10 +29,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavHostController
 import androidx.navigation.toRoute
+import com.chaosparty.app.R
 import com.chaosparty.app.core.design.*
 import com.chaosparty.app.data.repository.*
 import com.chaosparty.app.domain.model.*
 import com.chaosparty.app.features.home.GameListRow
+import com.chaosparty.app.features.home.homeCategoryLabel
 import com.chaosparty.app.navigation.*
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.*
@@ -45,8 +51,10 @@ data class LibraryFilter(
 )
 
 object LibraryFiltering {
-    fun apply(games: List<GameInfo>, f: LibraryFilter, favorites: Set<GameId>): List<GameInfo> = games.filter { g ->
-        (f.query.isBlank() || g.name.contains(f.query, true) || g.description.contains(f.query, true) || g.tagline.contains(f.query, true)) &&
+    /** [localized] returns the game's text in the UI language, so search also matches translated titles. */
+    fun apply(games: List<GameInfo>, f: LibraryFilter, favorites: Set<GameId>, localized: (GameInfo) -> String = { "" }): List<GameInfo> = games.filter { g ->
+        (f.query.isBlank() || g.name.contains(f.query, true) || g.description.contains(f.query, true) || g.tagline.contains(f.query, true) ||
+            localized(g).contains(f.query, true)) &&
             (f.category == LibraryCategory.ALL || (f.category == LibraryCategory.FAVORITES && g.id in favorites) || f.category in g.categories) &&
             (f.tag == null || f.tag in g.homeCategories) &&
             (f.players == null || f.players in g.minPlayers..g.maxPlayers) &&
@@ -82,19 +90,21 @@ fun GamesScreen(nav: NavHostController, initialCategory: String?, vm: GamesViewM
         mutableStateOf(LibraryFilter(category = libCat ?: LibraryCategory.ALL, tag = if (libCat == null) initialCategory else null))
     }
     var showFilters by remember { mutableStateOf(false) }
-    val list = LibraryFiltering.apply(GameCatalog.all, filter, favorites)
+    val localizedText = GameCatalog.all.associate { g -> g.id to "${g.title()} ${g.localTagline()} ${g.localDescription()}" }
+    val localized: (GameInfo) -> String = { g -> localizedText[g.id].orEmpty() }
+    val list = LibraryFiltering.apply(GameCatalog.all, filter, favorites, localized)
 
     ChaosBackground {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
             item {
                 Column(Modifier.statusBarsPadding().padding(16.dp)) {
-                    Text("Game Library", style = MaterialTheme.typography.headlineLarge, color = Chaos.colors.text)
-                    Text("${GameCatalog.all.size} games · 960+ prompts", style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.textSecondary)
+                    Text(stringResource(R.string.games_library_title), style = MaterialTheme.typography.headlineLarge, color = Chaos.colors.text)
+                    Text(pluralStringResource(R.plurals.games_library_subtitle, GameCatalog.all.size, GameCatalog.all.size), style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.textSecondary)
                     Spacer(Modifier.height(16.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         OutlinedTextField(
                             value = filter.query, onValueChange = { filter = filter.copy(query = it.take(40)) },
-                            placeholder = { Text("Search games") }, singleLine = true,
+                            placeholder = { Text(stringResource(R.string.games_search)) }, singleLine = true,
                             leadingIcon = { Icon(Icons.Rounded.Search, null) },
                             shape = RoundedCornerShape(50), modifier = Modifier.weight(1f),
                             colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Palette.Purple, unfocusedContainerColor = Chaos.colors.surface, focusedContainerColor = Chaos.colors.surface),
@@ -107,9 +117,9 @@ fun GamesScreen(nav: NavHostController, initialCategory: String?, vm: GamesViewM
             }
             item {
                 LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    filter.tag?.let { tag -> item { ChaosChip("$tag ✕", true, { filter = filter.copy(tag = null) }, accent = Palette.Pink) } }
+                    filter.tag?.let { tag -> item { ChaosChip(homeCategoryLabel(tag) + " ✕", true, { filter = filter.copy(tag = null) }, accent = Palette.Pink) } }
                     items(LibraryCategory.entries) { c ->
-                        ChaosChip(c.label, filter.category == c, { filter = filter.copy(category = c) }, emoji = if (c == LibraryCategory.FAVORITES) "❤️" else null)
+                        ChaosChip(c.localLabel(), filter.category == c, { filter = filter.copy(category = c) }, emoji = if (c == LibraryCategory.FAVORITES) "❤️" else null)
                     }
                 }
                 Spacer(Modifier.height(12.dp))
@@ -117,16 +127,16 @@ fun GamesScreen(nav: NavHostController, initialCategory: String?, vm: GamesViewM
             if (list.isEmpty()) item {
                 EmptyState(
                     if (filter.category == LibraryCategory.FAVORITES) "💔" else "🔍",
-                    if (filter.category == LibraryCategory.FAVORITES) "No favorites yet" else "No games match",
-                    if (filter.category == LibraryCategory.FAVORITES) "Tap the heart on any game to save it here." else "Try a different search or clear the filters.",
-                ) { GhostButton("Clear filters", onClick = { filter = LibraryFilter() }) }
+                    stringResource(if (filter.category == LibraryCategory.FAVORITES) R.string.games_no_favorites else R.string.games_no_match),
+                    stringResource(if (filter.category == LibraryCategory.FAVORITES) R.string.games_no_favorites_body else R.string.games_no_match_body),
+                ) { GhostButton(stringResource(R.string.games_clear_filters), onClick = { filter = LibraryFilter() }) }
             }
             items(list, key = { it.id }) { g ->
                 Box(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
                     GameListRow(g, trailing = {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             IconButton(onClick = { vm.toggleFavorite(g.id) }) {
-                                Icon(if (g.id in favorites) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, "Favorite",
+                                Icon(if (g.id in favorites) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, stringResource(R.string.games_favorite),
                                     tint = if (g.id in favorites) Palette.Pink else Chaos.colors.textSecondary)
                             }
                             RoundIconButton("▶", color = Palette.Pink) { nav.navigate(GameDetailRoute(g.id.id)) }
@@ -139,27 +149,27 @@ fun GamesScreen(nav: NavHostController, initialCategory: String?, vm: GamesViewM
 
     if (showFilters) ModalBottomSheet(onDismissRequest = { showFilters = false }, containerColor = Chaos.colors.surface) {
         Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 32.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("Filters", style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
-            Text("Number of players", style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
+            Text(stringResource(R.string.games_filters), style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
+            Text(stringResource(R.string.games_number_of_players), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf<Int?>(null, 1, 2, 3, 4, 6, 10, 20).forEach { n ->
-                    ChaosChip(n?.toString() ?: "Any", filter.players == n, { filter = filter.copy(players = n) })
+                    ChaosChip(n?.toString() ?: stringResource(R.string.games_any), filter.players == n, { filter = filter.copy(players = n) })
                 }
             }
-            Text("Duration", style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
+            Text(stringResource(R.string.games_duration), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf<Int?>(null, 10, 15, 20).forEach { d ->
-                    ChaosChip(d?.let { "≤ $it min" } ?: "Any", filter.maxDuration == d, { filter = filter.copy(maxDuration = d) })
+                    ChaosChip(d?.let { stringResource(R.string.games_max_minutes, it) } ?: stringResource(R.string.games_any), filter.maxDuration == d, { filter = filter.copy(maxDuration = d) })
                 }
             }
-            Text("Game type", style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
+            Text(stringResource(R.string.games_game_type), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                ChaosChip("Any", filter.type == null, { filter = filter.copy(type = null) })
-                GameType.entries.forEach { t -> ChaosChip(t.label, filter.type == t, { filter = filter.copy(type = t) }) }
+                ChaosChip(stringResource(R.string.games_any), filter.type == null, { filter = filter.copy(type = null) })
+                GameType.entries.forEach { t -> ChaosChip(t.localLabel(), filter.type == t, { filter = filter.copy(type = t) }) }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                GhostButton("Reset", onClick = { filter = filter.copy(players = null, maxDuration = null, type = null) }, modifier = Modifier.weight(1f))
-                GradientButton("SHOW ${LibraryFiltering.apply(GameCatalog.all, filter, favorites).size}", onClick = { showFilters = false }, modifier = Modifier.weight(1f))
+                GhostButton(stringResource(R.string.games_reset), onClick = { filter = filter.copy(players = null, maxDuration = null, type = null) }, modifier = Modifier.weight(1f))
+                GradientButton(stringResource(R.string.games_show_count, LibraryFiltering.apply(GameCatalog.all, filter, favorites, localized).size), onClick = { showFilters = false }, modifier = Modifier.weight(1f))
             }
         }
     }
@@ -187,7 +197,7 @@ fun GameDetailScreen(nav: NavHostController, vm: GamesViewModel = hiltViewModel(
         Column(Modifier.fillMaxSize()) {
             ChaosTopBar(game.title(), onBack = { nav.popBackStack() }) {
                 IconButton(onClick = { vm.toggleFavorite(game.id) }) {
-                    Icon(if (game.id in favorites) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, "Favorite",
+                    Icon(if (game.id in favorites) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, stringResource(R.string.games_favorite),
                         tint = if (game.id in favorites) Palette.Pink else Chaos.colors.text)
                 }
             }
@@ -197,15 +207,15 @@ fun GameDetailScreen(nav: NavHostController, vm: GamesViewModel = hiltViewModel(
                 GradientText(game.title(), MaterialTheme.typography.displaySmall)
                 Text(game.localTagline(), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.textSecondary)
                 Spacer(Modifier.height(12.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    StatPill(game.playerLabel, emoji = "👥"); StatPill("${game.durationMinutes} min", emoji = "⏱"); StatPill(game.type.label, emoji = "🏷")
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    StatPill(game.localPlayerLabel(), emoji = "👥"); StatPill(stringResource(R.string.ui_minutes, game.durationMinutes), emoji = "⏱"); StatPill(game.type.localLabel(), emoji = "🏷")
                 }
                 Spacer(Modifier.height(16.dp))
-                Text(game.description, style = MaterialTheme.typography.bodyLarge, color = Chaos.colors.text)
+                Text(game.localDescription(), style = MaterialTheme.typography.bodyLarge, color = Chaos.colors.text)
                 Spacer(Modifier.height(20.dp))
-                Text("How to play", style = MaterialTheme.typography.headlineSmall, color = Chaos.colors.text)
+                Text(stringResource(R.string.games_how_to_play), style = MaterialTheme.typography.headlineSmall, color = Chaos.colors.text)
                 Spacer(Modifier.height(8.dp))
-                game.howToPlay.forEachIndexed { i, s ->
+                stringArrayResource(game.id.howToPlayRes()).forEachIndexed { i, s ->
                     Row(Modifier.padding(vertical = 6.dp)) {
                         Text("${i + 1}", style = MaterialTheme.typography.titleMedium, color = Palette.Pink, modifier = Modifier.width(28.dp))
                         Text(s, style = MaterialTheme.typography.bodyLarge, color = Chaos.colors.text)
@@ -216,17 +226,17 @@ fun GameDetailScreen(nav: NavHostController, vm: GamesViewModel = hiltViewModel(
             Column(Modifier.navigationBarsPadding().padding(16.dp)) {
                 val p = party
                 if (p != null && !enough) {
-                    Text("Needs ${game.minPlayers}+ players — your party has ${players.size}.", style = MaterialTheme.typography.bodyMedium,
+                    Text(stringResource(R.string.games_needs_players_party, game.minPlayers, players.size), style = MaterialTheme.typography.bodyMedium,
                         color = Palette.Orange, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp))
-                    GhostButton("Add players", onClick = { nav.navigate(EditPlayersRoute(p.id)) }, modifier = Modifier.fillMaxWidth())
+                    GhostButton(stringResource(R.string.setup_players), onClick = { nav.navigate(EditPlayersRoute(p.id)) }, modifier = Modifier.fillMaxWidth())
                 } else if (p != null) {
-                    GradientButton("PLAY WITH ${p.name.uppercase()}", icon = Icons.Rounded.PlayArrow, modifier = Modifier.fillMaxWidth(), onClick = {
+                    GradientButton(stringResource(R.string.games_play_with, p.name.uppercase()), icon = Icons.Rounded.PlayArrow, modifier = Modifier.fillMaxWidth(), onClick = {
                         val l = vm.launch(p.id, game.id); nav.navigate(PlayRoute(l.sessionId, l.gameId.id, l.playId))
                     })
                     Spacer(Modifier.height(8.dp))
-                    GhostButton("Start a new party instead", onClick = { nav.navigate(PartySetupRoute(gameId = game.id.id)) }, modifier = Modifier.fillMaxWidth(), height = 48.dp)
+                    GhostButton(stringResource(R.string.games_new_party_instead), onClick = { nav.navigate(PartySetupRoute(gameId = game.id.id)) }, modifier = Modifier.fillMaxWidth(), height = 48.dp)
                 } else {
-                    GradientButton("PLAY NOW", icon = Icons.Rounded.PlayArrow, modifier = Modifier.fillMaxWidth(), onClick = { nav.navigate(PartySetupRoute(gameId = game.id.id)) })
+                    GradientButton(stringResource(R.string.games_play_now), icon = Icons.Rounded.PlayArrow, modifier = Modifier.fillMaxWidth(), onClick = { nav.navigate(PartySetupRoute(gameId = game.id.id)) })
                 }
             }
         }
@@ -240,7 +250,7 @@ fun ChooseGameScreen(nav: NavHostController, vm: GamesViewModel = hiltViewModel(
     val players by vm.activePlayers.collectAsStateWithLifecycle()
     ChaosBackground {
         Column(Modifier.fillMaxSize()) {
-            ChaosTopBar("Pick the next game", onBack = { nav.popBackStack() })
+            ChaosTopBar(stringResource(R.string.games_pick_next), onBack = { nav.popBackStack() })
             LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 item {
                     ChaosCard(Modifier.fillMaxWidth(), brush = Palette.party, onClick = {
@@ -248,8 +258,8 @@ fun ChooseGameScreen(nav: NavHostController, vm: GamesViewModel = hiltViewModel(
                     }) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("🎲", fontSize = 36.sp); Spacer(Modifier.width(12.dp))
-                            Column { Text("Surprise us!", style = MaterialTheme.typography.titleLarge, color = Color.White)
-                                Text("Let chaos pick a random game", style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.85f)) }
+                            Column { Text(stringResource(R.string.games_surprise), style = MaterialTheme.typography.titleLarge, color = Color.White)
+                                Text(stringResource(R.string.games_surprise_body), style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.85f)) }
                         }
                     }
                 }
@@ -265,4 +275,39 @@ fun ChooseGameScreen(nav: NavHostController, vm: GamesViewModel = hiltViewModel(
             }
         }
     }
+}
+
+@Composable
+private fun LibraryCategory.localLabel(): String = stringResource(
+    when (this) {
+        LibraryCategory.ALL -> R.string.games_cat_all
+        LibraryCategory.FAVORITES -> R.string.games_cat_favorites
+        LibraryCategory.FRIENDS -> R.string.games_cat_friends
+        LibraryCategory.COUPLES -> R.string.games_cat_couples
+        LibraryCategory.FAMILY -> R.string.games_cat_family
+        LibraryCategory.FUNNY -> R.string.games_cat_funny
+        LibraryCategory.PARTY_CHALLENGES -> R.string.games_cat_party_challenges
+        LibraryCategory.BRAIN -> R.string.games_cat_brain
+        LibraryCategory.QUICK -> R.string.games_cat_quick
+    }
+)
+
+@Composable
+private fun GameType.localLabel(): String = stringResource(
+    when (this) {
+        GameType.VOTING -> R.string.games_type_voting
+        GameType.CHALLENGE -> R.string.games_type_challenge
+        GameType.GUESSING -> R.string.games_type_guessing
+        GameType.SKILL -> R.string.games_type_skill
+    }
+)
+
+@ArrayRes
+private fun GameId.howToPlayRes(): Int = when (this) {
+    GameId.MOST_LIKELY -> R.array.games_howto_most_likely
+    GameId.TRUTH_OR_DARE -> R.array.games_howto_truth_or_dare
+    GameId.GUESS_PERSON -> R.array.games_howto_guess_person
+    GameId.FASTEST_FINGER -> R.array.games_howto_fastest_finger
+    GameId.WOULD_YOU_RATHER -> R.array.games_howto_would_you_rather
+    GameId.BLUFF_TRIVIA -> R.array.games_howto_bluff_trivia
 }

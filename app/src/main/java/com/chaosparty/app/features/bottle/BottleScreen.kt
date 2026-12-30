@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Color.Companion.White
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -22,6 +23,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
+import com.chaosparty.app.R
 import com.chaosparty.app.core.audio.HapticKind
 import com.chaosparty.app.core.audio.Sfx
 import com.chaosparty.app.core.design.*
@@ -113,13 +115,13 @@ fun BottleScreen(nav: NavHostController, vm: BottleViewModel = hiltViewModel()) 
 
     ChaosBackground {
         Column(Modifier.fillMaxSize()) {
-            ChaosTopBar("Spin the Bottle", onBack = { nav.popBackStack() })
+            ChaosTopBar(stringResource(R.string.bottle_title), onBack = { nav.popBackStack() })
             Column(Modifier.weight(1f).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
                     when {
-                        landed != null -> "${seats[landed!!].name}, truth or dare?"
-                        seats.size >= 2 -> "Put the phone in the middle and spin."
-                        else -> "Sit in a circle, put the phone in the middle and spin. Whoever it points at goes next."
+                        landed != null -> stringResource(R.string.bottle_truth_or_dare, seats[landed!!].name)
+                        seats.size >= 2 -> stringResource(R.string.bottle_hint_players)
+                        else -> stringResource(R.string.bottle_hint_no_players)
                     },
                     style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text, textAlign = TextAlign.Center,
                 )
@@ -145,15 +147,16 @@ fun BottleScreen(nav: NavHostController, vm: BottleViewModel = hiltViewModel()) 
                 }
                 if (spun && !spinning) {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-                        GhostButton("Truth", onClick = { vm.pick("truth") }, modifier = Modifier.weight(1f), height = 48.dp)
-                        GhostButton("Dare", onClick = { vm.pick("dare") }, modifier = Modifier.weight(1f), height = 48.dp)
+                        GhostButton(stringResource(R.string.bottle_truth), onClick = { vm.pick("truth") }, modifier = Modifier.weight(1f), height = 48.dp)
+                        GhostButton(stringResource(R.string.bottle_dare), onClick = { vm.pick("dare") }, modifier = Modifier.weight(1f), height = 48.dp)
                     }
                     Spacer(Modifier.height(8.dp))
                 }
-                GradientButton(if (spinning) "SPINNING…" else if (spun) "SPIN AGAIN" else "SPIN!", onClick = ::spin,
+                GradientButton(
+                    stringResource(if (spinning) R.string.wheel_spinning else if (spun) R.string.wheel_spin_again else R.string.wheel_spin), onClick = ::spin,
                     enabled = !spinning, brush = Palette.sun, modifier = Modifier.fillMaxWidth())
                 if (!hasParty) {
-                    TextButton(onClick = { nav.navigate(PartySetupRoute()) }) { Text("Add players to show names round the bottle") }
+                    TextButton(onClick = { nav.navigate(PartySetupRoute()) }) { Text(stringResource(R.string.bottle_add_players), textAlign = TextAlign.Center) }
                 }
                 Spacer(Modifier.navigationBarsPadding())
             }

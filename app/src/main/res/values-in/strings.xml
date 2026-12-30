@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <string name="tagline">Satu HP. Seru Tanpa Batas.</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_home">Beranda</string>
+    <string name="tab_games">Game</string>
+    <string name="tab_party">Pesta</string>
+    <string name="tab_profile">Profil</string>
+    <string name="achievement_unlocked">PENCAPAIAN TERBUKA</string>
+
+    <!-- Common -->
+    <string name="cancel">Batal</string>
+    <string name="next">LANJUT</string>
+    <string name="next_question">PERTANYAAN BERIKUTNYA</string>
+    <string name="finish_game">SELESAIKAN GAME</string>
+    <string name="skip_question">Lewati pertanyaan</string>
+    <string name="skip_left">%1$s (sisa %2$d)</string>
+    <string name="no_skips_left">Jatah lewati habis</string>
+    <string name="seconds_short">%1$ds</string>
+
+    <!-- Pass the phone -->
+    <string name="pass_phone_to">Oper HP ke</string>
+    <string name="no_peeking">Yang lain — jangan ngintip! 👀</string>
+    <string name="show_me">AKU %1$s — TUNJUKKAN</string>
+
+    <!-- Play screen -->
+    <string name="scores">Skor</string>
+    <string name="pause">Jeda</string>
+    <string name="this_game">Game ini</string>
+    <string name="cant_start">Tidak bisa memulai %1$s</string>
+    <string name="back_to_party">KEMBALI KE PESTA</string>
+    <string name="leave_game_title">Keluar dari %1$s?</string>
+    <string name="leave_game_body">Poin dari ronde yang selesai sudah tersimpan. Kamu bisa akhiri game sekarang untuk lihat hasilnya.</string>
+    <string name="end_and_results">Akhiri game &amp; lihat hasil</string>
+    <string name="leave">Keluar</string>
+    <string name="keep_playing">Lanjut main</string>
+    <string name="marathon">🏁 Maraton</string>
+
+    <!-- Games -->
+    <string name="game_most_likely">Siapa Paling Mungkin?</string>
+    <string name="game_most_likely_tagline">Tunjuk teman. Dengan sayang.</string>
+    <string name="game_truth_or_dare">Jujur atau Tantangan</string>
+    <string name="game_truth_or_dare_tagline">Ngaku atau lakukan.</string>
+    <string name="game_guess_person">Tebak Orangnya</string>
+    <string name="game_guess_person_tagline">Siapa yang sembunyi di balik petunjuk?</string>
+    <string name="game_fastest_finger">Jari Tercepat</string>
+    <string name="game_fastest_finger_tagline">Uji refleksmu.</string>
+    <string name="game_would_you_rather">Pilih Mana?</string>
+    <string name="game_would_you_rather_tagline">Pilihan mustahil, debat seketika.</string>
+    <string name="game_bluff_trivia">Kuis Tipu-Tipu</string>
+    <string name="game_bluff_trivia_tagline">Bohongi sampai mereka percaya.</string>
+
+    <!-- Bluff Trivia -->
+    <string name="bluff_write_hint">Jawaban palsu %1$d dari %2$d. Yang lain — jangan lihat! 👀</string>
+    <string name="bluff_vote_hint">Suara %1$d dari %2$d. Pilih diam-diam!</string>
+    <string name="bluff_write_title">%1$s, tulis jawaban palsu</string>
+    <string name="bluff_write_body">Bikin terdengar benar. Kamu dapat satu poin untuk tiap teman yang tertipu.</string>
+    <string name="bluff_fake_label">Jawaban palsumu</string>
+    <string name="bluff_submit">KUNCI BOHONGANKU</string>
+    <string name="bluff_err_blank">Ketik jawaban dulu.</string>
+    <string name="bluff_err_long">Maksimal %1$d karakter.</string>
+    <string name="bluff_err_truth">Itu jawaban aslinya! Tulis yang palsu.</string>
+    <string name="bluff_err_blocked">Tetap ramah, ya — coba jawaban lain.</string>
+    <string name="bluff_vote_title">%1$s, jawaban mana yang asli?</string>
+    <string name="bluff_yours">Bohonganmu</string>
+    <string name="bluff_question">Pertanyaan</string>
+    <string name="bluff_truth_was">Jawaban asli</string>
+    <string name="bluff_picked_by">Dipilih oleh: %1$s</string>
+    <string name="bluff_nobody">Tidak ada yang memilih ini</string>
+    <string name="bluff_written_by">Bohongan %1$s</string>
+    <string name="bluff_round_points">Poin ronde ini</string>
+    <string name="bluff_rules">Temukan yang asli: +%1$d · Tiap pemain yang tertipu: +%2$d</string>
+
+    <!-- Party setup -->
+    <string name="setup_players">Tambah Pemain</string>
+    <string name="setup_type">Jenis Pesta</string>
+    <string name="setup_mode">Mode Game</string>
+    <string name="setup_settings">Pengaturan Pesta</string>
+    <string name="start_party">MULAI PESTA 🎉</string>
+    <string name="whos_playing">Siapa yang main?</string>
+    <string name="whos_playing_body">Tambahkan nama semua orang. HP akan dioper bergiliran.</string>
+    <string name="what_party">Pesta macam apa?</string>
+    <string name="what_party_body">Pertanyaannya akan kami sesuaikan.</string>
+    <string name="how_play">Mau main dengan cara apa?</string>
+    <string name="pick_a_game">Pilih game</string>
+    <string name="needs_players">Butuh %1$d+ pemain</string>
+    <string name="how_many_games">Berapa game?</string>
+    <string name="n_games">%1$d game</string>
+    <string name="marathon_body">Skor dijumlah dari semua game. Pemimpin akhir dinobatkan jadi Juara Chaos.</string>
+    <string name="random_body">Chaos akan memilih game yang cocok untuk %1$d pemain.</string>
+    <string name="fine_tune">Atur kekacauannya</string>
+    <string name="rounds">Ronde</string>
+    <string name="rounds_body">Per game. Di Jujur atau Tantangan, semua dapat giliran tiap ronde.</string>
+    <string name="skip_limit">Batas lewati</string>
+    <string name="skip_limit_body">Jatah lewati per pemain (atau per grup di game voting)</string>
+    <string name="timer">Pengatur waktu</string>
+    <string name="timer_body">Hitung mundur untuk menebak dan tantangan</string>
+    <string name="timer_length">Durasi waktu</string>
+    <string name="score_tracking">Catat skor</string>
+    <string name="score_tracking_body">Matikan untuk ronde santai</string>
+    <string name="punishment_wheel">Roda hukuman</string>
+    <string name="punishment_wheel_body">Tawarkan putaran setelah tantangan dilewati</string>
+    <string name="difficulty">Tingkat kesulitan</string>
+    <string name="voting_privacy">Voting &amp; privasi</string>
+    <string name="privacy_countdown_body_setup">Detik sebelum konten rahasia muncul</string>
+    <string name="audience">Siapa yang main? (usia)</string>
+    <string name="audience_body">Menyaring semua paket dan game untuk pesta ini.</string>
+    <string name="themed_decks">Dek bertema</string>
+    <string name="themed_decks_body">Pilih satu atau lebih untuk main hanya dengan isi dek itu. Untuk saat ini hanya bahasa Inggris.</string>
+    <string name="themed_decks_none">Campuran jenis pesta</string>
+
+    <!-- Age tiers -->
+    <string name="tier_kids">Anak-anak</string>
+    <string name="tier_teens">Remaja</string>
+    <string name="tier_adults">Dewasa</string>
+    <string name="tier_kids_body">Aman untuk keluarga: tanpa pacaran, romansa atau topik dewasa.</string>
+    <string name="tier_teens_body">Tambah soal gebetan, pacaran dan hubungan.</string>
+    <string name="tier_adults_body">Tambah kehidupan dewasa: mertua, gaji, mantan dan aplikasi kencan. Tetap tanpa konten eksplisit.</string>
+
+    <!-- Settings -->
+    <string name="settings">Pengaturan</string>
+    <string name="sound_feel">Suara &amp; getar</string>
+    <string name="sound_effects">Efek suara</string>
+    <string name="music">Musik latar</string>
+    <string name="haptics">Getaran</string>
+    <string name="haptics_body">Getar saat ketuk dan saat terungkap</string>
+    <string name="appearance">Tampilan</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_system">Sistem</string>
+    <string name="language">Bahasa</string>
+    <string name="language_system">Bahasa HP</string>
+    <string name="language_note">Menu dan semua paket pertanyaan, soal kuis dan dek tebak kata sudah diterjemahkan. Terjemahan dibuat mesin dan masih perlu dicek penutur asli. Kamu juga bisa mengubahnya di pengaturan bahasa aplikasi di HP-mu.</string>
+    <string name="party_defaults">Default pesta</string>
+    <string name="default_players">Jumlah pemain default</string>
+    <string name="privacy_countdown">Hitung mundur privasi</string>
+    <string name="privacy_countdown_body">Sebelum konten rahasia muncul</string>
+    <string name="content_prefs">Preferensi konten</string>
+    <string name="age_tier">Kelompok usia</string>
+    <string name="include_categories">Kategori yang dipakai</string>
+    <string name="cat_relationship">Jujur soal hubungan</string>
+    <string name="cat_personal">Jujur soal pribadi</string>
+    <string name="cat_embarrassing">Jujur yang memalukan</string>
+    <string name="cat_singing">Tantangan nyanyi</string>
+    <string name="cat_dancing">Tantangan joget</string>
+    <string name="cat_social">Tantangan sosial</string>
+    <string name="my_questions">Pertanyaan &amp; tantanganku</string>
+    <string name="premium">Premium</string>
+    <string name="premium_name">Premium Chaos Party</string>
+    <string name="data">Data</string>
+    <string name="reset_stats">Reset statistik</string>
+    <string name="about">Tentang</string>
+    <string name="privacy_policy">Kebijakan privasi</string>
+    <string name="terms">Syarat dan ketentuan</string>
+    <string name="about_app">Tentang Chaos Party</string>
+    <string name="app_version">Versi aplikasi</string>
+    <string name="reset_title">Reset statistik?</string>
+    <string name="reset_body">Ini menghapus permanen statistik, pencapaian dan pesta lamamu. Pesta yang sedang berjalan tetap disimpan. Tidak bisa dibatalkan.</string>
+    <string name="reset_confirm">Reset semuanya</string>
+    <string name="about_body">Satu HP. Seru Tanpa Batas.\n\nGame pesta untuk teman, pasangan, keluarga dan rekan kerja. Bisa offline, tanpa akun, dan semua data tetap di HP ini.</string>
+    <string name="nice">Mantap!</string>
+</resources>

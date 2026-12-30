@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <!-- Party types -->
+    <string name="party_type_friends">বন্ধুরা</string>
+    <string name="party_type_couples">জুটি</string>
+    <string name="party_type_family">পরিবার</string>
+    <string name="party_type_college">কলেজ</string>
+    <string name="party_type_office">অফিস</string>
+    <string name="party_type_custom">নিজের মতো</string>
+
+    <!-- Game modes -->
+    <string name="mode_random">র‍্যান্ডম গেম</string>
+    <string name="mode_random_desc">কেওসই বেছে দিক</string>
+    <string name="mode_choose">গেম বাছো</string>
+    <string name="mode_choose_desc">ঠিক যেটা খেলতে চাও</string>
+    <string name="mode_marathon">গেম ম্যারাথন</string>
+    <string name="mode_marathon_desc">অনেক গেম, একজন চ্যাম্পিয়ন</string>
+
+    <!-- Difficulty -->
+    <string name="diff_easy">সহজ</string>
+    <string name="diff_medium">মাঝারি</string>
+    <string name="diff_hard">কঠিন</string>
+
+    <!-- Voting modes -->
+    <string name="vote_mode_pass_phone">ফোন ঘোরাও</string>
+    <string name="vote_mode_pass_phone_desc">সবাই গোপনে ভোট দেয়</string>
+    <string name="vote_mode_group">দলের ভোট</string>
+    <string name="vote_mode_group_desc">একজন সবার ভোট লিখে রাখে</string>
+
+    <!-- Question packs -->
+    <string name="pack_friendship">বন্ধুত্বের প্যাক</string>
+    <string name="pack_funny">মজার প্যাক</string>
+    <string name="pack_crazy">পাগলামির প্যাক</string>
+    <string name="pack_couples">জুটির প্যাক</string>
+    <string name="pack_family">পরিবারের প্যাক</string>
+    <string name="pack_college">কলেজের প্যাক</string>
+    <string name="pack_office">অফিসের প্যাক</string>
+    <string name="pack_ultimate">আল্টিমেট পার্টি প্যাক</string>
+    <string name="pack_custom">আমার প্রশ্ন</string>
+    <string name="pack_cricket">ক্রিকেট</string>
+    <string name="pack_bollywood">বলিউড</string>
+    <string name="pack_desi_food">দেশি খাবার</string>
+    <string name="pack_school">স্কুলের দিন</string>
+    <string name="pack_wedding">বিয়ের মরসুম</string>
+    <string name="pack_road_trip">রোড ট্রিপ</string>
+    <string name="pack_festivals">উৎসব</string>
+
+    <!-- Achievements -->
+    <string name="ach_first_party_title">প্রথম পার্টি</string>
+    <string name="ach_first_party_desc">তোমার প্রথম পার্টি শুরু করো।</string>
+    <string name="ach_first_victory_title">প্রথম জয়</string>
+    <string name="ach_first_victory_desc">যেকোনো গেমে একজন বিজয়ী ঘোষণা করো।</string>
+    <string name="ach_chaos_starter_title">কেওসের শুরু</string>
+    <string name="ach_chaos_starter_desc">৫টা পার্টি করো।</string>
+    <string name="ach_truth_master_title">সত্যির ওস্তাদ</string>
+    <string name="ach_truth_master_desc">২৫টা সত্যির উত্তর দাও।</string>
+    <string name="ach_dare_champion_title">সাহসের চ্যাম্পিয়ন</string>
+    <string name="ach_dare_champion_desc">২৫টা সাহস পূরণ করো।</string>
+    <string name="ach_speed_demon_title">গতির দানব</string>
+    <string name="ach_speed_demon_desc">২৫০ মি.সে.-এর কমে সাড়া দাও।</string>
+    <string name="ach_question_master_title">প্রশ্নের ওস্তাদ</string>
+    <string name="ach_question_master_desc">১০০টা ভোটের প্রশ্ন খেলো।</string>
+    <string name="ach_party_legend_title">পার্টি কিংবদন্তি</string>
+    <string name="ach_party_legend_desc">২৫টা পার্টি করো।</string>
+    <string name="ach_games_100_title">১০০ গেম খেলা</string>
+    <string name="ach_games_100_desc">১০০টা মিনি-গেম শেষ করো।</string>
+    <string name="ach_ultimate_champion_title">আল্টিমেট কেওস চ্যাম্পিয়ন</string>
+    <string name="ach_ultimate_champion_desc">একটা গেম ম্যারাথন শেষ করো।</string>
+
+    <!-- Fun awards (end of party) -->
+    <string name="award_famous_title">বিখ্যাত হওয়ার সবচেয়ে বেশি সম্ভাবনা</string>
+    <plurals name="award_famous_detail">
+        <item quantity="one">%1$dটা ভোট</item>
+        <item quantity="other">%1$dটা ভোট</item>
+    </plurals>
+    <string name="award_drama_title">সবচেয়ে বড় ড্রামাবাজ</string>
+    <plurals name="award_drama_detail">
+        <item quantity="one">%1$dটা সাহস পূরণ</item>
+        <item quantity="other">%1$dটা সাহস পূরণ</item>
+    </plurals>
+    <string name="award_truth_title">সেরা সত্যবাদী</string>
+    <plurals name="award_truth_detail">
+        <item quantity="one">%1$dটা সত্যি বলেছে</item>
+        <item quantity="other">%1$dটা সত্যি বলেছে</item>
+    </plurals>
+    <string name="award_fastest_title">সবচেয়ে দ্রুত আঙুল</string>
+    <string name="award_fastest_detail">%1$d মি.সে.</string>
+    <string name="award_detective_title">গোয়েন্দা সম্রাট</string>
+    <plurals name="award_detective_detail">
+        <item quantity="one">%1$dটা ঠিক আন্দাজ</item>
+        <item quantity="other">%1$dটা ঠিক আন্দাজ</item>
+    </plurals>
+    <string name="award_hive_mind_title">দলের মন</string>
+    <plurals name="award_hive_mind_detail">
+        <item quantity="one">%1$d বার সবার সঙ্গে মিলেছে</item>
+        <item quantity="other">%1$d বার সবার সঙ্গে মিলেছে</item>
+    </plurals>
+
+    <!-- Prompt categories -->
+    <string name="cat_name_acting">অভিনয়</string>
+    <string name="cat_name_animals">জীবজন্তু</string>
+    <string name="cat_name_bollywood">বলিউড</string>
+    <string name="cat_name_challenge">চ্যালেঞ্জ</string>
+    <string name="cat_name_college">কলেজ</string>
+    <string name="cat_name_couples">জুটি</string>
+    <string name="cat_name_crazy">পাগলামি</string>
+    <string name="cat_name_cricket">ক্রিকেট</string>
+    <string name="cat_name_custom">আমার প্রশ্ন</string>
+    <string name="cat_name_dancing">নাচ</string>
+    <string name="cat_name_deep">গভীর কথা</string>
+    <string name="cat_name_desi_food">দেশি খাবার</string>
+    <string name="cat_name_embarrassing">লজ্জার</string>
+    <string name="cat_name_entertainment">বিনোদন</string>
+    <string name="cat_name_family">পরিবার</string>
+    <string name="cat_name_festivals">উৎসব</string>
+    <string name="cat_name_food">খাবার</string>
+    <string name="cat_name_friendship">বন্ধুত্ব</string>
+    <string name="cat_name_funny">মজার</string>
+    <string name="cat_name_geography">ভূগোল</string>
+    <string name="cat_name_habits">অভ্যাস</string>
+    <string name="cat_name_history">ইতিহাস</string>
+    <string name="cat_name_hobbies">শখ</string>
+    <string name="cat_name_icebreakers">আলাপ জমানো</string>
+    <string name="cat_name_india">ভারত</string>
+    <string name="cat_name_inventions">আবিষ্কার</string>
+    <string name="cat_name_lifestyle">জীবনধারা</string>
+    <string name="cat_name_office">অফিস</string>
+    <string name="cat_name_personal">ব্যক্তিগত</string>
+    <string name="cat_name_personality">ব্যক্তিত্ব</string>
+    <string name="cat_name_preferences">পছন্দ</string>
+    <string name="cat_name_quirks">অদ্ভুত স্বভাব</string>
+    <string name="cat_name_random">এলোমেলো</string>
+    <string name="cat_name_relationship">সম্পর্ক</string>
+    <string name="cat_name_road_trip">রোড ট্রিপ</string>
+    <string name="cat_name_school">স্কুল</string>
+    <string name="cat_name_science">বিজ্ঞান</string>
+    <string name="cat_name_singing">গান</string>
+    <string name="cat_name_social">সামাজিক</string>
+    <string name="cat_name_space">মহাকাশ</string>
+    <string name="cat_name_sports">খেলাধুলা</string>
+    <string name="cat_name_superpowers">সুপারপাওয়ার</string>
+    <string name="cat_name_tamil_nadu">তামিলনাড়ু</string>
+    <string name="cat_name_travel">ভ্রমণ</string>
+    <string name="cat_name_wedding">বিয়ে</string>
+    <string name="cat_name_words">শব্দ</string>
+    <string name="cat_name_work">কাজ</string>
+
+    <!-- Game descriptions -->
+    <string name="game_desc_most_likely">প্রতিটা মজার প্রশ্নে কোন বন্ধু সবচেয়ে মানানসই, ভোট দাও — তারপর দেখো দল কাকে বাছল।</string>
+    <string name="game_desc_truth_or_dare">সেই পুরোনো খেলা, বাছাই করা: ৩০০+ নিরাপদ সত্যি আর সাহস, বিভাগ তোমার হাতে।</string>
+    <string name="game_desc_guess_person">একজন গোপনে নিজের সম্পর্কে সূত্র বাছে। বাকিরা আন্দাজ করে সে কে।</string>
+    <string name="game_desc_fastest_finger">পাঁচটা রিফ্লেক্স চ্যালেঞ্জ: রিঅ্যাকশন টেস্ট, ট্যাপ রেস, নম্বর খোঁজা, রঙের সাড়া আর মেমরি ট্যাপ।</string>
+    <string name="game_desc_would_you_rather">দুটো বিকল্প, একটা বাছাই। লাইভ শতাংশে দেখো দল কীভাবে ভাগ হলো।</string>
+    <string name="game_desc_bluff_trivia">একটা আসল কুইজ প্রশ্ন, সবার ভুয়া উত্তর, একটাই সত্যি। সত্যিটা খোঁজো, বন্ধুদের বোকা বানাও।</string>
+
+    <!-- Fastest Finger modes -->
+    <string name="ff_reaction">রিঅ্যাকশন টেস্ট</string>
+    <string name="ff_reaction_instructions">“এখনই ট্যাপ!” দেখার অপেক্ষা করো, তারপর যত দ্রুত পারো ট্যাপ করো। আগে ট্যাপ করলে ফল্স স্টার্ট।</string>
+    <string name="ff_tap_race">ট্যাপ রেস</string>
+    <string name="ff_tap_race_instructions">১০ সেকেন্ডে যতবার পারো ট্যাপ করো।</string>
+    <string name="ff_number">নম্বর চ্যালেঞ্জ</string>
+    <string name="ff_number_instructions">প্রতিটা লক্ষ্য নম্বর খুঁজে ট্যাপ করো। ভুল ট্যাপে ১ সেকেন্ড জরিমানা।</string>
+    <string name="ff_color">রঙের সাড়া</string>
+    <string name="ff_color_instructions">রঙ ঝলকে যাবে। শুধু লক্ষ্য রঙ এলেই ট্যাপ করো।</string>
+    <string name="ff_memory">মেমরি ট্যাপ</string>
+    <string name="ff_memory_instructions">টাইলগুলো জ্বলতে দেখো, তারপর একই ক্রমে ট্যাপ করো।</string>
+
+    <!-- Content moderation -->
+    <plurals name="mod_too_short">
+        <item quantity="one">খুব ছোট — অন্তত %1$dটা অক্ষর লেখো।</item>
+        <item quantity="other">খুব ছোট — অন্তত %1$dটা অক্ষর লেখো।</item>
+    </plurals>
+    <plurals name="mod_too_long">
+        <item quantity="one">%1$dটা অক্ষরের মধ্যে রাখো।</item>
+        <item quantity="other">%1$dটা অক্ষরের মধ্যে রাখো।</item>
+    </plurals>
+    <string name="mod_no_letters">কিছু শব্দ লেখো, শুধু চিহ্ন নয়।</string>
+    <string name="mod_blocked_word">নিরাপদ আর ভদ্র রাখি — “%1$s” চলবে না।</string>
+
+    <!-- Player names -->
+    <string name="domain_name_empty">একটা নাম লেখো</string>
+    <plurals name="domain_name_too_long">
+        <item quantity="one">সর্বোচ্চ %1$dটা অক্ষর</item>
+        <item quantity="other">সর্বোচ্চ %1$dটা অক্ষর</item>
+    </plurals>
+    <string name="domain_name_duplicate">এই নাম আগেই নেওয়া</string>
+</resources>

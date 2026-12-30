@@ -21,6 +21,8 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -28,6 +30,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.chaosparty.app.R
 import com.chaosparty.app.domain.model.GameInfo
 import com.chaosparty.app.domain.model.Player
 
@@ -82,12 +85,13 @@ fun GradientButton(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (icon != null) Icon(icon, null, tint = contentColor, modifier = Modifier.size(20.dp))
-            Text(text, style = MaterialTheme.typography.labelLarge, color = contentColor, maxLines = 1)
+            Text(text, style = MaterialTheme.typography.labelLarge, color = contentColor, maxLines = 3,
+                textAlign = TextAlign.Center, overflow = TextOverflow.Ellipsis)
         }
     }
 }
 
-/** "1 game", "2 games". */
+/** "1 game", "2 games". English only — prefer pluralStringResource in UI that ships translated. */
 fun plural(n: Int, one: String, many: String = one + "s") = "$n ${if (n == 1) one else many}"
 
 @Composable
@@ -113,7 +117,8 @@ fun GhostButton(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (icon != null) Icon(icon, null, tint = color, modifier = Modifier.size(20.dp))
-            Text(text, style = MaterialTheme.typography.labelLarge, color = color, maxLines = 1)
+            Text(text, style = MaterialTheme.typography.labelLarge, color = color, maxLines = 3,
+                textAlign = TextAlign.Center, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -200,7 +205,7 @@ fun ChaosTopBar(title: String, onBack: (() -> Unit)?, modifier: Modifier = Modif
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (onBack != null) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back", tint = Chaos.colors.text) }
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.ui_back), tint = Chaos.colors.text) }
         } else Spacer(Modifier.width(8.dp))
         Text(title, style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text, modifier = Modifier.weight(1f).padding(start = 4.dp),
             maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -321,3 +326,7 @@ fun GradientText(text: String, style: androidx.compose.ui.text.TextStyle, brush:
 
 @Composable
 fun rankColor(rank: Int): Color? = when (rank) { 1 -> Palette.Gold; 2 -> Palette.Silver; 3 -> Palette.Bronze; else -> null }
+
+/** "2–8 players", localized. Use instead of [GameInfo.playerLabel] in UI. */
+@Composable
+fun GameInfo.localPlayerLabel(): String = pluralStringResource(R.plurals.ui_player_range, maxPlayers, minPlayers, maxPlayers)

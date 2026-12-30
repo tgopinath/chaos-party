@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <!-- Punishment wheel -->
+    <string name="wheel_title">শাস্তির চাকা</string>
+    <string name="wheel_edit">বদলাও</string>
+    <string name="wheel_done">হয়ে গেছে</string>
+    <string name="wheel_player_fate">%1$s, তোমার ভাগ্য এবার চাকার হাতে…</string>
+    <string name="wheel_spin_prompt">একটা (নিরীহ) শাস্তির জন্য ঘোরাও!</string>
+    <string name="wheel_spin">ঘোরাও!</string>
+    <string name="wheel_spinning">ঘুরছে…</string>
+    <string name="wheel_spin_again">আবার ঘোরাও</string>
+    <string name="wheel_back_to_game">গেমে ফেরো</string>
+    <string name="wheel_theme">থিম</string>
+    <string name="wheel_theme_locked">%1$s 🔒</string>
+    <string name="wheel_theme_neon">নিয়ন</string>
+    <string name="wheel_theme_candy">ক্যান্ডি</string>
+    <string name="wheel_theme_gold">সোনার খোঁজ</string>
+    <string name="wheel_theme_galaxy">গ্যালাক্সি</string>
+    <string name="wheel_options_count">বিকল্প (%1$d/%2$d)</string>
+    <string name="wheel_option_item">• %1$s</string>
+    <string name="wheel_remove_option">%1$s সরাও</string>
+    <string name="wheel_add_placeholder">একটা নিরাপদ, মজার শাস্তি যোগ করো</string>
+    <string name="wheel_reset">আগের মতো করো</string>
+    <string name="wheel_err_full">চাকায় সর্বোচ্চ %1$dটা বিকল্প ধরে।</string>
+    <string name="wheel_err_duplicate">এই বিকল্প চাকায় আগেই আছে।</string>
+    <!-- Same order as SettingsRepository.DEFAULT_WHEEL (stored in English; shown translated). -->
+    <string-array name="wheel_default_options">
+        <item>একটা গান গাও</item>
+        <item>২০ সেকেন্ড নাচো</item>
+        <item>একটা জোক বলো</item>
+        <item>১০টা জাম্পিং জ্যাক করো</item>
+        <item>মজার উচ্চারণে কথা বলো</item>
+        <item>কোনো তারকাকে নকল করো</item>
+        <item>একটা মজার গল্প বলো</item>
+        <item>পরের খেলোয়াড় বাছো</item>
+        <item>নিজের পালা বাদ দাও</item>
+        <item>একটা মজার মুখ বানাও</item>
+    </string-array>
+
+    <!-- Spin the bottle -->
+    <string name="bottle_title">বোতল ঘোরাও</string>
+    <string name="bottle_truth_or_dare">%1$s, সত্যি না সাহস?</string>
+    <string name="bottle_hint_players">ফোনটা মাঝখানে রেখে ঘোরাও।</string>
+    <string name="bottle_hint_no_players">গোল হয়ে বসো, ফোনটা মাঝখানে রেখে ঘোরাও। যার দিকে থামবে, পরের পালা তার।</string>
+    <string name="bottle_truth">সত্যি</string>
+    <string name="bottle_dare">সাহস</string>
+    <string name="bottle_add_players">বোতলের চারপাশে নাম দেখাতে খেলোয়াড় যোগ করো</string>
+
+    <!-- Tilt charades -->
+    <string name="charades_title">টিল্ট শারাডস</string>
+    <string name="charades_how_to">ফোনটা কপালে ধরো, স্ক্রিন বন্ধুদের দিকে। ওরা শব্দটা না বলে অভিনয় করবে বা বুঝিয়ে দেবে।</string>
+    <string name="charades_gestures">পারলে মাথা নামাও ✅ · পাস করতে ওপরে কাত করো ⏭️ · বা স্ক্রিনের দুপাশে ট্যাপ করো।</string>
+    <plurals name="charades_words">
+        <item quantity="one">%1$dটা শব্দ</item>
+        <item quantity="other">%1$dটা শব্দ</item>
+    </plurals>
+    <string name="charades_start">শুরু</string>
+    <string name="charades_forehead">কপালে রাখো</string>
+    <string name="charades_pass_hint">⏭️ পাস</string>
+    <string name="charades_got_it_hint">পেরেছি ✅</string>
+    <string name="charades_correct">ঠিক!</string>
+    <string name="charades_pass">পাস</string>
+    <string name="charades_times_up">সময় শেষ!</string>
+    <plurals name="charades_correct_guesses">
+        <item quantity="one">%1$dটা ঠিক আন্দাজ</item>
+        <item quantity="other">%1$dটা ঠিক আন্দাজ</item>
+    </plurals>
+    <string name="charades_change_deck">ডেক বদলাও</string>
+    <string name="charades_next_player">পরের খেলোয়াড়</string>
+
+    <!-- Round recording -->
+    <string name="record_this_round">এই রাউন্ড রেকর্ড করো</string>
+    <string name="record_next_round">পরের রাউন্ড রেকর্ড করো</string>
+    <string name="record_subtitle">সামনের ক্যামেরা বন্ধুদের অভিনয় ভিডিও করবে। শব্দ, টাইমার আর স্কোর ভিডিওতে থাকবে।</string>
+    <string name="record_privacy_note">ক্লিপ এই ফোনেই থাকে, কোথাও আপলোড হয় না।</string>
+    <string name="record_privacy_full">🔒 ক্লিপ এই ফোনেই থাকে, কোথাও আপলোড হয় না। রাউন্ড শেষে আবার দেখো, সেভ বা শেয়ার করো।</string>
+    <string name="record_privacy_compact">🔒 ক্লিপ এই ফোনেই থাকে, কোথাও আপলোড হয় না।</string>
+    <string name="record_notice_permission_denied">ক্যামেরার অনুমতি বন্ধ, তাই রেকর্ডিং ছাড়াই রাউন্ড চলবে।</string>
+    <string name="record_notice_no_mic">মাইক্রোফোন বন্ধ, তাই ক্লিপে শব্দ থাকবে না।</string>
+    <string name="record_notice_no_camera">এই ফোনে সামনের ক্যামেরা নেই, তাই রাউন্ড রেকর্ড করা যাবে না।</string>
+    <string name="record_notice_failed">ক্যামেরা ওই রাউন্ড রেকর্ড করতে পারেনি। গেমের কোনো ক্ষতি হয়নি।</string>
+    <string name="record_notice_cancelled">রেকর্ডিং থামানো হলো। ওই রাউন্ডের কিছুই রাখা হয়নি।</string>
+    <string name="record_notice_too_short">ক্লিপটা রাখার পক্ষে খুব ছোট ছিল।</string>
+    <string name="record_badge_description">রেকর্ড হচ্ছে। থামিয়ে মুছতে ট্যাপ করো</string>
+    <string name="record_rec">রেক</string>
+    <string name="record_stop">✕ থামাও</string>
+
+    <!-- Recorded clip -->
+    <string name="clip_info">🎬 রাউন্ড ক্লিপ · %1$s · %2$s · MP4</string>
+    <string name="clip_info_no_sound">🎬 রাউন্ড ক্লিপ · %1$s · %2$s · MP4 · শব্দ নেই</string>
+    <string name="clip_save">সেভ</string>
+    <string name="clip_saved">সেভ হয়েছে</string>
+    <string name="clip_share">শেয়ার</string>
+    <string name="clip_delete">মুছে দাও</string>
+    <string name="clip_keep">রেখে দাও</string>
+    <string name="clip_only_on_phone">🔒 শুধু এই ফোনে। পরের রাউন্ড শুরু হলে সেভ না করা ক্লিপ মুছে যায়।</string>
+    <string name="clip_saved_to_note">%1$s-এ সেভ হয়েছে। 🔒 শুধু এই ফোনে। পরের রাউন্ড শুরু হলে সেভ না করা ক্লিপ মুছে যায়।</string>
+    <string name="clip_delete_title">ক্লিপটা মুছবে?</string>
+    <string name="clip_delete_saved_body">%1$s-এ সেভ করা কপিটা থেকে যাবে।</string>
+    <string name="clip_delete_unsaved_body">এটা সেভ করা হয়নি, তাই একেবারে মুছে যাবে।</string>
+    <string name="clip_finishing">তোমার ক্লিপ তৈরি হচ্ছে…</string>
+    <string name="clip_play">ক্লিপ চালাও</string>
+    <string name="clip_pause">ক্লিপ থামাও</string>
+    <string name="clip_save_failed">ক্লিপ সেভ করা গেল না</string>
+    <string name="clip_saved_your_files">তোমার ফাইল</string>
+    <string name="clip_share_text">Chaos Party-তে আমাদের টিল্ট শারাডস রাউন্ড 🎉</string>
+    <string name="clip_share_chooser">ক্লিপ শেয়ার করো</string>
+    <string name="clip_saved_title">টিল্ট শারাডস ক্লিপ %1$s</string>
+    <string name="clip_size_mb">%1$.1f এমবি</string>
+    <string name="clip_size_kb">%1$d কেবি</string>
+    <!-- Drawn into the recorded video -->
+    <string name="clip_overlay_correct">ঠিক! ✅</string>
+    <string name="clip_overlay_pass">পাস ⏭</string>
+    <string name="clip_overlay_get_ready">তৈরি হও…</string>
+    <plurals name="clip_overlay_finished">
+        <item quantity="one">সময় শেষ! %1$dটা ঠিক</item>
+        <item quantity="other">সময় শেষ! %1$dটা ঠিক</item>
+    </plurals>
+
+    <!-- Google Play billing -->
+    <string name="billing_unavailable">Google Play বিলিং পাওয়া যাচ্ছে না।</string>
+    <string name="billing_disconnected">Google Play-এর সঙ্গে সংযোগ কেটে গেছে।</string>
+    <string name="billing_not_ready">প্রিমিয়াম এখন পাওয়া যাচ্ছে না। ইন্টারনেট দেখে আবার চেষ্টা করো।</string>
+    <string name="billing_launch_failed">কেনাকাটা শুরু করা গেল না।</string>
+</resources>

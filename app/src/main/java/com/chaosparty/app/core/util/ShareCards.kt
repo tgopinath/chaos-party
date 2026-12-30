@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.*
 import androidx.core.content.FileProvider
+import com.chaosparty.app.R
 import java.io.File
 import java.io.FileOutputStream
 
@@ -13,6 +14,8 @@ data class ShareCard(
     val emoji: String,
     val subtitle: String,
     val lines: List<String>,
+    /** Bottom tagline, already localized (R.string.tagline). */
+    val footer: String = "",
 )
 
 /** Renders branded result cards to PNG and opens the native share sheet. No permissions needed. */
@@ -50,11 +53,11 @@ object ShareCards {
         text(card.name, 120f, 780f)
         text(card.subtitle, 56f, 870f, 0xFFFFD166.toInt())
         card.lines.take(5).forEachIndexed { i, l -> text(l, 46f, 990f + i * 64f, 0xFFE9E5F5.toInt(), bold = false) }
-        text("One Phone. Unlimited Fun.", 40f, H - 70f, 0xFFA8A1B8.toInt(), bold = false)
+        if (card.footer.isNotBlank()) text(card.footer, 40f, H - 70f, 0xFFA8A1B8.toInt(), bold = false)
         return bmp
     }
 
-    fun share(context: Context, card: ShareCard, message: String) {
+    fun share(context: Context, card: ShareCard, message: String, chooserTitle: String = context.getString(R.string.share_result)) {
         val dir = File(context.cacheDir, "shared").apply { mkdirs() }
         val file = File(dir, "chaos-party-result.png")
         FileOutputStream(file).use { render(card).compress(Bitmap.CompressFormat.PNG, 100, it) }
@@ -65,10 +68,10 @@ object ShareCards {
             putExtra(Intent.EXTRA_TEXT, message)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(intent, "Share result"))
+        context.startActivity(Intent.createChooser(intent, chooserTitle))
     }
 
-    fun shareText(context: Context, text: String, title: String = "Share") {
+    fun shareText(context: Context, text: String, title: String = context.getString(R.string.share_title)) {
         context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, text) }, title))
     }
 }

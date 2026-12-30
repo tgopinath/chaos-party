@@ -15,6 +15,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -27,6 +30,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.toRoute
 import com.chaosparty.app.core.audio.HapticKind
 import com.chaosparty.app.core.audio.Sfx
+import com.chaosparty.app.R
 import com.chaosparty.app.core.design.*
 import com.chaosparty.app.core.util.ShareCard
 import com.chaosparty.app.core.util.ShareCards
@@ -118,19 +122,19 @@ fun ResultsScreen(nav: NavHostController, vm: ResultsViewModel = hiltViewModel()
 
     ChaosBackground {
         Column(Modifier.fillMaxSize()) {
-            ChaosTopBar("${vm.game.title()} — results", onBack = { nav.goTab(PartyRoute) })
+            ChaosTopBar(stringResource(R.string.results_title, vm.game.title()), onBack = { nav.goTab(PartyRoute) })
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 marathon?.let { MarathonProgress(it.index + 1, it.games.size) }
                 Text(vm.game.emoji, fontSize = 64.sp)
-                Text(if (winners.size > 1) "IT'S A TIE!" else "GAME WINNER", style = MaterialTheme.typography.labelLarge, color = Chaos.colors.textSecondary)
-                if (winners.isEmpty()) GradientText("Everyone's a winner?", MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
+                Text(stringResource(if (winners.size > 1) R.string.results_tie else R.string.results_game_winner), style = MaterialTheme.typography.labelLarge, color = Chaos.colors.textSecondary)
+                if (winners.isEmpty()) GradientText(stringResource(R.string.results_everyone_winner), MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
                 else {
                     Row(horizontalArrangement = Arrangement.spacedBy((-10).dp)) { winners.forEach { PlayerAvatar(it, 88.dp, ring = Palette.Gold) } }
-                    GradientText(winners.joinToString(" & ") { it.name }, MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
+                    GradientText(joinNames(winners.map { it.name }), MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
                 }
                 Spacer(Modifier.height(16.dp))
                 ChaosCard(Modifier.fillMaxWidth()) {
-                    Text("This game", style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
+                    Text(stringResource(R.string.this_game), style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
                     val ranks = Ranking.ranks(s.players.associate { it.id to (s.gamePoints[it.id] ?: 0) })
                     ranked.forEach { p ->
                         Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -143,23 +147,23 @@ fun ResultsScreen(nav: NavHostController, vm: ResultsViewModel = hiltViewModel()
                     }
                 }
                 Spacer(Modifier.height(16.dp))
-                Text("Party leaderboard", style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text, modifier = Modifier.fillMaxWidth())
+                Text(stringResource(R.string.results_party_leaderboard), style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text, modifier = Modifier.fillMaxWidth())
                 Spacer(Modifier.height(8.dp))
                 Scoreboard(s.standings)
             }
             Column(Modifier.navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (marathon != null) {
                     val last = marathon.index + 1 >= marathon.games.size
-                    GradientButton(if (last) "CROWN THE CHAMPION 👑" else "NEXT GAME: ${GameCatalog.get(marathon.games[marathon.index + 1]).name}",
+                    GradientButton(if (last) stringResource(R.string.results_crown_champion) else stringResource(R.string.results_next_game, GameCatalog.get(marathon.games[marathon.index + 1]).title()),
                         onClick = { vm.nextMarathon(go) }, brush = Palette.sun, modifier = Modifier.fillMaxWidth())
                 } else {
-                    GradientButton("PLAY AGAIN", icon = Icons.Rounded.Replay, onClick = { vm.playAgain(go) }, modifier = Modifier.fillMaxWidth())
+                    GradientButton(stringResource(R.string.results_play_again), icon = Icons.Rounded.Replay, onClick = { vm.playAgain(go) }, modifier = Modifier.fillMaxWidth())
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        GhostButton("Random", icon = Icons.Rounded.Casino, onClick = { vm.random(go) }, modifier = Modifier.weight(1f), height = 48.dp)
-                        GhostButton("Choose", icon = Icons.Rounded.GridView, onClick = { vm.choose(go) }, modifier = Modifier.weight(1f), height = 48.dp)
+                        GhostButton(stringResource(R.string.results_random), icon = Icons.Rounded.Casino, onClick = { vm.random(go) }, modifier = Modifier.weight(1f), height = 48.dp)
+                        GhostButton(stringResource(R.string.results_choose), icon = Icons.Rounded.GridView, onClick = { vm.choose(go) }, modifier = Modifier.weight(1f), height = 48.dp)
                     }
                 }
-                TextButton(onClick = { vm.endParty(go) }, modifier = Modifier.fillMaxWidth()) { Text("End party & crown champion", color = Chaos.colors.textSecondary) }
+                TextButton(onClick = { vm.endParty(go) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.results_end_party), color = Chaos.colors.textSecondary, textAlign = TextAlign.Center) }
             }
         }
     }
@@ -194,34 +198,39 @@ fun ChampionScreen(nav: NavHostController, vm: ChampionViewModel = hiltViewModel
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Spacer(Modifier.height(16.dp))
                     Text("👑", fontSize = 72.sp)
-                    GradientText("CHAOS CHAMPION!", MaterialTheme.typography.displayMedium, brush = androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Palette.Yellow, Palette.Orange, Palette.Pink)), textAlign = TextAlign.Center)
+                    GradientText(stringResource(R.string.results_champion_title), MaterialTheme.typography.displayMedium, brush = androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Palette.Yellow, Palette.Orange, Palette.Pink)), textAlign = TextAlign.Center)
                     Spacer(Modifier.height(16.dp))
                     if (champ != null) {
                         Row(horizontalArrangement = Arrangement.spacedBy((-12).dp)) { top.forEach { PlayerAvatar(it.player, 120.dp, ring = Palette.Gold) } }
                         Spacer(Modifier.height(8.dp))
-                        Text(top.joinToString(" & ") { it.player.name }, style = MaterialTheme.typography.displaySmall, color = Chaos.colors.text, textAlign = TextAlign.Center)
+                        Text(joinNames(top.map { it.player.name }), style = MaterialTheme.typography.displaySmall, color = Chaos.colors.text, textAlign = TextAlign.Center)
                         AnimatedScore(champ.totalScore, style = MaterialTheme.typography.headlineLarge, color = Palette.Yellow)
-                        Text("points · ${plural(champ.wins, "game win")}", style = MaterialTheme.typography.bodyLarge, color = Chaos.colors.textSecondary)
-                    } else Text("No points scored — the real winner was friendship. 💜", style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text, textAlign = TextAlign.Center)
+                        Text(stringResource(R.string.results_points_wins, pluralStringResource(R.plurals.results_game_wins, champ.wins, champ.wins)), style = MaterialTheme.typography.bodyLarge, color = Chaos.colors.textSecondary)
+                    } else Text(stringResource(R.string.results_no_points), style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text, textAlign = TextAlign.Center)
                     Spacer(Modifier.height(24.dp))
                     Podium(s.standings)
                     if (s.awards.isNotEmpty()) {
                         Spacer(Modifier.height(24.dp))
-                        Text("Party awards", style = MaterialTheme.typography.headlineSmall, color = Chaos.colors.text, modifier = Modifier.fillMaxWidth())
+                        Text(stringResource(R.string.results_party_awards), style = MaterialTheme.typography.headlineSmall, color = Chaos.colors.text, modifier = Modifier.fillMaxWidth())
                         Spacer(Modifier.height(8.dp))
                         s.awards.forEach { a ->
                             val p = s.standings.firstOrNull { it.player.id == a.playerId }?.player ?: return@forEach
+                            val awardTitle = a.localTitle()
+                            val awardDetail = a.localDetail()
+                            val awardShare = stringResource(R.string.results_award_share, p.name, awardTitle, a.emoji)
+                            val shareTitle = stringResource(R.string.share_result)
+                            val tagline = stringResource(R.string.tagline)
                             ChaosCard(Modifier.fillMaxWidth().padding(vertical = 4.dp), onClick = {
-                                ShareCards.share(context, ShareCard(a.title.uppercase(), p.name, a.emoji, a.detail, listOf(s.session?.name ?: "")),
-                                    "${p.name} is our \"${a.title}\" ${a.emoji} — Chaos Party")
+                                ShareCards.share(context, ShareCard(awardTitle.uppercase(), p.name, a.emoji, awardDetail, listOf(s.session?.name ?: ""), tagline),
+                                    awardShare, shareTitle)
                             }, padding = PaddingValues(12.dp)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text(a.emoji, fontSize = 32.sp); Spacer(Modifier.width(12.dp))
                                     Column(Modifier.weight(1f)) {
-                                        Text(a.title, style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
-                                        Text("${p.name} · ${a.detail}", style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
+                                        Text(awardTitle, style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
+                                        Text(stringResource(R.string.results_award_line, p.name, awardDetail), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
                                     }
-                                    Icon(Icons.Rounded.Share, "Share award", tint = Chaos.colors.textSecondary)
+                                    Icon(Icons.Rounded.Share, stringResource(R.string.results_share_award), tint = Chaos.colors.textSecondary)
                                 }
                             }
                         }
@@ -230,16 +239,26 @@ fun ChampionScreen(nav: NavHostController, vm: ChampionViewModel = hiltViewModel
                     Scoreboard(s.standings)
                 }
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    GradientButton("SHARE RESULT", icon = Icons.Rounded.Share, brush = Palette.sun, modifier = Modifier.fillMaxWidth(), onClick = {
-                        val names = top.joinToString(" & ") { it.player.name }.ifBlank { "Everyone" }
-                        val lines = s.standings.take(5).map { "#${it.rank} ${it.player.name} — ${it.totalScore} pts" }
+                    val topNames = joinNames(top.map { it.player.name })
+                    val names = topNames.ifBlank { stringResource(R.string.results_everyone) }
+                    val res = androidx.compose.ui.platform.LocalResources.current
+                    val shareHeadline = stringResource(if (top.size > 1) R.string.results_co_champions else R.string.results_chaos_champion)
+                    val score = champ?.totalScore ?: 0
+                    val shareSubtitle = pluralStringResource(R.plurals.results_points, score, score)
+                    val shareMessage = if (champ == null) stringResource(R.string.results_share_message_all) else stringResource(R.string.results_share_message, names)
+                    val shareTitle = stringResource(R.string.share_result)
+                    val tagline = stringResource(R.string.tagline)
+                    GradientButton(stringResource(R.string.results_share_result), icon = Icons.Rounded.Share, brush = Palette.sun, modifier = Modifier.fillMaxWidth(), onClick = {
+                        val lines = s.standings.take(5).map {
+                            res.getString(R.string.results_share_line, it.rank, it.player.name, res.getQuantityString(R.plurals.results_pts, it.totalScore, it.totalScore))
+                        }
                         ShareCards.share(context,
-                            ShareCard(if (top.size > 1) "CO-CHAMPIONS" else "CHAOS CHAMPION", names, champ?.player?.avatar ?: "🎉", "${champ?.totalScore ?: 0} points", lines),
-                            "👑 ${if (champ == null) "We all" else names} won our Chaos Party! One Phone. Unlimited Fun.")
+                            ShareCard(shareHeadline, names, champ?.player?.avatar ?: "🎉", shareSubtitle, lines, tagline),
+                            shareMessage, shareTitle)
                     })
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        GhostButton("New party", onClick = { nav.navigate(PartySetupRoute()) { popUpTo(HomeRoute) } }, modifier = Modifier.weight(1f), height = 48.dp)
-                        GhostButton("Home", onClick = { nav.goTab(HomeRoute) }, modifier = Modifier.weight(1f), height = 48.dp)
+                        GhostButton(stringResource(R.string.home_new_party), onClick = { nav.navigate(PartySetupRoute()) { popUpTo(HomeRoute) } }, modifier = Modifier.weight(1f), height = 48.dp)
+                        GhostButton(stringResource(R.string.tab_home), onClick = { nav.goTab(HomeRoute) }, modifier = Modifier.weight(1f), height = 48.dp)
                     }
                 }
             }
@@ -258,7 +277,7 @@ private fun Podium(standings: List<PlayerStanding>) {
             val h = when (st.rank) { 1 -> 140.dp; 2 -> 104.dp; else -> 80.dp }
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 PlayerAvatar(st.player, 52.dp)
-                Text(st.player.name, style = MaterialTheme.typography.titleSmall, color = Chaos.colors.text, maxLines = 1)
+                Text(st.player.name, style = MaterialTheme.typography.titleSmall, color = Chaos.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Box(Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)).background(rankColor(st.rank) ?: Palette.Purple),
                     contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -269,4 +288,11 @@ private fun Podium(standings: List<PlayerStanding>) {
             }
         }
     }
+}
+
+/** "Ana & Ben" — the joiner is localized. */
+@Composable
+private fun joinNames(names: List<String>): String {
+    val sep = stringResource(R.string.results_name_separator)
+    return names.joinToString(sep)
 }

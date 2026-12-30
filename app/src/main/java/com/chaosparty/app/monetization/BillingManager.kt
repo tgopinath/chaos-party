@@ -3,6 +3,7 @@ package com.chaosparty.app.monetization
 import android.app.Activity
 import android.content.Context
 import com.android.billingclient.api.*
+import com.chaosparty.app.R
 import com.chaosparty.app.data.prefs.SettingsRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
@@ -57,10 +58,10 @@ class BillingManager @Inject constructor(
                 if (result.responseCode == BillingClient.BillingResponseCode.OK) {
                     _status.value = BillingStatus.Ready
                     refresh()
-                } else _status.value = BillingStatus.Unavailable(result.debugMessage.ifBlank { "Google Play billing is unavailable." })
+                } else _status.value = BillingStatus.Unavailable(context.getString(R.string.billing_unavailable))
             }
             override fun onBillingServiceDisconnected() {
-                _status.value = BillingStatus.Unavailable("Disconnected from Google Play.")
+                _status.value = BillingStatus.Unavailable(context.getString(R.string.billing_disconnected))
             }
         })
     }
@@ -85,12 +86,12 @@ class BillingManager @Inject constructor(
     }
 
     fun launchPurchase(activity: Activity): String? {
-        val d = details ?: return "Premium isn't available right now. Check your connection and try again."
+        val d = details ?: return context.getString(R.string.billing_not_ready)
         val params = BillingFlowParams.newBuilder().setProductDetailsParamsList(
             listOf(BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(d).build())
         ).build()
         val r = client.launchBillingFlow(activity, params)
-        return if (r.responseCode == BillingClient.BillingResponseCode.OK) null else r.debugMessage.ifBlank { "Couldn't start the purchase." }
+        return if (r.responseCode == BillingClient.BillingResponseCode.OK) null else context.getString(R.string.billing_launch_failed)
     }
 
     override fun onPurchasesUpdated(result: BillingResult, purchases: MutableList<Purchase>?) {

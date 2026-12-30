@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <!-- Punishment wheel -->
+    <string name="wheel_title">Roleta do Castigo</string>
+    <string name="wheel_edit">Editar</string>
+    <string name="wheel_done">Pronto</string>
+    <string name="wheel_player_fate">%1$s, a roleta decide seu destino…</string>
+    <string name="wheel_spin_prompt">Gire para um castigo (inofensivo)!</string>
+    <string name="wheel_spin">GIRAR!</string>
+    <string name="wheel_spinning">GIRANDO…</string>
+    <string name="wheel_spin_again">GIRAR DE NOVO</string>
+    <string name="wheel_back_to_game">Voltar ao jogo</string>
+    <string name="wheel_theme">Tema</string>
+    <string name="wheel_theme_locked">%1$s 🔒</string>
+    <string name="wheel_theme_neon">Neon</string>
+    <string name="wheel_theme_candy">Doces</string>
+    <string name="wheel_theme_gold">Corrida do Ouro</string>
+    <string name="wheel_theme_galaxy">Galáxia</string>
+    <string name="wheel_options_count">Opções (%1$d/%2$d)</string>
+    <string name="wheel_option_item">• %1$s</string>
+    <string name="wheel_remove_option">Remover %1$s</string>
+    <string name="wheel_add_placeholder">Adicione um castigo bobo e seguro</string>
+    <string name="wheel_reset">Restaurar padrão</string>
+    <string name="wheel_err_full">A roleta comporta até %1$d opções.</string>
+    <string name="wheel_err_duplicate">Essa opção já está na roleta.</string>
+    <!-- Same order as SettingsRepository.DEFAULT_WHEEL (stored in English; shown translated). -->
+    <string-array name="wheel_default_options">
+        <item>Cante uma música</item>
+        <item>Dance por 20 segundos</item>
+        <item>Conte uma piada</item>
+        <item>Faça 10 polichinelos</item>
+        <item>Fale com um sotaque engraçado</item>
+        <item>Imite uma celebridade</item>
+        <item>Conte uma história engraçada</item>
+        <item>Escolha o próximo jogador</item>
+        <item>Perca sua vez</item>
+        <item>Faça uma careta</item>
+    </string-array>
+
+    <!-- Spin the bottle -->
+    <string name="bottle_title">Gire a Garrafa</string>
+    <string name="bottle_truth_or_dare">%1$s, verdade ou desafio?</string>
+    <string name="bottle_hint_players">Coloque o celular no meio e gire.</string>
+    <string name="bottle_hint_no_players">Sentem em roda, coloquem o celular no meio e girem. Quem for apontado é o próximo.</string>
+    <string name="bottle_truth">Verdade</string>
+    <string name="bottle_dare">Desafio</string>
+    <string name="bottle_add_players">Adicione jogadores para ver os nomes ao redor da garrafa</string>
+
+    <!-- Tilt charades -->
+    <string name="charades_title">Mímica na Testa</string>
+    <string name="charades_how_to">Segure o celular na testa, com a tela virada para os amigos. Eles fazem mímica ou descrevem a palavra sem dizê-la.</string>
+    <string name="charades_gestures">Incline para baixo quando acertar ✅ · Para cima para passar ⏭️ · Ou toque nas laterais da tela.</string>
+    <plurals name="charades_words">
+        <item quantity="one">%1$d palavra</item>
+        <item quantity="other">%1$d palavras</item>
+        <item quantity="many">%1$d palavras</item>
+    </plurals>
+    <string name="charades_start">COMEÇAR</string>
+    <string name="charades_forehead">Coloque na testa</string>
+    <string name="charades_pass_hint">⏭️ Passar</string>
+    <string name="charades_got_it_hint">Acertei ✅</string>
+    <string name="charades_correct">Acertou!</string>
+    <string name="charades_pass">Passar</string>
+    <string name="charades_times_up">Acabou o tempo!</string>
+    <plurals name="charades_correct_guesses">
+        <item quantity="one">%1$d acerto</item>
+        <item quantity="other">%1$d acertos</item>
+        <item quantity="many">%1$d acertos</item>
+    </plurals>
+    <string name="charades_change_deck">Trocar baralho</string>
+    <string name="charades_next_player">PRÓXIMO JOGADOR</string>
+
+    <!-- Round recording -->
+    <string name="record_this_round">Gravar esta rodada</string>
+    <string name="record_next_round">Gravar a próxima rodada</string>
+    <string name="record_subtitle">A câmera frontal filma seus amigos fazendo a mímica. A palavra, o tempo e os pontos aparecem no vídeo.</string>
+    <string name="record_privacy_note">Os vídeos ficam neste celular e nunca são enviados.</string>
+    <string name="record_privacy_full">🔒 Os vídeos ficam neste celular e nunca são enviados. Assista, salve ou compartilhe quando a rodada acabar.</string>
+    <string name="record_privacy_compact">🔒 Os vídeos ficam neste celular e nunca são enviados.</string>
+    <string name="record_notice_permission_denied">O acesso à câmera está desligado, então as rodadas não serão gravadas.</string>
+    <string name="record_notice_no_mic">O microfone está desligado, então o vídeo ficará sem som.</string>
+    <string name="record_notice_no_camera">Este celular não tem câmera frontal, então não dá para gravar as rodadas.</string>
+    <string name="record_notice_failed">A câmera não conseguiu gravar essa rodada. O jogo não foi afetado.</string>
+    <string name="record_notice_cancelled">Gravação parada. Nada dessa rodada foi guardado.</string>
+    <string name="record_notice_too_short">Esse vídeo ficou curto demais para guardar.</string>
+    <string name="record_badge_description">Gravando. Toque para parar e descartar</string>
+    <string name="record_rec">GRAV</string>
+    <string name="record_stop">✕ Parar</string>
+
+    <!-- Recorded clip -->
+    <string name="clip_info">🎬 Vídeo da rodada · %1$s · %2$s · MP4</string>
+    <string name="clip_info_no_sound">🎬 Vídeo da rodada · %1$s · %2$s · MP4 · sem som</string>
+    <string name="clip_save">Salvar</string>
+    <string name="clip_saved">Salvo</string>
+    <string name="clip_share">Compartilhar</string>
+    <string name="clip_delete">Excluir</string>
+    <string name="clip_keep">Manter</string>
+    <string name="clip_only_on_phone">🔒 Só neste celular. Vídeos não salvos são apagados quando a próxima rodada começa.</string>
+    <string name="clip_saved_to_note">Salvo em %1$s. 🔒 Só neste celular. Vídeos não salvos são apagados quando a próxima rodada começa.</string>
+    <string name="clip_delete_title">Excluir este vídeo?</string>
+    <string name="clip_delete_saved_body">A cópia salva em %1$s continua lá.</string>
+    <string name="clip_delete_unsaved_body">Ele não foi salvo, então vai sumir de vez.</string>
+    <string name="clip_finishing">Finalizando seu vídeo…</string>
+    <string name="clip_play">Reproduzir vídeo</string>
+    <string name="clip_pause">Pausar vídeo</string>
+    <string name="clip_save_failed">Não foi possível salvar o vídeo</string>
+    <string name="clip_saved_your_files">seus arquivos</string>
+    <string name="clip_share_text">Nossa rodada de Mímica na Testa no Chaos Party 🎉</string>
+    <string name="clip_share_chooser">Compartilhar vídeo</string>
+    <string name="clip_saved_title">Vídeo de Mímica na Testa %1$s</string>
+    <string name="clip_size_mb">%1$.1f MB</string>
+    <string name="clip_size_kb">%1$d KB</string>
+    <!-- Drawn into the recorded video -->
+    <string name="clip_overlay_correct">Acertou! ✅</string>
+    <string name="clip_overlay_pass">Passou ⏭</string>
+    <string name="clip_overlay_get_ready">Prepare-se…</string>
+    <plurals name="clip_overlay_finished">
+        <item quantity="one">Acabou o tempo! %1$d acerto</item>
+        <item quantity="other">Acabou o tempo! %1$d acertos</item>
+        <item quantity="many">Acabou o tempo! %1$d acertos</item>
+    </plurals>
+
+    <!-- Google Play billing -->
+    <string name="billing_unavailable">O pagamento do Google Play não está disponível.</string>
+    <string name="billing_disconnected">Desconectado do Google Play.</string>
+    <string name="billing_not_ready">O Premium não está disponível agora. Confira sua conexão e tente de novo.</string>
+    <string name="billing_launch_failed">Não foi possível iniciar a compra.</string>
+</resources>

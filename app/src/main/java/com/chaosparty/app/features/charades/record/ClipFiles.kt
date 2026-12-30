@@ -8,6 +8,8 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import androidx.core.content.FileProvider
+import com.chaosparty.app.R
+import java.text.DateFormat
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -32,7 +34,14 @@ class CacheClipStore(private val dir: File) : ClipStore {
 
 object ClipFiles {
     const val MIME = "video/mp4"
+    /** Gallery folder name (brand, not translated). */
     const val ALBUM = "Chaos Party"
+
+    /** Human-readable title the gallery shows, in the phone's language (the file name stays ASCII). */
+    fun title(context: Context, clip: Clip): String = context.getString(
+        R.string.clip_saved_title,
+        DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(clip.file.lastModified())),
+    )
 
     fun displayName(clip: Clip): String =
         "chaos-party-charades-" + SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date(clip.file.lastModified())) + ".mp4"
@@ -43,6 +52,7 @@ object ClipFiles {
         val resolver = context.contentResolver
         val values = ContentValues().apply {
             put(MediaStore.Video.Media.DISPLAY_NAME, displayName(clip))
+            put(MediaStore.Video.Media.TITLE, title(context, clip))
             put(MediaStore.Video.Media.MIME_TYPE, MIME)
             put(MediaStore.Video.Media.RELATIVE_PATH, "${Environment.DIRECTORY_MOVIES}/$ALBUM")
             put(MediaStore.Video.Media.IS_PENDING, 1)
@@ -68,15 +78,15 @@ object ClipFiles {
         val send = Intent(Intent.ACTION_SEND).apply {
             type = MIME
             putExtra(Intent.EXTRA_STREAM, uri)
-            putExtra(Intent.EXTRA_TEXT, "Our Tilt Charades round in Chaos Party 🎉")
+            putExtra(Intent.EXTRA_TEXT, context.getString(R.string.clip_share_text))
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        return Intent.createChooser(send, "Share clip")
+        return Intent.createChooser(send, context.getString(R.string.clip_share_chooser))
     }
 
-    fun sizeLabel(bytes: Long): String = when {
-        bytes >= 1024 * 1024 -> String.format(Locale.US, "%.1f MB", bytes / (1024.0 * 1024.0))
-        else -> "${(bytes / 1024).coerceAtLeast(1)} KB"
+    fun sizeLabel(context: Context, bytes: Long): String = when {
+        bytes >= 1024 * 1024 -> context.getString(R.string.clip_size_mb, bytes / (1024.0 * 1024.0))
+        else -> context.getString(R.string.clip_size_kb, (bytes / 1024).coerceAtLeast(1).toInt())
     }
 
     fun durationLabel(ms: Long): String { val s = (ms / 1000).toInt(); return "${s / 60}:${(s % 60).toString().padStart(2, '0')}" }

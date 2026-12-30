@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <!-- Punishment wheel -->
+    <string name="wheel_title">தண்டனை சக்கரம்</string>
+    <string name="wheel_edit">மாத்து</string>
+    <string name="wheel_done">முடிஞ்சது</string>
+    <string name="wheel_player_fate">%1$s, உன் தலையெழுத்தை சக்கரம் முடிவு பண்ணும்…</string>
+    <string name="wheel_spin_prompt">ஒரு (ஜாலியான) தண்டனைக்கு சுத்து!</string>
+    <string name="wheel_spin">சுத்து!</string>
+    <string name="wheel_spinning">சுத்துது…</string>
+    <string name="wheel_spin_again">மறுபடி சுத்து</string>
+    <string name="wheel_back_to_game">கேமுக்குத் திரும்பு</string>
+    <string name="wheel_theme">தீம்</string>
+    <string name="wheel_theme_locked">%1$s 🔒</string>
+    <string name="wheel_theme_neon">நியான்</string>
+    <string name="wheel_theme_candy">மிட்டாய்</string>
+    <string name="wheel_theme_gold">தங்க வேட்டை</string>
+    <string name="wheel_theme_galaxy">கேலக்ஸி</string>
+    <string name="wheel_options_count">ஆப்ஷன்கள் (%1$d/%2$d)</string>
+    <string name="wheel_option_item">• %1$s</string>
+    <string name="wheel_remove_option">%1$s-ஐ நீக்கு</string>
+    <string name="wheel_add_placeholder">பாதுகாப்பான, ஜாலியான தண்டனை சேர்</string>
+    <string name="wheel_reset">பழைய நிலைக்கு ரீசெட்</string>
+    <string name="wheel_err_full">சக்கரத்துல அதிகபட்சம் %1$d ஆப்ஷன்கள் தான்.</string>
+    <string name="wheel_err_duplicate">இந்த ஆப்ஷன் ஏற்கனவே சக்கரத்துல இருக்கு.</string>
+    <string-array name="wheel_default_options">
+        <item>ஒரு பாட்டு பாடு</item>
+        <item>20 வினாடி டான்ஸ் ஆடு</item>
+        <item>ஒரு ஜோக் சொல்லு</item>
+        <item>10 ஜம்பிங் ஜாக்ஸ் பண்ணு</item>
+        <item>காமெடியான உச்சரிப்புல பேசு</item>
+        <item>ஒரு பிரபலம் மாதிரி நடி</item>
+        <item>ஒரு காமெடி கதை சொல்லு</item>
+        <item>அடுத்த ஆளைத் தேர்ந்தெடு</item>
+        <item>உன் டர்னை ஸ்கிப் பண்ணு</item>
+        <item>ஒரு காமெடி முகம் காட்டு</item>
+    </string-array>
+
+    <!-- Spin the bottle -->
+    <string name="bottle_title">பாட்டில் சுத்து</string>
+    <string name="bottle_truth_or_dare">%1$s, உண்மையா சவாலா?</string>
+    <string name="bottle_hint_players">போனை நடுவுல வெச்சு சுத்து.</string>
+    <string name="bottle_hint_no_players">வட்டமா உட்காருங்க, போனை நடுவுல வெச்சு சுத்துங்க. யாரைக் காட்டுதோ அவங்க தான் அடுத்து.</string>
+    <string name="bottle_truth">உண்மை</string>
+    <string name="bottle_dare">சவால்</string>
+    <string name="bottle_add_players">பாட்டிலைச் சுத்தி பேர்கள் வர ஆட்களைச் சேர்</string>
+
+    <!-- Tilt charades -->
+    <string name="charades_title">நடிச்சுக் காட்டு</string>
+    <string name="charades_how_to">போனை நெத்தியில வை, ஸ்கிரீன் ஃப்ரெண்ட்ஸைப் பார்க்கணும். அவங்க அந்த வார்த்தையைச் சொல்லாம நடிச்சோ விளக்கியோ காட்டுவாங்க.</string>
+    <string name="charades_gestures">கண்டுபிடிச்சா கீழே குனி ✅ · பாஸ் பண்ண மேலே சாய் ⏭️ · இல்லன்னா ஸ்கிரீன் ஓரங்களைத் தட்டு.</string>
+    <plurals name="charades_words">
+        <item quantity="one">%1$d வார்த்தை</item>
+        <item quantity="other">%1$d வார்த்தைகள்</item>
+    </plurals>
+    <string name="charades_start">ஆரம்பி</string>
+    <string name="charades_forehead">நெத்தியில வை</string>
+    <string name="charades_pass_hint">⏭️ பாஸ்</string>
+    <string name="charades_got_it_hint">கண்டுபிடிச்சேன் ✅</string>
+    <string name="charades_correct">சரி!</string>
+    <string name="charades_pass">பாஸ்</string>
+    <string name="charades_times_up">நேரம் முடிஞ்சது!</string>
+    <plurals name="charades_correct_guesses">
+        <item quantity="one">%1$d சரியான பதில்</item>
+        <item quantity="other">%1$d சரியான பதில்கள்</item>
+    </plurals>
+    <string name="charades_change_deck">டெக்கை மாத்து</string>
+    <string name="charades_next_player">அடுத்த ஆள்</string>
+
+    <!-- Round recording -->
+    <string name="record_this_round">இந்த ரவுண்டை ரெக்கார்ட் பண்ணு</string>
+    <string name="record_next_round">அடுத்த ரவுண்டை ரெக்கார்ட் பண்ணு</string>
+    <string name="record_subtitle">ஃப்ரண்ட் கேமரா உன் ஃப்ரெண்ட்ஸ் நடிக்கிறதை ரெக்கார்ட் பண்ணும். வார்த்தை, டைமர், ஸ்கோர் எல்லாம் வீடியோவுல வரும்.</string>
+    <string name="record_privacy_note">கிளிப்கள் இந்த போன்லயே இருக்கும், எங்கயும் அப்லோட் ஆகாது.</string>
+    <string name="record_privacy_full">🔒 கிளிப்கள் இந்த போன்லயே இருக்கும், எங்கயும் அப்லோட் ஆகாது. ரவுண்டு முடிஞ்சதும் பாரு, சேவ் பண்ணு, இல்லன்னா ஷேர் பண்ணு.</string>
+    <string name="record_privacy_compact">🔒 கிளிப்கள் இந்த போன்லயே இருக்கும், எங்கயும் அப்லோட் ஆகாது.</string>
+    <string name="record_notice_permission_denied">கேமரா அனுமதி ஆஃப்ல இருக்கு, அதனால ரெக்கார்டிங் இல்லாம ரவுண்டு நடக்கும்.</string>
+    <string name="record_notice_no_mic">மைக் ஆஃப்ல இருக்கு, அதனால கிளிப்ல சத்தம் இருக்காது.</string>
+    <string name="record_notice_no_camera">இந்த போன்ல ஃப்ரண்ட் கேமரா இல்ல, அதனால ரவுண்டுகளை ரெக்கார்ட் பண்ண முடியாது.</string>
+    <string name="record_notice_failed">கேமராவால அந்த ரவுண்டை ரெக்கார்ட் பண்ண முடியல. கேமுக்கு எந்த பாதிப்பும் இல்ல.</string>
+    <string name="record_notice_cancelled">ரெக்கார்டிங் நிறுத்தப்பட்டது. அந்த ரவுண்டுல இருந்து எதுவும் சேவ் ஆகல.</string>
+    <string name="record_notice_too_short">அந்த கிளிப் சேவ் பண்ண ரொம்ப சின்னது.</string>
+    <string name="record_badge_description">ரெக்கார்ட் ஆகுது. நிறுத்தி நீக்க தட்டு</string>
+    <string name="record_rec">ரெக்</string>
+    <string name="record_stop">✕ நிறுத்து</string>
+
+    <!-- Recorded clip -->
+    <string name="clip_info">🎬 ரவுண்டு கிளிப் · %1$s · %2$s · MP4</string>
+    <string name="clip_info_no_sound">🎬 ரவுண்டு கிளிப் · %1$s · %2$s · MP4 · சத்தம் இல்ல</string>
+    <string name="clip_save">சேவ்</string>
+    <string name="clip_saved">சேவ் ஆச்சு</string>
+    <string name="clip_share">ஷேர்</string>
+    <string name="clip_delete">நீக்கு</string>
+    <string name="clip_keep">இருக்கட்டும்</string>
+    <string name="clip_only_on_phone">🔒 இந்த போன்ல மட்டும். சேவ் பண்ணாத கிளிப்கள் அடுத்த ரவுண்டு ஆரம்பிக்கும்போது நீக்கப்படும்.</string>
+    <string name="clip_saved_to_note">%1$s-ல சேவ் ஆச்சு. 🔒 இந்த போன்ல மட்டும். சேவ் பண்ணாத கிளிப்கள் அடுத்த ரவுண்டு ஆரம்பிக்கும்போது நீக்கப்படும்.</string>
+    <string name="clip_delete_title">இந்த கிளிப்பை நீக்கணுமா?</string>
+    <string name="clip_delete_saved_body">%1$s-ல சேவ் பண்ண காப்பி அப்படியே இருக்கும்.</string>
+    <string name="clip_delete_unsaved_body">இது சேவ் ஆகல, அதனால நிரந்தரமா போயிடும்.</string>
+    <string name="clip_finishing">உன் கிளிப்பை முடிக்குது…</string>
+    <string name="clip_play">கிளிப்பை ப்ளே பண்ணு</string>
+    <string name="clip_pause">கிளிப்பை நிறுத்து</string>
+    <string name="clip_save_failed">கிளிப்பை சேவ் பண்ண முடியல</string>
+    <string name="clip_saved_your_files">உன் ஃபைல்கள்</string>
+    <string name="clip_share_text">கேயாஸ் பார்ட்டில எங்க நடிச்சுக் காட்டு ரவுண்டு 🎉</string>
+    <string name="clip_share_chooser">கிளிப்பை ஷேர் பண்ணு</string>
+    <string name="clip_saved_title">நடிச்சுக் காட்டு கிளிப் %1$s</string>
+    <string name="clip_size_mb">%1$.1f எம்பி</string>
+    <string name="clip_size_kb">%1$d கேபி</string>
+    <!-- Drawn into the recorded video -->
+    <string name="clip_overlay_correct">சரி! ✅</string>
+    <string name="clip_overlay_pass">பாஸ் ⏭</string>
+    <string name="clip_overlay_get_ready">ரெடியா இரு…</string>
+    <plurals name="clip_overlay_finished">
+        <item quantity="one">நேரம் முடிஞ்சது! %1$d சரி</item>
+        <item quantity="other">நேரம் முடிஞ்சது! %1$d சரி</item>
+    </plurals>
+
+    <!-- Google Play billing -->
+    <string name="billing_unavailable">Google Play பில்லிங் இப்போ கிடைக்கல.</string>
+    <string name="billing_disconnected">Google Play-ல இருந்து இணைப்பு துண்டிச்சிடுச்சு.</string>
+    <string name="billing_not_ready">ப்ரீமியம் இப்போ கிடைக்கல. இணைப்பைச் சரிபார்த்து மறுபடி முயற்சி பண்ணு.</string>
+    <string name="billing_launch_failed">வாங்குறதை ஆரம்பிக்க முடியல.</string>
+</resources>

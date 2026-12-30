@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <!-- Punishment wheel -->
+    <string name="wheel_title">ശിക്ഷാ ചക്രം</string>
+    <string name="wheel_edit">മാറ്റുക</string>
+    <string name="wheel_done">കഴിഞ്ഞു</string>
+    <string name="wheel_player_fate">%1$s, നിന്റെ വിധി ചക്രം തീരുമാനിക്കും…</string>
+    <string name="wheel_spin_prompt">ഒരു (നിരുപദ്രവ) ശിക്ഷയ്ക്കായി കറക്കൂ!</string>
+    <string name="wheel_spin">കറക്കൂ!</string>
+    <string name="wheel_spinning">കറങ്ങുന്നു…</string>
+    <string name="wheel_spin_again">വീണ്ടും കറക്കൂ</string>
+    <string name="wheel_back_to_game">ഗെയിമിലേക്ക് മടങ്ങൂ</string>
+    <string name="wheel_theme">തീം</string>
+    <string name="wheel_theme_locked">%1$s 🔒</string>
+    <string name="wheel_theme_neon">നിയോൺ</string>
+    <string name="wheel_theme_candy">മിഠായി</string>
+    <string name="wheel_theme_gold">സ്വർണ്ണവേട്ട</string>
+    <string name="wheel_theme_galaxy">ഗാലക്സി</string>
+    <string name="wheel_options_count">ഓപ്ഷനുകൾ (%1$d/%2$d)</string>
+    <string name="wheel_option_item">• %1$s</string>
+    <string name="wheel_remove_option">%1$s നീക്കുക</string>
+    <string name="wheel_add_placeholder">സുരക്ഷിതമായ ഒരു രസികൻ ശിക്ഷ ചേർക്കൂ</string>
+    <string name="wheel_reset">ഡിഫോൾട്ടിലേക്ക് മാറ്റുക</string>
+    <string name="wheel_err_full">ചക്രത്തിൽ പരമാവധി %1$d ഓപ്ഷനുകൾ.</string>
+    <string name="wheel_err_duplicate">ആ ഓപ്ഷൻ ഇതിനകം ചക്രത്തിലുണ്ട്.</string>
+    <!-- Same order as SettingsRepository.DEFAULT_WHEEL (stored in English; shown translated). -->
+    <string-array name="wheel_default_options">
+        <item>ഒരു പാട്ട് പാടൂ</item>
+        <item>20 സെക്കൻഡ് ഡാൻസ് ചെയ്യൂ</item>
+        <item>ഒരു തമാശ പറയൂ</item>
+        <item>10 ജമ്പിങ് ജാക്കുകൾ ചെയ്യൂ</item>
+        <item>രസകരമായ ഉച്ചാരണത്തിൽ സംസാരിക്കൂ</item>
+        <item>ഒരു സെലിബ്രിറ്റിയെ അനുകരിക്കൂ</item>
+        <item>ഒരു രസികൻ കഥ പറയൂ</item>
+        <item>അടുത്ത കളിക്കാരനെ തിരഞ്ഞെടുക്കൂ</item>
+        <item>നിന്റെ ഊഴം ഒഴിവാക്കൂ</item>
+        <item>ഒരു കോമാളി മുഖം കാണിക്കൂ</item>
+    </string-array>
+
+    <!-- Spin the bottle -->
+    <string name="bottle_title">കുപ്പി കറക്കൽ</string>
+    <string name="bottle_truth_or_dare">%1$s, സത്യമോ സാഹസമോ?</string>
+    <string name="bottle_hint_players">ഫോൺ നടുക്ക് വെച്ച് കറക്കൂ.</string>
+    <string name="bottle_hint_no_players">വട്ടത്തിലിരുന്ന് ഫോൺ നടുക്ക് വെച്ച് കറക്കൂ. അത് ചൂണ്ടുന്നയാൾക്കാണ് അടുത്ത ഊഴം.</string>
+    <string name="bottle_truth">സത്യം</string>
+    <string name="bottle_dare">സാഹസം</string>
+    <string name="bottle_add_players">കുപ്പിക്ക് ചുറ്റും പേരുകൾ കാണിക്കാൻ കളിക്കാരെ ചേർക്കൂ</string>
+
+    <!-- Tilt charades -->
+    <string name="charades_title">ടിൽറ്റ് ഷരാഡ്സ്</string>
+    <string name="charades_how_to">ഫോൺ നെറ്റിയിൽ വെക്കൂ, സ്ക്രീൻ കൂട്ടുകാർക്ക് നേരെ. അവർ വാക്ക് പറയാതെ അഭിനയിക്കുകയോ വിവരിക്കുകയോ ചെയ്യും.</string>
+    <string name="charades_gestures">കിട്ടിയാൽ താഴേക്ക് തലയാട്ടൂ ✅ · പാസ് ചെയ്യാൻ മുകളിലേക്ക് ചെരിക്കൂ ⏭️ · അല്ലെങ്കിൽ സ്ക്രീനിന്റെ വശങ്ങളിൽ ടാപ്പ് ചെയ്യൂ.</string>
+    <plurals name="charades_words">
+        <item quantity="one">%1$d വാക്ക്</item>
+        <item quantity="other">%1$d വാക്കുകൾ</item>
+    </plurals>
+    <string name="charades_start">തുടങ്ങൂ</string>
+    <string name="charades_forehead">നെറ്റിയിൽ വെക്കൂ</string>
+    <string name="charades_pass_hint">⏭️ പാസ്</string>
+    <string name="charades_got_it_hint">കിട്ടി ✅</string>
+    <string name="charades_correct">ശരി!</string>
+    <string name="charades_pass">പാസ്</string>
+    <string name="charades_times_up">സമയം കഴിഞ്ഞു!</string>
+    <plurals name="charades_correct_guesses">
+        <item quantity="one">%1$d ശരിയായ ഊഹം</item>
+        <item quantity="other">%1$d ശരിയായ ഊഹങ്ങൾ</item>
+    </plurals>
+    <string name="charades_change_deck">ഡെക്ക് മാറ്റുക</string>
+    <string name="charades_next_player">അടുത്ത കളിക്കാരൻ</string>
+
+    <!-- Round recording -->
+    <string name="record_this_round">ഈ റൗണ്ട് റെക്കോർഡ് ചെയ്യൂ</string>
+    <string name="record_next_round">അടുത്ത റൗണ്ട് റെക്കോർഡ് ചെയ്യൂ</string>
+    <string name="record_subtitle">മുൻ ക്യാമറ കൂട്ടുകാരുടെ അഭിനയം പകർത്തും. വാക്കും ടൈമറും സ്കോറും വീഡിയോയിൽ വരും.</string>
+    <string name="record_privacy_note">ക്ലിപ്പുകൾ ഈ ഫോണിൽ മാത്രം, ഒരിക്കലും അപ്‌ലോഡ് ചെയ്യില്ല.</string>
+    <string name="record_privacy_full">🔒 ക്ലിപ്പുകൾ ഈ ഫോണിൽ മാത്രം, ഒരിക്കലും അപ്‌ലോഡ് ചെയ്യില്ല. റൗണ്ട് കഴിഞ്ഞാൽ വീണ്ടും കാണാം, സേവ് ചെയ്യാം, ഷെയർ ചെയ്യാം.</string>
+    <string name="record_privacy_compact">🔒 ക്ലിപ്പുകൾ ഈ ഫോണിൽ മാത്രം, ഒരിക്കലും അപ്‌ലോഡ് ചെയ്യില്ല.</string>
+    <string name="record_notice_permission_denied">ക്യാമറ അനുമതി ഓഫാണ്, അതിനാൽ റൗണ്ടുകൾ റെക്കോർഡിങ് ഇല്ലാതെ കളിക്കും.</string>
+    <string name="record_notice_no_mic">മൈക്രോഫോൺ ഓഫാണ്, അതിനാൽ ക്ലിപ്പിൽ ശബ്ദം ഉണ്ടാവില്ല.</string>
+    <string name="record_notice_no_camera">ഈ ഫോണിൽ മുൻ ക്യാമറ ഇല്ല, അതിനാൽ റൗണ്ടുകൾ റെക്കോർഡ് ചെയ്യാനാവില്ല.</string>
+    <string name="record_notice_failed">ക്യാമറയ്ക്ക് ആ റൗണ്ട് റെക്കോർഡ് ചെയ്യാനായില്ല. ഗെയിമിനെ ബാധിച്ചിട്ടില്ല.</string>
+    <string name="record_notice_cancelled">റെക്കോർഡിങ് നിർത്തി. ആ റൗണ്ടിലെ ഒന്നും സൂക്ഷിച്ചില്ല.</string>
+    <string name="record_notice_too_short">ആ ക്ലിപ്പ് സൂക്ഷിക്കാൻ തീരെ ചെറുതായിരുന്നു.</string>
+    <string name="record_badge_description">റെക്കോർഡ് ചെയ്യുന്നു. നിർത്തി ഒഴിവാക്കാൻ ടാപ്പ് ചെയ്യൂ</string>
+    <string name="record_rec">റെക്</string>
+    <string name="record_stop">✕ നിർത്തുക</string>
+
+    <!-- Recorded clip -->
+    <string name="clip_info">🎬 റൗണ്ട് ക്ലിപ്പ് · %1$s · %2$s · MP4</string>
+    <string name="clip_info_no_sound">🎬 റൗണ്ട് ക്ലിപ്പ് · %1$s · %2$s · MP4 · ശബ്ദമില്ല</string>
+    <string name="clip_save">സേവ്</string>
+    <string name="clip_saved">സേവ് ചെയ്തു</string>
+    <string name="clip_share">ഷെയർ</string>
+    <string name="clip_delete">ഡിലീറ്റ്</string>
+    <string name="clip_keep">സൂക്ഷിക്കുക</string>
+    <string name="clip_only_on_phone">🔒 ഈ ഫോണിൽ മാത്രം. സേവ് ചെയ്യാത്ത ക്ലിപ്പുകൾ അടുത്ത റൗണ്ട് തുടങ്ങുമ്പോൾ മായും.</string>
+    <string name="clip_saved_to_note">%1$s-ൽ സേവ് ചെയ്തു. 🔒 ഈ ഫോണിൽ മാത്രം. സേവ് ചെയ്യാത്ത ക്ലിപ്പുകൾ അടുത്ത റൗണ്ട് തുടങ്ങുമ്പോൾ മായും.</string>
+    <string name="clip_delete_title">ഈ ക്ലിപ്പ് ഡിലീറ്റ് ചെയ്യണോ?</string>
+    <string name="clip_delete_saved_body">%1$s-ൽ സേവ് ചെയ്ത കോപ്പി നിലനിൽക്കും.</string>
+    <string name="clip_delete_unsaved_body">ഇത് സേവ് ചെയ്തിട്ടില്ല, അതിനാൽ എന്നെന്നേക്കുമായി പോകും.</string>
+    <string name="clip_finishing">നിന്റെ ക്ലിപ്പ് തയ്യാറാക്കുന്നു…</string>
+    <string name="clip_play">ക്ലിപ്പ് പ്ലേ ചെയ്യുക</string>
+    <string name="clip_pause">ക്ലിപ്പ് നിർത്തുക</string>
+    <string name="clip_save_failed">ക്ലിപ്പ് സേവ് ചെയ്യാനായില്ല</string>
+    <string name="clip_saved_your_files">നിന്റെ ഫയലുകൾ</string>
+    <string name="clip_share_text">Chaos Party-യിലെ ഞങ്ങളുടെ ടിൽറ്റ് ഷരാഡ്സ് റൗണ്ട് 🎉</string>
+    <string name="clip_share_chooser">ക്ലിപ്പ് ഷെയർ ചെയ്യൂ</string>
+    <string name="clip_saved_title">ടിൽറ്റ് ഷരാഡ്സ് ക്ലിപ്പ് %1$s</string>
+    <string name="clip_size_mb">%1$.1f എം.ബി</string>
+    <string name="clip_size_kb">%1$d കെ.ബി</string>
+    <!-- Drawn into the recorded video -->
+    <string name="clip_overlay_correct">ശരി! ✅</string>
+    <string name="clip_overlay_pass">പാസ് ⏭</string>
+    <string name="clip_overlay_get_ready">തയ്യാറാകൂ…</string>
+    <plurals name="clip_overlay_finished">
+        <item quantity="one">സമയം കഴിഞ്ഞു! %1$d ശരി</item>
+        <item quantity="other">സമയം കഴിഞ്ഞു! %1$d ശരി</item>
+    </plurals>
+
+    <!-- Google Play billing -->
+    <string name="billing_unavailable">Google Play ബില്ലിങ് ലഭ്യമല്ല.</string>
+    <string name="billing_disconnected">Google Play-യിൽ നിന്ന് വിച്ഛേദിച്ചു.</string>
+    <string name="billing_not_ready">പ്രീമിയം ഇപ്പോൾ ലഭ്യമല്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ.</string>
+    <string name="billing_launch_failed">വാങ്ങൽ തുടങ്ങാനായില്ല.</string>
+</resources>

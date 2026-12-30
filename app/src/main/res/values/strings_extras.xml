@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Punishment wheel -->
+    <string name="wheel_title">Punishment Wheel</string>
+    <string name="wheel_edit">Edit</string>
+    <string name="wheel_done">Done</string>
+    <string name="wheel_player_fate">%1$s, the wheel decides your fate…</string>
+    <string name="wheel_spin_prompt">Spin for a (harmless) punishment!</string>
+    <string name="wheel_spin">SPIN!</string>
+    <string name="wheel_spinning">SPINNING…</string>
+    <string name="wheel_spin_again">SPIN AGAIN</string>
+    <string name="wheel_back_to_game">Back to the game</string>
+    <string name="wheel_theme">Theme</string>
+    <string name="wheel_theme_locked">%1$s 🔒</string>
+    <string name="wheel_theme_neon">Neon</string>
+    <string name="wheel_theme_candy">Candy</string>
+    <string name="wheel_theme_gold">Gold Rush</string>
+    <string name="wheel_theme_galaxy">Galaxy</string>
+    <string name="wheel_options_count">Options (%1$d/%2$d)</string>
+    <string name="wheel_option_item">• %1$s</string>
+    <string name="wheel_remove_option">Remove %1$s</string>
+    <string name="wheel_add_placeholder">Add a safe, silly punishment</string>
+    <string name="wheel_reset">Reset to defaults</string>
+    <string name="wheel_err_full">The wheel holds up to %1$d options.</string>
+    <string name="wheel_err_duplicate">That option is already on the wheel.</string>
+    <!-- Same order as SettingsRepository.DEFAULT_WHEEL (stored in English; shown translated). -->
+    <string-array name="wheel_default_options">
+        <item>Sing a song</item>
+        <item>Dance for 20 seconds</item>
+        <item>Tell a joke</item>
+        <item>Do 10 jumping jacks</item>
+        <item>Speak in a funny accent</item>
+        <item>Imitate a celebrity</item>
+        <item>Tell a funny story</item>
+        <item>Choose the next player</item>
+        <item>Skip your turn</item>
+        <item>Make a funny face</item>
+    </string-array>
+
+    <!-- Spin the bottle -->
+    <string name="bottle_title">Spin the Bottle</string>
+    <string name="bottle_truth_or_dare">%1$s, truth or dare?</string>
+    <string name="bottle_hint_players">Put the phone in the middle and spin.</string>
+    <string name="bottle_hint_no_players">Sit in a circle, put the phone in the middle and spin. Whoever it points at goes next.</string>
+    <string name="bottle_truth">Truth</string>
+    <string name="bottle_dare">Dare</string>
+    <string name="bottle_add_players">Add players to show names round the bottle</string>
+
+    <!-- Tilt charades -->
+    <string name="charades_title">Tilt Charades</string>
+    <string name="charades_how_to">Hold the phone on your forehead, screen facing your friends. They act or describe the word without saying it.</string>
+    <string name="charades_gestures">Nod down when you get it ✅ · Tilt up to pass ⏭️ · Or tap the sides of the screen.</string>
+    <plurals name="charades_words">
+        <item quantity="one">%1$d word</item>
+        <item quantity="other">%1$d words</item>
+    </plurals>
+    <string name="charades_start">START</string>
+    <string name="charades_forehead">Put it on your forehead</string>
+    <string name="charades_pass_hint">⏭️ Pass</string>
+    <string name="charades_got_it_hint">Got it ✅</string>
+    <string name="charades_correct">Correct!</string>
+    <string name="charades_pass">Pass</string>
+    <string name="charades_times_up">Time\'s up!</string>
+    <plurals name="charades_correct_guesses">
+        <item quantity="one">%1$d correct guess</item>
+        <item quantity="other">%1$d correct guesses</item>
+    </plurals>
+    <string name="charades_change_deck">Change deck</string>
+    <string name="charades_next_player">NEXT PLAYER</string>
+
+    <!-- Round recording -->
+    <string name="record_this_round">Record this round</string>
+    <string name="record_next_round">Record next round</string>
+    <string name="record_subtitle">The front camera films your friends acting it out. The word, timer and score go on the video.</string>
+    <string name="record_privacy_note">Clips stay on this phone and are never uploaded.</string>
+    <string name="record_privacy_full">🔒 Clips stay on this phone and are never uploaded. Replay, save or share it when the round ends.</string>
+    <string name="record_privacy_compact">🔒 Clips stay on this phone and are never uploaded.</string>
+    <string name="record_notice_permission_denied">Camera access is off, so rounds play without recording.</string>
+    <string name="record_notice_no_mic">Microphone is off, so the clip will have no sound.</string>
+    <string name="record_notice_no_camera">This phone has no front camera, so rounds can\'t be recorded.</string>
+    <string name="record_notice_failed">The camera couldn\'t record that round. The game wasn\'t affected.</string>
+    <string name="record_notice_cancelled">Recording stopped. Nothing from that round was kept.</string>
+    <string name="record_notice_too_short">That clip was too short to keep.</string>
+    <string name="record_badge_description">Recording. Tap to stop and discard</string>
+    <string name="record_rec">REC</string>
+    <string name="record_stop">✕ Stop</string>
+
+    <!-- Recorded clip -->
+    <string name="clip_info">🎬 Round clip · %1$s · %2$s · MP4</string>
+    <string name="clip_info_no_sound">🎬 Round clip · %1$s · %2$s · MP4 · no sound</string>
+    <string name="clip_save">Save</string>
+    <string name="clip_saved">Saved</string>
+    <string name="clip_share">Share</string>
+    <string name="clip_delete">Delete</string>
+    <string name="clip_keep">Keep</string>
+    <string name="clip_only_on_phone">🔒 Only on this phone. Unsaved clips are deleted when the next round starts.</string>
+    <string name="clip_saved_to_note">Saved to %1$s. 🔒 Only on this phone. Unsaved clips are deleted when the next round starts.</string>
+    <string name="clip_delete_title">Delete this clip?</string>
+    <string name="clip_delete_saved_body">The copy saved to %1$s stays.</string>
+    <string name="clip_delete_unsaved_body">It hasn\'t been saved, so it will be gone for good.</string>
+    <string name="clip_finishing">Finishing your clip…</string>
+    <string name="clip_play">Play clip</string>
+    <string name="clip_pause">Pause clip</string>
+    <string name="clip_save_failed">Couldn\'t save the clip</string>
+    <string name="clip_saved_your_files">your files</string>
+    <string name="clip_share_text">Our Tilt Charades round in Chaos Party 🎉</string>
+    <string name="clip_share_chooser">Share clip</string>
+    <string name="clip_saved_title">Tilt Charades clip %1$s</string>
+    <string name="clip_size_mb">%1$.1f MB</string>
+    <string name="clip_size_kb">%1$d KB</string>
+    <!-- Drawn into the recorded video -->
+    <string name="clip_overlay_correct">Correct! ✅</string>
+    <string name="clip_overlay_pass">Pass ⏭</string>
+    <string name="clip_overlay_get_ready">Get ready…</string>
+    <plurals name="clip_overlay_finished">
+        <item quantity="one">Time\'s up! %1$d correct</item>
+        <item quantity="other">Time\'s up! %1$d correct</item>
+    </plurals>
+
+    <!-- Google Play billing -->
+    <string name="billing_unavailable">Google Play billing is unavailable.</string>
+    <string name="billing_disconnected">Disconnected from Google Play.</string>
+    <string name="billing_not_ready">Premium isn\'t available right now. Check your connection and try again.</string>
+    <string name="billing_launch_failed">Couldn\'t start the purchase.</string>
+</resources>

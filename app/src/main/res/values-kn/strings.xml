@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <string name="tagline">ಒಂದೇ ಫೋನ್. ಅಂತ್ಯವಿಲ್ಲದ ಮಜಾ.</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_home">ಮುಖಪುಟ</string>
+    <string name="tab_games">ಆಟಗಳು</string>
+    <string name="tab_party">ಪಾರ್ಟಿ</string>
+    <string name="tab_profile">ಪ್ರೊಫೈಲ್</string>
+    <string name="achievement_unlocked">ಸಾಧನೆ ಅನ್‌ಲಾಕ್ ಆಯ್ತು</string>
+
+    <!-- Common -->
+    <string name="cancel">ರದ್ದುಮಾಡು</string>
+    <string name="next">ಮುಂದೆ</string>
+    <string name="next_question">ಮುಂದಿನ ಪ್ರಶ್ನೆ</string>
+    <string name="finish_game">ಆಟ ಮುಗಿಸು</string>
+    <string name="skip_question">ಪ್ರಶ್ನೆ ಸ್ಕಿಪ್ ಮಾಡು</string>
+    <string name="skip_left">%1$s (%2$d ಬಾಕಿ)</string>
+    <string name="no_skips_left">ಸ್ಕಿಪ್‌ಗಳು ಮುಗಿದಿವೆ</string>
+    <string name="seconds_short">%1$d ಸೆ</string>
+
+    <!-- Pass the phone -->
+    <string name="pass_phone_to">ಫೋನ್ ಇವರಿಗೆ ಕೊಡು</string>
+    <string name="no_peeking">ಬೇರೆಯವರು — ಇಣುಕಿ ನೋಡಬೇಡಿ! 👀</string>
+    <string name="show_me">ನಾನು %1$s — ತೋರಿಸು</string>
+
+    <!-- Play screen -->
+    <string name="scores">ಸ್ಕೋರ್‌ಗಳು</string>
+    <string name="pause">ವಿರಾಮ</string>
+    <string name="this_game">ಈ ಆಟ</string>
+    <string name="cant_start">%1$s ಶುರು ಮಾಡಲು ಆಗಲಿಲ್ಲ</string>
+    <string name="back_to_party">ಪಾರ್ಟಿಗೆ ವಾಪಸ್</string>
+    <string name="leave_game_title">%1$s ಬಿಟ್ಟು ಹೋಗ್ತೀಯಾ?</string>
+    <string name="leave_game_body">ಮುಗಿದ ರೌಂಡ್‌ಗಳ ಪಾಯಿಂಟ್‌ಗಳು ಈಗಾಗಲೇ ಸೇವ್ ಆಗಿವೆ. ಫಲಿತಾಂಶ ನೋಡಲು ಈಗಲೇ ಆಟ ಮುಗಿಸಬಹುದು.</string>
+    <string name="end_and_results">ಆಟ ಮುಗಿಸಿ ಫಲಿತಾಂಶ ನೋಡು</string>
+    <string name="leave">ಬಿಟ್ಟು ಹೋಗು</string>
+    <string name="keep_playing">ಆಟ ಮುಂದುವರಿಸು</string>
+    <string name="marathon">🏁 ಮ್ಯಾರಥಾನ್</string>
+
+    <!-- Games -->
+    <string name="game_most_likely">ಯಾರು ಹೆಚ್ಚು ಸಾಧ್ಯತೆ?</string>
+    <string name="game_most_likely_tagline">ಬೆರಳು ತೋರಿಸು. ಪ್ರೀತಿಯಿಂದ.</string>
+    <string name="game_truth_or_dare">ಸತ್ಯ ಅಥವಾ ಸವಾಲು</string>
+    <string name="game_truth_or_dare_tagline">ಹೇಳು ಇಲ್ಲಾ ಮಾಡು.</string>
+    <string name="game_guess_person">ಯಾರು ಅಂತ ಊಹಿಸು</string>
+    <string name="game_guess_person_tagline">ಸುಳಿವುಗಳ ಹಿಂದೆ ಯಾರಿದ್ದಾರೆ?</string>
+    <string name="game_fastest_finger">ವೇಗದ ಬೆರಳು</string>
+    <string name="game_fastest_finger_tagline">ನಿನ್ನ ಚುರುಕುತನಕ್ಕೆ ಪರೀಕ್ಷೆ.</string>
+    <string name="game_would_you_rather">ಇದಾ ಅದಾ?</string>
+    <string name="game_would_you_rather_tagline">ಕಷ್ಟದ ಆಯ್ಕೆಗಳು, ತಕ್ಷಣದ ಚರ್ಚೆಗಳು.</string>
+    <string name="game_bluff_trivia">ಬ್ಲಫ್ ಕ್ವಿಜ್</string>
+    <string name="game_bluff_trivia_tagline">ಅವರು ನಂಬೋವರೆಗೂ ನಾಟಕ ಮಾಡು.</string>
+
+    <!-- Bluff Trivia -->
+    <string name="bluff_write_hint">ನಕಲಿ ಉತ್ತರ %1$d / %2$d. ಬೇರೆಯವರು — ಆ ಕಡೆ ನೋಡಿ! 👀</string>
+    <string name="bluff_vote_hint">ಮತ %1$d / %2$d. ಗುಟ್ಟಾಗಿ ಆರಿಸು!</string>
+    <string name="bluff_write_title">%1$s, ಒಂದು ನಕಲಿ ಉತ್ತರ ಬರೆ</string>
+    <string name="bluff_write_body">ನಿಜ ಅನ್ನಿಸುವ ಹಾಗೆ ಬರೆ. ಮೋಸ ಹೋದ ಪ್ರತಿ ಗೆಳೆಯನಿಗೂ ನಿನಗೆ ಒಂದು ಪಾಯಿಂಟ್.</string>
+    <string name="bluff_fake_label">ನಿನ್ನ ನಕಲಿ ಉತ್ತರ</string>
+    <string name="bluff_submit">ನನ್ನ ಬ್ಲಫ್ ಲಾಕ್ ಮಾಡು</string>
+    <string name="bluff_err_blank">ಮೊದಲು ಉತ್ತರ ಟೈಪ್ ಮಾಡು.</string>
+    <string name="bluff_err_long">%1$d ಅಕ್ಷರಗಳ ಒಳಗೆ ಇರಲಿ.</string>
+    <string name="bluff_err_truth">ಅದೇ ನಿಜವಾದ ಉತ್ತರ! ನಕಲಿ ಉತ್ತರ ಬರೆ.</string>
+    <string name="bluff_err_blocked">ಸ್ನೇಹಪರವಾಗಿ ಇರಲಿ — ಬೇರೆ ಉತ್ತರ ಪ್ರಯತ್ನಿಸು.</string>
+    <string name="bluff_vote_title">%1$s, ಯಾವ ಉತ್ತರ ನಿಜ?</string>
+    <string name="bluff_yours">ನಿನ್ನ ಬ್ಲಫ್</string>
+    <string name="bluff_question">ಪ್ರಶ್ನೆ</string>
+    <string name="bluff_truth_was">ನಿಜವಾದ ಉತ್ತರ</string>
+    <string name="bluff_picked_by">ಆರಿಸಿದವರು: %1$s</string>
+    <string name="bluff_nobody">ಯಾರೂ ಇದನ್ನು ಆರಿಸಲಿಲ್ಲ</string>
+    <string name="bluff_written_by">%1$s ಅವರ ಬ್ಲಫ್</string>
+    <string name="bluff_round_points">ಈ ರೌಂಡ್‌ನ ಪಾಯಿಂಟ್‌ಗಳು</string>
+    <string name="bluff_rules">ನಿಜ ಕಂಡುಹಿಡಿ: +%1$d · ಮೋಸ ಹೋದ ಪ್ರತಿ ಆಟಗಾರ: +%2$d</string>
+
+    <!-- Party setup -->
+    <string name="setup_players">ಆಟಗಾರರನ್ನು ಸೇರಿಸು</string>
+    <string name="setup_type">ಪಾರ್ಟಿ ಪ್ರಕಾರ</string>
+    <string name="setup_mode">ಆಟದ ಮೋಡ್</string>
+    <string name="setup_settings">ಪಾರ್ಟಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="start_party">ಪಾರ್ಟಿ ಶುರು 🎉</string>
+    <string name="whos_playing">ಯಾರೆಲ್ಲ ಆಡ್ತಿದ್ದಾರೆ?</string>
+    <string name="whos_playing_body">ಎಲ್ಲರ ಹೆಸರು ಸೇರಿಸು. ಫೋನ್ ಸುತ್ತ ಕೊಡ್ತಾ ಇರ್ತೀರಿ.</string>
+    <string name="what_party">ಯಾವ ರೀತಿಯ ಪಾರ್ಟಿ?</string>
+    <string name="what_party_body">ಅದಕ್ಕೆ ತಕ್ಕ ಹಾಗೆ ಪ್ರಶ್ನೆಗಳನ್ನು ಹೊಂದಿಸ್ತೀವಿ.</string>
+    <string name="how_play">ಹೇಗೆ ಆಡಬೇಕು?</string>
+    <string name="pick_a_game">ಒಂದು ಆಟ ಆರಿಸು</string>
+    <string name="needs_players">%1$d+ ಆಟಗಾರರು ಬೇಕು</string>
+    <string name="how_many_games">ಎಷ್ಟು ಆಟಗಳು?</string>
+    <string name="n_games">%1$d ಆಟಗಳು</string>
+    <string name="marathon_body">ಎಲ್ಲ ಆಟಗಳ ಸ್ಕೋರ್ ಒಟ್ಟಾಗುತ್ತೆ. ಒಟ್ಟು ಮುಂದಿರುವವರೇ ಕೇಯಾಸ್ ಚಾಂಪಿಯನ್.</string>
+    <string name="random_body">%1$d ಆಟಗಾರರಿಗೆ ತಕ್ಕ ಆಟವನ್ನು ಕೇಯಾಸ್ ಆರಿಸುತ್ತೆ.</string>
+    <string name="fine_tune">ಕೇಯಾಸ್ ಹೊಂದಿಸು</string>
+    <string name="rounds">ರೌಂಡ್‌ಗಳು</string>
+    <string name="rounds_body">ಪ್ರತಿ ಆಟಕ್ಕೆ. ಸತ್ಯ ಅಥವಾ ಸವಾಲಿನಲ್ಲಿ ಪ್ರತಿ ರೌಂಡ್‌ನಲ್ಲೂ ಎಲ್ಲರಿಗೂ ಒಂದು ಸರದಿ.</string>
+    <string name="skip_limit">ಸ್ಕಿಪ್ ಮಿತಿ</string>
+    <string name="skip_limit_body">ಪ್ರತಿ ಆಟಗಾರನಿಗೆ ಸ್ಕಿಪ್‌ಗಳು (ಮತದ ಆಟಗಳಲ್ಲಿ ಪ್ರತಿ ಗುಂಪಿಗೆ)</string>
+    <string name="timer">ಟೈಮರ್</string>
+    <string name="timer_body">ಊಹೆ ಮತ್ತು ಸವಾಲುಗಳಿಗೆ ಕೌಂಟ್‌ಡೌನ್</string>
+    <string name="timer_length">ಟೈಮರ್ ಅವಧಿ</string>
+    <string name="score_tracking">ಸ್ಕೋರ್ ಲೆಕ್ಕ</string>
+    <string name="score_tracking_body">ಸುಮ್ಮನೆ ಮಜಾಕ್ಕಾಗಿ ಆಡಲು ಆಫ್ ಮಾಡು</string>
+    <string name="punishment_wheel">ಶಿಕ್ಷೆ ಚಕ್ರ</string>
+    <string name="punishment_wheel_body">ಸವಾಲು ಸ್ಕಿಪ್ ಮಾಡಿದ ಮೇಲೆ ಚಕ್ರ ತಿರುಗಿಸಲು ಕೊಡು</string>
+    <string name="difficulty">ಕಠಿಣತೆ</string>
+    <string name="voting_privacy">ಮತದಾನ ಮತ್ತು ಗೌಪ್ಯತೆ</string>
+    <string name="privacy_countdown_body_setup">ಗುಟ್ಟಿನ ವಿಷಯ ಕಾಣುವ ಮುನ್ನ ಸೆಕೆಂಡುಗಳು</string>
+    <string name="audience">ಯಾರು ಆಡ್ತಿದ್ದಾರೆ? (ವಯಸ್ಸು)</string>
+    <string name="audience_body">ಈ ಪಾರ್ಟಿಗೆ ಎಲ್ಲ ಪ್ಯಾಕ್ ಮತ್ತು ಆಟಗಳನ್ನು ಫಿಲ್ಟರ್ ಮಾಡುತ್ತೆ.</string>
+    <string name="themed_decks">ಥೀಮ್ ಡೆಕ್‌ಗಳು</string>
+    <string name="themed_decks_body">ಆ ಪ್ರಶ್ನೆಗಳನ್ನು ಮಾತ್ರ ಆಡಲು ಒಂದು ಅಥವಾ ಹೆಚ್ಚು ಆರಿಸು. ಸದ್ಯಕ್ಕೆ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತ್ರ.</string>
+    <string name="themed_decks_none">ಪಾರ್ಟಿ ಪ್ರಕಾರದ ಮಿಶ್ರಣ</string>
+
+    <!-- Age tiers -->
+    <string name="tier_kids">ಮಕ್ಕಳು</string>
+    <string name="tier_teens">ಹದಿಹರೆಯದವರು</string>
+    <string name="tier_adults">ವಯಸ್ಕರು</string>
+    <string name="tier_kids_body">ಕುಟುಂಬಕ್ಕೆ ಸುರಕ್ಷಿತ: ಡೇಟಿಂಗ್, ಪ್ರೇಮ ಅಥವಾ ದೊಡ್ಡವರ ವಿಷಯಗಳಿಲ್ಲ.</string>
+    <string name="tier_teens_body">ಕ್ರಷ್, ಡೇಟಿಂಗ್ ಮತ್ತು ಸಂಬಂಧದ ಪ್ರಶ್ನೆಗಳು ಸೇರುತ್ತವೆ.</string>
+    <string name="tier_adults_body">ದೊಡ್ಡವರ ಜೀವನ ಸೇರುತ್ತೆ: ಅತ್ತೆ-ಮಾವ, ಸಂಬಳ, ಹಳೆ ಪ್ರೇಮಿಗಳು, ಡೇಟಿಂಗ್ ಆ್ಯಪ್‌ಗಳು. ಅಶ್ಲೀಲ ವಿಷಯ ಇಲ್ಲ.</string>
+
+    <!-- Settings -->
+    <string name="settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="sound_feel">ಧ್ವನಿ ಮತ್ತು ಅನುಭವ</string>
+    <string name="sound_effects">ಧ್ವನಿ ಪರಿಣಾಮಗಳು</string>
+    <string name="music">ಹಿನ್ನೆಲೆ ಸಂಗೀತ</string>
+    <string name="haptics">ಹ್ಯಾಪ್ಟಿಕ್ ಫೀಡ್‌ಬ್ಯಾಕ್</string>
+    <string name="haptics_body">ಟ್ಯಾಪ್ ಮತ್ತು ರಿವೀಲ್‌ಗಳಲ್ಲಿ ವೈಬ್ರೇಶನ್</string>
+    <string name="appearance">ರೂಪ</string>
+    <string name="theme_dark">ಡಾರ್ಕ್</string>
+    <string name="theme_light">ಲೈಟ್</string>
+    <string name="theme_system">ಸಿಸ್ಟಮ್</string>
+    <string name="language">ಭಾಷೆ</string>
+    <string name="language_system">ಫೋನ್ ಭಾಷೆ</string>
+    <string name="language_note">ಮೆನುಗಳು ಮತ್ತು ಎಲ್ಲ ಪ್ರಶ್ನೆ ಪ್ಯಾಕ್‌ಗಳು, ಕ್ವಿಜ್ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ಮೂಕಾಭಿನಯ ಡೆಕ್‌ಗಳು ಅನುವಾದ ಆಗಿವೆ. ಅನುವಾದಗಳು ಯಂತ್ರದಿಂದ ಬರೆದವು, ಮಾತೃಭಾಷಿಕರಿಂದ ಇನ್ನೂ ಪರಿಶೀಲನೆ ಆಗಬೇಕಿದೆ. ಫೋನ್‌ನ ಆ್ಯಪ್ ಭಾಷೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲೂ ಇದನ್ನು ಬದಲಿಸಬಹುದು.</string>
+    <string name="party_defaults">ಪಾರ್ಟಿ ಡೀಫಾಲ್ಟ್‌ಗಳು</string>
+    <string name="default_players">ಡೀಫಾಲ್ಟ್ ಆಟಗಾರರ ಸಂಖ್ಯೆ</string>
+    <string name="privacy_countdown">ಗೌಪ್ಯತೆ ಕೌಂಟ್‌ಡೌನ್</string>
+    <string name="privacy_countdown_body">ಗುಟ್ಟಿನ ವಿಷಯ ಕಾಣುವ ಮುನ್ನ</string>
+    <string name="content_prefs">ವಿಷಯದ ಆದ್ಯತೆಗಳು</string>
+    <string name="age_tier">ವಯೋಮಿತಿ</string>
+    <string name="include_categories">ವರ್ಗಗಳನ್ನು ಸೇರಿಸು</string>
+    <string name="cat_relationship">ಸಂಬಂಧದ ಸತ್ಯಗಳು</string>
+    <string name="cat_personal">ವೈಯಕ್ತಿಕ ಸತ್ಯಗಳು</string>
+    <string name="cat_embarrassing">ಮುಜುಗರದ ಸತ್ಯಗಳು</string>
+    <string name="cat_singing">ಹಾಡಿನ ಸವಾಲುಗಳು</string>
+    <string name="cat_dancing">ಡ್ಯಾನ್ಸ್ ಸವಾಲುಗಳು</string>
+    <string name="cat_social">ಸಾಮಾಜಿಕ ಸವಾಲುಗಳು</string>
+    <string name="my_questions">ನನ್ನ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ಸವಾಲುಗಳು</string>
+    <string name="premium">ಪ್ರೀಮಿಯಂ</string>
+    <string name="premium_name">Chaos Party ಪ್ರೀಮಿಯಂ</string>
+    <string name="data">ಡೇಟಾ</string>
+    <string name="reset_stats">ಅಂಕಿಅಂಶ ರೀಸೆಟ್ ಮಾಡು</string>
+    <string name="about">ಮಾಹಿತಿ</string>
+    <string name="privacy_policy">ಗೌಪ್ಯತಾ ನೀತಿ</string>
+    <string name="terms">ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು</string>
+    <string name="about_app">Chaos Party ಬಗ್ಗೆ</string>
+    <string name="app_version">ಆ್ಯಪ್ ಆವೃತ್ತಿ</string>
+    <string name="reset_title">ಅಂಕಿಅಂಶ ರೀಸೆಟ್ ಮಾಡಬೇಕಾ?</string>
+    <string name="reset_body">ನಿನ್ನ ಅಂಕಿಅಂಶ, ಸಾಧನೆಗಳು ಮತ್ತು ಹಳೆಯ ಪಾರ್ಟಿಗಳು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುತ್ತವೆ. ನಡೆಯುತ್ತಿರುವ ಪಾರ್ಟಿ ಉಳಿಯುತ್ತೆ. ಇದನ್ನು ವಾಪಸ್ ಪಡೆಯಲು ಆಗಲ್ಲ.</string>
+    <string name="reset_confirm">ಎಲ್ಲವನ್ನೂ ರೀಸೆಟ್ ಮಾಡು</string>
+    <string name="about_body">ಒಂದೇ ಫೋನ್. ಅಂತ್ಯವಿಲ್ಲದ ಮಜಾ.\n\nಗೆಳೆಯರು, ಜೋಡಿಗಳು, ಕುಟುಂಬ ಮತ್ತು ಸಹೋದ್ಯೋಗಿಗಳಿಗೆ ಪಾರ್ಟಿ ಆಟಗಳು. ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತೆ, ಖಾತೆ ಬೇಕಿಲ್ಲ, ಎಲ್ಲವೂ ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತೆ.</string>
+    <string name="nice">ಸೂಪರ್!</string>
+</resources>

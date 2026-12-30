@@ -7,8 +7,15 @@ package com.chaosparty.app.domain.rules
 object ContentModerator {
     sealed interface Result {
         data object Ok : Result
-        data class Rejected(val reason: String) : Result
+        /**
+         * [reason] is an English fallback. The UI localizes via [kind] (and [word] for [Kind.BLOCKED_WORD]) —
+         * see ContentModerator.Result.Rejected.localReason() in core/design/DomainText.kt.
+         */
+        data class Rejected(val reason: String, val kind: Kind = Kind.BLOCKED_WORD, val word: String? = null) : Result
     }
+
+    /** Why a text was rejected. */
+    enum class Kind { TOO_SHORT, TOO_LONG, NO_LETTERS, BLOCKED_WORD }
 
     private val blocked = listOf(
         "kill", "murder", "suicide", "self harm", "self-harm", "cut yourself", "weapon", "gun", "knife", "bomb",
@@ -23,11 +30,11 @@ object ContentModerator {
 
     fun check(text: String): Result {
         val t = text.trim()
-        if (t.length < MIN_LENGTH) return Result.Rejected("Too short — write at least $MIN_LENGTH characters.")
-        if (t.length > MAX_LENGTH) return Result.Rejected("Keep it under $MAX_LENGTH characters.")
-        if (t.none { it.isLetter() }) return Result.Rejected("Use some words, not just symbols.")
+        if (t.length < MIN_LENGTH) return Result.Rejected("Too short — write at least $MIN_LENGTH characters.", Kind.TOO_SHORT)
+        if (t.length > MAX_LENGTH) return Result.Rejected("Keep it under $MAX_LENGTH characters.", Kind.TOO_LONG)
+        if (t.none { it.isLetter() }) return Result.Rejected("Use some words, not just symbols.", Kind.NO_LETTERS)
         val hit = blockedWord(t)
-        if (hit != null) return Result.Rejected("Let's keep it safe and friendly — \"$hit\" isn't allowed.")
+        if (hit != null) return Result.Rejected("Let's keep it safe and friendly — \"$hit\" isn't allowed.", Kind.BLOCKED_WORD, hit)
         return Result.Ok
     }
 

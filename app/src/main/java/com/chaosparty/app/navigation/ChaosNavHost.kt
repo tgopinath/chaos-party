@@ -167,7 +167,7 @@ private fun AchievementToast(def: AchievementDef) {
         Text(def.icon, fontSize = 32.sp)
         Column {
             Text(stringResource(R.string.achievement_unlocked), style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.85f))
-            Text(def.title, style = MaterialTheme.typography.titleLarge, color = Color.White)
+            Text(def.localTitle(), style = MaterialTheme.typography.titleLarge, color = Color.White)
         }
     }
 }

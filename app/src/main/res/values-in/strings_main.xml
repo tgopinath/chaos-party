@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <!-- ===== Shared UI (core/design) ===== -->
+    <string name="ui_back">Kembali</string>
+    <string name="ui_see_all">Lihat semua</string>
+    <string name="ui_lets_go">AYO!</string>
+    <string name="ui_game_paused">Game dijeda</string>
+    <string name="ui_progress_saved">Progresmu sudah tersimpan.</string>
+    <string name="ui_resume">LANJUTKAN</string>
+    <string name="ui_minutes">%1$d mnt</string>
+    <string name="ui_minutes_short">%1$dm</string>
+    <!-- Player range of a game, e.g. "2–8 players". Quantity = max players. -->
+    <plurals name="ui_player_range">
+        <item quantity="other">%1$d–%2$d pemain</item>
+    </plurals>
+
+    <!-- ===== Share sheets ===== -->
+    <string name="share_title">Bagikan</string>
+    <string name="share_result">Bagikan hasil</string>
+
+    <!-- ===== Home ===== -->
+    <string name="home_greeting">Siap bikin kacau?</string>
+    <string name="home_hero_title">AYO MULAI KEKACAUANNYA!</string>
+    <string name="home_hero_body">Kumpulkan teman. Pilih game. Mulai serunya.</string>
+    <string name="home_resume_party">LANJUTKAN %1$s</string>
+    <!-- "4 players · 3 games played" -->
+    <string name="home_party_summary">%1$s · %2$s</string>
+    <plurals name="home_players_count">
+        <item quantity="other">%1$d pemain</item>
+    </plurals>
+    <plurals name="home_games_played">
+        <item quantity="other">%1$d game dimainkan</item>
+    </plurals>
+    <string name="home_new_party">Pesta baru</string>
+    <string name="home_play_solo">Main sendiri</string>
+    <string name="home_play_solo_caps">MAIN SENDIRI</string>
+    <string name="home_start_party">MULAI PESTA</string>
+    <string name="home_featured">Pilihan</string>
+    <string name="home_quick_actions">Aksi Cepat</string>
+    <string name="home_random_game">Game Acak</string>
+    <string name="home_spin_wheel">Putar Roda</string>
+    <string name="home_spin_bottle">Putar Botol</string>
+    <string name="home_tilt_charades">Tebak Kata Miring</string>
+    <string name="home_continue_playing">Lanjut Main</string>
+    <string name="home_popular_categories">Kategori Populer</string>
+    <string name="home_daily_challenge">Tantangan Pesta Harian</string>
+    <string name="home_daily_dare">Tantangan Hari Ini</string>
+    <string name="home_daily_question">Pertanyaan Hari Ini</string>
+    <!-- %1$s = "Today’s Dare"/"Today’s Question", %2$s = the challenge text -->
+    <string name="home_daily_share_text">🎉 %1$s Chaos Party: %2$s\nMain bareng temanmu — Satu HP. Seru Tanpa Batas.</string>
+    <string name="home_share_challenge">Bagikan tantangan</string>
+    <string name="home_most_played">Paling Sering Dimainkan</string>
+    <string name="home_end_party_title">Akhiri pesta sekarang?</string>
+    <string name="home_end_party_body">Main sendiri akan mengakhiri “%1$s”. Skor tersimpan di riwayat pestamu.</string>
+    <string name="home_keep_party">Tetap pesta</string>
+    <!-- Home category chips -->
+    <string name="home_cat_funny">Lucu</string>
+    <string name="home_cat_crazy">Gila</string>
+    <string name="home_cat_friendship">Persahabatan</string>
+    <string name="home_cat_couples">Pasangan</string>
+    <string name="home_cat_family">Keluarga</string>
+    <string name="home_cat_office">Kantor</string>
+    <string name="home_cat_challenge">Tantangan</string>
+    <string name="home_cat_icebreakers">Pencair Suasana</string>
+
+    <!-- ===== Games library / detail ===== -->
+    <string name="games_library_title">Koleksi Game</string>
+    <plurals name="games_library_subtitle">
+        <item quantity="other">%1$d game · 960+ pertanyaan</item>
+    </plurals>
+    <string name="games_search">Cari game</string>
+    <string name="games_favorite">Favorit</string>
+    <string name="games_no_favorites">Belum ada favorit</string>
+    <string name="games_no_favorites_body">Ketuk ikon hati di game mana pun untuk menyimpannya di sini.</string>
+    <string name="games_no_match">Tidak ada game yang cocok</string>
+    <string name="games_no_match_body">Coba kata kunci lain atau hapus filter.</string>
+    <string name="games_clear_filters">Hapus filter</string>
+    <string name="games_filters">Filter</string>
+    <string name="games_number_of_players">Jumlah pemain</string>
+    <string name="games_any">Semua</string>
+    <string name="games_duration">Durasi</string>
+    <string name="games_max_minutes">≤ %1$d mnt</string>
+    <string name="games_game_type">Jenis game</string>
+    <string name="games_reset">Reset</string>
+    <string name="games_show_count">TAMPILKAN %1$d</string>
+    <string name="games_how_to_play">Cara main</string>
+    <string name="games_needs_players_party">Butuh %1$d+ pemain — pestamu punya %2$d.</string>
+    <string name="games_play_with">MAIN BARENG %1$s</string>
+    <string name="games_new_party_instead">Mulai pesta baru saja</string>
+    <string name="games_play_now">MAIN SEKARANG</string>
+    <string name="games_pick_next">Pilih game berikutnya</string>
+    <string name="games_surprise">Kejutkan kami!</string>
+    <string name="games_surprise_body">Biar chaos memilih game acak</string>
+    <!-- Library categories -->
+    <string name="games_cat_all">Semua Game</string>
+    <string name="games_cat_favorites">Favorit</string>
+    <string name="games_cat_friends">Teman</string>
+    <string name="games_cat_couples">Pasangan</string>
+    <string name="games_cat_family">Keluarga</string>
+    <string name="games_cat_funny">Lucu</string>
+    <string name="games_cat_party_challenges">Tantangan Pesta</string>
+    <string name="games_cat_brain">Asah Otak</string>
+    <string name="games_cat_quick">Game Kilat</string>
+    <!-- Game types -->
+    <string name="games_type_voting">Voting</string>
+    <string name="games_type_challenge">Tantangan</string>
+    <string name="games_type_guessing">Tebakan</string>
+    <string name="games_type_skill">Keahlian</string>
+    <!-- How to play steps -->
+    <string-array name="games_howto_most_likely">
+        <item>Muncul pertanyaan — misalnya siapa yang paling mungkin jadi terkenal.</item>
+        <item>Semua memilih satu pemain, diam-diam atau bersama grup.</item>
+        <item>Suara tetap tersembunyi sampai momen pengungkapan.</item>
+        <item>Memilih sama dengan suara terbanyak dapat satu poin.</item>
+    </string-array>
+    <string-array name="games_howto_truth_or_dare">
+        <item>Satu pemain dipilih secara acak.</item>
+        <item>Dia memilih JUJUR atau TANTANGAN.</item>
+        <item>Selesaikan tantangannya, lalu ketuk Selesai — atau pakai jatah lewati.</item>
+        <item>Jujur dapat 1 poin, tantangan dapat 2.</item>
+    </string-array>
+    <string-array name="games_howto_guess_person">
+        <item>HP diberikan diam-diam ke pemain rahasia.</item>
+        <item>Dia memilih petunjuk yang benar tentang dirinya.</item>
+        <item>Petunjuk dibuka satu per satu, lalu semua menebak.</item>
+        <item>Tebakan benar dapat 2. Pemain rahasia dapat poin untuk tiap tebakan benar — kecuali semua berhasil menebak.</item>
+    </string-array>
+    <string-array name="games_howto_fastest_finger">
+        <item>Pemain bergiliran di HP yang sama.</item>
+        <item>Tiap ronde adalah tantangan refleks singkat.</item>
+        <item>Pemain tercepat (atau paling tepat) dapat 3 poin, lalu 2, lalu 1.</item>
+        <item>Bisa juga main sendiri — kejar waktu reaksi terbaikmu.</item>
+    </string-array>
+    <string-array name="games_howto_would_you_rather">
+        <item>Muncul dua opsi.</item>
+        <item>Semua memilih A atau B — diam-diam atau bersama grup.</item>
+        <item>Lihat hasilnya dalam persentase animasi.</item>
+        <item>Memilih sisi terpopuler dapat satu poin.</item>
+    </string-array>
+    <string-array name="games_howto_bluff_trivia">
+        <item>Muncul satu soal kuis asli.</item>
+        <item>Oper HP: semua diam-diam mengetik jawaban palsu yang terdengar benar.</item>
+        <item>Semua jawaban palsu dan jawaban asli diacak jadi satu.</item>
+        <item>Oper HP lagi dan pilih jawaban yang menurutmu asli.</item>
+        <item>Temukan yang asli: +2. Tiap pemain yang tertipu jawabanmu: +1.</item>
+    </string-array>
+
+    <!-- ===== Onboarding ===== -->
+    <string name="onb_skip">Lewati</string>
+    <string name="onb_welcome_title">Pestamu Dimulai di Sini!</string>
+    <string name="onb_welcome_body">Kumpulkan teman-temanmu dan ubah kumpul-kumpul apa pun jadi malam game yang tak terlupakan.</string>
+    <string name="onb_lets_play">AYO MAIN</string>
+    <string name="onb_how_it_works">Cara Kerjanya</string>
+    <string name="onb_interests_title">Pesta bareng siapa?</string>
+    <string name="onb_interests_body">Pilih semua yang cocok. Kami akan rekomendasikan game terbaik.</string>
+    <string name="onb_interest_friends">Teman</string>
+    <string name="onb_interest_couples">Pasangan</string>
+    <string name="onb_interest_family">Keluarga</string>
+    <string name="onb_interest_college">Kampus</string>
+    <string name="onb_interest_office">Pesta Kantor</string>
+    <string name="onb_skip_for_now">LEWATI DULU</string>
+    <string name="onb_continue">LANJUT</string>
+    <string name="onb_privacy_title">Tanpa daftar. Tanpa izin.</string>
+    <string name="onb_privacy_offline">Bisa sepenuhnya offline — main di mana saja.</string>
+    <string name="onb_privacy_no_account">Tanpa akun, tanpa login, tanpa akses kontak.</string>
+    <string name="onb_privacy_local">Nama dan skor tetap di HP ini.</string>
+    <string name="onb_privacy_safe">Semua pertanyaan dikurasi agar aman dan bisa dilewati.</string>
+    <string name="onb_start_chaos">MULAI KEKACAUANNYA</string>
+    <string name="onb_how_title">Cara kerja Chaos Party</string>
+    <string name="onb_how_step1">Tambahkan nama semua orang — sampai %1$d pemain.</string>
+    <string name="onb_how_step2">Pilih game, biar chaos yang memilih, atau main maraton.</string>
+    <string name="onb_how_step3">Oper HP. Jawaban rahasia tetap tersembunyi di balik layar privasi.</string>
+    <string name="onb_how_step4">Kumpulkan poin, naik peringkat, nobatkan Juara Chaos!</string>
+    <string name="onb_got_it">OKE, PAHAM</string>
+
+    <!-- ===== Profile ===== -->
+    <string name="profile_party_host">Tuan Rumah Pesta</string>
+    <string name="profile_free_plan">Paket gratis</string>
+    <string name="profile_stat_parties">Pesta</string>
+    <string name="profile_stat_games_played">Game dimainkan</string>
+    <string name="profile_stat_winners">Pemenang dinobatkan</string>
+    <string name="profile_stat_best_reaction">Reaksi terbaik</string>
+    <string name="profile_stat_highest_score">Skor tertinggi</string>
+    <string name="profile_stat_favorite_game">Game favorit</string>
+    <string name="profile_ms_value">%1$dms</string>
+    <string name="profile_achievements">Pencapaian</string>
+    <string name="profile_achievements_count">Pencapaian · %1$d/%2$d</string>
+    <string name="profile_go_premium">Jadi Premium</string>
+    <string name="profile_go_premium_body">Paket Pesta Pamungkas, roda premium, maraton 10 game.</string>
+    <string name="profile_invite_friends">Ajak teman</string>
+    <!-- %1$s = store URL -->
+    <string name="profile_invite_text">🎉 Ayo main Chaos Party — game pesta di satu HP! %1$s</string>
+    <string name="profile_unlocked_on">Terbuka %1$s</string>
+    <!-- Custom content -->
+    <string name="profile_my_questions">Pertanyaanku</string>
+    <string name="profile_add_your_own">Tambah punyamu sendiri</string>
+    <string name="profile_custom_unlimited">Pertanyaan kustom tanpa batas</string>
+    <!-- "3/10 free custom questions"; quantity = the limit -->
+    <plurals name="profile_custom_free_count">
+        <item quantity="other">%1$d/%2$d pertanyaan kustom gratis</item>
+    </plurals>
+    <string name="profile_truth">Jujur</string>
+    <string name="profile_dare">Tantangan</string>
+    <string name="profile_hint_most_likely">Siapa yang paling mungkin…</string>
+    <string name="profile_hint_guess_person">Orang ini…</string>
+    <string name="profile_option_a">Opsi A</string>
+    <string name="profile_option_b">Opsi B</string>
+    <string name="profile_your_truth">Pertanyaan jujurmu</string>
+    <string name="profile_your_dare">Tantanganmu</string>
+    <string name="profile_add">TAMBAH</string>
+    <string name="profile_custom_added">Ditambahkan! Akan muncul di game berikutnya.</string>
+    <string name="profile_custom_empty">Belum ada pertanyaan kustom</string>
+    <string name="profile_custom_empty_body">Lelucon internal boleh — asal tetap baik.</string>
+    <string name="profile_delete">Hapus</string>
+    <!-- Premium / billing -->
+    <string name="profile_premium_active">Kamu sudah Premium!</string>
+    <string name="profile_premium_title">Buka semua keseruan</string>
+    <string name="profile_perk_pack">Paket Pesta Pamungkas — pertanyaan terbaik di setiap game</string>
+    <string name="profile_perk_wheels">Tema roda Demam Emas &amp; Galaksi</string>
+    <string name="profile_perk_scoreboard">Papan skor lengkap dengan riwayat semua ronde</string>
+    <string name="profile_perk_marathon">Mode Maraton 10 game eksklusif</string>
+    <string name="profile_debug_premium">Debug: paksa Premium</string>
+    <string name="profile_debug_premium_body">Hanya build debug — untuk tes fitur terkunci</string>
+    <!-- %1$s = localized price from Google Play -->
+    <string name="profile_unlock_for">BUKA SEHARGA %1$s</string>
+    <string name="profile_unlock_premium">BUKA PREMIUM</string>
+    <string name="profile_buy_failed">Gagal membuka Google Play.</string>
+    <string name="profile_restoring">Mengecek pembelianmu di Google Play…</string>
+    <string name="profile_restore">Pulihkan pembelian</string>
+
+    <!-- ===== Results / champion ===== -->
+    <string name="results_title">%1$s — hasil</string>
+    <string name="results_tie">SERI!</string>
+    <string name="results_game_winner">PEMENANG GAME</string>
+    <string name="results_everyone_winner">Semua jadi pemenang?</string>
+    <!-- Joins winner names: "Ana & Ben". Keep the quotes so the spaces survive. -->
+    <string name="results_name_separator">" &amp; "</string>
+    <string name="results_party_leaderboard">Papan peringkat pesta</string>
+    <string name="results_crown_champion">NOBATKAN JUARA 👑</string>
+    <string name="results_next_game">GAME BERIKUTNYA: %1$s</string>
+    <string name="results_play_again">MAIN LAGI</string>
+    <string name="results_random">Acak</string>
+    <string name="results_choose">Pilih</string>
+    <string name="results_end_party">Akhiri pesta &amp; nobatkan juara</string>
+    <string name="results_champion_title">JUARA CHAOS!</string>
+    <!-- Shown under the champion’s animated score: "points · 2 game wins" -->
+    <string name="results_points_wins">poin · %1$s</string>
+    <plurals name="results_game_wins">
+        <item quantity="other">%1$d kali menang</item>
+    </plurals>
+    <string name="results_no_points">Tidak ada poin — pemenang sejatinya adalah persahabatan. 💜</string>
+    <string name="results_party_awards">Penghargaan pesta</string>
+    <!-- %1$s = player, %2$s = award detail -->
+    <string name="results_award_line">%1$s · %2$s</string>
+    <string name="results_share_award">Bagikan penghargaan</string>
+    <!-- %1$s = player, %2$s = award title, %3$s = award emoji -->
+    <string name="results_award_share">%1$s adalah “%2$s” kami %3$s — Chaos Party</string>
+    <string name="results_share_result">BAGIKAN HASIL</string>
+    <string name="results_everyone">Semua</string>
+    <string name="results_co_champions">JUARA BERSAMA</string>
+    <string name="results_chaos_champion">JUARA CHAOS</string>
+    <plurals name="results_points">
+        <item quantity="other">%1$d poin</item>
+    </plurals>
+    <plurals name="results_pts">
+        <item quantity="other">%1$d poin</item>
+    </plurals>
+    <!-- Share card standings line: "#1 Ana — 12 pts" -->
+    <string name="results_share_line">#%1$d %2$s — %3$s</string>
+    <string name="results_share_message">👑 %1$s menang di Chaos Party kami! Satu HP. Seru Tanpa Batas.</string>
+    <string name="results_share_message_all">👑 Kami semua menang di Chaos Party! Satu HP. Seru Tanpa Batas.</string>
+</resources>

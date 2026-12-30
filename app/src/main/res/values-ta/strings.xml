@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
 <resources>
     <string name="tagline">ஒரே போன். அளவில்லா ஜாலி.</string>
 
@@ -122,7 +123,7 @@
     <string name="theme_system">சிஸ்டம்</string>
     <string name="language">மொழி</string>
     <string name="language_system">போனோட மொழி</string>
-    <string name="language_note">தமிழ், இந்தியில: மெனுக்கள், ப்ளஃப் ட்ரிவியா திரைகள், அப்புறம் யாரு அதிகமா, எதை தேர்ந்தெடுப்ப, உண்மையா சவாலா கேம்களோட ஃப்ரெண்ட்ஷிப், ஃபன்னி பேக்குகள். மத்த பேக்குகளும் ட்ரிவியா கேள்விகளும் ஆங்கிலத்துல தான்.</string>
+    <string name="language_note">மெனுக்கள், எல்லா கேள்வி பேக்குகள், ட்ரிவியா கேள்விகள், நடிச்சுக் காட்டு டெக்குகள் எல்லாமே மொழிபெயர்க்கப்பட்டிருக்கு. இது மெஷின் மொழிபெயர்ப்பு, தமிழ் தெரிஞ்சவங்க இன்னும் சரிபார்க்கணும். போனோட ஆப் மொழி செட்டிங்ஸ்லயும் இதை மாத்தலாம்.</string>
     <string name="party_defaults">பார்ட்டி இயல்புநிலை</string>
     <string name="default_players">வழக்கமான ஆட்கள் எண்ணிக்கை</string>
     <string name="privacy_countdown">ரகசிய கவுண்ட்டவுன்</string>

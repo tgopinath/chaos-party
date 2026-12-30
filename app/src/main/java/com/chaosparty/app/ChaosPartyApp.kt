@@ -24,10 +24,14 @@ class ChaosPartyApp : Application() {
     @Inject lateinit var haptics: Haptics
     @Inject lateinit var billing: BillingManager
 
+    /** Below Android 13 the in-app language is applied by wrapping contexts (13+ uses the system per-app language). */
+    override fun attachBaseContext(base: android.content.Context) = super.attachBaseContext(com.chaosparty.app.core.locale.AppLocale.wrap(base))
+
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     override fun onCreate() {
         super.onCreate()
+        com.chaosparty.app.data.content.PromptI18n.init(this)
         appScope.launch { seeder.seedIfNeeded() }
         appScope.launch {
             settings.settings.collect {

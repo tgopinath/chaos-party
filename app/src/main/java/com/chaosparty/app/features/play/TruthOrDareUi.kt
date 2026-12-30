@@ -15,10 +15,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.chaosparty.app.R
 import com.chaosparty.app.core.audio.HapticKind
 import com.chaosparty.app.core.audio.Sfx
 import com.chaosparty.app.core.design.*
@@ -35,22 +38,23 @@ fun TruthOrDareGame(engine: TruthOrDareEngine, session: PartySession, onSpinWhee
     val feedback = LocalFeedback.current
     when (s.core.phase) {
         GamePhase.READY -> NextPlayerSpin(s, player.name, key = "${s.core.round}-${s.core.turn}") {
-            GradientButton("I'M READY", onClick = engine::beginTurn, modifier = Modifier.fillMaxWidth())
+            GradientButton(stringResource(R.string.tod_ready), onClick = engine::beginTurn, modifier = Modifier.fillMaxWidth())
         }
         GamePhase.WAITING_FOR_INPUT -> Column(Modifier.fillMaxSize().padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 PlayerAvatar(player, 48.dp); Spacer(Modifier.width(12.dp))
-                Text("${player.name}, choose wisely…", style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
+                Text(stringResource(R.string.tod_choose, player.name), style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
             }
             Spacer(Modifier.height(16.dp))
-            BigChoice("TRUTH", "🗣️", "1 point", Palette.ocean, Modifier.weight(1f)) { engine.choose(TruthOrDareEngine.TRUTH) }
+            BigChoice(stringResource(R.string.tod_truth), "🗣️", pluralStringResource(R.plurals.tod_points, 1, 1), Palette.ocean, Modifier.weight(1f)) { engine.choose(TruthOrDareEngine.TRUTH) }
             Spacer(Modifier.height(12.dp))
-            BigChoice("DARE", "😈", "2 points", Palette.sunset, Modifier.weight(1f)) { engine.choose(TruthOrDareEngine.DARE) }
+            BigChoice(stringResource(R.string.tod_dare), "😈", pluralStringResource(R.plurals.tod_points, 2, 2), Palette.sunset, Modifier.weight(1f)) { engine.choose(TruthOrDareEngine.DARE) }
             Spacer(Modifier.navigationBarsPadding())
         }
         GamePhase.PLAYING -> {
             if (!s.revealed) PassPhoneCover(player, session.settings.privacyCountdown, onReveal = engine::revealPrompt,
-                message = "Only this player looks", hint = "Your ${s.choice} is about to appear.")
+                message = stringResource(R.string.tod_only_player),
+                hint = stringResource(if (s.choice == TruthOrDareEngine.DARE) R.string.tod_dare_coming else R.string.tod_truth_coming))
             else ChallengeView(engine, s, session, player.name)
         }
         GamePhase.ROUND_COMPLETED -> {
@@ -61,15 +65,15 @@ fun TruthOrDareGame(engine: TruthOrDareEngine, session: PartySession, onSpinWhee
             Box(Modifier.fillMaxSize()) {
                 Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                     Text(if (done) "🎉" else "🙈", fontSize = 96.sp)
-                    GradientText(if (done) "+${if (s.choice == TruthOrDareEngine.DARE) 2 else 1} for ${player.name}!" else "${player.name} skipped",
+                    GradientText(if (done) stringResource(R.string.tod_points_for, if (s.choice == TruthOrDareEngine.DARE) 2 else 1, player.name) else stringResource(R.string.tod_skipped, player.name),
                         MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
                     Spacer(Modifier.height(32.dp))
                     if (!done && session.settings.wheelEnabled) {
-                        GradientButton("🎡 SPIN THE PUNISHMENT WHEEL", onClick = { onSpinWheel(player.name) }, brush = Palette.sun, modifier = Modifier.fillMaxWidth())
+                        GradientButton(stringResource(R.string.tod_spin_wheel), onClick = { onSpinWheel(player.name) }, brush = Palette.sun, modifier = Modifier.fillMaxWidth())
                         Spacer(Modifier.height(12.dp))
                     }
                     val lastTurn = s.turnIndex + 1 >= s.order.size && s.core.round >= s.core.totalRounds
-                    GradientButton(if (lastTurn) "FINISH GAME" else "NEXT PLAYER", onClick = engine::nextRound, modifier = Modifier.fillMaxWidth())
+                    GradientButton(stringResource(if (lastTurn) R.string.finish_game else R.string.tod_next_player), onClick = engine::nextRound, modifier = Modifier.fillMaxWidth())
                 }
                 if (done) Confetti(key = "${s.core.round}-${s.core.turn}", count = 50)
             }
@@ -92,13 +96,13 @@ fun NextPlayerSpin(s: TruthOrDareState, finalName: String, key: Any, action: @Co
     }
     val player = s.core.players.firstOrNull { it.name == shown }
     Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-        Text("ROUND ${s.core.round} · TURN ${s.turnIndex + 1}/${s.order.size}", style = MaterialTheme.typography.labelLarge, color = Chaos.colors.textSecondary)
+        Text(stringResource(R.string.tod_round_turn, s.core.round, s.turnIndex + 1, s.order.size), style = MaterialTheme.typography.labelLarge, color = Chaos.colors.textSecondary)
         Spacer(Modifier.height(24.dp))
         player?.let { PlayerAvatar(it, 120.dp, ring = if (landed) Palette.Yellow else null) }
         Spacer(Modifier.height(16.dp))
         GradientText(shown, MaterialTheme.typography.displayMedium, textAlign = TextAlign.Center)
         Spacer(Modifier.height(8.dp))
-        Text(if (landed) "You're up!" else "Choosing a victim…", style = MaterialTheme.typography.titleLarge, color = Chaos.colors.textSecondary)
+        Text(stringResource(if (landed) R.string.tod_you_are_up else R.string.tod_choosing), style = MaterialTheme.typography.titleLarge, color = Chaos.colors.textSecondary)
         Spacer(Modifier.height(40.dp))
         AnimatedVisibility(landed, enter = fadeIn() + slideInVertically { it }) { Box(Modifier.fillMaxWidth()) { action() } }
     }
@@ -129,23 +133,25 @@ private fun ChallengeView(engine: TruthOrDareEngine, s: TruthOrDareState, sessio
     val pid = s.currentPlayerId ?: return
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp)) {
-            PromptCard(if (isDare) "$name's dare · ${prompt.category}" else "$name's truth · ${prompt.category}", prompt.text,
+            PromptCard(stringResource(if (isDare) R.string.tod_dare_label else R.string.tod_truth_label, name, categoryLabel(prompt.category)), prompt.text,
                 emoji = if (isDare) "😈" else "🗣️", brush = if (isDare) Palette.sunset else Palette.ocean)
             Spacer(Modifier.height(16.dp))
             if (session.settings.timerEnabled) {
                 TimerBar(session.settings.timerSeconds, key = "${s.core.round}-${s.core.turn}", paused = s.core.paused, onTimeout = {})
                 Spacer(Modifier.height(16.dp))
             }
+            val shareText = stringResource(if (isDare) R.string.tod_share_dare else R.string.tod_share_truth, prompt.text)
+            val shareTitle = stringResource(R.string.tod_share_chooser)
             TextButton(onClick = {
                 context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
                     type = "text/plain"
-                    putExtra(Intent.EXTRA_TEXT, "${if (isDare) "😈 Dare" else "🗣️ Truth"} from Chaos Party: ${prompt.text}")
-                }, "Share challenge"))
-            }) { Icon(Icons.Rounded.Share, null); Spacer(Modifier.width(6.dp)); Text("Share this challenge") }
+                    putExtra(Intent.EXTRA_TEXT, shareText)
+                }, shareTitle))
+            }) { Icon(Icons.Rounded.Share, null); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.tod_share_button)) }
         }
         BottomActions {
-            GradientButton("DONE ✓", onClick = { engine.submitAnswer(pid, "done") }, modifier = Modifier.fillMaxWidth(), brush = Palette.primary)
-            SkipButton(engine.skipsLeft(pid), label = "Skip") { engine.skipTurn() }
+            GradientButton(stringResource(R.string.tod_done), onClick = { engine.submitAnswer(pid, "done") }, modifier = Modifier.fillMaxWidth(), brush = Palette.primary)
+            SkipButton(engine.skipsLeft(pid), label = stringResource(R.string.tod_skip)) { engine.skipTurn() }
         }
     }
 }

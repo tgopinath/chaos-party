@@ -18,6 +18,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -27,6 +29,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavHostController
 import androidx.navigation.toRoute
+import com.chaosparty.app.R
 import com.chaosparty.app.core.design.*
 import com.chaosparty.app.data.repository.*
 import com.chaosparty.app.domain.model.*
@@ -84,19 +87,19 @@ fun PartyScreen(nav: NavHostController, vm: PartyViewModel = hiltViewModel()) {
         if (session == null) {
             LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 item {
-                    Text("Party", style = MaterialTheme.typography.headlineLarge, color = Chaos.colors.text)
-                    EmptyState("🎈", "No party in progress", "Add your friends, pick a game and pass the phone.") {
-                        GradientButton("START A PARTY", icon = Icons.Rounded.Celebration, onClick = { nav.navigate(PartySetupRoute()) })
+                    Text(stringResource(R.string.tab_party), style = MaterialTheme.typography.headlineLarge, color = Chaos.colors.text)
+                    EmptyState("🎈", stringResource(R.string.party_empty_title), stringResource(R.string.party_empty_body)) {
+                        GradientButton(stringResource(R.string.party_start_cta), icon = Icons.Rounded.Celebration, onClick = { nav.navigate(PartySetupRoute()) })
                     }
                 }
-                if (s.past.isNotEmpty()) item { SectionHeader("Past parties") }
+                if (s.past.isNotEmpty()) item { SectionHeader(stringResource(R.string.party_past)) }
                 items(s.past, key = { it.id }) { p ->
                     ChaosCard(Modifier.fillMaxWidth(), onClick = { nav.navigate(ChampionRoute(p.id)) }, padding = PaddingValues(14.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(p.type.emoji, fontSize = 28.sp); Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(p.name, style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
-                                Text("${DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(p.startedAt))} · ${p.totalGames} games",
+                                Text(pluralStringResource(R.plurals.party_past_meta, p.totalGames, DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(p.startedAt)), p.totalGames),
                                     style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
                             }
                             Text("👑", fontSize = 20.sp)
@@ -112,40 +115,41 @@ fun PartyScreen(nav: NavHostController, vm: PartyViewModel = hiltViewModel()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("${session.type.emoji} ${session.name}", style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
-                        Text("${s.standings.size} players · ${session.totalGames} games played", style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.textSecondary)
+                        Text(stringResource(R.string.party_meta_pair, pluralStringResource(R.plurals.party_players_count, s.standings.size, s.standings.size),
+                            pluralStringResource(R.plurals.party_games_played, session.totalGames, session.totalGames)), style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.textSecondary)
                     }
-                    IconButton(onClick = { nav.navigate(EditPlayersRoute(session.id)) }) { Icon(Icons.Rounded.GroupAdd, "Edit players", tint = Chaos.colors.text) }
+                    IconButton(onClick = { nav.navigate(EditPlayersRoute(session.id)) }) { Icon(Icons.Rounded.GroupAdd, stringResource(R.string.party_edit_players), tint = Chaos.colors.text) }
                 }
             }
             item {
                 val marathon = session.marathon
                 if (marathon != null && !marathon.isFinished) {
-                    GradientButton("CONTINUE MARATHON · GAME ${marathon.index + 1}/${marathon.games.size}", icon = Icons.Rounded.Flag, brush = Palette.sun,
+                    GradientButton(stringResource(R.string.party_continue_marathon, marathon.index + 1, marathon.games.size), icon = Icons.Rounded.Flag, brush = Palette.sun,
                         modifier = Modifier.fillMaxWidth(), onClick = { vm.continueMarathon()?.let(play) })
                 } else {
-                    GradientButton("PLAY NEXT GAME", icon = Icons.Rounded.PlayArrow, modifier = Modifier.fillMaxWidth(), onClick = { nav.navigate(ChooseGameRoute(session.id)) })
+                    GradientButton(stringResource(R.string.party_play_next), icon = Icons.Rounded.PlayArrow, modifier = Modifier.fillMaxWidth(), onClick = { nav.navigate(ChooseGameRoute(session.id)) })
                 }
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    GhostButton("Random", icon = Icons.Rounded.Casino, onClick = { vm.random(play) }, modifier = Modifier.weight(1f), height = 48.dp)
-                    GhostButton("Wheel", icon = Icons.Rounded.Autorenew, onClick = { nav.navigate(WheelRoute()) }, modifier = Modifier.weight(1f), height = 48.dp)
+                    GhostButton(stringResource(R.string.party_random), icon = Icons.Rounded.Casino, onClick = { vm.random(play) }, modifier = Modifier.weight(1f), height = 48.dp)
+                    GhostButton(stringResource(R.string.party_wheel), icon = Icons.Rounded.Autorenew, onClick = { nav.navigate(WheelRoute()) }, modifier = Modifier.weight(1f), height = 48.dp)
                 }
             }
-            item { SectionHeader("Scoreboard") }
+            item { SectionHeader(stringResource(R.string.party_scoreboard)) }
             item { Scoreboard(s.standings) }
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    GhostButton("Reset scores", onClick = { confirm = "reset" }, modifier = Modifier.weight(1f), height = 44.dp)
-                    GhostButton("End party", onClick = { confirm = "end" }, color = Palette.Pink, modifier = Modifier.weight(1f), height = 44.dp)
+                    GhostButton(stringResource(R.string.party_reset_scores), onClick = { confirm = "reset" }, modifier = Modifier.weight(1f), height = 44.dp)
+                    GhostButton(stringResource(R.string.party_end), onClick = { confirm = "end" }, color = Palette.Pink, modifier = Modifier.weight(1f), height = 44.dp)
                 }
             }
             if (s.history.isNotEmpty()) {
-                item { SectionHeader("Round by round") }
+                item { SectionHeader(stringResource(R.string.party_round_by_round)) }
                 val visible = if (premium) s.history else s.history.take(1)
                 items(visible, key = { it.playId }) { g -> HistoryCard(g, s.standings.map { it.player }) }
                 if (!premium && s.history.size > 1) item {
                     ChaosCard(Modifier.fillMaxWidth(), onClick = { nav.navigate(PremiumRoute) }, glow = Palette.Yellow) {
-                        Text("🔒 Full score history for all ${s.history.size} games is part of Premium's advanced scoreboard.",
+                        Text(pluralStringResource(R.plurals.party_history_locked, s.history.size, s.history.size),
                             style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.text)
                     }
                 }
@@ -155,13 +159,13 @@ fun PartyScreen(nav: NavHostController, vm: PartyViewModel = hiltViewModel()) {
 
     when (confirm) {
         "reset" -> AlertDialog(onDismissRequest = { confirm = null }, containerColor = Chaos.colors.surface,
-            title = { Text("Reset all scores?") }, text = { Text("Everyone goes back to 0 points. Round history stays.") },
-            confirmButton = { TextButton(onClick = { confirm = null; vm.resetScores() }) { Text("Reset") } },
-            dismissButton = { TextButton(onClick = { confirm = null }) { Text("Cancel") } })
+            title = { Text(stringResource(R.string.party_reset_title)) }, text = { Text(stringResource(R.string.party_reset_body)) },
+            confirmButton = { TextButton(onClick = { confirm = null; vm.resetScores() }) { Text(stringResource(R.string.party_reset_confirm)) } },
+            dismissButton = { TextButton(onClick = { confirm = null }) { Text(stringResource(R.string.cancel)) } })
         "end" -> AlertDialog(onDismissRequest = { confirm = null }, containerColor = Chaos.colors.surface,
-            title = { Text("End the party?") }, text = { Text("We'll crown the Chaos Champion. You can't add more games after this.") },
-            confirmButton = { TextButton(onClick = { confirm = null; s.session?.let { nav.navigate(ChampionRoute(it.id)) } }) { Text("Crown champion") } },
-            dismissButton = { TextButton(onClick = { confirm = null }) { Text("Keep playing") } })
+            title = { Text(stringResource(R.string.party_end_title)) }, text = { Text(stringResource(R.string.party_end_body)) },
+            confirmButton = { TextButton(onClick = { confirm = null; s.session?.let { nav.navigate(ChampionRoute(it.id)) } }) { Text(stringResource(R.string.party_crown)) } },
+            dismissButton = { TextButton(onClick = { confirm = null }) { Text(stringResource(R.string.keep_playing)) } })
     }
 }
 
@@ -187,7 +191,8 @@ fun Scoreboard(standings: List<PlayerStanding>, modifier: Modifier = Modifier) {
                 PlayerAvatar(st.player, 40.dp); Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(st.player.name, style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text, maxLines = 1)
-                    Text("${plural(st.gamesPlayed, "game")} · ${plural(st.wins, "win")}", style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
+                    Text(stringResource(R.string.party_meta_pair, pluralStringResource(R.plurals.party_games_count, st.gamesPlayed, st.gamesPlayed),
+                        pluralStringResource(R.plurals.party_wins_count, st.wins, st.wins)), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
                 }
                 AnimatedScore(st.totalScore, style = MaterialTheme.typography.headlineSmall, color = medal ?: Chaos.colors.text)
             }
@@ -219,7 +224,7 @@ private fun HistoryCard(g: RoundGroup, players: List<Player>) {
 class EditPlayersViewModel @Inject constructor(handle: SavedStateHandle, private val parties: PartyRepository) : ViewModel() {
     val sessionId = handle.toRoute<EditPlayersRoute>().sessionId
     val drafts = MutableStateFlow<List<PlayerDraftUi>?>(null)
-    val errors = MutableStateFlow<Map<Int, String>>(emptyMap())
+    val errors = MutableStateFlow<Map<Int, PlayerRules.NameError>>(emptyMap())
     init {
         viewModelScope.launch {
             drafts.value = parties.players(sessionId).mapIndexed { i, p -> PlayerDraftUi(i, p.name, p.avatar, p.color, p.id) }
@@ -228,7 +233,7 @@ class EditPlayersViewModel @Inject constructor(handle: SavedStateHandle, private
     fun set(l: List<PlayerDraftUi>) { drafts.value = l; errors.value = emptyMap() }
     fun save(done: () -> Unit) {
         val l = drafts.value ?: return
-        val e = PlayerRules.validate(l.map { it.name })
+        val e = PlayerRules.validateCodes(l.map { it.name })
         if (e.isNotEmpty()) { errors.value = e; return }
         viewModelScope.launch {
             parties.updateRoster(sessionId, l.map { PlayerDraft(PlayerRules.clean(it.name), it.avatar, it.color, it.existingId) })
@@ -243,15 +248,15 @@ fun EditPlayersScreen(nav: NavHostController, vm: EditPlayersViewModel = hiltVie
     val errors by vm.errors.collectAsStateWithLifecycle()
     ChaosBackground {
         Column(Modifier.fillMaxSize()) {
-            ChaosTopBar("Players", onBack = { nav.popBackStack() })
+            ChaosTopBar(stringResource(R.string.party_players_title), onBack = { nav.popBackStack() })
             drafts?.let { d ->
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp)) {
-                    Text("Removing a player drops their points from this party.", style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
+                    Text(stringResource(R.string.party_remove_note), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
                     Spacer(Modifier.height(12.dp))
                     PlayerListEditor(d, errors, vm::set)
                 }
                 Box(Modifier.navigationBarsPadding().imePadding().padding(16.dp)) {
-                    GradientButton("SAVE PLAYERS", onClick = { vm.save { nav.popBackStack() } }, modifier = Modifier.fillMaxWidth())
+                    GradientButton(stringResource(R.string.party_save_players), onClick = { vm.save { nav.popBackStack() } }, modifier = Modifier.fillMaxWidth())
                 }
             }
         }

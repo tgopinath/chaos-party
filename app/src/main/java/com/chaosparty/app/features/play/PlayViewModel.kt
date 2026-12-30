@@ -1,9 +1,11 @@
 package com.chaosparty.app.features.play
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
+import com.chaosparty.app.R
 import com.chaosparty.app.core.locale.LocaleStore
 import com.chaosparty.app.data.prefs.SettingsRepository
 import com.chaosparty.app.data.repository.*
@@ -23,7 +25,8 @@ sealed interface PlayUi {
     data object Loading : PlayUi
     data class PickMode(val players: List<Player>) : PlayUi
     data class Ready(val engine: BaseGameEngine<*>, val session: PartySession, val promptCount: Int) : PlayUi
-    data class Error(val message: String) : PlayUi
+    /** [message] is a R.string id, or a R.plurals id (args: game title, count) when [minPlayers] > 0. */
+    data class Error(val message: Int, val minPlayers: Int = 0) : PlayUi
 }
 
 @HiltViewModel
@@ -55,10 +58,10 @@ class PlayViewModel @Inject constructor(
     init { viewModelScope.launch { load() } }
 
     private suspend fun load() {
-        val session = parties.session(sessionId) ?: return fail("This party no longer exists.")
+        val session = parties.session(sessionId) ?: return fail(R.string.play_err_party_gone)
         val players = parties.players(sessionId)
         val info = GameCatalog.get(gameId)
-        if (players.size < info.minPlayers) return fail("${info.name} needs at least ${info.minPlayers} players.")
+        if (players.size < info.minPlayers) { _ui.value = PlayUi.Error(R.plurals.play_err_needs_players, info.minPlayers); return }
         parties.startPlay(sessionId, gameId, playId)
 
         val snapshot: String? = handle[KEY_SNAPSHOT]
@@ -74,7 +77,7 @@ class PlayViewModel @Inject constructor(
     private suspend fun build(session: PartySession, players: List<Player>, fixedMode: FingerMode?, snapshot: String?) {
         val prompts = if (gameId == GameId.FASTEST_FINGER) emptyList()
         else content.promptsFor(gameId, session.settings, session.type, entitlements.isPremium.value, locale.contentLanguage())
-        if (gameId != GameId.FASTEST_FINGER && prompts.isEmpty()) return fail("No questions available. Check your content settings.")
+        if (gameId != GameId.FASTEST_FINGER && prompts.isEmpty()) return fail(R.string.play_err_no_questions)
         val st = session.settings
         val engine: BaseGameEngine<*> = when (gameId) {
             GameId.MOST_LIKELY -> MostLikelyEngine(players, st, prompts)
@@ -127,10 +130,10 @@ class PlayViewModel @Inject constructor(
     fun resume() { (ui.value as? PlayUi.Ready)?.engine?.resumeGame() }
     fun endEarly() { (ui.value as? PlayUi.Ready)?.engine?.endGame() }
 
-    /** Moderated custom clue for Guess the Person. Returns an error message or null. */
-    fun moderate(text: String): String? = (ContentModerator.check(text) as? ContentModerator.Result.Rejected)?.reason
+    /** Moderated custom clue for Guess the Person. Returns the rejection (localized in the UI) or null. */
+    fun moderate(text: String): ContentModerator.Result.Rejected? = ContentModerator.check(text) as? ContentModerator.Result.Rejected
 
-    private fun fail(msg: String) { _ui.value = PlayUi.Error(msg) }
+    private fun fail(@StringRes msg: Int) { _ui.value = PlayUi.Error(msg) }
 
     companion object {
         const val KEY_SNAPSHOT = "engine_snapshot"

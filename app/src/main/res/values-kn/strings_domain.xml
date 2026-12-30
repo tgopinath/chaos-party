@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <!-- Party types -->
+    <string name="party_type_friends">ಗೆಳೆಯರು</string>
+    <string name="party_type_couples">ಜೋಡಿಗಳು</string>
+    <string name="party_type_family">ಕುಟುಂಬ</string>
+    <string name="party_type_college">ಕಾಲೇಜು</string>
+    <string name="party_type_office">ಆಫೀಸ್</string>
+    <string name="party_type_custom">ಕಸ್ಟಮ್</string>
+
+    <!-- Game modes -->
+    <string name="mode_random">ರ್ಯಾಂಡಮ್ ಆಟ</string>
+    <string name="mode_random_desc">ಕೇಯಾಸ್ ನಿನಗಾಗಿ ಆರಿಸಲಿ</string>
+    <string name="mode_choose">ಆಟ ಆರಿಸು</string>
+    <string name="mode_choose_desc">ಏನು ಆಡಬೇಕು ಅಂತ ನೀನೇ ಆರಿಸು</string>
+    <string name="mode_marathon">ಆಟದ ಮ್ಯಾರಥಾನ್</string>
+    <string name="mode_marathon_desc">ಹಲವು ಆಟಗಳು, ಒಬ್ಬ ಚಾಂಪಿಯನ್</string>
+
+    <!-- Difficulty -->
+    <string name="diff_easy">ಸುಲಭ</string>
+    <string name="diff_medium">ಮಧ್ಯಮ</string>
+    <string name="diff_hard">ಕಠಿಣ</string>
+
+    <!-- Voting modes -->
+    <string name="vote_mode_pass_phone">ಫೋನ್ ಸುತ್ತ ಕೊಡಿ</string>
+    <string name="vote_mode_pass_phone_desc">ಎಲ್ಲರೂ ಗುಟ್ಟಾಗಿ ಮತ ಹಾಕುತ್ತಾರೆ</string>
+    <string name="vote_mode_group">ಗುಂಪು ಮತ</string>
+    <string name="vote_mode_group_desc">ಒಬ್ಬ ಆಟಗಾರ ಗುಂಪಿನ ಮತಗಳನ್ನು ದಾಖಲಿಸುತ್ತಾರೆ</string>
+
+    <!-- Question packs -->
+    <string name="pack_friendship">ಸ್ನೇಹ ಪ್ಯಾಕ್</string>
+    <string name="pack_funny">ತಮಾಷೆ ಪ್ಯಾಕ್</string>
+    <string name="pack_crazy">ಹುಚ್ಚು ಪ್ಯಾಕ್</string>
+    <string name="pack_couples">ಜೋಡಿಗಳ ಪ್ಯಾಕ್</string>
+    <string name="pack_family">ಕುಟುಂಬ ಪ್ಯಾಕ್</string>
+    <string name="pack_college">ಕಾಲೇಜು ಪ್ಯಾಕ್</string>
+    <string name="pack_office">ಆಫೀಸ್ ಪ್ಯಾಕ್</string>
+    <string name="pack_ultimate">ಅಲ್ಟಿಮೇಟ್ ಪಾರ್ಟಿ ಪ್ಯಾಕ್</string>
+    <string name="pack_custom">ನನ್ನ ಪ್ರಶ್ನೆಗಳು</string>
+    <string name="pack_cricket">ಕ್ರಿಕೆಟ್</string>
+    <string name="pack_bollywood">ಬಾಲಿವುಡ್</string>
+    <string name="pack_desi_food">ದೇಸಿ ಊಟ</string>
+    <string name="pack_school">ಶಾಲೆಯ ದಿನಗಳು</string>
+    <string name="pack_wedding">ಮದುವೆ ಸೀಸನ್</string>
+    <string name="pack_road_trip">ರೋಡ್ ಟ್ರಿಪ್‌ಗಳು</string>
+    <string name="pack_festivals">ಹಬ್ಬಗಳು</string>
+
+    <!-- Achievements -->
+    <string name="ach_first_party_title">ಮೊದಲ ಪಾರ್ಟಿ</string>
+    <string name="ach_first_party_desc">ನಿನ್ನ ಮೊದಲ ಪಾರ್ಟಿ ಶುರು ಮಾಡು.</string>
+    <string name="ach_first_victory_title">ಮೊದಲ ಗೆಲುವು</string>
+    <string name="ach_first_victory_desc">ಯಾವುದೇ ಆಟದಲ್ಲಿ ಒಬ್ಬ ವಿಜೇತರನ್ನು ಘೋಷಿಸು.</string>
+    <string name="ach_chaos_starter_title">ಕೇಯಾಸ್ ಸ್ಟಾರ್ಟರ್</string>
+    <string name="ach_chaos_starter_desc">5 ಪಾರ್ಟಿಗಳನ್ನು ನಡೆಸು.</string>
+    <string name="ach_truth_master_title">ಸತ್ಯದ ಮಾಸ್ಟರ್</string>
+    <string name="ach_truth_master_desc">25 ಸತ್ಯಗಳಿಗೆ ಉತ್ತರಿಸು.</string>
+    <string name="ach_dare_champion_title">ಸವಾಲಿನ ಚಾಂಪಿಯನ್</string>
+    <string name="ach_dare_champion_desc">25 ಸವಾಲುಗಳನ್ನು ಪೂರ್ತಿ ಮಾಡು.</string>
+    <string name="ach_speed_demon_title">ವೇಗದ ರಾಕ್ಷಸ</string>
+    <string name="ach_speed_demon_desc">250 ಮಿ.ಸೆ ಒಳಗೆ ಪ್ರತಿಕ್ರಿಯಿಸು.</string>
+    <string name="ach_question_master_title">ಪ್ರಶ್ನೆಯ ಮಾಸ್ಟರ್</string>
+    <string name="ach_question_master_desc">100 ಮತದ ಪ್ರಶ್ನೆಗಳನ್ನು ಆಡು.</string>
+    <string name="ach_party_legend_title">ಪಾರ್ಟಿ ದಂತಕಥೆ</string>
+    <string name="ach_party_legend_desc">25 ಪಾರ್ಟಿಗಳನ್ನು ನಡೆಸು.</string>
+    <string name="ach_games_100_title">100 ಆಟಗಳು ಆಡಿದ್ದು</string>
+    <string name="ach_games_100_desc">100 ಮಿನಿ ಆಟಗಳನ್ನು ಮುಗಿಸು.</string>
+    <string name="ach_ultimate_champion_title">ಅಲ್ಟಿಮೇಟ್ ಕೇಯಾಸ್ ಚಾಂಪಿಯನ್</string>
+    <string name="ach_ultimate_champion_desc">ಒಂದು ಆಟದ ಮ್ಯಾರಥಾನ್ ಮುಗಿಸು.</string>
+
+    <!-- Fun awards (end of party) -->
+    <string name="award_famous_title">ಫೇಮಸ್ ಆಗುವ ಹೆಚ್ಚು ಸಾಧ್ಯತೆ</string>
+    <plurals name="award_famous_detail">
+        <item quantity="one">%1$d ಮತ</item>
+        <item quantity="other">%1$d ಮತಗಳು</item>
+    </plurals>
+    <string name="award_drama_title">ದೊಡ್ಡ ಡ್ರಾಮಾ ಕ್ವೀನ್</string>
+    <plurals name="award_drama_detail">
+        <item quantity="one">%1$d ಸವಾಲು ಮಾಡಿದ್ದು</item>
+        <item quantity="other">%1$d ಸವಾಲುಗಳು ಮಾಡಿದ್ದು</item>
+    </plurals>
+    <string name="award_truth_title">ಅಪ್ಪಟ ಸತ್ಯವಂತ</string>
+    <plurals name="award_truth_detail">
+        <item quantity="one">%1$d ಸತ್ಯ ಹೇಳಿದ್ದು</item>
+        <item quantity="other">%1$d ಸತ್ಯಗಳು ಹೇಳಿದ್ದು</item>
+    </plurals>
+    <string name="award_fastest_title">ವೇಗದ ಬೆರಳು</string>
+    <string name="award_fastest_detail">%1$d ಮಿ.ಸೆ</string>
+    <string name="award_detective_title">ಮಾಸ್ಟರ್ ಪತ್ತೇದಾರ</string>
+    <plurals name="award_detective_detail">
+        <item quantity="one">%1$d ಸರಿಯಾದ ಊಹೆ</item>
+        <item quantity="other">%1$d ಸರಿಯಾದ ಊಹೆಗಳು</item>
+    </plurals>
+    <string name="award_hive_mind_title">ಗುಂಪಿನ ಮನಸ್ಸು</string>
+    <plurals name="award_hive_mind_detail">
+        <item quantity="one">%1$d× ಗುಂಪಿನ ಜೊತೆ ನಿಂತದ್ದು</item>
+        <item quantity="other">%1$d× ಗುಂಪಿನ ಜೊತೆ ನಿಂತದ್ದು</item>
+    </plurals>
+
+    <!-- Prompt categories -->
+    <string name="cat_name_acting">ನಟನೆ</string>
+    <string name="cat_name_animals">ಪ್ರಾಣಿಗಳು</string>
+    <string name="cat_name_bollywood">ಬಾಲಿವುಡ್</string>
+    <string name="cat_name_challenge">ಸವಾಲು</string>
+    <string name="cat_name_college">ಕಾಲೇಜು</string>
+    <string name="cat_name_couples">ಜೋಡಿಗಳು</string>
+    <string name="cat_name_crazy">ಹುಚ್ಚು</string>
+    <string name="cat_name_cricket">ಕ್ರಿಕೆಟ್</string>
+    <string name="cat_name_custom">ನನ್ನ ಪ್ರಶ್ನೆಗಳು</string>
+    <string name="cat_name_dancing">ಡ್ಯಾನ್ಸ್</string>
+    <string name="cat_name_deep">ಆಳವಾದ ಮಾತು</string>
+    <string name="cat_name_desi_food">ದೇಸಿ ಊಟ</string>
+    <string name="cat_name_embarrassing">ಮುಜುಗರ</string>
+    <string name="cat_name_entertainment">ಮನರಂಜನೆ</string>
+    <string name="cat_name_family">ಕುಟುಂಬ</string>
+    <string name="cat_name_festivals">ಹಬ್ಬಗಳು</string>
+    <string name="cat_name_food">ಊಟ</string>
+    <string name="cat_name_friendship">ಸ್ನೇಹ</string>
+    <string name="cat_name_funny">ತಮಾಷೆ</string>
+    <string name="cat_name_geography">ಭೂಗೋಳ</string>
+    <string name="cat_name_habits">ಅಭ್ಯಾಸಗಳು</string>
+    <string name="cat_name_history">ಇತಿಹಾಸ</string>
+    <string name="cat_name_hobbies">ಹವ್ಯಾಸಗಳು</string>
+    <string name="cat_name_icebreakers">ಮಾತಿಗೆ ಶುರು</string>
+    <string name="cat_name_india">ಭಾರತ</string>
+    <string name="cat_name_inventions">ಆವಿಷ್ಕಾರಗಳು</string>
+    <string name="cat_name_lifestyle">ಜೀವನಶೈಲಿ</string>
+    <string name="cat_name_office">ಆಫೀಸ್</string>
+    <string name="cat_name_personal">ವೈಯಕ್ತಿಕ</string>
+    <string name="cat_name_personality">ವ್ಯಕ್ತಿತ್ವ</string>
+    <string name="cat_name_preferences">ಇಷ್ಟಗಳು</string>
+    <string name="cat_name_quirks">ವಿಚಿತ್ರ ಗುಣಗಳು</string>
+    <string name="cat_name_random">ರ್ಯಾಂಡಮ್</string>
+    <string name="cat_name_relationship">ಸಂಬಂಧ</string>
+    <string name="cat_name_road_trip">ರೋಡ್ ಟ್ರಿಪ್‌ಗಳು</string>
+    <string name="cat_name_school">ಶಾಲೆ</string>
+    <string name="cat_name_science">ವಿಜ್ಞಾನ</string>
+    <string name="cat_name_singing">ಹಾಡು</string>
+    <string name="cat_name_social">ಸಾಮಾಜಿಕ</string>
+    <string name="cat_name_space">ಬಾಹ್ಯಾಕಾಶ</string>
+    <string name="cat_name_sports">ಕ್ರೀಡೆ</string>
+    <string name="cat_name_superpowers">ಸೂಪರ್ ಪವರ್‌ಗಳು</string>
+    <string name="cat_name_tamil_nadu">ತಮಿಳುನಾಡು</string>
+    <string name="cat_name_travel">ಪ್ರವಾಸ</string>
+    <string name="cat_name_wedding">ಮದುವೆ</string>
+    <string name="cat_name_words">ಪದಗಳು</string>
+    <string name="cat_name_work">ಕೆಲಸ</string>
+
+    <!-- Game descriptions -->
+    <string name="game_desc_most_likely">ಪ್ರತಿ ಹುಚ್ಚು ಪ್ರಶ್ನೆಗೆ ಯಾವ ಗೆಳೆಯ ಸರಿ ಹೊಂದುತ್ತಾರೆ ಅಂತ ಮತ ಹಾಕು, ನಂತರ ಗುಂಪು ಯಾರನ್ನು ಆರಿಸಿತು ನೋಡು.</string>
+    <string name="game_desc_truth_or_dare">ಹಳೆಯ ಕ್ಲಾಸಿಕ್, ಆಯ್ದು ಮಾಡಿದ್ದು: ನಿನ್ನ ಕೈಯಲ್ಲೇ ವರ್ಗಗಳಿರುವ 300+ ಸುರಕ್ಷಿತ ಸತ್ಯಗಳು ಮತ್ತು ಸವಾಲುಗಳು.</string>
+    <string name="game_desc_guess_person">ಒಬ್ಬ ಆಟಗಾರ ಗುಟ್ಟಾಗಿ ತಮ್ಮ ಬಗ್ಗೆ ಸುಳಿವುಗಳನ್ನು ಆರಿಸುತ್ತಾರೆ. ಉಳಿದವರು ಅದು ಯಾರು ಅಂತ ಊಹಿಸುತ್ತಾರೆ.</string>
+    <string name="game_desc_fastest_finger">ಐದು ಚುರುಕುತನದ ಸವಾಲುಗಳು: ಪ್ರತಿಕ್ರಿಯೆ ಪರೀಕ್ಷೆ, ಟ್ಯಾಪ್ ರೇಸ್, ಸಂಖ್ಯೆ ಹುಡುಕಾಟ, ಬಣ್ಣದ ಪ್ರತಿಕ್ರಿಯೆ ಮತ್ತು ಮೆಮೊರಿ ಟ್ಯಾಪ್.</string>
+    <string name="game_desc_would_you_rather">ಎರಡು ಆಯ್ಕೆಗಳು, ಒಂದೇ ನಿರ್ಧಾರ. ಲೈವ್ ಶೇಕಡಾವಾರಿನಲ್ಲಿ ಗುಂಪು ಹೇಗೆ ಹಂಚಿಹೋಯಿತು ನೋಡು.</string>
+    <string name="game_desc_bluff_trivia">ಒಂದು ನಿಜವಾದ ಕ್ವಿಜ್ ಪ್ರಶ್ನೆ, ಎಲ್ಲರ ನಕಲಿ ಉತ್ತರಗಳು, ಒಂದೇ ಸತ್ಯ. ಸತ್ಯ ಕಂಡುಹಿಡಿ, ಗೆಳೆಯರನ್ನು ಮೋಸಗೊಳಿಸು.</string>
+
+    <!-- Fastest Finger modes -->
+    <string name="ff_reaction">ಪ್ರತಿಕ್ರಿಯೆ ಪರೀಕ್ಷೆ</string>
+    <string name="ff_reaction_instructions">ಈಗ ಟ್ಯಾಪ್ ಮಾಡು! ಬರುವವರೆಗೂ ಕಾಯು, ನಂತರ ಆದಷ್ಟು ಬೇಗ ಟ್ಯಾಪ್ ಮಾಡು. ಮೊದಲೇ ಟ್ಯಾಪ್ ಮಾಡಿದರೆ ಫಾಲ್ಸ್ ಸ್ಟಾರ್ಟ್.</string>
+    <string name="ff_tap_race">ಟ್ಯಾಪ್ ರೇಸ್</string>
+    <string name="ff_tap_race_instructions">10 ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಎಷ್ಟು ಸಾಧ್ಯವೋ ಅಷ್ಟು ಸಲ ಟ್ಯಾಪ್ ಮಾಡು.</string>
+    <string name="ff_number">ಸಂಖ್ಯೆ ಸವಾಲು</string>
+    <string name="ff_number_instructions">ಪ್ರತಿ ಗುರಿ ಸಂಖ್ಯೆಯನ್ನು ಹುಡುಕಿ ಟ್ಯಾಪ್ ಮಾಡು. ತಪ್ಪು ಟ್ಯಾಪ್‌ಗೆ 1 ಸೆಕೆಂಡ್ ದಂಡ.</string>
+    <string name="ff_color">ಬಣ್ಣದ ಪ್ರತಿಕ್ರಿಯೆ</string>
+    <string name="ff_color_instructions">ಬಣ್ಣಗಳು ಮಿಂಚಿ ಹೋಗುತ್ತವೆ. ಗುರಿ ಬಣ್ಣ ಬಂದಾಗ ಮಾತ್ರ ಟ್ಯಾಪ್ ಮಾಡು.</string>
+    <string name="ff_memory">ಮೆಮೊರಿ ಟ್ಯಾಪ್</string>
+    <string name="ff_memory_instructions">ಟೈಲ್‌ಗಳು ಹೊಳೆಯುವುದನ್ನು ನೋಡು, ನಂತರ ಅದೇ ಕ್ರಮ ಪುನರಾವರ್ತಿಸು.</string>
+
+    <!-- Content moderation -->
+    <plurals name="mod_too_short">
+        <item quantity="one">ತುಂಬಾ ಚಿಕ್ಕದು — ಕನಿಷ್ಠ %1$d ಅಕ್ಷರ ಬರೆ.</item>
+        <item quantity="other">ತುಂಬಾ ಚಿಕ್ಕದು — ಕನಿಷ್ಠ %1$d ಅಕ್ಷರಗಳು ಬರೆ.</item>
+    </plurals>
+    <plurals name="mod_too_long">
+        <item quantity="one">%1$d ಅಕ್ಷರದ ಒಳಗೆ ಇರಲಿ.</item>
+        <item quantity="other">%1$d ಅಕ್ಷರಗಳ ಒಳಗೆ ಇರಲಿ.</item>
+    </plurals>
+    <string name="mod_no_letters">ಬರೀ ಚಿಹ್ನೆಗಳಲ್ಲ, ಕೆಲವು ಪದಗಳನ್ನು ಬಳಸು.</string>
+    <string name="mod_blocked_word">ಸುರಕ್ಷಿತ ಮತ್ತು ಸ್ನೇಹಪರವಾಗಿ ಇರಲಿ — “%1$s” ಅನುಮತಿ ಇಲ್ಲ.</string>
+
+    <!-- Player names -->
+    <string name="domain_name_empty">ಒಂದು ಹೆಸರು ಹಾಕು</string>
+    <plurals name="domain_name_too_long">
+        <item quantity="one">ಗರಿಷ್ಠ %1$d ಅಕ್ಷರ</item>
+        <item quantity="other">ಗರಿಷ್ಠ %1$d ಅಕ್ಷರಗಳು</item>
+    </plurals>
+    <string name="domain_name_duplicate">ಈ ಹೆಸರು ಈಗಾಗಲೇ ಬಳಕೆಯಲ್ಲಿದೆ</string>
+</resources>

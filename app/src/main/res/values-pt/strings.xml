@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <string name="tagline">Um celular. Diversão sem fim.</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_home">Início</string>
+    <string name="tab_games">Jogos</string>
+    <string name="tab_party">Festa</string>
+    <string name="tab_profile">Perfil</string>
+    <string name="achievement_unlocked">CONQUISTA DESBLOQUEADA</string>
+
+    <!-- Common -->
+    <string name="cancel">Cancelar</string>
+    <string name="next">PRÓXIMO</string>
+    <string name="next_question">PRÓXIMA PERGUNTA</string>
+    <string name="finish_game">ENCERRAR JOGO</string>
+    <string name="skip_question">Pular pergunta</string>
+    <string name="skip_left">%1$s (restam %2$d)</string>
+    <string name="no_skips_left">Sem pulos restantes</string>
+    <string name="seconds_short">%1$ds</string>
+
+    <!-- Pass the phone -->
+    <string name="pass_phone_to">Passe o celular para</string>
+    <string name="no_peeking">Todo mundo — nada de espiar! 👀</string>
+    <string name="show_me">SOU %1$s — MOSTRAR</string>
+
+    <!-- Play screen -->
+    <string name="scores">Placar</string>
+    <string name="pause">Pausar</string>
+    <string name="this_game">Este jogo</string>
+    <string name="cant_start">Não dá para iniciar %1$s</string>
+    <string name="back_to_party">VOLTAR À FESTA</string>
+    <string name="leave_game_title">Sair de %1$s?</string>
+    <string name="leave_game_body">Os pontos das rodadas terminadas já estão salvos. Você pode encerrar o jogo agora e ver os resultados.</string>
+    <string name="end_and_results">Encerrar e ver resultados</string>
+    <string name="leave">Sair</string>
+    <string name="keep_playing">Continuar jogando</string>
+    <string name="marathon">🏁 Maratona</string>
+
+    <!-- Games -->
+    <string name="game_most_likely">Quem é mais provável?</string>
+    <string name="game_most_likely_tagline">Aponte o dedo. Com carinho.</string>
+    <string name="game_truth_or_dare">Verdade ou Desafio</string>
+    <string name="game_truth_or_dare_tagline">Conte ou encare.</string>
+    <string name="game_guess_person">Adivinhe Quem</string>
+    <string name="game_guess_person_tagline">Quem se esconde atrás das pistas?</string>
+    <string name="game_fastest_finger">Dedo Mais Rápido</string>
+    <string name="game_fastest_finger_tagline">Reflexos à prova.</string>
+    <string name="game_would_you_rather">O que você prefere?</string>
+    <string name="game_would_you_rather_tagline">Escolhas impossíveis, debates na hora.</string>
+    <string name="game_bluff_trivia">Quiz do Blefe</string>
+    <string name="game_bluff_trivia_tagline">Engane até te escolherem.</string>
+
+    <!-- Bluff Trivia -->
+    <string name="bluff_write_hint">Resposta falsa %1$d de %2$d. O resto — olhe pro lado! 👀</string>
+    <string name="bluff_vote_hint">Voto %1$d de %2$d. Escolha em segredo!</string>
+    <string name="bluff_write_title">%1$s, escreva uma resposta falsa</string>
+    <string name="bluff_write_body">Faça parecer verdade. Você ganha um ponto por cada amigo que cair.</string>
+    <string name="bluff_fake_label">Sua resposta falsa</string>
+    <string name="bluff_submit">CONFIRMAR MEU BLEFE</string>
+    <string name="bluff_err_blank">Digite uma resposta primeiro.</string>
+    <string name="bluff_err_long">Use menos de %1$d caracteres.</string>
+    <string name="bluff_err_truth">Essa é a resposta certa! Escreva uma falsa.</string>
+    <string name="bluff_err_blocked">Vamos manter a amizade — tente outra resposta.</string>
+    <string name="bluff_vote_title">%1$s, qual resposta é a verdadeira?</string>
+    <string name="bluff_yours">Seu blefe</string>
+    <string name="bluff_question">Pergunta</string>
+    <string name="bluff_truth_was">A resposta certa</string>
+    <string name="bluff_picked_by">Escolhida por: %1$s</string>
+    <string name="bluff_nobody">Ninguém escolheu esta</string>
+    <string name="bluff_written_by">Blefe de %1$s</string>
+    <string name="bluff_round_points">Pontos da rodada</string>
+    <string name="bluff_rules">Achar a verdade: +%1$d · Cada pessoa enganada: +%2$d</string>
+
+    <!-- Party setup -->
+    <string name="setup_players">Adicionar jogadores</string>
+    <string name="setup_type">Tipo de festa</string>
+    <string name="setup_mode">Modo de jogo</string>
+    <string name="setup_settings">Ajustes da festa</string>
+    <string name="start_party">COMEÇAR A FESTA 🎉</string>
+    <string name="whos_playing">Quem vai jogar?</string>
+    <string name="whos_playing_body">Adicione o nome de todo mundo. Vocês vão passar o celular.</string>
+    <string name="what_party">Que tipo de festa?</string>
+    <string name="what_party_body">Vamos ajustar as perguntas pra combinar.</string>
+    <string name="how_play">Como vocês querem jogar?</string>
+    <string name="pick_a_game">Escolha um jogo</string>
+    <string name="needs_players">Precisa de %1$d+ jogadores</string>
+    <string name="how_many_games">Quantos jogos?</string>
+    <string name="n_games">%1$d jogos</string>
+    <string name="marathon_body">Os pontos somam em todos os jogos. Quem liderar no final vira Campeão do Caos.</string>
+    <string name="random_body">O caos vai escolher um jogo para %1$d jogadores.</string>
+    <string name="fine_tune">Ajuste o caos</string>
+    <string name="rounds">Rodadas</string>
+    <string name="rounds_body">Por jogo. Em Verdade ou Desafio, todo mundo joga uma vez por rodada.</string>
+    <string name="skip_limit">Limite de pulos</string>
+    <string name="skip_limit_body">Pulos por jogador (ou por grupo nos jogos de votação)</string>
+    <string name="timer">Cronômetro</string>
+    <string name="timer_body">Contagem regressiva para palpites e desafios</string>
+    <string name="timer_length">Duração do cronômetro</string>
+    <string name="score_tracking">Contar pontos</string>
+    <string name="score_tracking_body">Desligue para rodadas só por diversão</string>
+    <string name="punishment_wheel">Roleta do Castigo</string>
+    <string name="punishment_wheel_body">Oferecer um giro após pular um desafio</string>
+    <string name="difficulty">Dificuldade</string>
+    <string name="voting_privacy">Votação e privacidade</string>
+    <string name="privacy_countdown_body_setup">Segundos antes de mostrar o conteúdo secreto</string>
+    <string name="audience">Quem vai jogar? (idade)</string>
+    <string name="audience_body">Filtra todos os pacotes e jogos desta festa.</string>
+    <string name="themed_decks">Baralhos temáticos</string>
+    <string name="themed_decks_body">Escolha um ou mais para jogar só com essas perguntas. Por enquanto, só em inglês.</string>
+    <string name="themed_decks_none">Mix do tipo de festa</string>
+
+    <!-- Age tiers -->
+    <string name="tier_kids">Crianças</string>
+    <string name="tier_teens">Adolescentes</string>
+    <string name="tier_adults">Adultos</string>
+    <string name="tier_kids_body">Para a família: sem namoro, romance ou temas adultos.</string>
+    <string name="tier_teens_body">Inclui paqueras, namoro e relacionamentos.</string>
+    <string name="tier_adults_body">Inclui a vida adulta: sogros, salários, ex e apps de namoro. Nada explícito.</string>
+
+    <!-- Settings -->
+    <string name="settings">Configurações</string>
+    <string name="sound_feel">Som e vibração</string>
+    <string name="sound_effects">Efeitos sonoros</string>
+    <string name="music">Música de fundo</string>
+    <string name="haptics">Vibração ao tocar</string>
+    <string name="haptics_body">Vibra em toques e revelações</string>
+    <string name="appearance">Aparência</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_system">Sistema</string>
+    <string name="language">Idioma</string>
+    <string name="language_system">Idioma do celular</string>
+    <string name="language_note">Os menus e todos os pacotes de perguntas, quizzes e baralhos de mímica estão traduzidos. As traduções são automáticas e ainda precisam de revisão por falantes nativos. Você também pode mudar isso nas configurações de idioma de apps do celular.</string>
+    <string name="party_defaults">Padrões da festa</string>
+    <string name="default_players">Número padrão de jogadores</string>
+    <string name="privacy_countdown">Contagem de privacidade</string>
+    <string name="privacy_countdown_body">Antes de mostrar o conteúdo secreto</string>
+    <string name="content_prefs">Preferências de conteúdo</string>
+    <string name="age_tier">Faixa etária</string>
+    <string name="include_categories">Incluir categorias</string>
+    <string name="cat_relationship">Verdades sobre relacionamento</string>
+    <string name="cat_personal">Verdades pessoais</string>
+    <string name="cat_embarrassing">Verdades constrangedoras</string>
+    <string name="cat_singing">Desafios de cantar</string>
+    <string name="cat_dancing">Desafios de dançar</string>
+    <string name="cat_social">Desafios sociais</string>
+    <string name="my_questions">Minhas perguntas e desafios</string>
+    <string name="premium">Premium</string>
+    <string name="premium_name">Premium do Chaos Party</string>
+    <string name="data">Dados</string>
+    <string name="reset_stats">Zerar estatísticas</string>
+    <string name="about">Sobre</string>
+    <string name="privacy_policy">Política de privacidade</string>
+    <string name="terms">Termos e condições</string>
+    <string name="about_app">Sobre o Chaos Party</string>
+    <string name="app_version">Versão do app</string>
+    <string name="reset_title">Zerar estatísticas?</string>
+    <string name="reset_body">Isso apaga de vez suas estatísticas, conquistas e festas passadas. A festa em andamento é mantida. Não dá para desfazer.</string>
+    <string name="reset_confirm">Zerar tudo</string>
+    <string name="about_body">Um celular. Diversão sem fim.\n\nJogos de festa para amigos, casais, famílias e colegas de trabalho. Funciona sem internet, não precisa de conta e guarda tudo neste celular.</string>
+    <string name="nice">Boa!</string>
+</resources>

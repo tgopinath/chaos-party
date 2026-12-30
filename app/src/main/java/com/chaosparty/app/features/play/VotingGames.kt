@@ -1,6 +1,7 @@
 package com.chaosparty.app.features.play
 
 import com.chaosparty.app.R
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
@@ -39,16 +40,16 @@ import kotlinx.coroutines.delay
 @Composable
 fun MostLikelyGame(engine: MostLikelyEngine, session: PartySession) {
     val s by engine.state.collectAsStateWithLifecycle()
-    val q = s.question?.text ?: "Who is most likely to cause chaos?"
+    val q = s.question?.text ?: stringResource(R.string.ml_default_question)
     when (s.core.phase) {
         GamePhase.WAITING_FOR_INPUT -> {
             if (s.votingMode == VotingMode.PASS_PHONE) {
                 val voter = s.currentVoter ?: return
                 if (s.handoff) {
                     PassPhoneCover(voter, session.settings.privacyCountdown, onReveal = engine::acknowledgeHandoff,
-                        hint = "Vote ${s.votes.size + 1} of ${s.core.players.size}. Everyone else — look away! 👀")
+                        hint = stringResource(R.string.ml_vote_hint, s.votes.size + 1, s.core.players.size))
                 } else Column(Modifier.fillMaxSize()) {
-                    PromptCard("${voter.name}, vote secretly", q, Modifier.padding(16.dp), emoji = "🤫")
+                    PromptCard(stringResource(R.string.ml_vote_secretly, voter.name), q, Modifier.padding(16.dp), emoji = "🤫")
                     PlayerPickGrid(s.core.players, onPick = { engine.submitAnswer(voter.id, it.id.toString()) }, modifier = Modifier.weight(1f))
                 }
             } else GroupVote(engine, s, q)
@@ -61,8 +62,8 @@ fun MostLikelyGame(engine: MostLikelyEngine, session: PartySession) {
 @Composable
 private fun GroupVote(engine: MostLikelyEngine, s: MostLikelyState, q: String) {
     Column(Modifier.fillMaxSize()) {
-        PromptCard("Point at someone — then tally the votes", q, Modifier.padding(16.dp), emoji = "👉")
-        Text("${s.groupTotal}/${s.core.players.size} votes counted · tap to add, − to remove",
+        PromptCard(stringResource(R.string.ml_group_prompt), q, Modifier.padding(16.dp), emoji = "👉")
+        Text(stringResource(R.string.ml_group_counted, s.groupTotal, s.core.players.size),
             style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary, modifier = Modifier.padding(horizontal = 16.dp))
         LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(s.core.players, key = { it.id }) { p ->
@@ -78,7 +79,7 @@ private fun GroupVote(engine: MostLikelyEngine, s: MostLikelyState, q: String) {
             }
         }
         BottomActions {
-            GradientButton("REVEAL RESULTS", onClick = { engine.finishGroupVote() }, enabled = s.groupTotal > 0, modifier = Modifier.fillMaxWidth())
+            GradientButton(stringResource(R.string.ml_reveal), onClick = { engine.finishGroupVote() }, enabled = s.groupTotal > 0, modifier = Modifier.fillMaxWidth())
             SkipButton(engine.skipsLeft(GROUP_SKIP_KEY)) { engine.skipTurn() }
         }
     }
@@ -110,7 +111,7 @@ private fun MostLikelyReveal(engine: MostLikelyEngine, s: MostLikelyState, q: St
                         Row(horizontalArrangement = Arrangement.spacedBy((-12).dp)) { winners.forEach { PlayerAvatar(it, 96.dp, ring = Palette.Gold) } }
                         Spacer(Modifier.height(12.dp))
                         GradientText(
-                            when { winners.isEmpty() -> "No votes!"; winners.size == 1 -> winners[0].name; else -> "It's a tie!" },
+                            when { winners.isEmpty() -> stringResource(R.string.ml_no_votes); winners.size == 1 -> winners[0].name; else -> stringResource(R.string.ml_tie) },
                             MaterialTheme.typography.displayMedium, textAlign = TextAlign.Center,
                         )
                         if (winners.size > 1) Text(winners.joinToString(" & ") { it.name }, style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text, textAlign = TextAlign.Center)
@@ -121,11 +122,11 @@ private fun MostLikelyReveal(engine: MostLikelyEngine, s: MostLikelyState, q: St
                 if (revealed && s.votingMode == VotingMode.PASS_PHONE) {
                     Spacer(Modifier.height(12.dp))
                     val readers = s.votes.filterValues { it in result.winners }.keys.mapNotNull(s.core::player)
-                    if (readers.isNotEmpty()) Text("+1 for reading the room: ${readers.joinToString { it.name }}", style = MaterialTheme.typography.bodyMedium, color = Palette.Green, textAlign = TextAlign.Center)
+                    if (readers.isNotEmpty()) Text(stringResource(R.string.ml_read_room, readers.joinToString { it.name }), style = MaterialTheme.typography.bodyMedium, color = Palette.Green, textAlign = TextAlign.Center)
                 }
             }
             BottomActions {
-                GradientButton(if (s.core.round >= s.core.totalRounds) "FINISH GAME" else "NEXT QUESTION", onClick = engine::nextRound, enabled = revealed, modifier = Modifier.fillMaxWidth())
+                GradientButton(stringResource(if (s.core.round >= s.core.totalRounds) R.string.finish_game else R.string.next_question), onClick = engine::nextRound, enabled = revealed, modifier = Modifier.fillMaxWidth())
             }
         }
         if (revealed) Confetti(key = s.core.round, count = 60)
@@ -138,7 +139,7 @@ fun DrumRoll() {
     val scale by t.animateFloat(0.85f, 1.15f, infiniteRepeatable(tween(220), RepeatMode.Reverse), label = "s")
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text("🥁", fontSize = 96.sp, modifier = Modifier.scale(scale))
-        Text("Counting votes…", style = MaterialTheme.typography.titleLarge, color = Chaos.colors.textSecondary)
+        Text(stringResource(R.string.ml_counting), style = MaterialTheme.typography.titleLarge, color = Chaos.colors.textSecondary)
     }
 }
 
@@ -168,16 +169,16 @@ private fun VoteBars(players: List<Player>, counts: Map<Long, Int>, total: Int) 
 @Composable
 fun WouldYouRatherGame(engine: WouldYouRatherEngine, session: PartySession) {
     val s by engine.state.collectAsStateWithLifecycle()
-    val a = s.question?.text ?: "Option A"
-    val b = s.question?.alt ?: "Option B"
+    val a = s.question?.text ?: stringResource(R.string.wyr_option_a)
+    val b = s.question?.alt ?: stringResource(R.string.wyr_option_b)
     when (s.core.phase) {
         GamePhase.WAITING_FOR_INPUT -> {
             val voter = s.currentVoter
             if (s.votingMode == VotingMode.PASS_PHONE && voter != null && s.handoff) {
                 PassPhoneCover(voter, session.settings.privacyCountdown, onReveal = engine::acknowledgeHandoff,
-                    hint = "Vote ${s.votes.size + 1} of ${s.core.players.size}. Choose secretly!")
+                    hint = stringResource(R.string.wyr_vote_hint, s.votes.size + 1, s.core.players.size))
             } else Column(Modifier.fillMaxSize().padding(16.dp)) {
-                Text(if (s.votingMode == VotingMode.PASS_PHONE) "${voter?.name}, would you rather…" else "Would you rather…",
+                Text(if (s.votingMode == VotingMode.PASS_PHONE) stringResource(R.string.wyr_title_named, voter?.name.orEmpty()) else stringResource(R.string.wyr_title),
                     style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
                 Spacer(Modifier.height(16.dp))
                 ChoiceCard("A", a, Palette.ocean, Modifier.weight(1f), count = if (s.votingMode == VotingMode.GROUP) s.groupA else null,
@@ -185,7 +186,7 @@ fun WouldYouRatherGame(engine: WouldYouRatherEngine, session: PartySession) {
                     if (s.votingMode == VotingMode.PASS_PHONE) voter?.let { engine.submitAnswer(it.id, "A") } else engine.adjustGroup("A", +1)
                 }
                 Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
-                    Text("OR", style = MaterialTheme.typography.headlineMedium, color = Palette.Yellow)
+                    Text(stringResource(R.string.wyr_or), style = MaterialTheme.typography.headlineMedium, color = Palette.Yellow)
                 }
                 ChoiceCard("B", b, Palette.sunset, Modifier.weight(1f), count = if (s.votingMode == VotingMode.GROUP) s.groupB else null,
                     onMinus = { engine.adjustGroup("B", -1) }) {
@@ -193,7 +194,7 @@ fun WouldYouRatherGame(engine: WouldYouRatherEngine, session: PartySession) {
                 }
                 if (s.votingMode == VotingMode.GROUP) {
                     Spacer(Modifier.height(12.dp))
-                    GradientButton("SHOW RESULTS (${s.groupA + s.groupB}/${s.core.players.size})", onClick = { engine.finishGroupVote() },
+                    GradientButton(stringResource(R.string.wyr_show_results, s.groupA + s.groupB, s.core.players.size), onClick = { engine.finishGroupVote() },
                         enabled = s.groupA + s.groupB > 0, modifier = Modifier.fillMaxWidth())
                 }
                 if (s.votes.isEmpty() && s.groupA + s.groupB == 0) SkipButton(engine.skipsLeft(GROUP_SKIP_KEY)) { engine.skipTurn() }
@@ -229,14 +230,14 @@ private fun WyrReveal(engine: WouldYouRatherEngine, s: WouldYouRatherState, a: S
     LaunchedEffect(s.core.round) { feedback.sfx(Sfx.REVEAL); feedback.haptic(HapticKind.SUCCESS) }
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp)) {
-            Text("The group has spoken", style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
+            Text(stringResource(R.string.wyr_spoken), style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
             Spacer(Modifier.height(16.dp))
             PercentBar(a, r.percentA, r.a, Palette.ocean, r.popular == "A")
             Spacer(Modifier.height(12.dp))
             PercentBar(b, r.percentB, r.b, Palette.sunset, r.popular == "B")
             Spacer(Modifier.height(16.dp))
             Text(
-                when (r.popular) { "A" -> "Most popular: $a"; "B" -> "Most popular: $b"; else -> "A perfect split — total chaos! 🤯" },
+                when (r.popular) { "A" -> stringResource(R.string.wyr_most_popular, a); "B" -> stringResource(R.string.wyr_most_popular, b); else -> stringResource(R.string.wyr_split) },
                 style = MaterialTheme.typography.titleLarge, color = Palette.Yellow,
             )
             if (s.votingMode == VotingMode.PASS_PHONE) {
@@ -252,7 +253,7 @@ private fun WyrReveal(engine: WouldYouRatherEngine, s: WouldYouRatherState, a: S
             }
         }
         BottomActions {
-            GradientButton(if (s.core.round >= s.core.totalRounds) "FINISH GAME" else "NEXT QUESTION", onClick = engine::nextRound, modifier = Modifier.fillMaxWidth())
+            GradientButton(stringResource(if (s.core.round >= s.core.totalRounds) R.string.finish_game else R.string.next_question), onClick = engine::nextRound, modifier = Modifier.fillMaxWidth())
         }
     }
 }
@@ -268,7 +269,7 @@ private fun PercentBar(label: String, percent: Int, votes: Int, brush: Brush, wi
         Box(Modifier.fillMaxWidth().height(36.dp).clip(RoundedCornerShape(50)).background(Chaos.colors.text.copy(alpha = 0.08f))) {
             Box(Modifier.fillMaxHeight().fillMaxWidth(frac.value).clip(RoundedCornerShape(50)).background(brush))
             Text("$shown%", style = MaterialTheme.typography.titleLarge, color = Color.White, modifier = Modifier.align(Alignment.CenterStart).padding(start = 14.dp))
-            Text("$votes vote${if (votes == 1) "" else "s"}", style = MaterialTheme.typography.labelMedium, color = Chaos.colors.textSecondary,
+            Text(pluralStringResource(R.plurals.wyr_votes, votes, votes), style = MaterialTheme.typography.labelMedium, color = Chaos.colors.textSecondary,
                 modifier = Modifier.align(Alignment.CenterEnd).padding(end = 14.dp))
         }
     }

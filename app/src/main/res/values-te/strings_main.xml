@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <!-- ===== Shared UI (core/design) ===== -->
+    <string name="ui_back">వెనక్కి</string>
+    <string name="ui_see_all">అన్నీ చూడు</string>
+    <string name="ui_lets_go">పదండి!</string>
+    <string name="ui_game_paused">గేమ్ ఆగింది</string>
+    <string name="ui_progress_saved">నీ ప్రోగ్రెస్ సేవ్ అయింది.</string>
+    <string name="ui_resume">కొనసాగించు</string>
+    <string name="ui_minutes">%1$d ని.</string>
+    <string name="ui_minutes_short">%1$dని</string>
+    <!-- Player range of a game, e.g. "2–8 players". Quantity = max players. -->
+    <plurals name="ui_player_range">
+        <item quantity="one">%1$d–%2$d ప్లేయర్</item>
+        <item quantity="other">%1$d–%2$d ప్లేయర్లు</item>
+    </plurals>
+
+    <!-- ===== Share sheets ===== -->
+    <string name="share_title">షేర్</string>
+    <string name="share_result">ఫలితం షేర్ చేయి</string>
+
+    <!-- ===== Home ===== -->
+    <string name="home_greeting">కాస్త కేయాస్ చేద్దామా?</string>
+    <string name="home_hero_title">కేయాస్ మొదలవనీ!</string>
+    <string name="home_hero_body">ఫ్రెండ్స్‌ని పిలువు. గేమ్ ఎంచుకో. సరదా మొదలవనీ.</string>
+    <string name="home_resume_party">%1$s కొనసాగించు</string>
+    <!-- "4 players · 3 games played" -->
+    <string name="home_party_summary">%1$s · %2$s</string>
+    <plurals name="home_players_count">
+        <item quantity="one">%1$d ప్లేయర్</item>
+        <item quantity="other">%1$d ప్లేయర్లు</item>
+    </plurals>
+    <plurals name="home_games_played">
+        <item quantity="one">%1$d గేమ్ ఆడారు</item>
+        <item quantity="other">%1$d గేమ్స్ ఆడారు</item>
+    </plurals>
+    <string name="home_new_party">కొత్త పార్టీ</string>
+    <string name="home_play_solo">ఒంటరిగా ఆడు</string>
+    <string name="home_play_solo_caps">ఒంటరిగా ఆడు</string>
+    <string name="home_start_party">పార్టీ మొదలుపెట్టు</string>
+    <string name="home_featured">ప్రత్యేకం</string>
+    <string name="home_quick_actions">క్విక్ యాక్షన్స్</string>
+    <string name="home_random_game">రాండమ్ గేమ్</string>
+    <string name="home_spin_wheel">చక్రం తిప్పు</string>
+    <string name="home_spin_bottle">బాటిల్ తిప్పు</string>
+    <string name="home_tilt_charades">టిల్ట్ షరాడ్స్</string>
+    <string name="home_continue_playing">ఆట కొనసాగించు</string>
+    <string name="home_popular_categories">పాపులర్ వర్గాలు</string>
+    <string name="home_daily_challenge">రోజువారీ పార్టీ ఛాలెంజ్</string>
+    <string name="home_daily_dare">ఈరోజు సవాల్</string>
+    <string name="home_daily_question">ఈరోజు ప్రశ్న</string>
+    <!-- %1$s = "Today’s Dare"/"Today’s Question", %2$s = the challenge text -->
+    <string name="home_daily_share_text">🎉 Chaos Party %1$s: %2$s\nఫ్రెండ్స్‌తో ఆడు — ఒకే ఫోన్. అంతులేని సరదా.</string>
+    <string name="home_share_challenge">ఛాలెంజ్ షేర్ చేయి</string>
+    <string name="home_most_played">ఎక్కువగా ఆడినవి</string>
+    <string name="home_end_party_title">ప్రస్తుత పార్టీ ముగించాలా?</string>
+    <string name="home_end_party_body">ఒంటరిగా ఆడితే “%1$s” ముగుస్తుంది. స్కోర్లు నీ పార్టీ హిస్టరీలో సేవ్ అవుతాయి.</string>
+    <string name="home_keep_party">పార్టీ ఉంచు</string>
+    <!-- Home category chips -->
+    <string name="home_cat_funny">ఫన్నీ</string>
+    <string name="home_cat_crazy">క్రేజీ</string>
+    <string name="home_cat_friendship">స్నేహం</string>
+    <string name="home_cat_couples">జంటలు</string>
+    <string name="home_cat_family">కుటుంబం</string>
+    <string name="home_cat_office">ఆఫీస్</string>
+    <string name="home_cat_challenge">ఛాలెంజ్</string>
+    <string name="home_cat_icebreakers">పరిచయ ప్రశ్నలు</string>
+
+    <!-- ===== Games library / detail ===== -->
+    <string name="games_library_title">గేమ్ లైబ్రరీ</string>
+    <plurals name="games_library_subtitle">
+        <item quantity="one">%1$d గేమ్ · 960+ ప్రశ్నలు</item>
+        <item quantity="other">%1$d గేమ్స్ · 960+ ప్రశ్నలు</item>
+    </plurals>
+    <string name="games_search">గేమ్స్ వెతుకు</string>
+    <string name="games_favorite">ఫేవరెట్</string>
+    <string name="games_no_favorites">ఇంకా ఫేవరెట్‌లు లేవు</string>
+    <string name="games_no_favorites_body">ఏ గేమ్‌పైనైనా హార్ట్ నొక్కితే ఇక్కడ సేవ్ అవుతుంది.</string>
+    <string name="games_no_match">ఏ గేమ్ సరిపోలలేదు</string>
+    <string name="games_no_match_body">వేరేలా వెతుకు లేదా ఫిల్టర్లు తీసేయి.</string>
+    <string name="games_clear_filters">ఫిల్టర్లు తీసేయి</string>
+    <string name="games_filters">ఫిల్టర్లు</string>
+    <string name="games_number_of_players">ప్లేయర్ల సంఖ్య</string>
+    <string name="games_any">ఏదైనా</string>
+    <string name="games_duration">సమయం</string>
+    <string name="games_max_minutes">≤ %1$d ని.</string>
+    <string name="games_game_type">గేమ్ రకం</string>
+    <string name="games_reset">రీసెట్</string>
+    <string name="games_show_count">%1$d చూపించు</string>
+    <string name="games_how_to_play">ఎలా ఆడాలి</string>
+    <string name="games_needs_players_party">%1$d+ ప్లేయర్లు కావాలి — నీ పార్టీలో %2$d మంది ఉన్నారు.</string>
+    <string name="games_play_with">%1$sతో ఆడు</string>
+    <string name="games_new_party_instead">బదులుగా కొత్త పార్టీ మొదలుపెట్టు</string>
+    <string name="games_play_now">ఇప్పుడే ఆడు</string>
+    <string name="games_pick_next">తర్వాతి గేమ్ ఎంచుకో</string>
+    <string name="games_surprise">సర్‌ప్రైజ్ చేయి!</string>
+    <string name="games_surprise_body">కేయాస్ ఒక రాండమ్ గేమ్ ఎంచుకోనీ</string>
+    <!-- Library categories -->
+    <string name="games_cat_all">అన్ని గేమ్స్</string>
+    <string name="games_cat_favorites">ఫేవరెట్‌లు</string>
+    <string name="games_cat_friends">ఫ్రెండ్స్</string>
+    <string name="games_cat_couples">జంటలు</string>
+    <string name="games_cat_family">కుటుంబం</string>
+    <string name="games_cat_funny">ఫన్నీ</string>
+    <string name="games_cat_party_challenges">పార్టీ ఛాలెంజ్‌లు</string>
+    <string name="games_cat_brain">బ్రెయిన్ గేమ్స్</string>
+    <string name="games_cat_quick">క్విక్ గేమ్స్</string>
+    <!-- Game types -->
+    <string name="games_type_voting">ఓటింగ్</string>
+    <string name="games_type_challenge">ఛాలెంజ్</string>
+    <string name="games_type_guessing">ఊహించడం</string>
+    <string name="games_type_skill">నైపుణ్యం</string>
+    <!-- How to play steps -->
+    <string-array name="games_howto_most_likely">
+        <item>ఒక ప్రశ్న వస్తుంది — ఉదా. ఎవరు ఫేమస్ అయ్యే ఛాన్స్ ఎక్కువ.</item>
+        <item>అందరూ ఒక ప్లేయర్‌కి ఓటు వేస్తారు, రహస్యంగా లేదా గ్రూప్‌గా.</item>
+        <item>డ్రామాటిక్ రివీల్ వరకు ఓట్లు దాగి ఉంటాయి.</item>
+        <item>మెజారిటీతో ఓటు వేస్తే ఒక పాయింట్.</item>
+    </string-array>
+    <string-array name="games_howto_truth_or_dare">
+        <item>ఒక ప్లేయర్ రాండమ్‌గా ఎంపికవుతారు.</item>
+        <item>వాళ్లు నిజం లేదా సవాల్ ఎంచుకుంటారు.</item>
+        <item>సవాల్ పూర్తి చేసి అయింది నొక్కు — లేదా స్కిప్ వాడు.</item>
+        <item>నిజానికి 1 పాయింట్, సవాల్‌కి 2.</item>
+    </string-array>
+    <string-array name="games_howto_guess_person">
+        <item>ఫోన్ రహస్యంగా సీక్రెట్ ప్లేయర్ దగ్గరకి వెళ్తుంది.</item>
+        <item>వాళ్లు తమ గురించి నిజమైన క్లూలు ఎంచుకుంటారు.</item>
+        <item>క్లూలు ఒక్కొక్కటిగా బయటపడతాయి, తర్వాత అందరూ ఊహిస్తారు.</item>
+        <item>సరైన అంచనాకి 2 పాయింట్లు. ప్రతి సరైన అంచనాకి సీక్రెట్ ప్లేయర్‌కీ పాయింట్లు — అందరూ కనిపెడితే తప్ప.</item>
+    </string-array>
+    <string-array name="games_howto_fastest_finger">
+        <item>ప్లేయర్లు ఒకే ఫోన్‌లో వంతులవారీగా ఆడతారు.</item>
+        <item>ప్రతి రౌండ్ ఒక చిన్న వేగం సవాల్.</item>
+        <item>అత్యంత వేగంగా (లేదా కచ్చితంగా) ఆడినవారికి 3 పాయింట్లు, తర్వాత 2, తర్వాత 1.</item>
+        <item>ఒంటరిగా కూడా ఆడొచ్చు — నీ బెస్ట్ రియాక్షన్ టైమ్ కోసం ప్రయత్నించు.</item>
+    </string-array>
+    <string-array name="games_howto_would_you_rather">
+        <item>రెండు ఆప్షన్లు వస్తాయి.</item>
+        <item>అందరూ A లేదా B ఎంచుకుంటారు — రహస్యంగా లేదా గ్రూప్‌గా.</item>
+        <item>ఎవరు ఎటు ఉన్నారో యానిమేటెడ్ శాతాలలో చూడు.</item>
+        <item>ఎక్కువమంది ఎంచుకున్న వైపు ఉంటే ఒక పాయింట్.</item>
+    </string-array>
+    <string-array name="games_howto_bluff_trivia">
+        <item>ఒక నిజమైన క్విజ్ ప్రశ్న వస్తుంది.</item>
+        <item>ఫోన్ పాస్ చేయండి: అందరూ నిజంలా అనిపించే ఫేక్ జవాబు రహస్యంగా టైప్ చేస్తారు.</item>
+        <item>అన్ని ఫేక్ జవాబులు, అసలు జవాబు కలిపి కలగలుపుతారు.</item>
+        <item>మళ్లీ ఫోన్ పాస్ చేసి, నిజం అనుకున్న జవాబు ఎంచుకో.</item>
+        <item>నిజం కనిపెడితే: +2. నీ ఫేక్ నమ్మిన ఒక్కొక్కరికి: +1.</item>
+    </string-array>
+
+    <!-- ===== Onboarding ===== -->
+    <string name="onb_skip">స్కిప్</string>
+    <string name="onb_welcome_title">నీ పార్టీ ఇక్కడే మొదలు!</string>
+    <string name="onb_welcome_body">ఫ్రెండ్స్‌ని ఒక్కచోట చేర్చి, ఏ కలయికనైనా మర్చిపోలేని గేమ్ నైట్‌గా మార్చు.</string>
+    <string name="onb_lets_play">ఆడదాం పదండి</string>
+    <string name="onb_how_it_works">ఇది ఎలా పనిచేస్తుంది</string>
+    <string name="onb_interests_title">ఎవరితో పార్టీ చేస్తున్నావు?</string>
+    <string name="onb_interests_body">సరిపోయేవన్నీ ఎంచుకో. బెస్ట్ గేమ్స్ సూచిస్తాం.</string>
+    <string name="onb_interest_friends">ఫ్రెండ్స్</string>
+    <string name="onb_interest_couples">జంటలు</string>
+    <string name="onb_interest_family">కుటుంబం</string>
+    <string name="onb_interest_college">కాలేజీ</string>
+    <string name="onb_interest_office">ఆఫీస్ పార్టీలు</string>
+    <string name="onb_skip_for_now">ఇప్పటికి స్కిప్</string>
+    <string name="onb_continue">కొనసాగించు</string>
+    <string name="onb_privacy_title">సైన్-అప్ లేదు. అనుమతులు లేవు.</string>
+    <string name="onb_privacy_offline">పూర్తిగా ఆఫ్‌లైన్‌లో పనిచేస్తుంది — ఎక్కడైనా ఆడు.</string>
+    <string name="onb_privacy_no_account">అకౌంట్ లేదు, లాగిన్ లేదు, కాంటాక్ట్స్ యాక్సెస్ లేదు.</string>
+    <string name="onb_privacy_local">పేర్లు, స్కోర్లు ఈ ఫోన్‌లోనే ఉంటాయి.</string>
+    <string name="onb_privacy_safe">ప్రతి ప్రశ్న సేఫ్‌గా ఎంచినది, స్కిప్ కూడా చేయొచ్చు.</string>
+    <string name="onb_start_chaos">కేయాస్ మొదలుపెట్టు</string>
+    <string name="onb_how_title">Chaos Party ఎలా పనిచేస్తుంది</string>
+    <string name="onb_how_step1">అందరి పేర్లు చేర్చు — %1$d మంది వరకు.</string>
+    <string name="onb_how_step2">గేమ్ ఎంచుకో, కేయాస్‌కి వదిలేయి, లేదా మారథాన్ ఆడు.</string>
+    <string name="onb_how_step3">ఫోన్ పాస్ చేయి. రహస్య జవాబులు ప్రైవసీ స్క్రీన్ వెనుక దాగి ఉంటాయి.</string>
+    <string name="onb_how_step4">పాయింట్లు సాధించు, బోర్డులో పైకి వెళ్లు, కేయాస్ ఛాంపియన్‌కి కిరీటం పెట్టు!</string>
+    <string name="onb_got_it">అర్థమైంది</string>
+
+    <!-- ===== Profile ===== -->
+    <string name="profile_party_host">పార్టీ హోస్ట్</string>
+    <string name="profile_free_plan">ఉచిత ప్లాన్</string>
+    <string name="profile_stat_parties">పార్టీలు</string>
+    <string name="profile_stat_games_played">ఆడిన గేమ్స్</string>
+    <string name="profile_stat_winners">విజేతలు</string>
+    <string name="profile_stat_best_reaction">బెస్ట్ రియాక్షన్</string>
+    <string name="profile_stat_highest_score">అత్యధిక స్కోర్</string>
+    <string name="profile_stat_favorite_game">ఫేవరెట్ గేమ్</string>
+    <string name="profile_ms_value">%1$dమి.సె</string>
+    <string name="profile_achievements">అచీవ్‌మెంట్లు</string>
+    <string name="profile_achievements_count">అచీవ్‌మెంట్లు · %1$d/%2$d</string>
+    <string name="profile_go_premium">ప్రీమియం తీసుకో</string>
+    <string name="profile_go_premium_body">అల్టిమేట్ పార్టీ ప్యాక్, ప్రీమియం చక్రాలు, 10-గేమ్ మారథాన్‌లు.</string>
+    <string name="profile_invite_friends">ఫ్రెండ్స్‌ని పిలువు</string>
+    <!-- %1$s = store URL -->
+    <string name="profile_invite_text">🎉 Chaos Party ఆడదాం — ఒకే ఫోన్‌లో పార్టీ గేమ్స్! %1$s</string>
+    <string name="profile_unlocked_on">%1$s న అన్‌లాక్ అయింది</string>
+    <!-- Custom content -->
+    <string name="profile_my_questions">నా ప్రశ్నలు</string>
+    <string name="profile_add_your_own">నీవే చేర్చు</string>
+    <string name="profile_custom_unlimited">అపరిమిత కస్టమ్ ప్రశ్నలు</string>
+    <!-- "3/10 free custom questions"; quantity = the limit -->
+    <plurals name="profile_custom_free_count">
+        <item quantity="one">%1$d/%2$d ఉచిత కస్టమ్ ప్రశ్న</item>
+        <item quantity="other">%1$d/%2$d ఉచిత కస్టమ్ ప్రశ్నలు</item>
+    </plurals>
+    <string name="profile_truth">నిజం</string>
+    <string name="profile_dare">సవాల్</string>
+    <string name="profile_hint_most_likely">ఎవరికి ఎక్కువ ఛాన్స్…</string>
+    <string name="profile_hint_guess_person">ఈ వ్యక్తి…</string>
+    <string name="profile_option_a">ఆప్షన్ A</string>
+    <string name="profile_option_b">ఆప్షన్ B</string>
+    <string name="profile_your_truth">నీ నిజం</string>
+    <string name="profile_your_dare">నీ సవాల్</string>
+    <string name="profile_add">చేర్చు</string>
+    <string name="profile_custom_added">చేర్చాం! నీ తర్వాతి గేమ్‌లో వస్తుంది.</string>
+    <string name="profile_custom_empty">ఇంకా కస్టమ్ ప్రశ్నలు లేవు</string>
+    <string name="profile_custom_empty_body">మీ ఇన్‌సైడ్ జోక్స్ స్వాగతం — దయగా ఉంచు.</string>
+    <string name="profile_delete">తొలగించు</string>
+    <!-- Premium / billing -->
+    <string name="profile_premium_active">నువ్వు ప్రీమియం!</string>
+    <string name="profile_premium_title">పూర్తి కేయాస్ అన్‌లాక్ చేయి</string>
+    <string name="profile_perk_pack">అల్టిమేట్ పార్టీ ప్యాక్ — ప్రతి గేమ్‌లో బెస్ట్ ప్రశ్నలు</string>
+    <string name="profile_perk_wheels">గోల్డ్ రష్ &amp; గెలాక్సీ చక్రం థీమ్‌లు</string>
+    <string name="profile_perk_scoreboard">పూర్తి రౌండ్ హిస్టరీతో అడ్వాన్స్‌డ్ స్కోర్‌బోర్డ్</string>
+    <string name="profile_perk_marathon">ప్రత్యేక 10-గేమ్ మారథాన్ మోడ్</string>
+    <string name="profile_debug_premium">డీబగ్: ప్రీమియం బలవంతంగా ఆన్</string>
+    <string name="profile_debug_premium_body">డీబగ్ బిల్డ్‌లకు మాత్రమే — గేటింగ్ టెస్ట్ కోసం</string>
+    <!-- %1$s = localized price from Google Play -->
+    <string name="profile_unlock_for">%1$sకి అన్‌లాక్ చేయి</string>
+    <string name="profile_unlock_premium">ప్రీమియం అన్‌లాక్ చేయి</string>
+    <string name="profile_buy_failed">Google Play తెరవలేకపోయాం.</string>
+    <string name="profile_restoring">నీ కొనుగోళ్ల కోసం Google Play చూస్తున్నాం…</string>
+    <string name="profile_restore">కొనుగోళ్లు రీస్టోర్ చేయి</string>
+
+    <!-- ===== Results / champion ===== -->
+    <string name="results_title">%1$s — ఫలితాలు</string>
+    <string name="results_tie">టై అయింది!</string>
+    <string name="results_game_winner">గేమ్ విజేత</string>
+    <string name="results_everyone_winner">అందరూ విజేతలేనా?</string>
+    <!-- Joins winner names: "Ana & Ben". Keep the quotes so the spaces survive. -->
+    <string name="results_name_separator">" &amp; "</string>
+    <string name="results_party_leaderboard">పార్టీ లీడర్‌బోర్డ్</string>
+    <string name="results_crown_champion">ఛాంపియన్‌కి కిరీటం 👑</string>
+    <string name="results_next_game">తర్వాతి గేమ్: %1$s</string>
+    <string name="results_play_again">మళ్లీ ఆడు</string>
+    <string name="results_random">రాండమ్</string>
+    <string name="results_choose">ఎంచుకో</string>
+    <string name="results_end_party">పార్టీ ముగించి ఛాంపియన్‌ని ప్రకటించు</string>
+    <string name="results_champion_title">కేయాస్ ఛాంపియన్!</string>
+    <!-- Shown under the champion’s animated score: "points · 2 game wins" -->
+    <string name="results_points_wins">పాయింట్లు · %1$s</string>
+    <plurals name="results_game_wins">
+        <item quantity="one">%1$d గేమ్ గెలుపు</item>
+        <item quantity="other">%1$d గేమ్ గెలుపులు</item>
+    </plurals>
+    <string name="results_no_points">ఎవరికీ పాయింట్లు రాలేదు — అసలు విజేత స్నేహమే. 💜</string>
+    <string name="results_party_awards">పార్టీ అవార్డులు</string>
+    <!-- %1$s = player, %2$s = award detail -->
+    <string name="results_award_line">%1$s · %2$s</string>
+    <string name="results_share_award">అవార్డ్ షేర్ చేయి</string>
+    <!-- %1$s = player, %2$s = award title, %3$s = award emoji -->
+    <string name="results_award_share">%1$s మా “%2$s” %3$s — Chaos Party</string>
+    <string name="results_share_result">ఫలితం షేర్ చేయి</string>
+    <string name="results_everyone">అందరూ</string>
+    <string name="results_co_champions">సహ ఛాంపియన్లు</string>
+    <string name="results_chaos_champion">కేయాస్ ఛాంపియన్</string>
+    <plurals name="results_points">
+        <item quantity="one">%1$d పాయింట్</item>
+        <item quantity="other">%1$d పాయింట్లు</item>
+    </plurals>
+    <plurals name="results_pts">
+        <item quantity="one">%1$d పా.</item>
+        <item quantity="other">%1$d పా.</item>
+    </plurals>
+    <!-- Share card standings line: "#1 Ana — 12 pts" -->
+    <string name="results_share_line">#%1$d %2$s — %3$s</string>
+    <string name="results_share_message">👑 మా Chaos Partyలో %1$s గెలిచారు! ఒకే ఫోన్. అంతులేని సరదా.</string>
+    <string name="results_share_message_all">👑 మా Chaos Partyలో మేమంతా గెలిచాం! ఒకే ఫోన్. అంతులేని సరదా.</string>
+</resources>

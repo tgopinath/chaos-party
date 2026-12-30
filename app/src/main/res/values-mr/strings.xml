@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <string name="tagline">एक फोन. अमर्याद धमाल.</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_home">होम</string>
+    <string name="tab_games">गेम्स</string>
+    <string name="tab_party">पार्टी</string>
+    <string name="tab_profile">प्रोफाइल</string>
+    <string name="achievement_unlocked">नवीन यश मिळालं!</string>
+
+    <!-- Common -->
+    <string name="cancel">रद्द कर</string>
+    <string name="next">पुढे</string>
+    <string name="next_question">पुढचा प्रश्न</string>
+    <string name="finish_game">गेम संपव</string>
+    <string name="skip_question">प्रश्न वगळ</string>
+    <string name="skip_left">%1$s (%2$d उरले)</string>
+    <string name="no_skips_left">वगळण्याची संधी संपली</string>
+    <string name="seconds_short">%1$d से.</string>
+
+    <!-- Pass the phone -->
+    <string name="pass_phone_to">फोन यांच्याकडे दे</string>
+    <string name="no_peeking">बाकी सगळ्यांनी — डोकावायचं नाही! 👀</string>
+    <string name="show_me">मी %1$s — मला दाखव</string>
+
+    <!-- Play screen -->
+    <string name="scores">स्कोअर</string>
+    <string name="pause">थांबव</string>
+    <string name="this_game">हा गेम</string>
+    <string name="cant_start">%1$s सुरू करता येत नाही</string>
+    <string name="back_to_party">पार्टीकडे परत</string>
+    <string name="leave_game_title">%1$s सोडायचा?</string>
+    <string name="leave_game_body">संपलेल्या राउंडचे पॉइंट्स आधीच सेव्ह झाले आहेत. निकाल बघायचा असेल तर आत्ताच गेम संपव.</string>
+    <string name="end_and_results">गेम संपव आणि निकाल बघ</string>
+    <string name="leave">सोड</string>
+    <string name="keep_playing">खेळत राहा</string>
+    <string name="marathon">🏁 मॅरेथॉन</string>
+
+    <!-- Games -->
+    <string name="game_most_likely">सगळ्यात जास्त कोण?</string>
+    <string name="game_most_likely_tagline">प्रेमाने बोट दाखव.</string>
+    <string name="game_truth_or_dare">खरं की धाडस</string>
+    <string name="game_truth_or_dare_tagline">खरं सांग नाहीतर करून दाखव.</string>
+    <string name="game_guess_person">ओळख पाहू कोण</string>
+    <string name="game_guess_person_tagline">इशाऱ्यांमागे कोण लपलंय?</string>
+    <string name="game_fastest_finger">सगळ्यात चपळ बोट</string>
+    <string name="game_fastest_finger_tagline">तुझ्या चपळाईची परीक्षा.</string>
+    <string name="game_would_you_rather">तू काय निवडशील?</string>
+    <string name="game_would_you_rather_tagline">अशक्य निवडी, लगेच वाद.</string>
+    <string name="game_bluff_trivia">थापेबाज क्विझ</string>
+    <string name="game_bluff_trivia_tagline">अशी थाप मार की खरी वाटेल.</string>
+
+    <!-- Bluff Trivia -->
+    <string name="bluff_write_hint">खोटं उत्तर %1$d / %2$d. बाकी सगळे — इकडे बघू नका! 👀</string>
+    <string name="bluff_vote_hint">मत %1$d / %2$d. गुपचूप निवड!</string>
+    <string name="bluff_write_title">%1$s, एक खोटं उत्तर लिही</string>
+    <string name="bluff_write_body">ते खरं वाटलं पाहिजे. जितके मित्र फसतील, तितके पॉइंट्स तुला.</string>
+    <string name="bluff_fake_label">तुझं खोटं उत्तर</string>
+    <string name="bluff_submit">माझी थाप पक्की कर</string>
+    <string name="bluff_err_blank">आधी उत्तर लिही.</string>
+    <string name="bluff_err_long">%1$d अक्षरांपेक्षा कमी ठेव.</string>
+    <string name="bluff_err_truth">हे तर खरं उत्तर आहे! खोटं लिही.</string>
+    <string name="bluff_err_blocked">मैत्रीत खेळूया — दुसरं उत्तर लिही.</string>
+    <string name="bluff_vote_title">%1$s, खरं उत्तर कोणतं?</string>
+    <string name="bluff_yours">तुझी थाप</string>
+    <string name="bluff_question">प्रश्न</string>
+    <string name="bluff_truth_was">खरं उत्तर</string>
+    <string name="bluff_picked_by">यांनी निवडलं: %1$s</string>
+    <string name="bluff_nobody">कोणीच निवडलं नाही</string>
+    <string name="bluff_written_by">%1$s ची थाप</string>
+    <string name="bluff_round_points">या राउंडचे पॉइंट्स</string>
+    <string name="bluff_rules">खरं शोधलं: +%1$d · प्रत्येक फसलेला खेळाडू: +%2$d</string>
+
+    <!-- Party setup -->
+    <string name="setup_players">खेळाडू जोड</string>
+    <string name="setup_type">पार्टीचा प्रकार</string>
+    <string name="setup_mode">गेम मोड</string>
+    <string name="setup_settings">पार्टी सेटिंग्ज</string>
+    <string name="start_party">पार्टी सुरू कर 🎉</string>
+    <string name="whos_playing">कोण कोण खेळतंय?</string>
+    <string name="whos_playing_body">सगळ्यांची नावं जोड. फोन एकमेकांना पास करायचा आहे.</string>
+    <string name="what_party">कसली पार्टी आहे?</string>
+    <string name="what_party_body">त्यानुसार आम्ही प्रश्न जुळवू.</string>
+    <string name="how_play">कसं खेळायचं?</string>
+    <string name="pick_a_game">गेम निवड</string>
+    <string name="needs_players">%1$d+ खेळाडू हवेत</string>
+    <string name="how_many_games">किती गेम्स?</string>
+    <string name="n_games">%1$d गेम्स</string>
+    <string name="marathon_body">प्रत्येक गेमचा स्कोअर जोडला जातो. एकूण आघाडीवर असणारा ठरतो केऑस चॅम्पियन.</string>
+    <string name="random_body">%1$d खेळाडूंना जमेल असा गेम आम्ही निवडू.</string>
+    <string name="fine_tune">धमाल सेट कर</string>
+    <string name="rounds">राउंड</string>
+    <string name="rounds_body">प्रत्येक गेमसाठी. खरं की धाडसमध्ये प्रत्येक राउंडला सगळ्यांना संधी मिळते.</string>
+    <string name="skip_limit">वगळण्याची मर्यादा</string>
+    <string name="skip_limit_body">प्रत्येक खेळाडूला (मतदानाच्या गेम्समध्ये प्रत्येक गटाला)</string>
+    <string name="timer">टायमर</string>
+    <string name="timer_body">अंदाज आणि आव्हानांसाठी उलटी गिनती</string>
+    <string name="timer_length">टायमरची वेळ</string>
+    <string name="score_tracking">स्कोअर मोजणी</string>
+    <string name="score_tracking_body">फक्त मजेच्या राउंडसाठी बंद कर</string>
+    <string name="punishment_wheel">शिक्षेचं चक्र</string>
+    <string name="punishment_wheel_body">धाडस वगळलं तर चक्र फिरवायची संधी</string>
+    <string name="difficulty">पातळी</string>
+    <string name="voting_privacy">मतदान आणि गोपनीयता</string>
+    <string name="privacy_countdown_body_setup">गुप्त मजकूर दिसण्याआधीचे सेकंद</string>
+    <string name="audience">कोण खेळतंय? (वय)</string>
+    <string name="audience_body">या पार्टीसाठी सगळे पॅक आणि गेम्स फिल्टर होतात.</string>
+    <string name="themed_decks">थीम डेक</string>
+    <string name="themed_decks_body">फक्त त्यांचेच प्रश्न खेळायला एक किंवा जास्त निवड. सध्या फक्त इंग्रजीत.</string>
+    <string name="themed_decks_none">पार्टी प्रकारानुसार मिक्स</string>
+
+    <!-- Age tiers -->
+    <string name="tier_kids">मुलं</string>
+    <string name="tier_teens">किशोर</string>
+    <string name="tier_adults">प्रौढ</string>
+    <string name="tier_kids_body">कुटुंबासाठी सुरक्षित: डेटिंग, प्रेम किंवा मोठ्यांचे विषय नाहीत.</string>
+    <string name="tier_teens_body">क्रश, डेटिंग आणि नात्यांचे प्रश्न जोडतो.</string>
+    <string name="tier_adults_body">मोठ्यांचं आयुष्य जोडतो: सासू-सासरे, पगार, एक्स आणि डेटिंग ॲप्स. तरीही अश्लील काहीच नाही.</string>
+
+    <!-- Settings -->
+    <string name="settings">सेटिंग्ज</string>
+    <string name="sound_feel">आवाज आणि अनुभव</string>
+    <string name="sound_effects">साउंड इफेक्ट्स</string>
+    <string name="music">बॅकग्राउंड संगीत</string>
+    <string name="haptics">व्हायब्रेशन फीडबॅक</string>
+    <string name="haptics_body">टॅप करताना आणि उलगडताना व्हायब्रेशन</string>
+    <string name="appearance">दिसणं</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="language">भाषा</string>
+    <string name="language_system">फोनची भाषा</string>
+    <string name="language_note">मेन्यू आणि प्रत्येक प्रश्न पॅक, क्विझचे प्रश्न आणि दमशेराज डेक भाषांतरित आहेत. भाषांतर मशीनने केलं आहे आणि मराठी भाषिकांनी अजून तपासायचं आहे. फोनच्या ॲप भाषा सेटिंग्जमधूनही हे बदलता येतं.</string>
+    <string name="party_defaults">पार्टीची डिफॉल्ट सेटिंग्ज</string>
+    <string name="default_players">डिफॉल्ट खेळाडू संख्या</string>
+    <string name="privacy_countdown">गोपनीयता काउंटडाउन</string>
+    <string name="privacy_countdown_body">गुप्त मजकूर दिसण्याआधी</string>
+    <string name="content_prefs">मजकुराची पसंती</string>
+    <string name="age_tier">वयोगट</string>
+    <string name="include_categories">कोणत्या श्रेणी हव्यात</string>
+    <string name="cat_relationship">नात्यांबद्दल खरं</string>
+    <string name="cat_personal">वैयक्तिक खरं</string>
+    <string name="cat_embarrassing">लाजिरवाणं खरं</string>
+    <string name="cat_singing">गाण्याचं धाडस</string>
+    <string name="cat_dancing">नाचाचं धाडस</string>
+    <string name="cat_social">सोशल धाडस</string>
+    <string name="my_questions">माझे प्रश्न आणि धाडस</string>
+    <string name="premium">प्रीमियम</string>
+    <string name="premium_name">Chaos Party प्रीमियम</string>
+    <string name="data">डेटा</string>
+    <string name="reset_stats">आकडेवारी रीसेट कर</string>
+    <string name="about">माहिती</string>
+    <string name="privacy_policy">गोपनीयता धोरण</string>
+    <string name="terms">अटी आणि नियम</string>
+    <string name="about_app">Chaos Party बद्दल</string>
+    <string name="app_version">ॲप व्हर्जन</string>
+    <string name="reset_title">आकडेवारी रीसेट करायची?</string>
+    <string name="reset_body">यामुळे तुझी आकडेवारी, यश आणि जुन्या पार्ट्या कायमच्या पुसल्या जातील. चालू पार्टी तशीच राहील. हे परत आणता येणार नाही.</string>
+    <string name="reset_confirm">सगळं रीसेट कर</string>
+    <string name="about_body">एक फोन. अमर्याद धमाल.\n\nमित्र, जोडपी, कुटुंब आणि सहकाऱ्यांसाठी पार्टी गेम्स. ऑफलाइन चालतो, अकाउंट लागत नाही आणि सगळं याच फोनवर राहतं.</string>
+    <string name="nice">भारी!</string>
+</resources>

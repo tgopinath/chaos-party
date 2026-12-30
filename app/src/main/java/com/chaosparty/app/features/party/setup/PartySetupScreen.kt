@@ -1,6 +1,9 @@
 package com.chaosparty.app.features.party.setup
 
+import android.content.Context
 import androidx.activity.compose.BackHandler
+import androidx.annotation.PluralsRes
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -28,8 +31,10 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavHostController
 import androidx.navigation.toRoute
 import com.chaosparty.app.R
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.chaosparty.app.core.design.*
+import com.chaosparty.app.core.locale.AppLocale
 import com.chaosparty.app.features.settings.AgeTierPicker
 import com.chaosparty.app.data.prefs.SettingsRepository
 import com.chaosparty.app.data.repository.*
@@ -41,6 +46,7 @@ import com.chaosparty.app.features.party.PlayerListEditor
 import com.chaosparty.app.monetization.EntitlementRepository
 import com.chaosparty.app.navigation.*
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -48,7 +54,7 @@ import javax.inject.Inject
 data class SetupState(
     val step: Int = 0,
     val players: List<PlayerDraftUi> = DraftFactory.defaults(4),
-    val errors: Map<Int, String> = emptyMap(),
+    val errors: Map<Int, PlayerRules.NameError> = emptyMap(),
     val type: PartyType = PartyType.FRIENDS,
     val mode: GameMode = GameMode.CHOOSE,
     val game: GameId? = null,
@@ -56,7 +62,7 @@ data class SetupState(
     val settings: PartySettings = PartySettings(),
     val counting: Boolean = false,
     val launch: Launch? = null,
-    val message: String? = null,
+    val message: SetupMessage? = null,
 ) {
     val count get() = players.size
     val minPlayersForSelection: Int get() = when (mode) {
@@ -65,8 +71,24 @@ data class SetupState(
     }
 }
 
+/** Validation message for the setup footer, resolved to text in the UI. */
+sealed interface SetupMessage {
+    data class Simple(@StringRes val res: Int) : SetupMessage
+    data class Plural(@PluralsRes val res: Int, val count: Int, val other: Int) : SetupMessage
+}
+
+@StringRes fun PartyType.defaultPartyNameRes(): Int = when (this) {
+    PartyType.FRIENDS -> R.string.party_name_friends
+    PartyType.COUPLES -> R.string.party_name_couples
+    PartyType.FAMILY -> R.string.party_name_family
+    PartyType.COLLEGE -> R.string.party_name_college
+    PartyType.OFFICE -> R.string.party_name_office
+    PartyType.CUSTOM -> R.string.party_name_custom
+}
+
 @HiltViewModel
 class PartySetupViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     handle: SavedStateHandle,
     private val parties: PartyRepository,
     private val launcher: PartyLauncher,
@@ -113,18 +135,18 @@ class PartySetupViewModel @Inject constructor(
         val s = _state.value
         when (s.step) {
             0 -> {
-                val errors = PlayerRules.validate(s.players.map { it.name })
+                val errors = PlayerRules.validateCodes(s.players.map { it.name })
                 if (errors.isNotEmpty()) { _state.update { it.copy(errors = errors) }; return }
                 _state.update { it.copy(players = it.players.map { p -> p.copy(name = PlayerRules.clean(p.name)) }, step = 1) }
             }
             1 -> _state.update { it.copy(step = 2) }
             2 -> {
-                if (s.mode == GameMode.CHOOSE && s.game == null) { _state.update { it.copy(message = "Pick a game to play.") }; return }
+                if (s.mode == GameMode.CHOOSE && s.game == null) { _state.update { it.copy(message = SetupMessage.Simple(R.string.party_msg_pick_game)) }; return }
                 if (s.count < s.minPlayersForSelection) {
-                    _state.update { it.copy(message = "This needs at least ${s.minPlayersForSelection} players — you have ${s.count}.") }; return
+                    _state.update { it.copy(message = SetupMessage.Plural(R.plurals.party_msg_needs_players, s.minPlayersForSelection, s.count)) }; return
                 }
                 if (s.mode == GameMode.MARATHON && s.marathonLength == 10 && !premium.value) {
-                    _state.update { it.copy(message = "The 10-game marathon is a Premium party mode.") }; return
+                    _state.update { it.copy(message = SetupMessage.Simple(R.string.party_msg_marathon_premium)) }; return
                 }
                 _state.update { it.copy(step = 3) }
             }
@@ -139,7 +161,7 @@ class PartySetupViewModel @Inject constructor(
         _state.update { it.copy(counting = true) }
         viewModelScope.launch {
             val plan = if (s.mode == GameMode.MARATHON) PartyLauncher.marathonPlan(s.count, s.marathonLength) else null
-            val name = "${s.type.label} Party"
+            val name = AppLocale.wrap(context).getString(s.type.defaultPartyNameRes()) // in-app language, not the phone's
             val id = parties.createParty(name, s.type, s.players.map { PlayerDraft(it.name, it.avatar, it.color) }, s.settings, plan)
             settings.addParty()
             val launch = when (s.mode) {
@@ -197,7 +219,12 @@ fun PartySetupScreen(nav: NavHostController, vm: PartySetupViewModel = hiltViewM
                 }
             }
             Column(Modifier.navigationBarsPadding().imePadding().padding(16.dp)) {
-                s.message?.let { Text(it, color = Palette.Orange, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 8.dp)) }
+                s.message?.let { m ->
+                    val text = when (m) {
+                        is SetupMessage.Simple -> stringResource(m.res)
+                        is SetupMessage.Plural -> pluralStringResource(m.res, m.count, m.count, m.other)
+                    }
+                    Text(text, color = Palette.Orange, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 8.dp)) }
                 GradientButton(
                     stringResource(if (s.step == 3) R.string.start_party else R.string.next), onClick = vm::next, modifier = Modifier.fillMaxWidth(),
                     brush = if (s.step == 3) Palette.sun else Palette.primary,
@@ -229,7 +256,7 @@ private fun TypeStep(s: SetupState, vm: PartySetupViewModel) {
                     brush = if (on) Brush.linearGradient(listOf(Palette.Purple, Palette.Pink)) else null) {
                     Text(t.emoji, fontSize = 36.sp)
                     Spacer(Modifier.weight(1f))
-                    Text(t.label, style = MaterialTheme.typography.titleLarge, color = if (on) Color.White else Chaos.colors.text)
+                    Text(t.localLabel(), style = MaterialTheme.typography.titleLarge, color = if (on) Color.White else Chaos.colors.text)
                 }
             }
         }
@@ -248,8 +275,8 @@ private fun ModeStep(s: SetupState, vm: PartySetupViewModel, premium: Boolean, o
                 Text(when (m) { GameMode.RANDOM -> "🎲"; GameMode.CHOOSE -> "🎯"; GameMode.MARATHON -> "🏁" }, fontSize = 30.sp)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(m.label, style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
-                    Text(m.description, style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
+                    Text(m.localLabel(), style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
+                    Text(m.localDescription(), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
                 }
                 RadioButton(selected = on, onClick = { vm.setMode(m) }, colors = RadioButtonDefaults.colors(selectedColor = Palette.Yellow))
             }
@@ -271,7 +298,7 @@ private fun ModeStep(s: SetupState, vm: PartySetupViewModel, premium: Boolean, o
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(g.title(), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
-                        Text(if (ok) g.playerLabel else stringResource(R.string.needs_players, g.minPlayers), style = MaterialTheme.typography.bodySmall,
+                        Text(if (ok) g.localPlayerLabel() else stringResource(R.string.needs_players, g.minPlayers), style = MaterialTheme.typography.bodySmall,
                             color = if (ok) Chaos.colors.textSecondary else Palette.Orange)
                     }
                     RadioButton(selected = on, onClick = { vm.setGame(g.id) }, colors = RadioButtonDefaults.colors(selectedColor = Palette.Yellow))
@@ -316,7 +343,7 @@ private fun SettingsStep(s: SetupState, vm: PartySetupViewModel) {
             ChaosChip(stringResource(R.string.themed_decks_none), st.packs.isEmpty(), { vm.updateSettings { it.copy(packs = emptySet()) } })
             Packs.themed.forEach { p ->
                 val on = p.id in st.packs
-                ChaosChip(p.name, on, { vm.updateSettings { it.copy(packs = if (on) it.packs - p.id else it.packs + p.id) } }, emoji = p.emoji)
+                ChaosChip(p.localName(), on, { vm.updateSettings { it.copy(packs = if (on) it.packs - p.id else it.packs + p.id) } }, emoji = p.emoji)
             }
         }
     }
@@ -338,7 +365,7 @@ private fun SettingsStep(s: SetupState, vm: PartySetupViewModel) {
     Text(stringResource(R.string.difficulty), style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
     Spacer(Modifier.height(8.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Difficulty.entries.forEach { d -> ChaosChip(d.label, st.difficulty == d, { vm.updateSettings { it.copy(difficulty = d) } }) }
+        Difficulty.entries.forEach { d -> ChaosChip(d.localLabel(), st.difficulty == d, { vm.updateSettings { it.copy(difficulty = d) } }) }
     }
     Spacer(Modifier.height(16.dp))
     Text(stringResource(R.string.voting_privacy), style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
@@ -347,8 +374,8 @@ private fun SettingsStep(s: SetupState, vm: PartySetupViewModel) {
         Row(Modifier.fillMaxWidth().pressable { vm.updateSettings { it.copy(votingMode = m) } }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             RadioButton(selected = st.votingMode == m, onClick = { vm.updateSettings { it.copy(votingMode = m) } }, colors = RadioButtonDefaults.colors(selectedColor = Palette.Yellow))
             Column {
-                Text(m.label, style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
-                Text(m.description, style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
+                Text(m.localLabel(), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
+                Text(m.localDescription(), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
             }
         }
     }

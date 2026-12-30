@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <!-- ===== Party tab ===== -->
+    <string name="party_empty_title">Tidak ada pesta yang berjalan</string>
+    <string name="party_empty_body">Tambahkan temanmu, pilih game dan oper HP-nya.</string>
+    <string name="party_start_cta">MULAI PESTA</string>
+    <string name="party_past">Pesta sebelumnya</string>
+    <plurals name="party_past_meta">
+        <item quantity="other">%1$s · %2$d game</item>
+    </plurals>
+    <plurals name="party_players_count">
+        <item quantity="other">%d pemain</item>
+    </plurals>
+    <plurals name="party_games_played">
+        <item quantity="other">%d game dimainkan</item>
+    </plurals>
+    <!-- Two stats side by side, e.g. "4 players · 2 games played" -->
+    <string name="party_meta_pair">%1$s · %2$s</string>
+    <string name="party_edit_players">Ubah pemain</string>
+    <string name="party_continue_marathon">LANJUT MARATON · GAME %1$d/%2$d</string>
+    <string name="party_play_next">MAIN GAME BERIKUTNYA</string>
+    <string name="party_random">Acak</string>
+    <string name="party_wheel">Roda</string>
+    <string name="party_scoreboard">Papan skor</string>
+    <string name="party_reset_scores">Reset skor</string>
+    <string name="party_end">Akhiri pesta</string>
+    <string name="party_round_by_round">Per ronde</string>
+    <plurals name="party_history_locked">
+        <item quantity="other">🔒 Riwayat skor lengkap untuk semua %d game termasuk papan skor lanjutan Premium.</item>
+    </plurals>
+    <string name="party_reset_title">Reset semua skor?</string>
+    <string name="party_reset_body">Semua kembali ke 0 poin. Riwayat ronde tetap ada.</string>
+    <string name="party_reset_confirm">Reset</string>
+    <string name="party_end_title">Akhiri pestanya?</string>
+    <string name="party_end_body">Kami akan menobatkan Juara Chaos. Setelah ini kamu tidak bisa menambah game lagi.</string>
+    <string name="party_crown">Nobatkan juara</string>
+    <plurals name="party_games_count">
+        <item quantity="other">%d game</item>
+    </plurals>
+    <plurals name="party_wins_count">
+        <item quantity="other">%d menang</item>
+    </plurals>
+    <string name="party_players_title">Pemain</string>
+    <string name="party_remove_note">Menghapus pemain akan menghapus poinnya dari pesta ini.</string>
+    <string name="party_save_players">SIMPAN PEMAIN</string>
+
+    <!-- Default party names (saved with the party when it is created) -->
+    <string name="party_name_friends">Pesta Teman</string>
+    <string name="party_name_couples">Pesta Pasangan</string>
+    <string name="party_name_family">Pesta Keluarga</string>
+    <string name="party_name_college">Pesta Kampus</string>
+    <string name="party_name_office">Pesta Kantor</string>
+    <string name="party_name_custom">Pesta Kustom</string>
+    <string name="party_name_solo">Main Sendiri</string>
+    <string name="party_solo_player">Kamu</string>
+
+    <!-- Party setup -->
+    <string name="party_msg_pick_game">Pilih game untuk dimainkan.</string>
+    <plurals name="party_msg_needs_players">
+        <item quantity="other">Butuh minimal %1$d pemain — kamu punya %2$d.</item>
+    </plurals>
+    <string name="party_msg_marathon_premium">Maraton 10 game adalah mode pesta Premium.</string>
+
+    <!-- ===== Player editor ===== -->
+    <string name="editor_player_placeholder">Pemain %1$d</string>
+    <string name="editor_move_up">Pindah ke atas</string>
+    <string name="editor_move_down">Pindah ke bawah</string>
+    <string name="editor_remove">Hapus %1$s</string>
+    <string name="editor_add_player">Tambah pemain</string>
+    <string name="editor_random_name">Nama acak</string>
+    <string name="editor_count_hint">%1$d/%2$d pemain · ketuk avatar untuk menggantinya</string>
+    <string name="editor_choose_avatar">Pilih avatar</string>
+    <string name="editor_done">Selesai</string>
+
+    <!-- ===== Play screen ===== -->
+    <string name="play_err_party_gone">Pesta ini sudah tidak ada.</string>
+    <plurals name="play_err_needs_players">
+        <item quantity="other">%1$s butuh minimal %2$d pemain.</item>
+    </plurals>
+    <string name="play_err_no_questions">Tidak ada pertanyaan. Cek pengaturan kontenmu.</string>
+    <string name="play_next_round">RONDE BERIKUTNYA</string>
+
+    <!-- ===== Who’s Most Likely ===== -->
+    <string name="ml_default_question">Siapa yang paling mungkin bikin kacau?</string>
+    <string name="ml_vote_hint">Suara %1$d dari %2$d. Yang lain — jangan lihat! 👀</string>
+    <string name="ml_vote_secretly">%1$s, pilih diam-diam</string>
+    <string name="ml_group_prompt">Tunjuk seseorang — lalu hitung suaranya</string>
+    <string name="ml_group_counted">%1$d/%2$d suara dihitung · ketuk untuk tambah, − untuk kurangi</string>
+    <string name="ml_reveal">UNGKAP HASIL</string>
+    <string name="ml_no_votes">Tidak ada suara!</string>
+    <string name="ml_tie">Seri!</string>
+    <string name="ml_read_room">+1 karena peka suasana: %1$s</string>
+    <string name="ml_counting">Menghitung suara…</string>
+
+    <!-- ===== Would You Rather ===== -->
+    <string name="wyr_option_a">Opsi A</string>
+    <string name="wyr_option_b">Opsi B</string>
+    <string name="wyr_vote_hint">Suara %1$d dari %2$d. Pilih diam-diam!</string>
+    <string name="wyr_title_named">%1$s, kamu pilih mana…</string>
+    <string name="wyr_title">Kamu pilih mana…</string>
+    <string name="wyr_or">ATAU</string>
+    <string name="wyr_show_results">LIHAT HASIL (%1$d/%2$d)</string>
+    <string name="wyr_spoken">Grup sudah memutuskan</string>
+    <string name="wyr_most_popular">Paling populer: %1$s</string>
+    <string name="wyr_split">Seimbang sempurna — benar-benar kacau! 🤯</string>
+    <plurals name="wyr_votes">
+        <item quantity="other">%d suara</item>
+    </plurals>
+
+    <!-- ===== Truth or Dare ===== -->
+    <string name="tod_ready">AKU SIAP</string>
+    <string name="tod_choose">%1$s, pilih dengan bijak…</string>
+    <string name="tod_truth">JUJUR</string>
+    <string name="tod_dare">TANTANGAN</string>
+    <plurals name="tod_points">
+        <item quantity="other">%d poin</item>
+    </plurals>
+    <string name="tod_only_player">Hanya pemain ini yang lihat</string>
+    <string name="tod_truth_coming">Pertanyaan jujurmu akan muncul.</string>
+    <string name="tod_dare_coming">Tantanganmu akan muncul.</string>
+    <string name="tod_points_for">+%1$d untuk %2$s!</string>
+    <string name="tod_skipped">%1$s melewati</string>
+    <string name="tod_spin_wheel">🎡 PUTAR RODA HUKUMAN</string>
+    <string name="tod_next_player">PEMAIN BERIKUTNYA</string>
+    <string name="tod_round_turn">RONDE %1$d · GILIRAN %2$d/%3$d</string>
+    <string name="tod_you_are_up">Giliranmu!</string>
+    <string name="tod_choosing">Memilih korban…</string>
+    <string name="tod_dare_label">Tantangan %1$s · %2$s</string>
+    <string name="tod_truth_label">Jujur %1$s · %2$s</string>
+    <string name="tod_share_dare">😈 Tantangan dari Chaos Party: %1$s</string>
+    <string name="tod_share_truth">🗣️ Pertanyaan jujur dari Chaos Party: %1$s</string>
+    <string name="tod_share_chooser">Bagikan tantangan</string>
+    <string name="tod_share_button">Bagikan tantangan ini</string>
+    <string name="tod_done">SELESAI ✓</string>
+    <string name="tod_skip">Lewati</string>
+
+    <!-- ===== Guess the Person ===== -->
+    <string name="gp_private_turn">Giliran rahasia %1$d dari %2$d. Semua dapat giliran, jadi tidak ada yang tahu siapa yang rahasia 🤫</string>
+    <string name="gp_gather">Semua kumpul sini!</string>
+    <plurals name="gp_gather_body">
+        <item quantity="other">Taruh HP di tengah. Salah satu dari kalian sembunyi di balik %d petunjuk.</item>
+    </plurals>
+    <string name="gp_reveal_first">BUKA PETUNJUK PERTAMA</string>
+    <string name="gp_guess_secret">Tebak secara rahasia.</string>
+    <string name="gp_who_is_it">%1$s, siapa dia?</string>
+    <string name="gp_who_guess">Siapa tebakan %1$s?</string>
+    <string name="gp_secret_title">Ssst… kamu orang rahasianya!</string>
+    <plurals name="gp_secret_body">
+        <item quantity="other">Pilih %d petunjuk yang BENAR tentang dirimu.</item>
+    </plurals>
+    <string name="gp_shuffle">🔀 Tampilkan petunjuk lain</string>
+    <string name="gp_write_own">Atau tulis sendiri</string>
+    <string name="gp_placeholder">Orang ini…</string>
+    <string name="gp_lock_in">KUNCI %1$d/%2$d PETUNJUK</string>
+    <string name="gp_skip_secret">Lewati — pilih orang rahasia baru</string>
+    <string name="gp_decoy_title">Kamu BUKAN orang rahasianya</string>
+    <plurals name="gp_decoy_body">
+        <item quantity="other">Bersikap biasa! Ketuk %d petunjuk apa saja supaya tidak ketahuan. 😎</item>
+    </plurals>
+    <string name="gp_done">SELESAI %1$d/%2$d</string>
+    <string name="gp_clue_n">PETUNJUK %1$d</string>
+    <string name="gp_who">Kira-kira siapa? 🤔</string>
+    <string name="gp_next_clue">PETUNJUK BERIKUTNYA (%1$d/%2$d)</string>
+    <string name="gp_start_guessing">Semua siap — mulai menebak</string>
+    <string name="gp_it_was">TERNYATA…</string>
+    <string name="gp_nobody">Tidak ada yang benar! 🕶️ Jago menyamar.</string>
+    <string name="gp_everyone">Semua benar — terlalu gampang! 😅</string>
+    <string name="gp_some">%1$d dari %2$d detektif berhasil menebak</string>
+    <string name="gp_earns">%1$s dapat +%2$d</string>
+
+    <!-- ===== Fastest Finger ===== -->
+    <string name="ffui_choose">Pilih tantangan</string>
+    <string name="ffui_mix">Campur aduk</string>
+    <string name="ffui_mix_body">Tantangan berbeda tiap ronde</string>
+    <plurals name="ffui_taps">
+        <item quantity="other">%d ketukan</item>
+    </plurals>
+    <plurals name="ffui_tiles">
+        <item quantity="other">%d kotak</item>
+    </plurals>
+    <string name="ffui_ms">%1$d ms</string>
+    <string name="ffui_turn">Giliran %1$s</string>
+    <string name="ffui_ready_go">AKU SIAP — MULAI!</string>
+    <plurals name="ffui_sit_out">
+        <item quantity="other">Absen dulu (sisa %d lewati)</item>
+    </plurals>
+    <string name="ffui_false_start">Terlalu cepat! Curi start 🚫</string>
+    <string name="ffui_tap_now">KETUK SEKARANG!</string>
+    <string name="ffui_wait">TUNGGU…</string>
+    <string name="ffui_tap_green">Ketuk begitu berubah hijau</string>
+    <string name="ffui_tap_start">Ketuk panel untuk mulai menghitung waktu</string>
+    <string name="ffui_seconds_left">%1$.1fs</string>
+    <string name="ffui_time">WAKTU!</string>
+    <string name="ffui_tap_tap">KETUK KETUK KETUK!</string>
+    <string name="ffui_find">CARI</string>
+    <string name="ffui_found">%1$d/%2$d ketemu · penalti %3$ds</string>
+    <string name="ffui_tap_only_on">Ketuk hanya pada</string>
+    <string name="ffui_color_purple">UNGU</string>
+    <string name="ffui_color_pink">MERAH MUDA</string>
+    <string name="ffui_color_orange">ORANYE</string>
+    <string name="ffui_color_yellow">KUNING</string>
+    <string name="ffui_color_cyan">SIAN</string>
+    <string name="ffui_hits">Kena %1$d/%2$d · salah %3$d</string>
+    <string name="ffui_done">SELESAI</string>
+    <string name="ffui_get_ready">Bersiap…</string>
+    <string name="ffui_watch">Perhatikan baik-baik 👀</string>
+    <string name="ffui_score">Skor: %1$d/%2$d</string>
+    <string name="ffui_your_turn">Giliranmu! %1$d/%2$d</string>
+    <!-- %1$s = emoji, %2$s = challenge name -->
+    <string name="ffui_results">%1$s Hasil %2$s</string>
+    <string name="ffui_dnf">Tidak selesai</string>
+    <string name="ffui_best">⚡ Reaksi terbaik game ini: %1$d ms</string>
+</resources>

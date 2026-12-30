@@ -15,7 +15,7 @@ Kotlin · Jetpack Compose · MVVM + Clean Architecture · Hilt · Room · DataSt
 | Extras | Spin the Bottle (players seated round the bottle, then a family-safe truth or dare), Tilt Charades (phone on your forehead: nod down for correct, tilt up to pass, or tap; 11 original decks incl. Indian food, festivals, cricket, school days, road trips and weddings, 45/60/90 s rounds, optional **round video recording**), punishment wheel (custom options, 4 themes), achievements, daily challenge, shareable result cards (PNG via share sheet) |
 | Content | 1,004 curated prompts in 8 core packs, 745 more in 7 opt-in themed decks (see below), plus 254 general Bluff Trivia questions (`app/src/main/assets/content/*.json`), custom questions with on-device moderation |
 | Age tiers | Kids / Teens / Adults (Settings, and per party in setup). Kids by default. Every prompt is tagged and the tier filters every pack and mode |
-| Languages | English, Tamil (தமிழ்), Hindi (हिन्दी): UI strings plus translated prompt packs (see below) |
+| Languages | 12: English, Tamil, Hindi, Telugu, Kannada, Malayalam, Bengali, Marathi, Spanish, Portuguese (Brazil), Indonesian, French. Every screen, prompt pack, trivia question and charades deck (see below). Non-English text is machine-written and needs native review. |
 | Monetization | Freemium entitlement (Play Billing one-time product `chaos_party_premium`). No ads. |
 
 ### Bluff Trivia
@@ -55,7 +55,7 @@ Party setup → Settings step → **Themed decks**. Pick one or more and the par
 
 - Every deck has enough Kids prompts at every difficulty to play each game on its own; `ThemedPacksTest` checks this, the exact counts and the tier tags. Wedding prompts that mention marriage or in-laws are Teens or Adults only.
 - The 48 themed trivia questions (cricket, Indian food, festivals) use stable facts only and are all Kids. When a picked deck has too little content for a game (for example Bollywood in Bluff Trivia), the game falls back to the full pool.
-- **English only** for now: in Tamil or Hindi, themed decks play in English.
+- Translated into all 12 languages like every other pack (Indian references are kept on purpose).
 
 ### Age tiers
 
@@ -73,14 +73,16 @@ The tier is a hard filter. When a pool is too small, `ContentRepository.filter` 
 
 ### Languages
 
-Settings → Language: Phone language (default), English, தமிழ், हिन्दी. The choice is applied with `attachBaseContext` (`core/locale/AppLocale.kt`) and the activity restarts.
+**12 languages:** English, தமிழ் Tamil, हिन्दी Hindi, తెలుగు Telugu, ಕನ್ನಡ Kannada, മലയാളം Malayalam, বাংলা Bengali, मराठी Marathi, Español (Latin American), Português (Brasil), Bahasa Indonesia, Français.
 
-| Translated into Tamil and Hindi | Still English |
-|---|---|
-| Navigation, Settings, the 4-step party setup, play-screen chrome (leave dialog, scores, pause, skips), pass-the-phone cover, game names and taglines, all Bluff Trivia screens, age tiers | Home, Games library, Party, Results, Profile and onboarding (apart from game names), the in-game screens of the other five games, achievements |
-| **Prompt packs:** Friendship + Funny packs of Who's Most Likely (76), Would You Rather (68) and Truth or Dare (91): 235 prompts in each language, in spoken style | All other packs, Guess the Person clues, the 254 trivia questions, charades decks |
+> **Machine-written translations — needs native review.** Every non-English string and prompt was written by an AI model, not by native speakers. They are adapted rather than literal (local songs, foods, festivals, coins and word games; trivia that relied on English words, acronyms or spellings was replaced with equivalent questions about the target language), but each language should be reviewed by a native speaker before a store release.
 
-In Tamil or Hindi, a game plays only translated prompts when there are enough for it (15, or 5 truths + 5 dares). Otherwise it mixes in English so it can still start. Translations live next to the English text in the pack JSON (`ta`, `hi`, and `ta_b`/`hi_b` for option B). `TranslationsTest` checks that every UI string exists in both languages with matching placeholders.
+- **Picker:** Settings → Language: *Phone language* (default) or any of the 12, each shown in its own script. The phone's language is used when it is one of the 12, otherwise English. On Android 13+ the choice is the system **per-app language** (`LocaleManager`, `res/xml/locales_config.xml` via `android:localeConfig`), so Settings → Apps → Chaos Party → Language shows the same list and either place changes it. Android 8–12 keep the choice in SharedPreferences and apply it in `attachBaseContext` (activity and application). Code: `core/locale/AppLocale.kt`. App Bundle language splits are off so every language is always installed.
+- **UI strings:** `res/values*/strings*.xml` (`strings.xml` plus `strings_domain.xml`, `strings_main.xml`, `strings_play.xml`, `strings_extras.xml`): 675 strings, 35 plurals and 7 string arrays per language. Portuguese is in `values-pt`, Indonesian in the legacy `values-in` folder. Domain labels (party types, packs, achievements, awards, categories, moderation messages) are mapped in `core/design/DomainText.kt`.
+- **Content:** every item in the English packs has a stable `id` (`ml-0001`, `td-…`, `wyr-…`, `gc-…`, `tv-…`). Translations live in `assets/content/i18n/<lang>/<file>.json` keyed by that id, plus `charades.json` per language (deck name + the same number of words, in order). `data/content/PromptI18n.kt` loads one language lazily and `ContentRepository` serves it; custom questions stay as written. Per language: 436 Who's Most Likely, 554 Truth or Dare, 468 Would You Rather, 243 Guess the Person clues, 302 Bluff Trivia questions (2,003 prompts) and 11 charades decks (337 words).
+- **Bluff Trivia:** the translated answer is shown and accepted; the English answer and spellings stay accepted too, so nobody can "bluff" with the truth typed in English. Answer matching ignores Latin accents and Spanish/Portuguese/French articles, and keeps Indic vowel signs.
+- **Tests:** `TranslationsTest` fails if any UI string, plural, array item, pack item, trivia answer or charades deck is missing in any language, if placeholders differ, if Indic text lacks its script, if Spanish/Portuguese/Indonesian/French text contains English function words or is a copy of the English (proper nouns aside), or if `locales_config`, the picker and the resource folders disagree. `LocaleScreensTest` renders key screens in Tamil, Malayalam, Spanish and English at 360 dp, fails on any cut-off text and writes screenshots to `app/build/screens/locale-*.png`.
+- **Still English by design:** round-history summaries already saved in the database (written by the game engines), player names, the "Chaos Party" brand and the share-card header.
 
 The app works fully offline and needs no account. The only runtime permissions are camera and microphone, asked only when a player turns on *Record this round* in Tilt Charades (camera hardware is optional in the manifest, so phones without one can still install). Tilt Charades reads the gravity sensor, which needs no permission.
 
@@ -135,7 +137,7 @@ JVM/Robolectric tests (`./gradlew :app:testDebugUnitTest`). They cover:
 - the engines with 2, 3, 10 and 20 players: turn order, tie handling, scoring idempotency, snapshot restore;
 - Bluff Trivia: answer matching, duplicate merging, scoring, vote counting, no self-votes, writer rotation, skips;
 - age-tier tagging and filtering;
-- translations;
+- translations: all 12 languages complete, plus 360 dp screenshots in Tamil, Malayalam and Spanish;
 - the Room v1→v2 migration;
 - achievements, moderation, content packs, bottle landing maths, tilt gestures, charades decks and the Room repository;
 - round recording: the recorder state machine with a fake camera (opt-in, permission denied, no mic, cancel, camera errors, clean-up), the clip overlay (including rotated sensor buffers) and the record → replay/share/delete flow; UI screenshots are written to `app/build/screens/`;

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <string name="tagline">ഒരു ഫോൺ. അനന്തമായ രസം.</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_home">ഹോം</string>
+    <string name="tab_games">ഗെയിമുകൾ</string>
+    <string name="tab_party">പാർട്ടി</string>
+    <string name="tab_profile">പ്രൊഫൈൽ</string>
+    <string name="achievement_unlocked">നേട്ടം അൺലോക്ക് ആയി</string>
+
+    <!-- Common -->
+    <string name="cancel">റദ്ദാക്കുക</string>
+    <string name="next">അടുത്തത്</string>
+    <string name="next_question">അടുത്ത ചോദ്യം</string>
+    <string name="finish_game">ഗെയിം തീർക്കുക</string>
+    <string name="skip_question">ചോദ്യം ഒഴിവാക്കുക</string>
+    <string name="skip_left">%1$s (%2$d ബാക്കി)</string>
+    <string name="no_skips_left">സ്കിപ്പുകൾ തീർന്നു</string>
+    <string name="seconds_short">%1$d സെ</string>
+
+    <!-- Pass the phone -->
+    <string name="pass_phone_to">ഫോൺ ഇവർക്ക് കൈമാറൂ</string>
+    <string name="no_peeking">ബാക്കിയുള്ളവർ — ഒളിഞ്ഞുനോക്കരുത്! 👀</string>
+    <string name="show_me">ഞാൻ %1$s ആണ് — കാണിക്ക്</string>
+
+    <!-- Play screen -->
+    <string name="scores">സ്കോറുകൾ</string>
+    <string name="pause">നിർത്തുക</string>
+    <string name="this_game">ഈ ഗെയിം</string>
+    <string name="cant_start">%1$s തുടങ്ങാനാവില്ല</string>
+    <string name="back_to_party">പാർട്ടിയിലേക്ക് മടങ്ങുക</string>
+    <string name="leave_game_title">%1$s വിടണോ?</string>
+    <string name="leave_game_body">കഴിഞ്ഞ റൗണ്ടുകളിലെ പോയിന്റുകൾ സേവ് ആയിട്ടുണ്ട്. ഫലം കാണാൻ ഇപ്പോൾ ഗെയിം അവസാനിപ്പിക്കാം.</string>
+    <string name="end_and_results">ഗെയിം നിർത്തി ഫലം കാണുക</string>
+    <string name="leave">വിടുക</string>
+    <string name="keep_playing">കളി തുടരുക</string>
+    <string name="marathon">🏁 മാരത്തൺ</string>
+
+    <!-- Games -->
+    <string name="game_most_likely">ആർക്കാണ് കൂടുതൽ സാധ്യത?</string>
+    <string name="game_most_likely_tagline">വിരൽ ചൂണ്ടൂ. സ്നേഹത്തോടെ.</string>
+    <string name="game_truth_or_dare">സത്യമോ സാഹസമോ</string>
+    <string name="game_truth_or_dare_tagline">തുറന്നുപറയൂ, അല്ലെങ്കിൽ ചെയ്തുകാണിക്കൂ.</string>
+    <string name="game_guess_person">ആളെ ഊഹിക്കൂ</string>
+    <string name="game_guess_person_tagline">സൂചനകൾക്ക് പിന്നിൽ ആരാണ്?</string>
+    <string name="game_fastest_finger">മിന്നൽ വിരൽ</string>
+    <string name="game_fastest_finger_tagline">റിഫ്ലക്സുകളുടെ പരീക്ഷണം.</string>
+    <string name="game_would_you_rather">ഏതാണ് നിനക്കിഷ്ടം?</string>
+    <string name="game_would_you_rather_tagline">അസാധ്യ തിരഞ്ഞെടുപ്പുകൾ, ഉടൻ തർക്കങ്ങൾ.</string>
+    <string name="game_bluff_trivia">നുണ ക്വിസ്</string>
+    <string name="game_bluff_trivia_tagline">അവർ വിശ്വസിക്കുംവരെ അഭിനയിക്കൂ.</string>
+
+    <!-- Bluff Trivia -->
+    <string name="bluff_write_hint">കള്ള ഉത്തരം %1$d / %2$d. ബാക്കിയുള്ളവർ — നോക്കരുത്! 👀</string>
+    <string name="bluff_vote_hint">വോട്ട് %1$d / %2$d. രഹസ്യമായി തിരഞ്ഞെടുക്കൂ!</string>
+    <string name="bluff_write_title">%1$s, ഒരു കള്ള ഉത്തരം എഴുതൂ</string>
+    <string name="bluff_write_body">സത്യമെന്ന് തോന്നണം. വീഴുന്ന ഓരോ കൂട്ടുകാരനും നിനക്ക് ഒരു പോയിന്റ്.</string>
+    <string name="bluff_fake_label">നിന്റെ കള്ള ഉത്തരം</string>
+    <string name="bluff_submit">എന്റെ നുണ ഉറപ്പിക്കൂ</string>
+    <string name="bluff_err_blank">ആദ്യം ഒരു ഉത്തരം ടൈപ്പ് ചെയ്യൂ.</string>
+    <string name="bluff_err_long">%1$d അക്ഷരങ്ങളിൽ താഴെ മതി.</string>
+    <string name="bluff_err_truth">അതാണ് ശരിയുത്തരം! ഒരു കള്ള ഉത്തരം എഴുതൂ.</string>
+    <string name="bluff_err_blocked">സൗഹൃദപരമായി നിർത്താം — വേറൊരു ഉത്തരം നോക്കൂ.</string>
+    <string name="bluff_vote_title">%1$s, ഏത് ഉത്തരമാണ് ശരി?</string>
+    <string name="bluff_yours">നിന്റെ നുണ</string>
+    <string name="bluff_question">ചോദ്യം</string>
+    <string name="bluff_truth_was">ശരിയായ ഉത്തരം</string>
+    <string name="bluff_picked_by">തിരഞ്ഞെടുത്തത്: %1$s</string>
+    <string name="bluff_nobody">ആരും ഇത് തിരഞ്ഞെടുത്തില്ല</string>
+    <string name="bluff_written_by">%1$s എഴുതിയ നുണ</string>
+    <string name="bluff_round_points">ഈ റൗണ്ടിലെ പോയിന്റുകൾ</string>
+    <string name="bluff_rules">സത്യം കണ്ടെത്തിയാൽ: +%1$d · പറ്റിക്കുന്ന ഓരോ ആൾക്കും: +%2$d</string>
+
+    <!-- Party setup -->
+    <string name="setup_players">കളിക്കാരെ ചേർക്കൂ</string>
+    <string name="setup_type">പാർട്ടി തരം</string>
+    <string name="setup_mode">ഗെയിം മോഡ്</string>
+    <string name="setup_settings">പാർട്ടി ക്രമീകരണം</string>
+    <string name="start_party">പാർട്ടി തുടങ്ങൂ 🎉</string>
+    <string name="whos_playing">ആരൊക്കെ കളിക്കുന്നു?</string>
+    <string name="whos_playing_body">എല്ലാവരുടെയും പേര് ചേർക്കൂ. ഫോൺ കൈമാറി കളിക്കാം.</string>
+    <string name="what_party">ഏതുതരം പാർട്ടി?</string>
+    <string name="what_party_body">അതനുസരിച്ച് ചോദ്യങ്ങൾ ഒരുക്കാം.</string>
+    <string name="how_play">എങ്ങനെ കളിക്കണം?</string>
+    <string name="pick_a_game">ഒരു ഗെയിം എടുക്കൂ</string>
+    <string name="needs_players">%1$d+ കളിക്കാർ വേണം</string>
+    <string name="how_many_games">എത്ര ഗെയിമുകൾ?</string>
+    <string name="n_games">%1$d ഗെയിമുകൾ</string>
+    <string name="marathon_body">എല്ലാ ഗെയിമിലെയും സ്കോറുകൾ കൂട്ടും. മുന്നിലെത്തുന്നയാൾ ചാവോസ് ചാമ്പ്യൻ.</string>
+    <string name="random_body">%1$d കളിക്കാർക്ക് പറ്റിയ ഗെയിം ചാവോസ് തിരഞ്ഞെടുക്കും.</string>
+    <string name="fine_tune">ചാവോസ് ക്രമീകരിക്കൂ</string>
+    <string name="rounds">റൗണ്ടുകൾ</string>
+    <string name="rounds_body">ഓരോ ഗെയിമിനും. സത്യമോ സാഹസമോയിൽ ഓരോ റൗണ്ടിലും എല്ലാവർക്കും ഊഴം.</string>
+    <string name="skip_limit">സ്കിപ്പ് പരിധി</string>
+    <string name="skip_limit_body">ഓരോ കളിക്കാരനും (വോട്ടിങ് ഗെയിമിൽ ഗ്രൂപ്പിന്) ഉള്ള സ്കിപ്പുകൾ</string>
+    <string name="timer">ടൈമർ</string>
+    <string name="timer_body">ഊഹങ്ങൾക്കും ചലഞ്ചുകൾക്കും കൗണ്ട്ഡൗൺ</string>
+    <string name="timer_length">ടൈമർ സമയം</string>
+    <string name="score_tracking">സ്കോർ എണ്ണൽ</string>
+    <string name="score_tracking_body">വെറും രസത്തിനുള്ള റൗണ്ടുകൾക്ക് ഓഫാക്കൂ</string>
+    <string name="punishment_wheel">ശിക്ഷാ ചക്രം</string>
+    <string name="punishment_wheel_body">സാഹസം ഒഴിവാക്കിയാൽ ഒരു കറക്കം</string>
+    <string name="difficulty">പ്രയാസം</string>
+    <string name="voting_privacy">വോട്ടിങ്ങും സ്വകാര്യതയും</string>
+    <string name="privacy_countdown_body_setup">രഹസ്യം കാണിക്കുംമുമ്പുള്ള സെക്കൻഡുകൾ</string>
+    <string name="audience">ആരൊക്കെ കളിക്കുന്നു? (പ്രായം)</string>
+    <string name="audience_body">ഈ പാർട്ടിക്കായി എല്ലാ പാക്കും ഗെയിമും ഫിൽട്ടർ ചെയ്യും.</string>
+    <string name="themed_decks">തീം ഡെക്കുകൾ</string>
+    <string name="themed_decks_body">ആ ചോദ്യങ്ങൾ മാത്രം കളിക്കാൻ ഒന്നോ അതിലധികമോ തിരഞ്ഞെടുക്കൂ. ഇപ്പോൾ ഇംഗ്ലീഷിൽ മാത്രം.</string>
+    <string name="themed_decks_none">പാർട്ടി തരം മിക്സ്</string>
+
+    <!-- Age tiers -->
+    <string name="tier_kids">കുട്ടികൾ</string>
+    <string name="tier_teens">കൗമാരക്കാർ</string>
+    <string name="tier_adults">മുതിർന്നവർ</string>
+    <string name="tier_kids_body">കുടുംബസൗഹൃദം: ഡേറ്റിങ്ങോ പ്രണയമോ മുതിർന്നവരുടെ വിഷയങ്ങളോ ഇല്ല.</string>
+    <string name="tier_teens_body">ക്രഷ്, ഡേറ്റിങ്, ബന്ധങ്ങൾ എന്നിവയെക്കുറിച്ചുള്ള ചോദ്യങ്ങൾ ചേർക്കും.</string>
+    <string name="tier_adults_body">മുതിർന്നവരുടെ ജീവിതം ചേർക്കും: അമ്മായിയമ്മമാർ, ശമ്പളം, എക്സുകൾ, ഡേറ്റിങ് ആപ്പുകൾ. അശ്ലീലം ഇല്ല.</string>
+
+    <!-- Settings -->
+    <string name="settings">ക്രമീകരണങ്ങൾ</string>
+    <string name="sound_feel">ശബ്ദവും അനുഭവവും</string>
+    <string name="sound_effects">ശബ്ദ ഇഫക്റ്റുകൾ</string>
+    <string name="music">പശ്ചാത്തല സംഗീതം</string>
+    <string name="haptics">ഹാപ്റ്റിക് ഫീഡ്ബാക്ക്</string>
+    <string name="haptics_body">ടാപ്പിലും വെളിപ്പെടുത്തലിലും വൈബ്രേഷൻ</string>
+    <string name="appearance">രൂപം</string>
+    <string name="theme_dark">ഇരുണ്ടത്</string>
+    <string name="theme_light">തെളിഞ്ഞത്</string>
+    <string name="theme_system">സിസ്റ്റം</string>
+    <string name="language">ഭാഷ</string>
+    <string name="language_system">ഫോണിന്റെ ഭാഷ</string>
+    <string name="language_note">മെനുകളും എല്ലാ ചോദ്യ പാക്കുകളും ക്വിസ് ചോദ്യങ്ങളും ഷരാഡ്സ് ഡെക്കുകളും വിവർത്തനം ചെയ്തിട്ടുണ്ട്. വിവർത്തനങ്ങൾ മെഷീൻ ചെയ്തതാണ്, മലയാളികൾ ഇനിയും പരിശോധിക്കണം. ഫോണിന്റെ ആപ്പ് ഭാഷാ ക്രമീകരണത്തിലും ഇത് മാറ്റാം.</string>
+    <string name="party_defaults">പാർട്ടി ഡിഫോൾട്ടുകൾ</string>
+    <string name="default_players">സാധാരണ കളിക്കാരുടെ എണ്ണം</string>
+    <string name="privacy_countdown">സ്വകാര്യതാ കൗണ്ട്ഡൗൺ</string>
+    <string name="privacy_countdown_body">രഹസ്യം കാണിക്കുന്നതിന് മുമ്പ്</string>
+    <string name="content_prefs">ഉള്ളടക്ക മുൻഗണനകൾ</string>
+    <string name="age_tier">പ്രായ വിഭാഗം</string>
+    <string name="include_categories">വിഭാഗങ്ങൾ ഉൾപ്പെടുത്തുക</string>
+    <string name="cat_relationship">ബന്ധ സത്യങ്ങൾ</string>
+    <string name="cat_personal">വ്യക്തിപരമായ സത്യങ്ങൾ</string>
+    <string name="cat_embarrassing">നാണംകെടുത്തുന്ന സത്യങ്ങൾ</string>
+    <string name="cat_singing">പാട്ട് സാഹസങ്ങൾ</string>
+    <string name="cat_dancing">ഡാൻസ് സാഹസങ്ങൾ</string>
+    <string name="cat_social">സോഷ്യൽ സാഹസങ്ങൾ</string>
+    <string name="my_questions">എന്റെ ചോദ്യങ്ങളും സാഹസങ്ങളും</string>
+    <string name="premium">പ്രീമിയം</string>
+    <string name="premium_name">Chaos Party പ്രീമിയം</string>
+    <string name="data">ഡാറ്റ</string>
+    <string name="reset_stats">സ്ഥിതിവിവരം റീസെറ്റ് ചെയ്യുക</string>
+    <string name="about">വിവരം</string>
+    <string name="privacy_policy">സ്വകാര്യതാ നയം</string>
+    <string name="terms">നിബന്ധനകളും വ്യവസ്ഥകളും</string>
+    <string name="about_app">Chaos Party-യെക്കുറിച്ച്</string>
+    <string name="app_version">ആപ്പ് പതിപ്പ്</string>
+    <string name="reset_title">സ്ഥിതിവിവരം റീസെറ്റ് ചെയ്യണോ?</string>
+    <string name="reset_body">നിന്റെ സ്ഥിതിവിവരവും നേട്ടങ്ങളും പഴയ പാർട്ടികളും സ്ഥിരമായി മായ്ക്കും. നടക്കുന്ന പാർട്ടി നിലനിൽക്കും. ഇത് തിരിച്ചെടുക്കാനാവില്ല.</string>
+    <string name="reset_confirm">എല്ലാം റീസെറ്റ് ചെയ്യുക</string>
+    <string name="about_body">ഒരു ഫോൺ. അനന്തമായ രസം.\n\nകൂട്ടുകാർക്കും ദമ്പതികൾക്കും കുടുംബത്തിനും സഹപ്രവർത്തകർക്കുമുള്ള പാർട്ടി ഗെയിമുകൾ. ഓഫ്‌ലൈനിൽ പ്രവർത്തിക്കും, അക്കൗണ്ട് വേണ്ട, എല്ലാം ഈ ഫോണിൽ തന്നെ.</string>
+    <string name="nice">കൊള്ളാം!</string>
+</resources>

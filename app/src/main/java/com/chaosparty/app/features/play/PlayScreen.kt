@@ -1,6 +1,7 @@
 package com.chaosparty.app.features.play
 
 import com.chaosparty.app.R
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -56,7 +57,11 @@ fun PlayScreen(nav: NavHostController, vm: PlayViewModel = hiltViewModel()) {
     ChaosBackground {
         when (val s = ui) {
             PlayUi.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Palette.Pink) }
-            is PlayUi.Error -> EmptyState("😵", stringResource(R.string.cant_start, info.title()), s.message, Modifier.align(Alignment.Center)) {
+            is PlayUi.Error -> EmptyState(
+                "😵", stringResource(R.string.cant_start, info.title()),
+                if (s.minPlayers > 0) pluralStringResource(s.message, s.minPlayers, info.title(), s.minPlayers) else stringResource(s.message),
+                Modifier.align(Alignment.Center),
+            ) {
                 GradientButton(stringResource(R.string.back_to_party), onClick = { nav.goTab(PartyRoute) })
             }
             is PlayUi.PickMode -> FingerModePicker(onPick = vm::pickMode, onBack = { nav.popBackStack() })
@@ -202,22 +207,22 @@ fun BottomActions(modifier: Modifier = Modifier, content: @Composable ColumnScop
 @Composable
 private fun FingerModePicker(onPick: (FingerMode?) -> Unit, onBack: () -> Unit) {
     Column(Modifier.fillMaxSize()) {
-        ChaosTopBar("Fastest Finger", onBack = onBack)
+        ChaosTopBar(stringResource(R.string.game_fastest_finger), onBack = onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Choose a challenge", style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
+            Text(stringResource(R.string.ffui_choose), style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
             ChaosCard(Modifier.fillMaxWidth(), brush = Palette.sun, onClick = { onPick(null) }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("🌀", fontSize = 32.sp); Spacer(Modifier.width(12.dp))
-                    Column { Text("Mix it up", style = MaterialTheme.typography.titleLarge, color = Palette.Midnight)
-                        Text("A different challenge every round", style = MaterialTheme.typography.bodySmall, color = Palette.Midnight.copy(alpha = 0.8f)) }
+                    Column { Text(stringResource(R.string.ffui_mix), style = MaterialTheme.typography.titleLarge, color = Palette.Midnight)
+                        Text(stringResource(R.string.ffui_mix_body), style = MaterialTheme.typography.bodySmall, color = Palette.Midnight.copy(alpha = 0.8f)) }
                 }
             }
             FingerMode.entries.forEach { m ->
                 ChaosCard(Modifier.fillMaxWidth(), onClick = { onPick(m) }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(m.emoji, fontSize = 32.sp); Spacer(Modifier.width(12.dp))
-                        Column { Text(m.label, style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
-                            Text(m.instructions, style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary) }
+                        Column { Text(m.localLabel(), style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
+                            Text(m.localInstructions(), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary) }
                     }
                 }
             }

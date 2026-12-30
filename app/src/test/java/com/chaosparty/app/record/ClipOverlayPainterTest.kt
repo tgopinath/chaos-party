@@ -1,7 +1,9 @@
 package com.chaosparty.app.record
 
 import android.graphics.*
+import androidx.test.core.app.ApplicationProvider
 import com.chaosparty.app.features.charades.record.ClipOverlay
+import com.chaosparty.app.features.charades.record.ClipOverlayLabels
 import com.chaosparty.app.features.charades.record.ClipOverlayPainter
 import org.junit.Assert.*
 import org.junit.Test
@@ -13,7 +15,8 @@ import kotlin.math.abs
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class ClipOverlayPainterTest {
-    private val live = ClipOverlay(deck = "Desi Food", word = "Masala Dosa", secondsLeft = 42, correct = 3, passed = 1)
+    private val live = ClipOverlay(deck = "Desi Food", word = "Masala Dosa", secondsLeft = 42, correct = 3, passed = 1,
+        labels = ClipOverlayLabels.from(ApplicationProvider.getApplicationContext()))
 
     /** Draws the overlay over a stand-in "camera" picture, like the video encoder sees it. */
     private fun render(w: Int, h: Int, rotation: Int, o: ClipOverlay, camera: Boolean = true): Bitmap {

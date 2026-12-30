@@ -15,10 +15,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.chaosparty.app.R
 import com.chaosparty.app.core.audio.HapticKind
 import com.chaosparty.app.core.audio.Sfx
 import com.chaosparty.app.core.design.*
@@ -28,15 +31,23 @@ import com.chaosparty.app.domain.engine.games.*
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 
-val FingerColors = listOf("PURPLE" to Palette.Purple, "PINK" to Palette.Pink, "ORANGE" to Palette.Orange, "YELLOW" to Palette.Yellow, "CYAN" to Palette.Cyan)
+/** Colour Reaction palette: localized colour name (string resource) to colour. Index order matches the engine. */
+val FingerColors = listOf(
+    R.string.ffui_color_purple to Palette.Purple, R.string.ffui_color_pink to Palette.Pink, R.string.ffui_color_orange to Palette.Orange,
+    R.string.ffui_color_yellow to Palette.Yellow, R.string.ffui_color_cyan to Palette.Cyan,
+)
 
+@Composable
 fun formatFinger(mode: FingerMode, value: Long, challenge: FingerChallenge? = null): String = when (mode) {
-    FingerMode.TAP_RACE -> "$value taps"
-    FingerMode.MEMORY -> "${FastestFingerEngine.memoryCorrect(value)} tiles"
-    else -> "$value ms"
+    FingerMode.TAP_RACE -> pluralStringResource(R.plurals.ffui_taps, value.toInt(), value.toInt())
+    FingerMode.MEMORY -> FastestFingerEngine.memoryCorrect(value).toInt().let { pluralStringResource(R.plurals.ffui_tiles, it, it) }
+    else -> stringResource(R.string.ffui_ms, value)
 }
 
 private fun nowMs() = System.nanoTime() / 1_000_000
+
+/** Marker for a reaction-test false start (real reaction times are always >= 1 ms). */
+private const val FALSE_START = -1L
 
 /** Fires on finger-down (not release) for accurate reaction timing. */
 private fun Modifier.onPress(key: Any, action: () -> Unit) = pointerInput(key) {
@@ -52,16 +63,16 @@ fun FastestFingerGame(engine: FastestFingerEngine) {
     when (s.core.phase) {
         GamePhase.READY -> if (player != null) Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             Text(s.mode.emoji, fontSize = 72.sp)
-            Text(s.mode.label.uppercase(), style = MaterialTheme.typography.labelLarge, color = Palette.Yellow)
+            Text(s.mode.localLabel().uppercase(), style = MaterialTheme.typography.labelLarge, color = Palette.Yellow)
             Spacer(Modifier.height(16.dp))
             PlayerAvatar(player, 96.dp, ring = Palette.Pink)
-            GradientText("${player.name}'s turn", MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
+            GradientText(stringResource(R.string.ffui_turn, player.name), MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
             Spacer(Modifier.height(12.dp))
-            Text(s.mode.instructions, style = MaterialTheme.typography.bodyLarge, color = Chaos.colors.textSecondary, textAlign = TextAlign.Center)
+            Text(s.mode.localInstructions(), style = MaterialTheme.typography.bodyLarge, color = Chaos.colors.textSecondary, textAlign = TextAlign.Center)
             Spacer(Modifier.height(32.dp))
-            GradientButton("I'M READY — GO!", onClick = { engine.startTurn() }, brush = Palette.sun, modifier = Modifier.fillMaxWidth())
+            GradientButton(stringResource(R.string.ffui_ready_go), onClick = { engine.startTurn() }, brush = Palette.sun, modifier = Modifier.fillMaxWidth())
             if (s.core.players.size > 1) TextButton(onClick = { engine.skipTurn() }, enabled = engine.skipsLeft(player.id) > 0) {
-                Text("Sit this one out (${engine.skipsLeft(player.id)} skips left)", color = Chaos.colors.textSecondary)
+                Text(engine.skipsLeft(player.id).let { pluralStringResource(R.plurals.ffui_sit_out, it, it) }, color = Chaos.colors.textSecondary)
             }
         }
         GamePhase.PLAYING -> {
@@ -89,7 +100,7 @@ private fun ReactionTest(ch: FingerChallenge, submit: (Long?) -> Unit) {
     val feedback = LocalFeedback.current
     var go by remember { mutableStateOf(false) }
     var goAt by remember { mutableLongStateOf(0L) }
-    var result by remember { mutableStateOf<String?>(null) }
+    var result by remember { mutableStateOf<Long?>(null) } // reaction ms, or FALSE_START
     var done by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         delay(ch.delayMs)
@@ -100,17 +111,22 @@ private fun ReactionTest(ch: FingerChallenge, submit: (Long?) -> Unit) {
         Modifier.fillMaxSize().padding(16.dp).clip(RoundedCornerShape(32.dp)).background(bg).onPress(Unit) {
             if (done) return@onPress
             done = true
-            if (!go) { result = "Too early! False start 🚫"; feedback.sfx(Sfx.WRONG); feedback.haptic(HapticKind.ERROR); later(null) }
+            if (!go) { result = FALSE_START; feedback.sfx(Sfx.WRONG); feedback.haptic(HapticKind.ERROR); later(null) }
             else {
                 val ms = (nowMs() - goAt).coerceAtLeast(1)
-                result = "$ms ms"; feedback.sfx(Sfx.CORRECT); later(ms)
+                result = ms; feedback.sfx(Sfx.CORRECT); later(ms)
             }
         },
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(result ?: if (go) "TAP NOW!" else "WAIT…", style = MaterialTheme.typography.displayLarge, color = Color.White, textAlign = TextAlign.Center)
-            if (result == null && !go) Text("Tap the moment it turns green", style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.8f))
+            val label = when (val r = result) {
+                null -> stringResource(if (go) R.string.ffui_tap_now else R.string.ffui_wait)
+                FALSE_START -> stringResource(R.string.ffui_false_start)
+                else -> stringResource(R.string.ffui_ms, r)
+            }
+            Text(label, style = MaterialTheme.typography.displayLarge, color = Color.White, textAlign = TextAlign.Center)
+            if (result == null && !go) Text(stringResource(R.string.ffui_tap_green), style = MaterialTheme.typography.titleMedium, color = Color.White.copy(alpha = 0.8f))
         }
     }
 }
@@ -138,7 +154,7 @@ private fun TapRace(ch: FingerChallenge, submit: (Long?) -> Unit) {
         finished = true; feedback.sfx(Sfx.GO); later(taps.toLong())
     }
     Column(Modifier.fillMaxSize().padding(16.dp)) {
-        Text(if (startedAt == 0L) "Tap the pad to start the clock" else "%.1fs".format(left / 1000f), style = MaterialTheme.typography.headlineMedium,
+        Text(if (startedAt == 0L) stringResource(R.string.ffui_tap_start) else stringResource(R.string.ffui_seconds_left, left / 1000f), style = MaterialTheme.typography.headlineMedium,
             color = if (left < 3000 && startedAt != 0L) Palette.Red else Chaos.colors.text, modifier = Modifier.align(Alignment.CenterHorizontally))
         Spacer(Modifier.height(12.dp))
         Box(
@@ -151,7 +167,7 @@ private fun TapRace(ch: FingerChallenge, submit: (Long?) -> Unit) {
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("$taps", style = MaterialTheme.typography.displayLarge.copy(fontSize = 120.sp), color = Color.White)
-                Text(if (finished) "TIME!" else "TAP TAP TAP!", style = MaterialTheme.typography.headlineMedium, color = Color.White)
+                Text(stringResource(if (finished) R.string.ffui_time else R.string.ffui_tap_tap), style = MaterialTheme.typography.headlineMedium, color = Color.White)
             }
         }
     }
@@ -167,9 +183,9 @@ private fun NumberChallenge(ch: FingerChallenge, submit: (Long?) -> Unit) {
     val start = remember { nowMs() }
     var finished by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("FIND", style = MaterialTheme.typography.labelLarge, color = Chaos.colors.textSecondary)
+        Text(stringResource(R.string.ffui_find), style = MaterialTheme.typography.labelLarge, color = Chaos.colors.textSecondary)
         Text(if (finished) "✓" else "${ch.targets.getOrNull(idx)}", style = MaterialTheme.typography.displayLarge, color = Palette.Yellow)
-        Text("${idx}/${ch.targets.size} found · penalty ${penalty / 1000}s", style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.textSecondary)
+        Text(stringResource(R.string.ffui_found, idx, ch.targets.size, penalty / 1000), style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.textSecondary)
         Spacer(Modifier.height(16.dp))
         ch.grid.chunked(ch.gridSize).forEach { row ->
             Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -218,9 +234,9 @@ private fun ColorReaction(ch: FingerChallenge, submit: (Long?) -> Unit) {
     val (name, target) = FingerColors[ch.targetColor]
     val current = ch.colorSequence.getOrNull(index)
     Column(Modifier.fillMaxSize().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Tap only on", style = MaterialTheme.typography.titleMedium, color = Chaos.colors.textSecondary)
-        Text(name, style = MaterialTheme.typography.displayMedium, color = target)
-        Text("Hits $hits/$targetCount · mistakes $mistakes", style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.textSecondary)
+        Text(stringResource(R.string.ffui_tap_only_on), style = MaterialTheme.typography.titleMedium, color = Chaos.colors.textSecondary)
+        Text(stringResource(name), style = MaterialTheme.typography.displayMedium, color = target)
+        Text(stringResource(R.string.ffui_hits, hits, targetCount, mistakes), style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.textSecondary)
         Spacer(Modifier.height(16.dp))
         Box(
             Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(32.dp))
@@ -233,7 +249,7 @@ private fun ColorReaction(ch: FingerChallenge, submit: (Long?) -> Unit) {
                 },
             contentAlignment = Alignment.Center,
         ) {
-            Text(when { finished -> "DONE"; current == null -> "Get ready…"; hitThis -> "✓"; else -> "" },
+            Text(when { finished -> stringResource(R.string.ffui_done); current == null -> stringResource(R.string.ffui_get_ready); hitThis -> "✓"; else -> "" },
                 style = MaterialTheme.typography.displayMedium, color = Color.White)
         }
     }
@@ -256,7 +272,8 @@ private fun MemoryTap(ch: FingerChallenge, submit: (Long?) -> Unit) {
     }
     fun end(correct: Int) { finished = true; later(FastestFingerEngine.memoryScore(correct, nowMs() - inputStart)) }
     Column(Modifier.fillMaxSize().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(if (showing) "Watch closely 👀" else if (finished) "Score: $progress/${ch.memorySequence.size}" else "Your turn! $progress/${ch.memorySequence.size}",
+        Text(if (showing) stringResource(R.string.ffui_watch) else if (finished) stringResource(R.string.ffui_score, progress, ch.memorySequence.size)
+            else stringResource(R.string.ffui_your_turn, progress, ch.memorySequence.size),
             style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
         Spacer(Modifier.height(16.dp))
         Column(Modifier.fillMaxWidth().aspectRatio(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -287,7 +304,7 @@ private fun FingerResults(engine: FastestFingerEngine, s: FastestFingerState) {
         .thenBy { if (it.id in s.failed) 1 else 0 })
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp)) {
-            Text("${s.mode.emoji} ${s.mode.label} results", style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
+            Text(stringResource(R.string.ffui_results, s.mode.emoji, s.mode.localLabel()), style = MaterialTheme.typography.headlineMedium, color = Chaos.colors.text)
             Spacer(Modifier.height(16.dp))
             val ranks = Ranking.ranks(s.roundPoints)
             ranked.forEach { p ->
@@ -299,7 +316,7 @@ private fun FingerResults(engine: FastestFingerEngine, s: FastestFingerState) {
                         PlayerAvatar(p, 40.dp); Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(p.name, style = MaterialTheme.typography.titleMedium, color = Chaos.colors.text)
-                            Text(if (v == null) "Didn't finish" else formatFinger(s.mode, v), style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.textSecondary)
+                            Text(if (v == null) stringResource(R.string.ffui_dnf) else formatFinger(s.mode, v), style = MaterialTheme.typography.bodyMedium, color = Chaos.colors.textSecondary)
                         }
                         Text("+${s.roundPoints[p.id] ?: 0}", style = MaterialTheme.typography.titleLarge, color = Palette.Green)
                     }
@@ -307,11 +324,11 @@ private fun FingerResults(engine: FastestFingerEngine, s: FastestFingerState) {
             }
             s.bestReactionMs?.let {
                 Spacer(Modifier.height(12.dp))
-                Text("⚡ Best reaction this game: $it ms", style = MaterialTheme.typography.titleMedium, color = Palette.Yellow)
+                Text(stringResource(R.string.ffui_best, it), style = MaterialTheme.typography.titleMedium, color = Palette.Yellow)
             }
         }
         BottomActions {
-            GradientButton(if (s.core.round >= s.core.totalRounds) "FINISH GAME" else "NEXT ROUND", onClick = engine::nextRound, modifier = Modifier.fillMaxWidth())
+            GradientButton(stringResource(if (s.core.round >= s.core.totalRounds) R.string.finish_game else R.string.play_next_round), onClick = engine::nextRound, modifier = Modifier.fillMaxWidth())
         }
     }
 }

@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MACHINE-WRITTEN TRANSLATION: needs review by a native speaker before release. -->
+<resources>
+    <!-- ===== Party tab ===== -->
+    <string name="party_empty_title">No hay ninguna fiesta en curso</string>
+    <string name="party_empty_body">Agrega a tus amigos, elige un juego y pasa el celular.</string>
+    <string name="party_start_cta">EMPEZAR UNA FIESTA</string>
+    <string name="party_past">Fiestas pasadas</string>
+    <plurals name="party_past_meta">
+        <item quantity="one">%1$s · %2$d juego</item>
+        <item quantity="other">%1$s · %2$d juegos</item>
+        <item quantity="many">%1$s · %2$d juegos</item>
+    </plurals>
+    <plurals name="party_players_count">
+        <item quantity="one">%d jugador</item>
+        <item quantity="other">%d jugadores</item>
+        <item quantity="many">%d jugadores</item>
+    </plurals>
+    <plurals name="party_games_played">
+        <item quantity="one">%d juego jugado</item>
+        <item quantity="other">%d juegos jugados</item>
+        <item quantity="many">%d juegos jugados</item>
+    </plurals>
+    <!-- Two stats side by side, e.g. "4 players · 2 games played" -->
+    <string name="party_meta_pair">%1$s · %2$s</string>
+    <string name="party_edit_players">Editar jugadores</string>
+    <string name="party_continue_marathon">SEGUIR MARATÓN · JUEGO %1$d/%2$d</string>
+    <string name="party_play_next">JUGAR EL SIGUIENTE</string>
+    <string name="party_random">Al azar</string>
+    <string name="party_wheel">Ruleta</string>
+    <string name="party_scoreboard">Marcador</string>
+    <string name="party_reset_scores">Reiniciar puntos</string>
+    <string name="party_end">Terminar fiesta</string>
+    <string name="party_round_by_round">Ronda por ronda</string>
+    <plurals name="party_history_locked">
+        <item quantity="one">🔒 El historial completo de los %d juegos es parte del marcador avanzado de Prémium.</item>
+        <item quantity="other">🔒 El historial completo de los %d juegos es parte del marcador avanzado de Prémium.</item>
+        <item quantity="many">🔒 El historial completo de los %d juegos es parte del marcador avanzado de Prémium.</item>
+    </plurals>
+    <string name="party_reset_title">¿Reiniciar todos los puntos?</string>
+    <string name="party_reset_body">Todos vuelven a 0 puntos. El historial de rondas se conserva.</string>
+    <string name="party_reset_confirm">Reiniciar</string>
+    <string name="party_end_title">¿Terminar la fiesta?</string>
+    <string name="party_end_body">Coronaremos al Campeón del Caos. Después ya no podrás agregar más juegos.</string>
+    <string name="party_crown">Coronar campeón</string>
+    <plurals name="party_games_count">
+        <item quantity="one">%d juego</item>
+        <item quantity="other">%d juegos</item>
+        <item quantity="many">%d juegos</item>
+    </plurals>
+    <plurals name="party_wins_count">
+        <item quantity="one">%d victoria</item>
+        <item quantity="other">%d victorias</item>
+        <item quantity="many">%d victorias</item>
+    </plurals>
+    <string name="party_players_title">Jugadores</string>
+    <string name="party_remove_note">Si quitas a un jugador, se borran sus puntos de esta fiesta.</string>
+    <string name="party_save_players">GUARDAR JUGADORES</string>
+
+    <!-- Default party names (saved with the party when it is created) -->
+    <string name="party_name_friends">Fiesta de amigos</string>
+    <string name="party_name_couples">Fiesta de parejas</string>
+    <string name="party_name_family">Fiesta familiar</string>
+    <string name="party_name_college">Fiesta universitaria</string>
+    <string name="party_name_office">Fiesta de oficina</string>
+    <string name="party_name_custom">Fiesta personalizada</string>
+    <string name="party_name_solo">Partida en solitario</string>
+    <string name="party_solo_player">Tú</string>
+
+    <!-- Party setup -->
+    <string name="party_msg_pick_game">Elige un juego.</string>
+    <plurals name="party_msg_needs_players">
+        <item quantity="one">Se necesita al menos %1$d jugador; tienes %2$d.</item>
+        <item quantity="other">Se necesitan al menos %1$d jugadores; tienes %2$d.</item>
+        <item quantity="many">Se necesitan al menos %1$d jugadores; tienes %2$d.</item>
+    </plurals>
+    <string name="party_msg_marathon_premium">El maratón de 10 juegos es un modo de fiesta Prémium.</string>
+
+    <!-- ===== Player editor ===== -->
+    <string name="editor_player_placeholder">Jugador %1$d</string>
+    <string name="editor_move_up">Subir</string>
+    <string name="editor_move_down">Bajar</string>
+    <string name="editor_remove">Quitar a %1$s</string>
+    <string name="editor_add_player">Agregar jugador</string>
+    <string name="editor_random_name">Nombre al azar</string>
+    <string name="editor_count_hint">%1$d/%2$d jugadores · toca un avatar para cambiarlo</string>
+    <string name="editor_choose_avatar">Elegir avatar</string>
+    <string name="editor_done">Listo</string>
+
+    <!-- ===== Play screen ===== -->
+    <string name="play_err_party_gone">Esta fiesta ya no existe.</string>
+    <plurals name="play_err_needs_players">
+        <item quantity="one">%1$s necesita al menos %2$d jugador.</item>
+        <item quantity="other">%1$s necesita al menos %2$d jugadores.</item>
+        <item quantity="many">%1$s necesita al menos %2$d jugadores.</item>
+    </plurals>
+    <string name="play_err_no_questions">No hay preguntas disponibles. Revisa tus ajustes de contenido.</string>
+    <string name="play_next_round">SIGUIENTE RONDA</string>
+
+    <!-- ===== Most Likely ===== -->
+    <string name="ml_default_question">¿Quién es más probable que arme un caos?</string>
+    <string name="ml_vote_hint">Voto %1$d de %2$d. Los demás, ¡no miren! 👀</string>
+    <string name="ml_vote_secretly">%1$s, vota en secreto</string>
+    <string name="ml_group_prompt">Señalen a alguien y luego cuenten los votos</string>
+    <string name="ml_group_counted">%1$d/%2$d votos contados · toca para sumar, − para quitar</string>
+    <string name="ml_reveal">REVELAR RESULTADOS</string>
+    <string name="ml_no_votes">¡Sin votos!</string>
+    <string name="ml_tie">¡Es un empate!</string>
+    <string name="ml_read_room">+1 por leer al grupo: %1$s</string>
+    <string name="ml_counting">Contando votos…</string>
+
+    <!-- ===== Would You Rather ===== -->
+    <string name="wyr_option_a">Opción A</string>
+    <string name="wyr_option_b">Opción B</string>
+    <string name="wyr_vote_hint">Voto %1$d de %2$d. ¡Elige en secreto!</string>
+    <string name="wyr_title_named">%1$s, ¿qué prefieres…</string>
+    <string name="wyr_title">¿Qué prefieres…</string>
+    <string name="wyr_or">O</string>
+    <string name="wyr_show_results">VER RESULTADOS (%1$d/%2$d)</string>
+    <string name="wyr_spoken">El grupo ha hablado</string>
+    <string name="wyr_most_popular">Lo más elegido: %1$s</string>
+    <string name="wyr_split">Empate perfecto: ¡caos total! 🤯</string>
+    <plurals name="wyr_votes">
+        <item quantity="one">%d voto</item>
+        <item quantity="other">%d votos</item>
+        <item quantity="many">%d votos</item>
+    </plurals>
+
+    <!-- ===== Truth or Dare ===== -->
+    <string name="tod_ready">ESTOY LISTO</string>
+    <string name="tod_choose">%1$s, elige bien…</string>
+    <string name="tod_truth">VERDAD</string>
+    <string name="tod_dare">RETO</string>
+    <plurals name="tod_points">
+        <item quantity="one">%d punto</item>
+        <item quantity="other">%d puntos</item>
+        <item quantity="many">%d puntos</item>
+    </plurals>
+    <string name="tod_only_player">Solo mira este jugador</string>
+    <string name="tod_truth_coming">Tu verdad está por aparecer.</string>
+    <string name="tod_dare_coming">Tu reto está por aparecer.</string>
+    <string name="tod_points_for">¡+%1$d para %2$s!</string>
+    <string name="tod_skipped">%1$s saltó</string>
+    <string name="tod_spin_wheel">🎡 GIRA LA RULETA DE CASTIGOS</string>
+    <string name="tod_next_player">SIGUIENTE JUGADOR</string>
+    <string name="tod_round_turn">RONDA %1$d · TURNO %2$d/%3$d</string>
+    <string name="tod_you_are_up">¡Te toca!</string>
+    <string name="tod_choosing">Eligiendo una víctima…</string>
+    <string name="tod_dare_label">Reto de %1$s · %2$s</string>
+    <string name="tod_truth_label">Verdad de %1$s · %2$s</string>
+    <string name="tod_share_dare">😈 Reto de Chaos Party: %1$s</string>
+    <string name="tod_share_truth">🗣️ Verdad de Chaos Party: %1$s</string>
+    <string name="tod_share_chooser">Compartir reto</string>
+    <string name="tod_share_button">Compartir este reto</string>
+    <string name="tod_done">LISTO ✓</string>
+    <string name="tod_skip">Saltar</string>
+
+    <!-- ===== Guess the Person ===== -->
+    <string name="gp_private_turn">Turno privado %1$d de %2$d. Todos tienen uno, así nadie sabe quién es el secreto 🤫</string>
+    <string name="gp_gather">¡Todos, acérquense!</string>
+    <plurals name="gp_gather_body">
+        <item quantity="one">Pongan el celular en el centro. Alguien entre ustedes se esconde tras %d pista.</item>
+        <item quantity="other">Pongan el celular en el centro. Alguien entre ustedes se esconde tras %d pistas.</item>
+        <item quantity="many">Pongan el celular en el centro. Alguien entre ustedes se esconde tras %d pistas.</item>
+    </plurals>
+    <string name="gp_reveal_first">REVELAR LA PRIMERA PISTA</string>
+    <string name="gp_guess_secret">Adivina en secreto.</string>
+    <string name="gp_who_is_it">%1$s, ¿quién es?</string>
+    <string name="gp_who_guess">¿A quién elige %1$s?</string>
+    <string name="gp_secret_title">Shh… ¡eres la persona secreta!</string>
+    <plurals name="gp_secret_body">
+        <item quantity="one">Elige %d pista que sea CIERTA sobre ti.</item>
+        <item quantity="other">Elige %d pistas que sean CIERTAS sobre ti.</item>
+        <item quantity="many">Elige %d pistas que sean CIERTAS sobre ti.</item>
+    </plurals>
+    <string name="gp_shuffle">🔀 Ver otras pistas</string>
+    <string name="gp_write_own">O escribe la tuya</string>
+    <string name="gp_placeholder">Esta persona…</string>
+    <string name="gp_lock_in">CONFIRMAR %1$d/%2$d PISTAS</string>
+    <string name="gp_skip_secret">Saltar: elegir otra persona secreta</string>
+    <string name="gp_decoy_title">NO eres la persona secreta</string>
+    <plurals name="gp_decoy_body">
+        <item quantity="one">¡Actúa normal! Toca %d pista cualquiera para que nadie note nada. 😎</item>
+        <item quantity="other">¡Actúa normal! Toca %d pistas cualesquiera para que nadie note nada. 😎</item>
+        <item quantity="many">¡Actúa normal! Toca %d pistas cualesquiera para que nadie note nada. 😎</item>
+    </plurals>
+    <string name="gp_done">LISTO %1$d/%2$d</string>
+    <string name="gp_clue_n">PISTA %1$d</string>
+    <string name="gp_who">¿Quién podrá ser? 🤔</string>
+    <string name="gp_next_clue">SIGUIENTE PISTA (%1$d/%2$d)</string>
+    <string name="gp_start_guessing">Todos listos: a adivinar</string>
+    <string name="gp_it_was">ERA…</string>
+    <string name="gp_nobody">¡Nadie acertó! 🕶️ Maestro del disfraz.</string>
+    <string name="gp_everyone">Todos acertaron: ¡muy obvio! 😅</string>
+    <string name="gp_some">%1$d de %2$d detectives lo descubrieron</string>
+    <string name="gp_earns">%1$s gana +%2$d</string>
+
+    <!-- ===== Fastest Finger ===== -->
+    <string name="ffui_choose">Elige un reto</string>
+    <string name="ffui_mix">Mezclar</string>
+    <string name="ffui_mix_body">Un reto distinto en cada ronda</string>
+    <plurals name="ffui_taps">
+        <item quantity="one">%d toque</item>
+        <item quantity="other">%d toques</item>
+        <item quantity="many">%d toques</item>
+    </plurals>
+    <plurals name="ffui_tiles">
+        <item quantity="one">%d casilla</item>
+        <item quantity="other">%d casillas</item>
+        <item quantity="many">%d casillas</item>
+    </plurals>
+    <string name="ffui_ms">%1$d ms</string>
+    <string name="ffui_turn">Turno de %1$s</string>
+    <string name="ffui_ready_go">ESTOY LISTO, ¡YA!</string>
+    <plurals name="ffui_sit_out">
+        <item quantity="one">No jugar esta (queda %d salto)</item>
+        <item quantity="other">No jugar esta (quedan %d saltos)</item>
+        <item quantity="many">No jugar esta (quedan %d saltos)</item>
+    </plurals>
+    <string name="ffui_false_start">¡Muy pronto! Salida en falso 🚫</string>
+    <string name="ffui_tap_now">¡TOCA YA!</string>
+    <string name="ffui_wait">ESPERA…</string>
+    <string name="ffui_tap_green">Toca en cuanto se ponga verde</string>
+    <string name="ffui_tap_start">Toca el panel para iniciar el reloj</string>
+    <string name="ffui_seconds_left">%1$.1f s</string>
+    <string name="ffui_time">¡TIEMPO!</string>
+    <string name="ffui_tap_tap">¡TOCA, TOCA, TOCA!</string>
+    <string name="ffui_find">BUSCA</string>
+    <string name="ffui_found">%1$d/%2$d encontrados · castigo %3$d s</string>
+    <string name="ffui_tap_only_on">Toca solo el</string>
+    <string name="ffui_color_purple">MORADO</string>
+    <string name="ffui_color_pink">ROSA</string>
+    <string name="ffui_color_orange">NARANJA</string>
+    <string name="ffui_color_yellow">AMARILLO</string>
+    <string name="ffui_color_cyan">CIAN</string>
+    <string name="ffui_hits">Aciertos %1$d/%2$d · errores %3$d</string>
+    <string name="ffui_done">LISTO</string>
+    <string name="ffui_get_ready">Prepárate…</string>
+    <string name="ffui_watch">Mira con atención 👀</string>
+    <string name="ffui_score">Puntos: %1$d/%2$d</string>
+    <string name="ffui_your_turn">¡Tu turno! %1$d/%2$d</string>
+    <!-- %1$s = emoji, %2$s = challenge name -->
+    <string name="ffui_results">%1$s Resultados de %2$s</string>
+    <string name="ffui_dnf">No terminó</string>
+    <string name="ffui_best">⚡ Mejor reacción del juego: %1$d ms</string>
+</resources>
