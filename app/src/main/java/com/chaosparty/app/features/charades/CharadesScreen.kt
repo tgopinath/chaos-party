@@ -47,9 +47,19 @@ private data class Guess(val word: String, val correct: Boolean)
 /** Tilt charades: phone on your forehead, friends act or describe, nod down if you got it, tilt up to pass. */
 @Composable
 fun CharadesScreen(nav: NavHostController, settingsVm: com.chaosparty.app.features.settings.SettingsViewModel = androidx.hilt.navigation.compose.hiltViewModel()) {
-    val feedback = LocalFeedback.current
     val appSettings by settingsVm.state.collectAsStateWithLifecycle()
-    val decks = CharadesDecks.forTier(appSettings.ageTier)
+    CharadesContent(appSettings.ageTier, onBack = { nav.popBackStack() })
+}
+
+/** The game itself. [clipBackend] swaps the camera for a fake in tests; null uses CameraX. */
+@Composable
+fun CharadesContent(
+    ageTier: com.chaosparty.app.domain.model.AgeTier,
+    onBack: () -> Unit,
+    clipBackend: ((ClipOverlayHolder) -> ClipBackend)? = null,
+) {
+    val feedback = LocalFeedback.current
+    val decks = CharadesDecks.forTier(ageTier)
     var phase by remember { mutableStateOf(Phase.PICK) }
     var deck by remember { mutableStateOf(CharadesDecks.all.first()) }
     var seconds by remember { mutableIntStateOf(60) }
@@ -58,7 +68,7 @@ fun CharadesScreen(nav: NavHostController, settingsVm: com.chaosparty.app.featur
     var flash by remember { mutableStateOf<Boolean?>(null) }
     var left by remember { mutableIntStateOf(0) }
     var countdown by remember { mutableIntStateOf(3) }
-    val clips = rememberRoundClips()
+    val clips = rememberRoundClips(clipBackend)
     val rec by clips.recorder.state.collectAsStateWithLifecycle()
 
     fun record(correct: Boolean) {
@@ -112,7 +122,7 @@ fun CharadesScreen(nav: NavHostController, settingsVm: com.chaosparty.app.featur
     ChaosBackground {
         when (phase) {
             Phase.PICK -> Column(Modifier.fillMaxSize()) {
-                ChaosTopBar("Tilt Charades", onBack = { nav.popBackStack() })
+                ChaosTopBar("Tilt Charades", onBack = onBack)
                 LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     item {
                         Text("Hold the phone on your forehead, screen facing your friends. They act or describe the word without saying it.",
@@ -201,7 +211,7 @@ fun CharadesScreen(nav: NavHostController, settingsVm: com.chaosparty.app.featur
 /** Landscape and screen-on while a round is live; restores the previous orientation afterwards. */
 @Composable
 private fun LandscapeAndAwake(active: Boolean) {
-    val activity = LocalContext.current as? Activity
+    val activity = androidx.activity.compose.LocalActivity.current
     val view = LocalView.current
     DisposableEffect(active) {
         val before = activity?.requestedOrientation ?: ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
@@ -274,7 +284,7 @@ private class RoundClips(
 }
 
 @Composable
-private fun rememberRoundClips(): RoundClips {
+private fun rememberRoundClips(clipBackend: ((ClipOverlayHolder) -> ClipBackend)?): RoundClips {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val view = LocalView.current
@@ -285,7 +295,8 @@ private fun rememberRoundClips(): RoundClips {
         val dir = CacheClipStore.dir(context)
         val store = CacheClipStore(dir).also { it.clearAll() }
         val overlay = ClipOverlayHolder()
-        val backend = CameraXClipBackend(context, lifecycleOwner, overlay) { CameraXClipBackend.landscape(view.display?.rotation) }
+        val backend = clipBackend?.invoke(overlay)
+            ?: CameraXClipBackend(context, lifecycleOwner, overlay) { CameraXClipBackend.landscape(view.display?.rotation) }
         RoundClips(
             context, RoundRecorder(backend, store), overlay,
             requestPermissions = { permissions.launch(arrayOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO)) },

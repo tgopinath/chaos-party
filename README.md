@@ -12,7 +12,7 @@ Kotlin · Jetpack Compose · MVVM + Clean Architecture · Hilt · Room · DataSt
 | Party | 4-step setup (players → type → mode → settings), 3‑2‑1 countdown, Random / Choose / Marathon (3, 5, 10 games) |
 | Privacy | Pass-the-phone cover screens with configurable countdown; votes and clues stay hidden until the reveal |
 | Scoring | Real-time animated scoreboard, gold/silver/bronze, tie-aware ranking, round-by-round history, Chaos Champion screen with confetti |
-| Extras | Spin the Bottle (players seated round the bottle, then a family-safe truth or dare), Tilt Charades (phone on your forehead: nod down for correct, tilt up to pass, or tap; 11 original decks incl. Indian food, festivals, cricket, school days, road trips and weddings, 45/60/90 s rounds), punishment wheel (custom options, 4 themes), achievements, daily challenge, shareable result cards (PNG via share sheet) |
+| Extras | Spin the Bottle (players seated round the bottle, then a family-safe truth or dare), Tilt Charades (phone on your forehead: nod down for correct, tilt up to pass, or tap; 11 original decks incl. Indian food, festivals, cricket, school days, road trips and weddings, 45/60/90 s rounds, optional **round video recording**), punishment wheel (custom options, 4 themes), achievements, daily challenge, shareable result cards (PNG via share sheet) |
 | Content | 1,004 curated prompts in 8 core packs, 745 more in 7 opt-in themed decks (see below), plus 254 general Bluff Trivia questions (`app/src/main/assets/content/*.json`), custom questions with on-device moderation |
 | Age tiers | Kids / Teens / Adults (Settings, and per party in setup). Kids by default. Every prompt is tagged and the tier filters every pack and mode |
 | Languages | English, Tamil (தமிழ்), Hindi (हिन्दी): UI strings plus translated prompt packs (see below) |
@@ -27,6 +27,17 @@ A pass-the-phone bluffing game for 3–8 players on one phone. Each round shows 
 - **Duplicates:** identical fakes are merged into one option credited to every author, so a duplicate doesn't give itself away and both authors score when it fools someone. You can't vote for your own answer.
 - The first writer rotates each round. One group skip per skip limit, allowed only before anyone has written.
 - **Questions:** 254 original, fact-checked questions across 11 categories: Tamil Nadu (55), India (43), and inventions, science, history, sports, geography, animals, space, food and words. They use stable facts only (no "current" records or populations) and are all rated Kids. Engine: `domain/engine/games/BluffTriviaEngine.kt` (`BluffRules` holds the matching and scoring).
+
+### Record and share a round (Tilt Charades)
+
+Turn on **Record this round** before a round (Tilt Charades start screen, or *Record next round* on the results screen). The front camera faces the room while the phone is on the guesser's forehead, so it films the friends acting it out, with sound.
+
+- **The clip explains itself:** the deck, the 3-2-1 countdown, the current word, the timer, the score and the green/orange correct/pass flashes are drawn into every video frame (CameraX `OverlayEffect`, `features/charades/record/ClipOverlay.kt`). The word sits in the lower third so faces stay clear.
+- **After the round:** replay it in place, **Save** (Android 10+: Movies/Chaos Party, no storage permission; Android 8–9: the system "Save as" screen), **Share** (system share sheet, `video/mp4`) or **Delete** (asks first).
+- **Format:** MP4, H.264 video + AAC audio, 720p (lower if the camera can't), about 2.5 Mbit/s: a 60 s round is roughly 20 MB. Plays on Android, iOS and in messaging apps. Hard limits: 3 minutes / 80 MB.
+- **Privacy:** opt-in for one round at a time, so each player decides. Camera and microphone permissions are asked only when someone turns recording on. Clips are written to the app's private cache, excluded from backups and never uploaded. An unsaved clip is deleted when the next round starts or when you leave Tilt Charades. A red **REC** badge shows while recording; tapping it stops and throws the footage away.
+- **Never blocks the game:** no front camera, a denied camera permission or a camera error just means no clip (with a short note). A denied microphone records without sound.
+- Code: `RoundRecorder` is the per-round state machine (unit-tested with a fake camera), `CameraXClipBackend` the CameraX implementation, `RecordUi.kt` the switch, REC badge and clip panel.
 
 ### Themed decks
 
@@ -71,7 +82,7 @@ Settings → Language: Phone language (default), English, தமிழ், ह�
 
 In Tamil or Hindi, a game plays only translated prompts when there are enough for it (15, or 5 truths + 5 dares). Otherwise it mixes in English so it can still start. Translations live next to the English text in the pack JSON (`ta`, `hi`, and `ta_b`/`hi_b` for option B). `TranslationsTest` checks that every UI string exists in both languages with matching placeholders.
 
-The app works fully offline, needs no account, and requests no runtime permissions (Tilt Charades reads the gravity sensor, which needs no permission).
+The app works fully offline and needs no account. The only runtime permissions are camera and microphone, asked only when a player turns on *Record this round* in Tilt Charades (camera hardware is optional in the manifest, so phones without one can still install). Tilt Charades reads the gravity sensor, which needs no permission.
 
 ## Project layout
 
@@ -119,7 +130,7 @@ Debug builds have a **Debug: force Premium** toggle on the Premium screen lets y
 ./gradlew :app:testDebugUnitTest
 ```
 
-102 JVM/Robolectric tests. They cover:
+JVM/Robolectric tests (`./gradlew :app:testDebugUnitTest`). They cover:
 
 - the engines with 2, 3, 10 and 20 players: turn order, tie handling, scoring idempotency, snapshot restore;
 - Bluff Trivia: answer matching, duplicate merging, scoring, vote counting, no self-votes, writer rotation, skips;
@@ -127,6 +138,7 @@ Debug builds have a **Debug: force Premium** toggle on the Premium screen lets y
 - translations;
 - the Room v1→v2 migration;
 - achievements, moderation, content packs, bottle landing maths, tilt gestures, charades decks and the Room repository;
+- round recording: the recorder state machine with a fake camera (opt-in, permission denied, no mic, cancel, camera errors, clean-up), the clip overlay (including rotated sensor buffers) and the record → replay/share/delete flow; UI screenshots are written to `app/build/screens/`;
 - Compose UI flows: pass-the-phone, adding players, finishing a round, the scoreboard.
 
 The migration test reads `app/schemas`, which is added to the debug variant's assets only.
@@ -165,7 +177,7 @@ Outputs: `app/build/outputs/bundle/release/app-release.aab` and `app/build/outpu
 ### Play Console checklist
 
 - Create the in-app product **`chaos_party_premium`** (one-time, non-consumable).
-- Fill in the Data safety form: no personal data is collected and the app shows no ads.
+- Fill in the Data safety form: no personal data is collected or shared (round videos stay on the device unless the player shares them) and the app shows no ads. Camera and microphone are used only for the optional round recording.
 - Content rating: party/humor. The age tier defaults to Kids; Teens and Adults are opt-in (Adults is grown-up themes, never explicit).
 - Change `applicationId` in `app/build.gradle.kts` before the first upload if you want a different package name; it can't change afterwards.
 
