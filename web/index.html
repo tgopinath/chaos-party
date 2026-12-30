@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100d1c">
+<meta name="description" content="One phone, unlimited fun: pass-the-phone party games for 2 to 12 friends.">
+<title>Chaos Party</title>
+<style>
+:root{--bg:#100d1c;--s:#1c1730;--s2:#282142;--p:#8b5cf6;--pk:#ff4fa3;--o:#ff9f43;--y:#ffd166;--c:#35d6e8;--g:#4ade80;--r:#f87171;--m:#a8a1b8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:#fff;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+main{max-width:560px;min-height:100dvh;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+h1,h2,p{margin:0;text-wrap:balance}h1{font-size:32px;line-height:1.1;font-weight:900}h2{font-size:26px;line-height:1.2;font-weight:800}
+.m{color:var(--m)}.ctr{text-align:center}.grow{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.b{border:0;border-radius:18px;min-height:54px;padding:12px 18px;font-weight:800;background:var(--s2);width:100%}.b.p{background:var(--p)}.b.k{background:#d6277b}.b:active{transform:scale(.98)}.b:disabled{opacity:.4;cursor:default}
+.sm{width:auto;min-height:44px;padding:8px 14px;border-radius:14px;font-size:15px}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.card{background:var(--s);border-radius:24px;padding:20px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px}.game{border:0;border-radius:24px;padding:16px;background:var(--s);text-align:left;display:flex;flex-direction:column;gap:4px;min-height:142px}
+.game i{font-style:normal;font-size:34px}.game b{font-size:17px;line-height:1.2}.game span{font-size:13px;color:var(--m)}.game:disabled{opacity:.45}
+.pl{display:flex;flex-wrap:wrap;gap:8px}.chip{border:0;background:var(--s2);border-radius:99px;min-height:44px;padding:8px 14px;font-weight:700}
+form{display:flex;gap:8px}input{flex:1;min-width:0;background:var(--s2);border:2px solid transparent;border-radius:16px;padding:12px 14px;min-height:52px}
+.opts{display:grid;gap:10px}.opts.two{grid-template-columns:1fr 1fr}.on{background:var(--p)!important}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #ffffff14}.row:first-child{border:0}
+.tap{border:0;border-radius:28px;min-height:46dvh;width:100%;font-size:32px;font-weight:900;touch-action:manipulation}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{border:0;aspect-ratio:1;border-radius:20px;background:var(--s2)}.tile.lit{background:var(--y)}
+.wheel{position:relative;width:min(100%,360px,52dvh);aspect-ratio:1;margin:auto;border-radius:50%;background:var(--s)}.seat{position:absolute;transform:translate(-50%,-50%);background:var(--s2);border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px;max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bottle{position:absolute;inset:0;display:grid;place-items:center;font-size:84px;transition:transform 3s cubic-bezier(.12,.7,.1,1)}.bottle svg{height:46%}
+@media(prefers-reduced-motion:reduce){.bottle{transition-duration:.2s}.b:active{transform:none}}
+</style>
+</head>
+<body>
+<main id="app"><div class="grow ctr"><h1>Chaos Party</h1><p class="m">Loading…</p></div></main>
+<script>
+'use strict';
+const $=document.getElementById('app'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('cp.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('cp.'+k,JSON.stringify(v))}catch{}}};
+let C,players=store.get('players',[]),rounds=store.get('rounds',3),S={},timers=[],run=0;
+const later=(f,ms)=>timers.push(setTimeout(f,ms)),stop=()=>{timers.forEach(clearTimeout);timers=[]};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// Decks never repeat a card until every card has been seen.
+const decks={},draw=k=>{if(!decks[k]?.length)decks[k]=shuffle(C[k]);return decks[k].pop()};
+/** Draws a screen. acts maps data-a names to handlers; data-v carries the value. */
+function show(html,acts={}){stop();$.innerHTML=html;scrollTo(0,0);$.onclick=e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)(acts[b.dataset.a]||common[b.dataset.a])?.(b.dataset.v,b)};$.querySelector('h1,h2')?.setAttribute('tabindex','-1');}
+const common={home:()=>{run++;home()},quit:()=>{run++;S.scores&&Object.values(S.scores).some(Boolean)?final():home()}};
+const head=t=>`<div class="top"><button class="b sm" data-a="quit">End game</button><span class="m">${esc(t)}</span></div>`;
+const btn=(a,t,c='',v='')=>`<button class="b ${c}" data-a="${a}" data-v="${esc(v)}">${t}</button>`;
+const GAMES=[['likely','👀',"Who's Most Likely?",'Vote in secret, then see who wins',3],['tod','🎭','Truth or Dare','Take turns. Dares earn more',2],['guess','🕵️','Guess the Person','Clues about someone in the room',3],['finger','⚡','Fastest Finger','Reaction, tap race and memory',2],['wyr','🤔','Would You Rather?','Match the popular choice',2],['bluff','🃏','Bluff Trivia','Invent a fake answer, spot the truth',3],['bottle','🍾','Spin the Bottle','Spin, then truth or dare',2]];
+function home(){
+  show(`<div><h1>Chaos Party</h1><p class="m">One phone. Pass it around.</p></div>
+  <section class="card"><h2 style="font-size:19px">Players (${players.length})</h2><p class="m" style="margin:4px 0 12px">Add 2 to 12. Tap a name to remove it.</p>
+  <div class="pl" style="margin-bottom:12px">${players.map((p,i)=>`<button class="chip" data-a="del" data-v="${i}" aria-label="Remove ${esc(p)}">${esc(p)} ✕</button>`).join('')}</div>
+  <form id="f"><input id="n" maxlength="14" placeholder="Player name" aria-label="Player name" autocomplete="off" enterkeyhint="done"><button class="b sm p">Add</button></form><p id="err" role="alert" style="color:var(--y)"></p>
+  <div class="top" style="margin-top:12px"><span>Rounds</span><div class="pl">${[3,5,8].map(n=>`<button class="chip ${n===rounds?'on':''}" data-a="rounds" data-v="${n}" aria-pressed="${n===rounds}">${n}</button>`).join('')}</div></div></section>
+  <div class="games">${GAMES.map(g=>`<button class="game" data-a="play" data-v="${g[0]}" ${players.length<g[4]?'disabled':''}><i>${g[1]}</i><b>${g[2]}</b><span>${players.length<g[4]?`Needs ${g[4]} players`:g[3]}</span></button>`).join('')}</div>`,
+  {del:i=>{players.splice(i,1);store.set('players',players);home()},rounds:n=>{rounds=+n;store.set('rounds',rounds);home()},play:start});
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();const n=document.getElementById('n').value.trim().replace(/\s+/g,' '),err=document.getElementById('err');
+    if(!n)return;if(players.length>=12)return err.textContent='12 players is the limit.';if(players.some(p=>p.toLowerCase()===n.toLowerCase()))return err.textContent='That name is already in.';
+    players.push(n);store.set('players',players);home();document.getElementById('n').focus()};
+}
+function start(g){run++;S={g,round:1,scores:Object.fromEntries(players.map(p=>[p,0])),off:Math.random()*players.length|0};({likely,tod:()=>tod(0),guess,finger,wyr,bluff,bottle})[g]()}
+const again=()=>({likely,tod:()=>tod(0),guess,finger,wyr,bluff})[S.g]();
+const label=()=>`Round ${S.round} of ${rounds}`;
+const pass=(who,then,note='Keep the screen to yourself.')=>show(`${head(label())}<div class="grow ctr"><p class="m">Pass the phone to</p><h1>${esc(who)}</h1><p class="m">${note}</p></div>${btn('go',"I'm "+esc(who),'p')}`,{go:then});
+const table=(pts)=>`<div class="card">${players.slice().sort((a,b)=>S.scores[b]-S.scores[a]).map(p=>`<div class="row"><b>${esc(p)}</b><span>${pts&&pts[p]?`<span style="color:var(--g)">+${pts[p]}</span> `:''}<b>${S.scores[p]}</b></span></div>`).join('')}</div>`;
+function award(pts,html){for(const p in pts)S.scores[p]+=pts[p];const last=S.round>=rounds;
+  show(`${head(label())}<div class="grow ctr">${html}</div>${table(pts)}${btn('next',last?'See the winner':'Next round','p')}`,{next:()=>{if(last)return final();S.round++;again()}})}
+function final(){const max=Math.max(...Object.values(S.scores)),w=max>0?players.filter(p=>S.scores[p]===max):[];
+  show(`<div class="grow ctr"><div style="font-size:72px" aria-hidden="true">🏆</div><h1>${w.length?esc(w.join(' & ')):'Nobody'} ${w.length>1?'win':'wins'}!</h1><p class="m">${w.length?'Chaos Champion'+(w.length>1?'s':''):'No points this time.'}</p></div>${table()}${btn('re','Play again','p')}${btn('home','All games')}`,{re:()=>start(S.g)})}
+/** Everyone answers in private, one after another. ask(player, submit) draws the question. */
+function each(list,ask,done){const out={};(function step(i){if(i>=list.length)return done(out);pass(list[i],()=>ask(list[i],v=>{out[list[i]]=v;step(i+1)}))})(0)}
+const picks=(names)=>`<div class="opts two">${names.map(p=>btn('v',esc(p),'',p)).join('')}</div>`;
+const count=o=>Object.values(o).reduce((a,v)=>(a[v]=(a[v]||0)+1,a),{});
+
+function likely(){const q=draw('likely');each(players,(p,ok)=>show(`${head(p)}<div class="grow ctr"><h2>${esc(q)}</h2></div>${picks(players)}`,{v:ok}),votes=>{
+  const c=count(votes),max=Math.max(...Object.values(c)),top=Object.keys(c).filter(k=>c[k]===max),pts={};
+  for(const p in votes)if(top.includes(votes[p]))pts[p]=1;
+  award(pts,`<p class="m">${esc(q)}</p><h1>${esc(top.join(' & '))}</h1><p>${max} of ${players.length} votes. A point for everyone who agreed.</p>`)})}
+function wyr(){const [a,b]=draw('wyr');each(players,(p,ok)=>show(`${head(p)}<div class="grow"><h2 class="ctr">Would you rather…</h2><button class="b p" style="min-height:120px;font-size:19px" data-a="v" data-v="a">${esc(a)}</button><p class="ctr m">or</p><button class="b k" style="min-height:120px;font-size:19px" data-a="v" data-v="b">${esc(b)}</button></div>`,{v:ok}),votes=>{
+  const n=Object.values(votes).filter(v=>v==='a').length,t=players.length,pop=n*2===t?null:n*2>t?'a':'b',pts={};for(const p in votes)if(votes[p]===pop)pts[p]=1;
+  const pa=Math.round(n*100/t);award(pts,`<div class="card"><h2>${pa}%</h2><p>${esc(a)}</p></div><div class="card"><h2>${100-pa}%</h2><p>${esc(b)}</p></div><p class="m">${pop?'A point for the popular choice.':"It's a tie. No points."}</p>`)})}
+function tod(i){const p=players[(i+S.off)%players.length],next=pts=>{S.scores[p]+=pts;if(i+1<players.length)return tod(i+1);award({},'<h2>Round done</h2><p class="m">Truths are worth 1 point, dares 2.</p>')};
+  show(`${head(label())}<div class="grow ctr"><p class="m">It's your turn</p><h1>${esc(p)}</h1></div><div class="opts two">${btn('t','Truth','p')}${btn('d','Dare','k')}</div>`,Object.fromEntries([['t','truth'],['d','dare']].map(([a,k])=>[a,()=>show(`${head(p)}<div class="grow ctr"><p class="m">${k==='truth'?'Truth':'Dare'}</p><h2>${esc(draw(k))}</h2></div>${btn('ok',`Done (+${k==='dare'?2:1})`,'p')}${btn('no','Skip')}`,{ok:()=>next(k==='dare'?2:1),no:()=>next(0)})])))}
+function guess(){if(!S.bag?.length)S.bag=shuffle(players);const secret=S.bag.pop(),need=3;let clues=[];
+  (function step(i){if(i>=players.length){clues=shuffle(clues);return reveal(1)}
+    const p=players[i];pass(p,()=>{if(p!==secret)return show(`${head(p)}<div class="grow ctr"><h2>You're not the secret person</h2><p class="m">Pretend to choose for a few seconds, then pass it on.</p></div>${btn('ok','Done','p')}`,{ok:()=>step(i+1)});
+      const o=Array.from({length:8},()=>draw('clues')),sel=[];const paint=()=>show(`${head(p)}<div class="ctr"><h2>You're the secret person!</h2><p class="m">Pick ${need} clues that fit you (${sel.length}/${need})</p></div><div class="opts">${o.map((c,k)=>`<button class="b ${sel.includes(k)?'on':''}" aria-pressed="${sel.includes(k)}" data-a="c" data-v="${k}">${esc(c)}</button>`).join('')}</div><button class="b p" data-a="ok" ${sel.length<need?'disabled':''}>Done</button>`,{c:k=>{k=+k;const at=sel.indexOf(k);at>=0?sel.splice(at,1):sel.length<need&&sel.push(k);const y=scrollY;paint();scrollTo(0,y)},ok:()=>{clues=sel.map(k=>o[k]);step(i+1)}});paint()})})(0);
+  function reveal(n){show(`${head(label())}<div class="grow ctr"><p class="m">Read these out loud. Who is it?</p>${clues.slice(0,n).map(c=>`<div class="card"><h2 style="font-size:21px">${esc(c)}</h2></div>`).join('')}</div>${n<need?btn('m','Next clue'):''}${btn('g','Everyone guess','p')}`,{m:()=>reveal(n+1),g:()=>each(players.filter(p=>p!==secret),(p,ok)=>show(`${head(p)}<div class="grow ctr"><h2>Who is the secret person?</h2>${clues.map(c=>`<p class="m">${esc(c)}</p>`).join('')}</div>${picks(players.filter(x=>x!==p))}`,{v:ok}),v=>{
+    const right=Object.keys(v).filter(p=>v[p]===secret),pts={};right.forEach(p=>pts[p]=2);pts[secret]=right.length===players.length-1?0:right.length;
+    award(pts,`<p class="m">The secret person was</p><h1>${esc(secret)}</h1><p>${right.length} of ${players.length-1} guessed right.</p>`)})})}}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^(the|an|a)\s+/,'').replace(/[^\p{L}\p{N}]/gu,'');
+function bluff(){const [q,truth,alts]=draw('trivia'),bad=[truth,...alts].map(norm),order=players.map((_,i)=>players[(i+S.round-1)%players.length]);
+  each(order,(p,ok)=>{show(`${head(p)}<div class="grow"><h2 class="ctr">${esc(q)}</h2><p class="ctr m">Write a fake answer that sounds true.</p><form id="f"><input id="n" maxlength="40" aria-label="Your fake answer" autocomplete="off"><button class="b sm p">Done</button></form><p id="err" role="alert" class="ctr" style="color:var(--y)"></p></div>`);
+    document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=document.getElementById('n').value.trim();if(!norm(v))return;if(bad.includes(norm(v)))return document.getElementById('err').textContent='Too close to the real answer. Try another.';ok(v)};document.getElementById('n').focus()},fakes=>{
+    const by={};for(const p in fakes)(by[norm(fakes[p])]??={text:fakes[p],by:[]}).by.push(p);
+    const o=shuffle([...Object.values(by),{text:truth,by:[],real:1}]);
+    each(order,(p,ok)=>show(`${head(p)}<div class="grow ctr"><h2>${esc(q)}</h2><p class="m">Which one is true?</p></div><div class="opts">${o.map((x,i)=>x.by.includes(p)?`<button class="b" disabled>${esc(x.text)} (yours)</button>`:btn('v',esc(x.text),'',i)).join('')}</div>`,{v:i=>ok(+i)}),v=>{
+      const pts={};for(const p in v){const x=o[v[p]];if(x.real)pts[p]=(pts[p]||0)+2;else x.by.forEach(a=>pts[a]=(pts[a]||0)+1)}
+      award(pts,`<p class="m">${esc(q)}</p><h1>${esc(truth)}</h1><p>2 for finding the truth, 1 for each player you fooled.</p>`)})})}
+function finger(){const m=['react','race','mem'][(S.round-1+S.off)%3],id=run,res={},name={react:'Reaction Test',race:'Tap Race',mem:'Memory Tap'}[m],info={react:'Wait for TAP NOW, then tap. Too early is a false start.',race:'Tap as many times as you can in 10 seconds.',mem:'Watch the tiles light up, then repeat them.'}[m];
+  const seq=Array.from({length:12},()=>Math.random()*9|0),delay=1500+Math.random()*2500;
+  (function turn(i){if(i>=players.length){const hi=m!=='react',ok=players.filter(p=>res[p]!=null).sort((a,b)=>hi?res[b]-res[a]:res[a]-res[b]),pts={};let rank=0;ok.forEach((p,k)=>{if(!k||res[ok[k-1]]!==res[p])rank=k+1;pts[p]=[3,2,1][rank-1]||0});
+      return award(pts,`<h2>${name}</h2>${players.map(p=>`<p>${esc(p)}: <b>${res[p]==null?'False start':m==='react'?res[p]+' ms':m==='race'?res[p]+' taps':res[p]+' tiles'}</b></p>`).join('')}`)}
+    const p=players[i],done=(v,t)=>{res[p]=v;show(`${head(p)}<div class="grow ctr"><h1>${t}</h1></div>${btn('n','Pass it on','p')}`,{n:()=>turn(i+1)});const b=$.querySelector('[data-a=n]');b.disabled=true;later(()=>b.disabled=false,700)};
+    pass(p,()=>show(`${head(p)}<div class="grow ctr"><h2>${name}</h2><p class="m">${info}</p></div>${btn('go','Start','p')}`,{go:()=>{
+      if(m==='react'){let at=0;show(`${head(p)}<button class="tap" id="t" style="background:#7f1d1d">Wait…</button>`);const t=document.getElementById('t');later(()=>{t.style.background='#15803d';t.textContent='TAP NOW!';at=performance.now()},delay);t.onpointerdown=()=>at?done(Math.round(performance.now()-at),Math.round(performance.now()-at)+' ms'):done(null,'False start!')}
+      else if(m==='race'){let n=0,end=0;show(`${head(p)}<p class="ctr m" id="l">Your first tap starts the clock</p><button class="tap" id="t" style="background:var(--p)">0</button>`);const t=document.getElementById('t'),l=document.getElementById('l');const tick=()=>{const left=end-performance.now();if(left<=0)return done(n,n+' taps');l.textContent=(left/1000).toFixed(1)+' s';later(tick,100)};t.onpointerdown=()=>{if(!end){end=performance.now()+1e4;tick()}n++;t.textContent=n}}
+      else{let len=3,score=0;show(`${head(p)}<p class="ctr m" id="l">Watch…</p><div class="grid">${Array(9).fill('<button class="tile"></button>').map((x,k)=>x.replace('>',` aria-label="Tile ${k+1}">`)).join('')}</div>`);const T=[...$.querySelectorAll('.tile')],l=document.getElementById('l');let pos=-1;const lit=(k,ms)=>{T[k].classList.add('lit');later(()=>T[k].classList.remove('lit'),ms)};
+        const watch=()=>{pos=-1;l.textContent='Watch…';for(let k=0;k<len;k++)later(()=>lit(seq[k],380),600+k*600);later(()=>{pos=0;l.textContent='Your turn: '+len+' tiles'},600+len*600)};
+        T.forEach((t,k)=>t.onpointerdown=()=>{if(pos<0)return;if(k!==seq[pos])return done(score,score?score+' tiles':'Missed it');lit(k,160);if(++pos===len){score=len;if(++len>seq.length)return done(score,score+' tiles');watch()}});watch()}
+    }}))})(0)}
+function bottle(turn=0){const id=run;show(`<div class="top"><button class="b sm" data-a="home">All games</button><span class="m">Spin the Bottle</span></div><div class="grow"><div class="wheel">${players.map((p,i)=>{const a=i/players.length*2*Math.PI;return `<span class="seat" style="left:${50+42*Math.sin(a)}%;top:${50-42*Math.cos(a)}%">${esc(p)}</span>`}).join('')}<div class="bottle" id="b"><svg viewBox="0 0 40 120" aria-hidden="true"><path d="M15 0h10v34c0 8 11 12 11 26v52a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8V60c0-14 11-18 11-26z" fill="#4ade80"/><path d="M4 70h32v26H4z" fill="#fff" opacity=".85"/></svg></div></div><h2 class="ctr" id="r" role="status">Who will it be?</h2></div>${btn('spin','Spin','p')}`,
+  {spin:(_,b)=>{b.disabled=true;const k=Math.random()*players.length|0;document.getElementById('b').style.transform=`rotate(${1440+k/players.length*360}deg)`;later(()=>{if(id!==run)return;const p=players[k];document.getElementById('r').textContent=p+'!';later(()=>show(`<div class="grow ctr"><p class="m">The bottle picked</p><h1>${esc(p)}</h1></div><div class="opts two">${btn('t','Truth','p')}${btn('d','Dare','k')}</div>`,Object.fromEntries([['t','truth'],['d','dare']].map(([a,c])=>[a,()=>show(`<div class="grow ctr"><p class="m">${esc(p)}, ${c}</p><h2>${esc(draw(c))}</h2></div>${btn('n','Spin again','p')}${btn('home','All games')}`,{n:()=>bottle()})]))),900)},3050)}})}
+fetch('content.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{C=d;home()}).catch(()=>show('<div class="grow ctr"><h2>Could not load the questions</h2><p class="m">Check your connection and try again.</p></div><button class="b p" onclick="location.reload()">Try again</button>'));
+</script>
+</body>
+</html>
