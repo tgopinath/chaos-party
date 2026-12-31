@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -111,6 +112,22 @@ fun HomeScreen(nav: NavHostController, vm: HomeViewModel = hiltViewModel()) {
                     onResume = { nav.goTab(PartyRoute) },
                     onSolo = startSolo,
                 )
+            }
+            item {
+                ChaosCard(
+                    Modifier.padding(horizontal = 16.dp).fillMaxWidth(), onClick = { nav.navigate(OnlineRoute()) }, glow = Palette.Cyan,
+                    brush = Brush.linearGradient(listOf(Palette.Cyan.copy(alpha = 0.30f), Palette.Purple.copy(alpha = 0.30f))),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("🌐", fontSize = 32.sp)
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(R.string.online_title), style = MaterialTheme.typography.titleLarge, color = Chaos.colors.text)
+                            Text(stringResource(R.string.online_home_body), style = MaterialTheme.typography.bodySmall, color = Chaos.colors.textSecondary)
+                        }
+                        Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, tint = Chaos.colors.text)
+                    }
+                }
             }
             item {
                 SectionHeader(stringResource(R.string.home_featured), Modifier.padding(horizontal = 16.dp, vertical = 8.dp), stringResource(R.string.ui_see_all)) { nav.goTab(GamesRoute()) }

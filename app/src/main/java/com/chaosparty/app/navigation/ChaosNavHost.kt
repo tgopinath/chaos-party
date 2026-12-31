@@ -28,6 +28,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import androidx.navigation.navDeepLink
+import com.chaosparty.app.features.online.OnlineEntryScreen
+import com.chaosparty.app.features.online.OnlineRoomScreen
 import com.chaosparty.app.core.audio.HapticKind
 import com.chaosparty.app.core.audio.Sfx
 import com.chaosparty.app.core.design.*
@@ -128,6 +131,10 @@ private fun androidx.navigation.NavGraphBuilder.graph(nav: NavHostController, ap
     composable<PremiumRoute> { PremiumScreen(nav) }
     composable<EditPlayersRoute> { EditPlayersScreen(nav) }
     composable<ChooseGameRoute> { ChooseGameScreen(nav) }
+    composable<OnlineRoute>(deepLinks = listOf(navDeepLink { uriPattern = "chaosparty://join/{code}" })) {
+        OnlineEntryScreen(nav, it.toRoute<OnlineRoute>().code)
+    }
+    composable<OnlineRoomRoute> { OnlineRoomScreen(nav, it.toRoute<OnlineRoomRoute>().code) }
 }
 
 /** Navigate to a bottom-tab destination keeping one copy of each tab. */

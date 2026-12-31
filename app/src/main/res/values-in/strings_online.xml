@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online rooms. Machine-written translation: needs native review (see README). -->
+    <string name="online_title">Main online</string>
+    <string name="online_home_body">Teman jauh? Semua main dari ponsel masing-masing.</string>
+    <string name="online_nickname">Nama panggilanmu</string>
+    <string name="online_avatar">Pilih avatar</string>
+    <string name="online_create">Buat ruang</string>
+    <string name="online_join">Gabung</string>
+    <string name="online_code_hint">Kode ruang</string>
+    <string name="online_have_code">Punya kode? Gabung ke ruang</string>
+    <string name="online_rejoin">Gabung lagi ke ruang %1$s</string>
+    <string name="online_name_short">Pakai minimal 2 huruf.</string>
+    <string name="online_name_long">Maksimal 16 karakter.</string>
+    <string name="online_name_chars">Pakai huruf, angka, dan spasi saja.</string>
+    <string name="online_name_blocked">Pilih nama yang lebih ramah.</string>
+    <string name="online_err_network">Tidak ada koneksi. Cek internetmu lalu coba lagi.</string>
+    <string name="online_err_not_found">Tidak ada ruang dengan kode itu.</string>
+    <string name="online_err_cant_join">Tidak bisa gabung: ruang penuh, ditutup, atau kodenya salah.</string>
+    <string name="online_err_too_late">Sudah terlambat untuk itu.</string>
+    <string name="online_err_failed">Ada yang salah. Coba lagi.</string>
+    <string name="online_share">Bagikan undangan</string>
+    <string name="online_show_qr">Tampilkan kode QR</string>
+    <string name="online_hide_qr">Sembunyikan kode QR</string>
+    <string name="online_share_text">Gabung ke ruang Chaos Party-ku! Kode: %1$s\n%2$s</string>
+    <string name="online_players">Pemain %1$d/%2$d</string>
+    <string name="online_you">Kamu</string>
+    <string name="online_host">Tuan rumah</string>
+    <string name="online_remove">Keluarkan %1$s</string>
+    <string name="online_waiting_host">Menunggu tuan rumah memulai…</string>
+    <string name="online_game">Permainan</string>
+    <string name="online_rounds">Ronde</string>
+    <string name="online_audience">Untuk siapa</string>
+    <string name="online_start">Mulai permainan</string>
+    <plurals name="online_need_players">
+        <item quantity="other">Butuh minimal %1$d pemain.</item>
+    </plurals>
+    <string name="online_own_language">Semua orang melihat pertanyaan dalam bahasanya sendiri.</string>
+    <string name="online_local_only">Tebak Kata Miring, Putar Botol, Tebak Orangnya, dan Jari Tercepat dimainkan di satu ponsel saja.</string>
+    <string name="online_round_of">Ronde %1$d dari %2$d</string>
+    <string name="online_locked_in">Terkunci!</string>
+    <plurals name="online_waiting_for">
+        <item quantity="other">Menunggu %d pemain lagi…</item>
+    </plurals>
+    <string name="online_reveal_now">Ungkap sekarang</string>
+    <string name="online_write_fake">Tulis jawaban palsu yang terdengar benar</string>
+    <string name="online_submit">Kirim</string>
+    <string name="online_fake_is_truth">Itu jawaban aslinya! Tulis yang palsu.</string>
+    <string name="online_fake_blocked">Yuk, tetap sopan.</string>
+    <string name="online_pick_truth">Jawaban mana yang asli?</string>
+    <string name="online_your_answer">Jawabanmu</string>
+    <string name="online_choosing">%1$s sedang memilih…</string>
+    <string name="online_truth_or_dare">Jujur atau tantangan?</string>
+    <string name="online_truth">Jujur</string>
+    <string name="online_dare">Tantangan</string>
+    <string name="online_answer_in_call">Jawab dengan suara keras di panggilanmu.</string>
+    <string name="online_done">Selesai</string>
+    <string name="online_skip">Lewati</string>
+    <string name="online_waiting_reveal">Menunggu tuan rumah…</string>
+    <string name="online_next_round">Ronde berikutnya</string>
+    <string name="online_final_scores">Lihat skor akhir</string>
+    <plurals name="online_votes">
+        <item quantity="other">%d suara</item>
+    </plurals>
+    <string name="online_the_truth">Jawaban asli</string>
+    <string name="online_tod_done">%1$s berhasil! +%2$d</string>
+    <string name="online_tod_skipped">%1$s melewati yang ini.</string>
+    <string name="online_scores">Skor</string>
+    <string name="online_winner">%1$s menang!</string>
+    <string name="online_back_to_lobby">Kembali ke lobi</string>
+    <string name="online_leave">Keluar dari ruang</string>
+    <string name="online_leave_confirm">Keluar dari ruang ini? Kamu bisa gabung lagi dengan kodenya.</string>
+    <string name="online_reconnecting">Menyambung ulang…</string>
+    <string name="online_room_closed">Ruang ini sudah ditutup.</string>
+    <string name="online_reactions">Reaksi</string>
+</resources>

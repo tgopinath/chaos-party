@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online rooms. Machine-written translation: needs native review (see README). -->
+    <string name="online_title">ஆன்லைனில் விளையாடு</string>
+    <string name="online_home_body">நண்பர்கள் தூரத்தில் இருக்காங்களா? எல்லாரும் அவங்க போன்லயே விளையாடலாம்.</string>
+    <string name="online_nickname">உன் புனைப்பெயர்</string>
+    <string name="online_avatar">ஒரு அவதாரத்தைத் தேர்ந்தெடு</string>
+    <string name="online_create">ரூம் உருவாக்கு</string>
+    <string name="online_join">சேர்</string>
+    <string name="online_code_hint">ரூம் கோடு</string>
+    <string name="online_have_code">கோடு இருக்கா? ரூமில் சேரு</string>
+    <string name="online_rejoin">%1$s ரூமில் மீண்டும் சேர்</string>
+    <string name="online_name_short">குறைந்தது 2 எழுத்துகள் வேண்டும்.</string>
+    <string name="online_name_long">16 எழுத்துகளுக்குள் வை.</string>
+    <string name="online_name_chars">எழுத்துகள், எண்கள், இடைவெளி மட்டும் பயன்படுத்து.</string>
+    <string name="online_name_blocked">கொஞ்சம் நல்ல பெயரா வை.</string>
+    <string name="online_err_network">இணைப்பு இல்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயற்சி செய்.</string>
+    <string name="online_err_not_found">இந்தக் கோடில் ரூம் இல்லை.</string>
+    <string name="online_err_cant_join">சேர முடியலை: ரூம் நிரம்பிடுச்சு, மூடியாச்சு, அல்லது கோடு தவறு.</string>
+    <string name="online_err_too_late">அதுக்கு நேரம் முடிஞ்சுபோச்சு.</string>
+    <string name="online_err_failed">ஏதோ தவறு நடந்தது. மீண்டும் முயற்சி செய்.</string>
+    <string name="online_share">அழைப்பைப் பகிர்</string>
+    <string name="online_show_qr">QR கோடு காட்டு</string>
+    <string name="online_hide_qr">QR கோடு மறை</string>
+    <string name="online_share_text">என் Chaos Party ரூமில் சேரு! கோடு: %1$s\n%2$s</string>
+    <string name="online_players">ஆட்கள் %1$d/%2$d</string>
+    <string name="online_you">நீ</string>
+    <string name="online_host">ஹோஸ்ட்</string>
+    <string name="online_remove">%1$s-ஐ நீக்கு</string>
+    <string name="online_waiting_host">ஹோஸ்ட் ஆரம்பிக்கக் காத்திருக்கோம்…</string>
+    <string name="online_game">விளையாட்டு</string>
+    <string name="online_rounds">சுற்றுகள்</string>
+    <string name="online_audience">யாருக்காக</string>
+    <string name="online_start">விளையாட்டைத் தொடங்கு</string>
+    <plurals name="online_need_players">
+        <item quantity="one">குறைந்தது %1$d பேர் வேண்டும்.</item>
+        <item quantity="other">குறைந்தது %1$d பேர் வேண்டும்.</item>
+    </plurals>
+    <string name="online_own_language">ஒவ்வொருவருக்கும் கேள்விகள் அவங்க மொழியிலேயே தெரியும்.</string>
+    <string name="online_local_only">நடிச்சுக் காட்டு, பாட்டில் சுத்து, யாருன்னு கண்டுபிடி, வேகமான விரல் ஆகியவை ஒரே போனில் மட்டும்.</string>
+    <string name="online_round_of">சுற்று %1$d / %2$d</string>
+    <string name="online_locked_in">பதிவாயிடுச்சு!</string>
+    <plurals name="online_waiting_for">
+        <item quantity="one">இன்னும் %d பேருக்காகக் காத்திருக்கோம்…</item>
+        <item quantity="other">இன்னும் %d பேருக்காகக் காத்திருக்கோம்…</item>
+    </plurals>
+    <string name="online_reveal_now">இப்பவே காட்டு</string>
+    <string name="online_write_fake">உண்மை மாதிரி தெரியுற ஒரு பொய்யான பதில் எழுது</string>
+    <string name="online_submit">அனுப்பு</string>
+    <string name="online_fake_is_truth">அதுதான் உண்மையான பதில்! பொய்யா ஒண்ணு எழுது.</string>
+    <string name="online_fake_blocked">நல்லபடியா வைப்போம்.</string>
+    <string name="online_pick_truth">எது உண்மையான பதில்?</string>
+    <string name="online_your_answer">உன் பதில்</string>
+    <string name="online_choosing">%1$s தேர்ந்தெடுக்கிறாங்க…</string>
+    <string name="online_truth_or_dare">உண்மையா, சவாலா?</string>
+    <string name="online_truth">உண்மை</string>
+    <string name="online_dare">சவால்</string>
+    <string name="online_answer_in_call">உங்க காலில் சத்தமா பதில் சொல்லு.</string>
+    <string name="online_done">முடிஞ்சது</string>
+    <string name="online_skip">தவிர்</string>
+    <string name="online_waiting_reveal">ஹோஸ்டுக்காகக் காத்திருக்கோம்…</string>
+    <string name="online_next_round">அடுத்த சுற்று</string>
+    <string name="online_final_scores">இறுதி மதிப்பெண்கள்</string>
+    <plurals name="online_votes">
+        <item quantity="one">%d ஓட்டு</item>
+        <item quantity="other">%d ஓட்டுகள்</item>
+    </plurals>
+    <string name="online_the_truth">உண்மையான பதில்</string>
+    <string name="online_tod_done">%1$s செஞ்சுட்டாங்க! +%2$d</string>
+    <string name="online_tod_skipped">%1$s இதைத் தவிர்த்தாங்க.</string>
+    <string name="online_scores">மதிப்பெண்கள்</string>
+    <string name="online_winner">%1$s ஜெயிச்சாங்க!</string>
+    <string name="online_back_to_lobby">லாபிக்குத் திரும்பு</string>
+    <string name="online_leave">ரூமை விட்டு வெளியேறு</string>
+    <string name="online_leave_confirm">இந்த ரூமை விட்டுப் போகணுமா? கோடு வைத்து மீண்டும் சேரலாம்.</string>
+    <string name="online_reconnecting">மீண்டும் இணைக்கிறது…</string>
+    <string name="online_room_closed">இந்த ரூம் மூடப்பட்டது.</string>
+    <string name="online_reactions">ரியாக்ஷன்கள்</string>
+</resources>

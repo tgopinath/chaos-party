@@ -31,3 +31,9 @@ service-account*.json
 google-services.json
 GoogleService-Info.plist
 secrets.properties
+
+# Shared gopinath-apps rules: only our block (firebase/chaos-party.rules) is committed
+firebase/firestore.rules
+firebase/firestore.live-backup.rules
+.firebaserc
+firestore-debug.log

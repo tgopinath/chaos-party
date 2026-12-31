@@ -22,3 +22,6 @@ import kotlinx.serialization.Serializable
 @Serializable object PremiumRoute
 @Serializable data class EditPlayersRoute(val sessionId: Long)
 @Serializable data class ChooseGameRoute(val sessionId: Long)
+/** Online rooms: create or join ([code] prefilled from a chaosparty://join/CODE link or QR code). */
+@Serializable data class OnlineRoute(val code: String? = null)
+@Serializable data class OnlineRoomRoute(val code: String)

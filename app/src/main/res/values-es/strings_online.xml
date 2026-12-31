@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online rooms. Machine-written translation: needs native review (see README). -->
+    <string name="online_title">Jugar en línea</string>
+    <string name="online_home_body">¿Amigos lejos? Cada quien juega desde su propio teléfono.</string>
+    <string name="online_nickname">Tu apodo</string>
+    <string name="online_avatar">Elige un avatar</string>
+    <string name="online_create">Crear una sala</string>
+    <string name="online_join">Unirse</string>
+    <string name="online_code_hint">Código de sala</string>
+    <string name="online_have_code">¿Tienes un código? Únete a una sala</string>
+    <string name="online_rejoin">Volver a la sala %1$s</string>
+    <string name="online_name_short">Usa al menos 2 letras.</string>
+    <string name="online_name_long">Máximo 16 caracteres.</string>
+    <string name="online_name_chars">Usa solo letras, números y espacios.</string>
+    <string name="online_name_blocked">Elige un nombre más amable.</string>
+    <string name="online_err_network">Sin conexión. Revisa tu internet e inténtalo de nuevo.</string>
+    <string name="online_err_not_found">No hay ninguna sala con ese código.</string>
+    <string name="online_err_cant_join">No puedes unirte: la sala está llena, cerrada o el código es incorrecto.</string>
+    <string name="online_err_too_late">Ya es tarde para eso.</string>
+    <string name="online_err_failed">Algo salió mal. Inténtalo de nuevo.</string>
+    <string name="online_share">Compartir invitación</string>
+    <string name="online_show_qr">Mostrar código QR</string>
+    <string name="online_hide_qr">Ocultar código QR</string>
+    <string name="online_share_text">¡Únete a mi sala de Chaos Party! Código: %1$s\n%2$s</string>
+    <string name="online_players">Jugadores %1$d/%2$d</string>
+    <string name="online_you">Tú</string>
+    <string name="online_host">Anfitrión</string>
+    <string name="online_remove">Quitar a %1$s</string>
+    <string name="online_waiting_host">Esperando a que el anfitrión empiece…</string>
+    <string name="online_game">Juego</string>
+    <string name="online_rounds">Rondas</string>
+    <string name="online_audience">Público</string>
+    <string name="online_start">Empezar juego</string>
+    <plurals name="online_need_players">
+        <item quantity="one">Se necesitan al menos %1$d jugadores.</item>
+        <item quantity="other">Se necesitan al menos %1$d jugadores.</item>
+        <item quantity="many">Se necesitan al menos %1$d jugadores.</item>
+    </plurals>
+    <string name="online_own_language">Cada quien ve las preguntas en su propio idioma.</string>
+    <string name="online_local_only">Charadas en la frente, Gira la botella, Adivina quién y Dedo más rápido se juegan en un solo teléfono.</string>
+    <string name="online_round_of">Ronda %1$d de %2$d</string>
+    <string name="online_locked_in">¡Listo!</string>
+    <plurals name="online_waiting_for">
+        <item quantity="one">Esperando a %d jugador más…</item>
+        <item quantity="other">Esperando a %d jugadores más…</item>
+        <item quantity="many">Esperando a %d jugadores más…</item>
+    </plurals>
+    <string name="online_reveal_now">Revelar ahora</string>
+    <string name="online_write_fake">Escribe una respuesta falsa que suene real</string>
+    <string name="online_submit">Enviar</string>
+    <string name="online_fake_is_truth">¡Esa es la respuesta real! Escribe una falsa.</string>
+    <string name="online_fake_blocked">Mantengámoslo amable.</string>
+    <string name="online_pick_truth">¿Cuál respuesta es la real?</string>
+    <string name="online_your_answer">Tu respuesta</string>
+    <string name="online_choosing">%1$s está eligiendo…</string>
+    <string name="online_truth_or_dare">¿Verdad o reto?</string>
+    <string name="online_truth">Verdad</string>
+    <string name="online_dare">Reto</string>
+    <string name="online_answer_in_call">Responde en voz alta en tu llamada.</string>
+    <string name="online_done">Hecho</string>
+    <string name="online_skip">Saltar</string>
+    <string name="online_waiting_reveal">Esperando al anfitrión…</string>
+    <string name="online_next_round">Siguiente ronda</string>
+    <string name="online_final_scores">Ver puntajes finales</string>
+    <plurals name="online_votes">
+        <item quantity="one">%d voto</item>
+        <item quantity="other">%d votos</item>
+        <item quantity="many">%d votos</item>
+    </plurals>
+    <string name="online_the_truth">La verdad</string>
+    <string name="online_tod_done">¡%1$s lo hizo! +%2$d</string>
+    <string name="online_tod_skipped">%1$s se saltó esta.</string>
+    <string name="online_scores">Puntajes</string>
+    <string name="online_winner">¡%1$s gana!</string>
+    <string name="online_back_to_lobby">Volver a la sala de espera</string>
+    <string name="online_leave">Salir de la sala</string>
+    <string name="online_leave_confirm">¿Salir de esta sala? Puedes volver con el código.</string>
+    <string name="online_reconnecting">Reconectando…</string>
+    <string name="online_room_closed">Esta sala se cerró.</string>
+    <string name="online_reactions">Reacciones</string>
+</resources>

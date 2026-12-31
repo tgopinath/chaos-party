@@ -12,6 +12,7 @@ Kotlin · Jetpack Compose · MVVM + Clean Architecture · Hilt · Room · DataSt
 | Party | 4-step setup (players → type → mode → settings), 3‑2‑1 countdown, Random / Choose / Marathon (3, 5, 10 games) |
 | Privacy | Pass-the-phone cover screens with configurable countdown; votes and clues stay hidden until the reveal |
 | Scoring | Real-time animated scoreboard, gold/silver/bronze, tie-aware ranking, round-by-round history, Chaos Champion screen with confetti |
+| Online | **Play online with friends far away**: rooms with a 6-letter code, share link and QR code, 2–12 players each on their own phone, every phone in its own language (see below) |
 | Extras | Spin the Bottle (players seated round the bottle, then a family-safe truth or dare), Tilt Charades (phone on your forehead: nod down for correct, tilt up to pass, or tap; 11 original decks incl. Indian food, festivals, cricket, school days, road trips and weddings, 45/60/90 s rounds, optional **round video recording**), punishment wheel (custom options, 4 themes), achievements, daily challenge, shareable result cards (PNG via share sheet) |
 | Content | 1,004 curated prompts in 8 core packs, 745 more in 7 opt-in themed decks (see below), plus 254 general Bluff Trivia questions (`app/src/main/assets/content/*.json`), custom questions with on-device moderation |
 | Age tiers | Kids / Teens / Adults (Settings, and per party in setup). Kids by default. Every prompt is tagged and the tier filters every pack and mode |
@@ -57,6 +58,27 @@ Party setup → Settings step → **Themed decks**. Pick one or more and the par
 - The 48 themed trivia questions (cricket, Indian food, festivals) use stable facts only and are all Kids. When a picked deck has too little content for a game (for example Bollywood in Bluff Trivia), the game falls back to the full pool.
 - Translated into all 12 languages like every other pack (Indian references are kept on purpose).
 
+### Play online (friends far away)
+
+Home → **Play online**. One player creates a room and shares the 6-letter code (share sheet text with a `chaosparty://join/CODE` link, or a QR code of that link); 2–12 friends join with a nickname and an avatar. Everyone plays on their own phone, usually while on a voice or video call together.
+
+- **Games online:** Who's Most Likely (vote for a player), Would You Rather (A or B), Bluff Trivia (everyone types a fake, then picks the truth) and Truth or Dare (the player in the hot seat picks truth or dare on their phone, everyone sees the prompt and a 60 s timer, and they answer out loud on the call; the host taps Done or Skip). Each round has a deadline; votes stay hidden on the screen until the reveal, which everyone sees together with the scores. The host picks the game, rounds (1–15), audience tier and party type, and moves to the next round.
+- **Local only:** Tilt Charades and Spin the Bottle (physical, one phone in the room), Guess the Person (one secret player chooses clues about themselves in person) and Fastest Finger (reaction times on one shared screen; network lag would pick the winner).
+- **Languages:** the room stores only prompt ids (`ml-0042`, `tv-0101`…); each phone shows the prompt from its own language pack, so a Tamil and a Spanish player see the same question in their languages. Bluff Trivia fakes are shown as written; the truth is shown in each player's language, and a fake that matches the real answer in the writer's language or English is refused.
+- **Safety:** nicknames are 2–16 letters/digits with a block list (English and Indian-language insults, leetspeak folded), also checked by the rules. No free-text chat: only 8 fixed reactions. Prompts follow the room's age tier, and every phone re-checks the tier before showing a prompt. Custom questions are never used online.
+- **Reconnects:** polling stops when the app goes to the background; coming back reads the room and sends a heartbeat at once, so the player keeps their seat (same anonymous user, kept on the phone; the room code is remembered for *Rejoin*). If the host is silent for 40 s, the longest-seated present player's phone becomes host; a host who leaves hands over first. Rooms expire 3 hours after the last game started.
+
+**How it works.** No Firebase SDK and no `google-services.json`: the app talks REST to the shared Firebase project `gopinath-apps` with its public web API key (`chaos.firebaseApiKey` in `gradle.properties`, exposed as `BuildConfig.FIREBASE_API_KEY`).
+- *Auth:* anonymous sign-in through the Identity Toolkit REST API (`accounts:signUp`), ID token refreshed via `securetoken.googleapis.com`; the session is kept in private SharedPreferences (`online/net/AnonAuth.kt`).
+- *Transport:* Firestore REST (`online/net/Firestore.kt`): one document per room, `cp_rooms/{CODE}`, read with GET (polled every 1 s during a round, 2 s otherwise, only in the foreground) and written with small `:commit` updates that use update masks, `REQUEST_TIME` transforms and, for the host's scoring writes, an `updateTime` precondition so a last-second vote is never lost.
+- *Room logic:* `online/room/RoomMachine.kt` is a pure state machine (LOBBY → (WRITE →) VOTE → REVEAL → … → FINAL) that every phone runs on the same document; only the host's phone writes phase changes and scores. Round numbers never restart, so an old game's votes can't count again.
+- *Layout of `cp_rooms/{CODE}`:* `hostUid`, `game`, `tier`, `packs`, `rounds`, `base`, `createdAt`, `expiresAt`, `players.{uid}` (`name`, `avatar`, `lang`, `joinedAt`, `seen`), `scores.{uid}`, `last.{uid}`, `round` (`n`, `phase`, `prompt`, `alt`, `target`, `deadline`, `opts`, `order`, `result`), `votes.{uid}` / `answers.{uid}` (`r`, `c`/`text`, `t`), `reactions.{uid}` (`e`, `t`), `used`, `kicked`.
+- *Rules:* `firebase/chaos-party.rules` holds only the CHAOS PARTY block for the shared rules: members-only reads until expiry; join adds only your own seat (max 12, valid nickname/avatar/language, not if removed); one vote/answer per player per round, only your own, in the right phase, before `round.deadline` (`request.time`), with valid choices (a player, a/b, an option that isn't yours, truth/dare only for the hot seat); only the host changes the game, round, phase and scores (round number +0/+1, deadline within 5 minutes); host take-over only after a 30 s silent heartbeat; reactions 0–7, one per 2 s; no listing; anyone may delete an expired room.
+
+**Tests.** `./gradlew :app:testDebugUnitTest` covers the state machine and scoring (`RoomMachineTest`), the REST/auth clients with a fake HTTP layer (`RestClientTest`), nicknames and per-language prompts (`OnlineContentTest`) and 360 dp screenshots in English, Tamil and Spanish (`OnlineScreensTest` → `app/build/screens/online-*.png`). `scripts/test-online.sh` starts the local Firestore emulator (Java 11+, `~/.cache/firebase/emulators`) and runs `EmulatorRoomTest`: the real rules and the app's REST client end to end (21 tests). Nothing touches the live project.
+
+**Deploying the rules** (shared project: never deploy this repo's file on its own). `node scripts/merge-rules.mjs` (needs the signed-in Firebase CLI; it writes a temporary `.firebaserc` and removes it) reads the live rules, swaps in only the CHAOS PARTY block and writes the git-ignored `firebase/firestore.rules`; run the emulator tests, then `npx firebase-tools deploy --only firestore:rules --project gopinath-apps`. Also add a Firestore TTL policy on `cp_rooms` / `expiresAt` so expired rooms are deleted.
+
 ### Age tiers
 
 Every prompt carries `"rating": "kids" | "teen" | "adult"`. A tier shows its own rating and everything below it. An unknown rating counts as adult, so a mistagged prompt can never leak down.
@@ -84,7 +106,7 @@ The tier is a hard filter. When a pool is too small, `ContentRepository.filter` 
 - **Tests:** `TranslationsTest` fails if any UI string, plural, array item, pack item, trivia answer or charades deck is missing in any language, if placeholders differ, if Indic text lacks its script, if Spanish/Portuguese/Indonesian/French text contains English function words or is a copy of the English (proper nouns aside), or if `locales_config`, the picker and the resource folders disagree. `LocaleScreensTest` renders key screens in Tamil, Malayalam, Spanish and English at 360 dp, fails on any cut-off text and writes screenshots to `app/build/screens/locale-*.png`.
 - **Still English by design:** round-history summaries already saved in the database (written by the game engines), player names, the "Chaos Party" brand and the share-card header.
 
-The app works fully offline and needs no account. The only runtime permissions are camera and microphone, asked only when a player turns on *Record this round* in Tilt Charades (camera hardware is optional in the manifest, so phones without one can still install). Tilt Charades reads the gravity sensor, which needs no permission.
+The app works fully offline and needs no account; only the optional *Play online* rooms use the network (anonymous, no sign-up). The only runtime permissions are camera and microphone, asked only when a player turns on *Record this round* in Tilt Charades (camera hardware is optional in the manifest, so phones without one can still install). Tilt Charades reads the gravity sensor, which needs no permission.
 
 ## Project layout
 
@@ -93,8 +115,9 @@ app/src/main/java/com/chaosparty/app/
   core/        design system (theme, components, effects), audio + haptics, share cards
   data/        Room (entities, DAOs, database), DataStore settings, content seeder, repositories
   domain/      models, game catalog, game engine + 5 game engines, rules (achievements, awards, moderation)
-  features/    onboarding, home, games, party (+setup), play (game UIs), results, wheel, profile, settings, shell
+  features/    onboarding, home, games, party (+setup), play (game UIs), results, wheel, profile, settings, shell, online (room screens)
   monetization/ BillingManager, EntitlementRepository
+  online/      online rooms: net (HTTP, Firestore REST, anonymous auth), room (model, state machine, prompts, nicknames), OnlineRooms
   navigation/  routes + NavHost
 ```
 
@@ -179,7 +202,7 @@ Outputs: `app/build/outputs/bundle/release/app-release.aab` and `app/build/outpu
 ### Play Console checklist
 
 - Create the in-app product **`chaos_party_premium`** (one-time, non-consumable).
-- Fill in the Data safety form: no personal data is collected or shared (round videos stay on the device unless the player shares them) and the app shows no ads. Camera and microphone are used only for the optional round recording.
+- Fill in the Data safety form: the app shows no ads and round videos stay on the device unless the player shares them. *Play online* sends the nickname, avatar, app language, votes, Bluff Trivia answers and reactions to Firebase (Google) under an anonymous user id; rooms are deleted after they expire (3 h, TTL). Declare that as app activity / user content, not shared, deletable. Camera and microphone are used only for the optional round recording.
 - Content rating: party/humor. The age tier defaults to Kids; Teens and Adults are opt-in (Adults is grown-up themes, never explicit).
 - Change `applicationId` in `app/build.gradle.kts` before the first upload if you want a different package name; it can't change afterwards.
 

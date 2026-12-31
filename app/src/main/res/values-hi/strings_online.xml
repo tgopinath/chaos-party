@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Online rooms. Machine-written translation: needs native review (see README). -->
+    <string name="online_title">ऑनलाइन खेलो</string>
+    <string name="online_home_body">दोस्त दूर हैं? सब अपने-अपने फ़ोन पर खेलें।</string>
+    <string name="online_nickname">तुम्हारा निकनेम</string>
+    <string name="online_avatar">अवतार चुनो</string>
+    <string name="online_create">रूम बनाओ</string>
+    <string name="online_join">जुड़ो</string>
+    <string name="online_code_hint">रूम कोड</string>
+    <string name="online_have_code">कोड है? रूम में जुड़ो</string>
+    <string name="online_rejoin">रूम %1$s में फिर से जुड़ो</string>
+    <string name="online_name_short">कम से कम 2 अक्षर लिखो।</string>
+    <string name="online_name_long">16 अक्षरों तक ही रखो।</string>
+    <string name="online_name_chars">सिर्फ़ अक्षर, अंक और स्पेस इस्तेमाल करो।</string>
+    <string name="online_name_blocked">कोई अच्छा-सा नाम चुनो।</string>
+    <string name="online_err_network">इंटरनेट नहीं है। कनेक्शन जाँचो और फिर कोशिश करो।</string>
+    <string name="online_err_not_found">इस कोड का कोई रूम नहीं है।</string>
+    <string name="online_err_cant_join">नहीं जुड़ सकते: रूम भरा है, बंद है, या कोड गलत है।</string>
+    <string name="online_err_too_late">उसके लिए देर हो गई।</string>
+    <string name="online_err_failed">कुछ गड़बड़ हो गई। फिर कोशिश करो।</string>
+    <string name="online_share">न्योता भेजो</string>
+    <string name="online_show_qr">QR कोड दिखाओ</string>
+    <string name="online_hide_qr">QR कोड छिपाओ</string>
+    <string name="online_share_text">मेरे Chaos Party रूम में आओ! कोड: %1$s\n%2$s</string>
+    <string name="online_players">खिलाड़ी %1$d/%2$d</string>
+    <string name="online_you">तुम</string>
+    <string name="online_host">होस्ट</string>
+    <string name="online_remove">%1$s को हटाओ</string>
+    <string name="online_waiting_host">होस्ट के शुरू करने का इंतज़ार…</string>
+    <string name="online_game">खेल</string>
+    <string name="online_rounds">राउंड</string>
+    <string name="online_audience">किसके लिए</string>
+    <string name="online_start">खेल शुरू करो</string>
+    <plurals name="online_need_players">
+        <item quantity="one">कम से कम %1$d खिलाड़ी चाहिए।</item>
+        <item quantity="other">कम से कम %1$d खिलाड़ी चाहिए।</item>
+    </plurals>
+    <string name="online_own_language">हर किसी को सवाल उसकी अपनी भाषा में दिखते हैं।</string>
+    <string name="online_local_only">माथे पे क्या है?, बोतल घुमाओ, पहचानो कौन और सबसे तेज़ उंगली एक ही फ़ोन पर खेले जाते हैं।</string>
+    <string name="online_round_of">राउंड %1$d / %2$d</string>
+    <string name="online_locked_in">पक्का हो गया!</string>
+    <plurals name="online_waiting_for">
+        <item quantity="one">और %d खिलाड़ी का इंतज़ार…</item>
+        <item quantity="other">और %d खिलाड़ियों का इंतज़ार…</item>
+    </plurals>
+    <string name="online_reveal_now">अभी दिखाओ</string>
+    <string name="online_write_fake">ऐसा नकली जवाब लिखो जो सच लगे</string>
+    <string name="online_submit">भेजो</string>
+    <string name="online_fake_is_truth">यही तो असली जवाब है! कोई नकली जवाब लिखो।</string>
+    <string name="online_fake_blocked">थोड़ा अच्छा लिखो।</string>
+    <string name="online_pick_truth">कौन-सा जवाब असली है?</string>
+    <string name="online_your_answer">तुम्हारा जवाब</string>
+    <string name="online_choosing">%1$s चुन रहे हैं…</string>
+    <string name="online_truth_or_dare">सच या हिम्मत?</string>
+    <string name="online_truth">सच</string>
+    <string name="online_dare">हिम्मत</string>
+    <string name="online_answer_in_call">अपनी कॉल पर ज़ोर से जवाब दो।</string>
+    <string name="online_done">हो गया</string>
+    <string name="online_skip">छोड़ो</string>
+    <string name="online_waiting_reveal">होस्ट का इंतज़ार…</string>
+    <string name="online_next_round">अगला राउंड</string>
+    <string name="online_final_scores">आख़िरी स्कोर देखो</string>
+    <plurals name="online_votes">
+        <item quantity="one">%d वोट</item>
+        <item quantity="other">%d वोट</item>
+    </plurals>
+    <string name="online_the_truth">असली जवाब</string>
+    <string name="online_tod_done">%1$s ने कर दिखाया! +%2$d</string>
+    <string name="online_tod_skipped">%1$s ने इसे छोड़ दिया।</string>
+    <string name="online_scores">स्कोर</string>
+    <string name="online_winner">%1$s जीत गए!</string>
+    <string name="online_back_to_lobby">लॉबी में वापस</string>
+    <string name="online_leave">रूम छोड़ो</string>
+    <string name="online_leave_confirm">यह रूम छोड़ना है? कोड से फिर जुड़ सकते हो।</string>
+    <string name="online_reconnecting">फिर से जुड़ रहे हैं…</string>
+    <string name="online_room_closed">यह रूम बंद हो गया है।</string>
+    <string name="online_reactions">रिएक्शन</string>
+</resources>

@@ -1,0 +1,136 @@
+    // ── CHAOS PARTY (begin) — online party rooms for the Chaos Party Android app: cp_rooms/{CODE}, one document per room.
+    // The app talks REST with anonymous auth; there is no server code, so every rule below is enforced here.
+    // • Only room members read a room, and only until it expires (expiresAt; a TTL policy on cp_rooms.expiresAt deletes it).
+    // • Joining adds only your own seat: at most 12 seats, a valid nickname/avatar/language, never after the host removed you.
+    // • Each player writes only their own vote or answer: once per round, in that phase, before the round deadline (request.time).
+    // • Only the host changes the game, round, prompts, phase and scores. Any player may take over when the host's
+    //   heartbeat is over 30 s old; a leaving host hands over in the same write.
+    // • Reactions are a fixed set (index 0–7), one per player every 2 s. There is no free-text chat.
+    function cpAuthed() { return request.auth != null; }
+    function cpUid() { return request.auth.uid; }
+    function cpLive(r) { return r.expiresAt > request.time; }
+    function cpIn(r) { return cpAuthed() && cpUid() in r.players; }
+    function cpHost(r) { return cpAuthed() && r.hostUid == cpUid(); }
+    function cpOwnKey(field) { return request.resource.data[field].diff(resource.data[field]).affectedKeys().hasOnly([cpUid()]); }
+    function cpGames() { return ['most_likely', 'would_you_rather', 'bluff_trivia', 'truth_or_dare']; }
+    function cpName(n) {
+      return n is string && n.size() >= 2 && n.size() <= 32
+        && n.matches('^[\\p{L}\\p{M}\\p{N} ._-]+$') && n.matches('.*\\p{L}.*')
+        && !n.lower().matches('.*(fuck|cunt|bitch|bastard|asshole|pussy|whore|slut|porn|nazi|hitler|nigg|fagg|retard|chutiya|madarchod|behenchod|bhenchod).*');
+    }
+    function cpPlayerOk(p) {
+      return p.keys().hasOnly(['name', 'avatar', 'lang', 'joinedAt', 'seen'])
+        && cpName(p.name) && p.avatar is int && p.avatar >= 0 && p.avatar < 20
+        && p.lang in ['en', 'ta', 'hi', 'te', 'kn', 'ml', 'bn', 'mr', 'es', 'pt', 'id', 'fr']
+        && p.joinedAt is timestamp && p.seen == request.time;
+    }
+    function cpSettingsOk(d) {
+      return d.game in cpGames() && d.tier in ['kids', 'teen', 'adult']
+        && d.packs is list && d.packs.size() <= 20 && d.rounds is int && d.rounds >= 1 && d.rounds <= 15 && d.base is int
+        && d.expiresAt is timestamp && d.expiresAt > request.time && d.expiresAt <= request.time + duration.value(4, 'h');
+    }
+    function cpRoundOk(r, before) {
+      return r.keys().hasOnly(['n', 'phase', 'prompt', 'alt', 'target', 'deadline', 'opts', 'order', 'result'])
+        && r.phase in ['lobby', 'write', 'vote', 'reveal', 'final']
+        && r.n is int && (r.n == before.n || r.n == before.n + 1)
+        && r.prompt is string && r.prompt.size() <= 24 && r.alt is string && r.alt.size() <= 24
+        && r.target is string && r.result in ['', 'done', 'skip']
+        && (r.deadline == null || (r.deadline is timestamp && r.deadline > request.time && r.deadline <= request.time + duration.value(5, 'm')))
+        && r.opts is map && r.opts.size() <= 13 && r.order is list && r.order.size() <= 13;
+    }
+    function cpNewRoom(code) {
+      let d = request.resource.data;
+      let fields = ['v', 'code', 'hostUid', 'game', 'tier', 'packs', 'rounds', 'base', 'createdAt', 'expiresAt', 'players', 'scores',
+                    'last', 'round', 'votes', 'answers', 'reactions', 'used', 'kicked'];
+      return cpAuthed() && code.matches('^[A-HJ-NP-Z]{6}$')
+        && d.keys().hasOnly(fields) && d.keys().hasAll(fields)
+        && d.v == 1 && d.code == code && d.hostUid == cpUid() && d.createdAt == request.time && d.base == 0
+        && cpSettingsOk(d)
+        && d.players.keys().hasOnly([cpUid()]) && cpPlayerOk(d.players[cpUid()]) && d.players[cpUid()].joinedAt == request.time
+        && d.round.phase == 'lobby' && d.round.n == 0 && cpRoundOk(d.round, d.round)
+        && d.scores.size() == 0 && d.last.size() == 0 && d.votes.size() == 0 && d.answers.size() == 0
+        && d.reactions.size() == 0 && d.used.size() == 0 && d.kicked.size() == 0;
+    }
+    // A new seat for the caller (not a member yet, so this is checked without read access).
+    function cpJoin(keys) {
+      let b = resource.data;
+      let d = request.resource.data;
+      return cpAuthed() && !(cpUid() in b.players) && !(cpUid() in b.kicked) && b.round.phase != 'final'
+        && keys.hasOnly(['players']) && cpOwnKey('players') && d.players.size() <= 12
+        && cpPlayerOk(d.players[cpUid()]) && d.players[cpUid()].joinedAt == request.time;
+    }
+    // Heartbeat / nickname change, or leaving (a host leaves through cpHostUpdate, handing over first).
+    function cpSelf(keys) {
+      let b = resource.data;
+      let d = request.resource.data;
+      return cpIn(b) && keys.hasOnly(['players']) && cpOwnKey('players')
+        && ((cpUid() in d.players && cpPlayerOk(d.players[cpUid()]) && d.players[cpUid()].joinedAt == b.players[cpUid()].joinedAt)
+            || (!(cpUid() in d.players) && b.hostUid != cpUid()));
+    }
+    function cpChoiceOk(b, c) {
+      return (b.game == 'most_likely' && c in b.players)
+        || (b.game == 'would_you_rather' && c in ['a', 'b'])
+        || (b.game == 'truth_or_dare' && b.round.target == cpUid() && c in ['truth', 'dare'])
+        || (b.game == 'bluff_trivia' && c in b.round.opts && !(cpUid() in b.round.opts[c]));
+    }
+    // Once per round: an earlier entry must belong to an earlier round.
+    function cpFirst(m) { return !(cpUid() in m) || m[cpUid()].r != resource.data.round.n; }
+    function cpVote(keys) {
+      let b = resource.data;
+      let v = request.resource.data.votes[cpUid()];
+      return cpIn(b) && keys.hasOnly(['votes']) && cpOwnKey('votes')
+        && b.round.phase == 'vote' && request.time < b.round.deadline && cpFirst(b.votes)
+        && v.keys().hasOnly(['r', 'c', 't']) && v.r == b.round.n && v.t == request.time && v.c is string && cpChoiceOk(b, v.c);
+    }
+    function cpAnswer(keys) {
+      let b = resource.data;
+      let a = request.resource.data.answers[cpUid()];
+      return cpIn(b) && keys.hasOnly(['answers']) && cpOwnKey('answers')
+        && b.game == 'bluff_trivia' && b.round.phase == 'write' && request.time < b.round.deadline && cpFirst(b.answers)
+        && a.keys().hasOnly(['r', 'text', 't']) && a.r == b.round.n && a.t == request.time
+        && a.text is string && a.text.size() >= 1 && a.text.size() <= 60;
+    }
+    function cpReact(keys) {
+      let b = resource.data;
+      let e = request.resource.data.reactions[cpUid()];
+      return cpIn(b) && keys.hasOnly(['reactions']) && cpOwnKey('reactions')
+        && e.keys().hasOnly(['e', 't']) && e.e is int && e.e >= 0 && e.e < 8 && e.t == request.time
+        && (!(cpUid() in b.reactions) || b.reactions[cpUid()].t + duration.value(2, 's') < request.time);
+    }
+    // The host runs the game. Seats can only be removed here (a kick or the host leaving), never added or edited.
+    function cpHostUpdate(keys) {
+      let b = resource.data;
+      let d = request.resource.data;
+      return cpHost(b)
+        && keys.hasOnly(['hostUid', 'game', 'tier', 'packs', 'rounds', 'base', 'expiresAt', 'round', 'scores', 'last', 'used', 'kicked', 'players'])
+        && d.hostUid in d.players
+        && (d.game == b.game && d.tier == b.tier && d.packs == b.packs && d.rounds == b.rounds && d.base == b.base && d.expiresAt == b.expiresAt
+            || cpSettingsOk(d))
+        && (d.round == b.round || cpRoundOk(d.round, b.round))
+        && d.scores is map && d.scores.size() <= 50 && d.last is map && d.last.size() <= 50
+        && d.used is list && d.used.size() <= 300 && d.kicked is list && d.kicked.size() <= 50
+        && d.players.diff(b.players).addedKeys().size() == 0 && d.players.diff(b.players).changedKeys().size() == 0;
+    }
+    function cpTakeOver(keys) {
+      let b = resource.data;
+      return cpIn(b) && keys.hasOnly(['hostUid']) && request.resource.data.hostUid == cpUid()
+        && (!(b.hostUid in b.players) || b.players[b.hostUid].seen < request.time - duration.value(30, 's'));
+    }
+
+    // The changed keys pick the one action a write can be (each check starts with its key set, so only one runs in full).
+    function cpUpdate(keys) {
+      return (keys.hasOnly(['players']) && (cpJoin(keys) || cpSelf(keys)))
+        || (keys.hasOnly(['votes']) && cpVote(keys))
+        || (keys.hasOnly(['answers']) && cpAnswer(keys))
+        || (keys.hasOnly(['reactions']) && cpReact(keys))
+        || (keys.hasOnly(['hostUid']) && cpTakeOver(keys))
+        || cpHostUpdate(keys);
+    }
+
+    match /cp_rooms/{code} {
+      allow get: if cpIn(resource.data) && cpLive(resource.data);
+      allow create: if cpNewRoom(code);
+      allow update: if cpLive(resource.data) && cpUpdate(request.resource.data.diff(resource.data).affectedKeys());
+      allow delete: if cpHost(resource.data) || (cpAuthed() && !cpLive(resource.data));
+    }
+    // ── CHAOS PARTY (end)

@@ -22,6 +22,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "PRIVACY_POLICY_URL", "\"${prop("chaos.privacyPolicyUrl").ifBlank { "https://example.com/chaos-party/privacy" }}\"")
         buildConfigField("String", "TERMS_URL", "\"${prop("chaos.termsUrl").ifBlank { "https://example.com/chaos-party/terms" }}\"")
+        // Online rooms: Firebase project gopinath-apps over REST. A public web API key (same as the web apps'); no google-services.json.
+        buildConfigField("String", "FIREBASE_API_KEY", "\"${prop("chaos.firebaseApiKey")}\"")
         buildConfigField("String", "STORE_URL", "\"https://play.google.com/store/apps/details?id=com.chaosparty.app\"")
     }
 
@@ -98,6 +100,9 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
 
     implementation(libs.billing.ktx)
+
+    // Online rooms: QR code for the room invite (encoder only, pure Java).
+    implementation(libs.zxing.core)
 
     // Tilt Charades "Record this round": front camera + mic, word/timer overlay, MP4 (H.264/AAC).
     implementation(libs.camera.core)
