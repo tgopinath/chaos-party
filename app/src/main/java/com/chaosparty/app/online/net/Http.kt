@@ -20,7 +20,11 @@ class UrlConnectionHttp(private val timeoutMs: Int = 10_000) : Http {
         withContext(Dispatchers.IO) {
             val c = URL(url).openConnection() as HttpURLConnection
             try {
-                c.requestMethod = method
+                // HttpURLConnection has no PATCH: Firebase accepts POST with a method override.
+                if (method == "PATCH") {
+                    c.requestMethod = "POST"
+                    c.setRequestProperty("X-HTTP-Method-Override", "PATCH")
+                } else c.requestMethod = method
                 c.connectTimeout = timeoutMs
                 c.readTimeout = timeoutMs
                 c.useCaches = false

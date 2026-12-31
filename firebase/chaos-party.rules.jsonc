@@ -1,0 +1,118 @@
+    // ── CHAOS PARTY (begin)
+    // Online party rooms for the Chaos Party Android app (Realtime Database REST + anonymous auth, no server code).
+    // Only this block belongs to Chaos Party; scripts/rules/merge-rules.mjs swaps it into the live gopinath-apps rules.
+    // Rooms: cp_rooms/{CODE}.
+    // • Only members read a room, and only until meta/expires; nobody lists rooms. Anyone may delete an expired room.
+    // • Joining claims one free seat (seats/0–11) with your own entry (players/{uid}): at most 12, valid nickname/avatar/language, never after a kick.
+    // • Each player writes only votes/{uid} or answers/{uid}: once per round (r = round/n), in that phase, before
+    //   round/deadline (now), until the host closes the round, with a valid choice.
+    // • Only the host (meta/host) changes meta, round, scores, used and kicked. Any member may take over as host when
+    //   the host's heartbeat (players/{host}/seen) is over 30 s old; a leaving host hands over in the same write.
+    // • Reactions: a fixed set (index 0–7), one per player every 2 s. No free-text chat.
+    "cp_rooms": {
+      "$code": {
+        ".read": "auth != null && data.child('players/' + auth.uid).exists() && data.child('meta/expires').val() > now",
+        ".write": "auth != null && (((!data.exists() || data.child('meta/expires').val() < now) && newData.child('meta/host').val() == auth.uid && newData.child('seats/0').val() == auth.uid && newData.child('players/' + auth.uid + '/seat').val() == 0 && !newData.child('seats/1').exists() && !newData.child('seats/2').exists() && !newData.child('seats/3').exists() && !newData.child('seats/4').exists() && !newData.child('seats/5').exists() && !newData.child('seats/6').exists() && !newData.child('seats/7').exists() && !newData.child('seats/8').exists() && !newData.child('seats/9').exists() && !newData.child('seats/10').exists() && !newData.child('seats/11').exists() && newData.child('round/phase').val() == 'lobby' && newData.child('round/n').val() == 0 && newData.child('meta/base').val() == 0 && !newData.child('votes').exists() && !newData.child('answers').exists() && !newData.child('reactions').exists() && !newData.child('scores').exists() && !newData.child('last').exists() && !newData.child('kicked').exists() && !newData.child('used').exists()) || (!newData.exists() && (data.child('meta/expires').val() < now || data.child('meta/host').val() == auth.uid)))",
+        ".validate": "$code.matches(/^[A-HJ-NP-Z]{6}$/) && newData.hasChildren(['meta', 'players', 'round'])",
+        "meta": {
+          ".write": "auth != null && data.child('host').val() == auth.uid && data.child('expires').val() > now",
+          ".validate": "newData.hasChildren(['host', 'game', 'tier', 'packs', 'rounds', 'base', 'created', 'expires'])",
+          "host": {
+            ".write": "auth != null && newData.val() == auth.uid && root.child('cp_rooms/' + $code + '/players/' + auth.uid).exists() && root.child('cp_rooms/' + $code + '/meta/expires').val() > now && (!root.child('cp_rooms/' + $code + '/players/' + data.val()).exists() || root.child('cp_rooms/' + $code + '/players/' + data.val() + '/seen').val() < now - 30000)",
+            ".validate": "newData.isString() && newData.parent().parent().child('players/' + newData.val()).exists()"
+          },
+          "game": { ".validate": "newData.isString() && newData.val().matches(/^(most_likely|would_you_rather|bluff_trivia|truth_or_dare)$/)" },
+          "tier": { ".validate": "newData.isString() && newData.val().matches(/^(kids|teen|adult)$/)" },
+          "packs": { ".validate": "newData.isString() && newData.val().length <= 200" },
+          "rounds": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 15 && newData.val() % 1 == 0" },
+          "base": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 == 0" },
+          "created": { ".validate": "data.exists() ? newData.val() == data.val() : newData.val() == now" },
+          "expires": { ".validate": "newData.isNumber() && (newData.val() == data.val() || (newData.val() > now && newData.val() <= now + 14400000))" },
+          "$other": { ".validate": false }
+        },
+        // Seats 0–11 cap the room at 12. A seat is claimed together with the player entry; seat holders are readable to
+        // any signed-in guest so a joiner can pick a free seat (uids only, nothing else).
+        "seats": {
+          ".read": "auth != null",
+          "$seat": {
+            ".write": "auth != null && root.child('cp_rooms/' + $code + '/meta/expires').val() > now && ((!data.exists() && newData.val() == auth.uid && !root.child('cp_rooms/' + $code + '/players/' + auth.uid).exists() && !root.child('cp_rooms/' + $code + '/kicked/' + auth.uid).exists() && root.child('cp_rooms/' + $code + '/round/phase').val() != 'final') || (!newData.exists() && (data.val() == auth.uid || root.child('cp_rooms/' + $code + '/meta/host').val() == auth.uid)))",
+            ".validate": "$seat.matches(/^([0-9]|1[01])$/) && newData.isString() && newData.parent().parent().child('players/' + newData.val() + '/seat').val() + '' == $seat"
+          }
+        },
+        "players": {
+          "$uid": {
+            ".write": "auth != null && root.child('cp_rooms/' + $code + '/meta/expires').val() > now && ((auth.uid == $uid && (data.exists() || (!root.child('cp_rooms/' + $code + '/kicked/' + $uid).exists() && root.child('cp_rooms/' + $code + '/round/phase').val() != 'final')) && (newData.exists() || root.child('cp_rooms/' + $code + '/meta/host').val() != auth.uid || newData.parent().parent().child('meta/host').val() != auth.uid)) || (!newData.exists() && root.child('cp_rooms/' + $code + '/meta/host').val() == auth.uid && $uid != auth.uid))",
+            ".validate": "newData.hasChildren(['seat', 'name', 'avatar', 'lang', 'joined', 'seen']) && newData.parent().parent().child('seats/' + newData.child('seat').val()).val() == $uid && (!data.exists() || newData.child('seat').val() == data.child('seat').val())",
+            "seat": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 11 && newData.val() % 1 == 0" },
+            "name": { ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 32 && !newData.val().matches(/[<>{}\\[\\]\"\\/\\\\@#$%^&*=+|~`:;!?,()]/) && !newData.val().toLowerCase().matches(/(fuck|cunt|bitch|bastard|asshole|pussy|whore|slut|porn|nazi|hitler|nigg|fagg|retard|chutiya|madarchod|behenchod|bhenchod)/)" },
+            "avatar": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 20 && newData.val() % 1 == 0" },
+            "lang": { ".validate": "newData.isString() && newData.val().matches(/^(en|ta|hi|te|kn|ml|bn|mr|es|pt|id|fr)$/)" },
+            "joined": { ".validate": "data.exists() ? newData.val() == data.val() : newData.val() == now" },
+            "seen": { ".validate": "newData.val() == now" },
+            "$other": { ".validate": false }
+          }
+        },
+        "round": {
+          ".write": "auth != null && root.child('cp_rooms/' + $code + '/meta/host').val() == auth.uid && root.child('cp_rooms/' + $code + '/meta/expires').val() > now",
+          ".validate": "newData.hasChildren(['n', 'phase'])",
+          "n": { ".validate": "newData.isNumber() && (data.exists() ? (newData.val() == data.val() || newData.val() == data.val() + 1) : newData.val() == 0)" },
+          "phase": { ".validate": "newData.isString() && newData.val().matches(/^(lobby|write|vote|reveal|final)$/)" },
+          "prompt": { ".validate": "newData.isString() && newData.val().length <= 24" },
+          "alt": { ".validate": "newData.isString() && newData.val().length <= 24" },
+          "target": { ".validate": "newData.isString() && newData.val().length <= 128" },
+          "deadline": { ".validate": "newData.isNumber() && (newData.val() == data.val() || (newData.val() > now && newData.val() <= now + 300000))" },
+          "closed": { ".validate": "newData.isBoolean()" },
+          "opts": { "$opt": { "$author": { ".validate": "newData.val() == true" } } },
+          "order": { ".validate": "newData.isString() && newData.val().length <= 120" },
+          "result": { ".validate": "newData.isString() && newData.val().matches(/^(done|skip)$/)" },
+          "$other": { ".validate": false }
+        },
+        "scores": {
+          ".write": "auth != null && root.child('cp_rooms/' + $code + '/meta/host').val() == auth.uid && root.child('cp_rooms/' + $code + '/meta/expires').val() > now",
+          "$uid": { ".validate": "newData.isNumber() && newData.val() % 1 == 0" }
+        },
+        "last": {
+          ".write": "auth != null && root.child('cp_rooms/' + $code + '/meta/host').val() == auth.uid && root.child('cp_rooms/' + $code + '/meta/expires').val() > now",
+          "$uid": { ".validate": "newData.isNumber() && newData.val() % 1 == 0" }
+        },
+        "used": {
+          ".write": "auth != null && root.child('cp_rooms/' + $code + '/meta/host').val() == auth.uid && root.child('cp_rooms/' + $code + '/meta/expires').val() > now",
+          ".validate": "newData.isString() && newData.val().length <= 4000"
+        },
+        "kicked": {
+          ".write": "auth != null && root.child('cp_rooms/' + $code + '/meta/host').val() == auth.uid && root.child('cp_rooms/' + $code + '/meta/expires').val() > now",
+          "$uid": { ".validate": "newData.val() == true" }
+        },
+        "votes": {
+          "$uid": {
+            ".write": "auth != null && auth.uid == $uid && newData.exists() && root.child('cp_rooms/' + $code + '/players/' + auth.uid).exists() && root.child('cp_rooms/' + $code + '/meta/expires').val() > now && root.child('cp_rooms/' + $code + '/round/phase').val() == 'vote' && root.child('cp_rooms/' + $code + '/round/closed').val() != true && now < root.child('cp_rooms/' + $code + '/round/deadline').val() && (!data.exists() || data.child('r').val() != root.child('cp_rooms/' + $code + '/round/n').val())",
+            ".validate": "newData.hasChildren(['r', 'c', 't']) && newData.child('r').val() == root.child('cp_rooms/' + $code + '/round/n').val() && newData.child('t').val() == now && newData.child('c').isString() && ((root.child('cp_rooms/' + $code + '/meta/game').val() == 'most_likely' && root.child('cp_rooms/' + $code + '/players/' + newData.child('c').val()).exists()) || (root.child('cp_rooms/' + $code + '/meta/game').val() == 'would_you_rather' && newData.child('c').val().matches(/^(a|b)$/)) || (root.child('cp_rooms/' + $code + '/meta/game').val() == 'truth_or_dare' && root.child('cp_rooms/' + $code + '/round/target').val() == auth.uid && newData.child('c').val().matches(/^(truth|dare)$/)) || (root.child('cp_rooms/' + $code + '/meta/game').val() == 'bluff_trivia' && (newData.child('c').val() == 'T' || (root.child('cp_rooms/' + $code + '/round/opts/' + newData.child('c').val()).exists() && !root.child('cp_rooms/' + $code + '/round/opts/' + newData.child('c').val() + '/' + auth.uid).exists()))))",
+            "r": { ".validate": true },
+            "c": { ".validate": "newData.val().length <= 128" },
+            "t": { ".validate": true },
+            "$other": { ".validate": false }
+          }
+        },
+        "answers": {
+          "$uid": {
+            ".write": "auth != null && auth.uid == $uid && newData.exists() && root.child('cp_rooms/' + $code + '/players/' + auth.uid).exists() && root.child('cp_rooms/' + $code + '/meta/expires').val() > now && root.child('cp_rooms/' + $code + '/meta/game').val() == 'bluff_trivia' && root.child('cp_rooms/' + $code + '/round/phase').val() == 'write' && root.child('cp_rooms/' + $code + '/round/closed').val() != true && now < root.child('cp_rooms/' + $code + '/round/deadline').val() && (!data.exists() || data.child('r').val() != root.child('cp_rooms/' + $code + '/round/n').val())",
+            ".validate": "newData.hasChildren(['r', 'text', 't']) && newData.child('r').val() == root.child('cp_rooms/' + $code + '/round/n').val() && newData.child('t').val() == now",
+            "r": { ".validate": true },
+            "text": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60" },
+            "t": { ".validate": true },
+            "$other": { ".validate": false }
+          }
+        },
+        "reactions": {
+          "$uid": {
+            ".write": "auth != null && auth.uid == $uid && newData.exists() && root.child('cp_rooms/' + $code + '/players/' + auth.uid).exists() && root.child('cp_rooms/' + $code + '/meta/expires').val() > now && (!data.exists() || data.child('t').val() + 2000 < now)",
+            ".validate": "newData.hasChildren(['e', 't']) && newData.child('t').val() == now",
+            "e": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 8 && newData.val() % 1 == 0" },
+            "t": { ".validate": true },
+            "$other": { ".validate": false }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+    // ── CHAOS PARTY (end)

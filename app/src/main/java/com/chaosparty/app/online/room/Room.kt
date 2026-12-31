@@ -4,6 +4,7 @@ import com.chaosparty.app.domain.model.AgeTier
 import com.chaosparty.app.domain.model.Avatars
 import com.chaosparty.app.domain.model.GameId
 import java.time.Instant
+import kotlinx.serialization.json.*
 
 /**
  * Games that work with everyone on their own phone. Turn/vote based only; the others stay local-only:
@@ -31,7 +32,7 @@ object Reactions {
     val all = listOf("😂", "😱", "🔥", "👏", "🤯", "😇", "💀", "🙈")
 }
 
-data class RoomPlayer(val uid: String, val name: String, val avatar: Int, val lang: String, val joinedAt: Instant, val seen: Instant) {
+data class RoomPlayer(val uid: String, val name: String, val avatar: Int, val lang: String, val joinedAt: Instant, val seen: Instant, val seat: Int = 0) {
     val emoji get() = Avatars.all.getOrElse(avatar) { Avatars.all.first() }
 }
 
@@ -53,6 +54,8 @@ data class Round(
     val options: Map<String, List<String>> = emptyMap(),
     val order: List<String> = emptyList(),
     val result: String = "",
+    /** Set by the host just before scoring: no more votes or answers are accepted. */
+    val closed: Boolean = false,
 )
 
 data class Room(
@@ -99,51 +102,84 @@ data class Room(
     }
 }
 
-/** Firestore document ⇄ [Room]. Unknown or malformed fields fall back to safe defaults. */
+/**
+ * Realtime Database JSON ⇄ [Room]. Layout of cp_rooms/{CODE}:
+ * meta {host, game, tier, packs "a,b", rounds, base, created, expires}, seats/{0–11}: uid, players/{uid} {seat, name, avatar, lang, joined, seen},
+ * round {n, phase, prompt, alt, target, deadline, closed, opts/{option}/{author}: true, order "o2,T,o1", result},
+ * scores/{uid}, last/{uid}, votes/{uid} {r, c, t}, answers/{uid} {r, text, t}, reactions/{uid} {e, t}, used "id,id", kicked/{uid}: true.
+ * Times are server milliseconds. Malformed fields fall back to safe defaults.
+ */
 object RoomCodec {
-    fun decode(code: String, f: Map<String, Any?>): Room {
-        val players = f.map("players").mapNotNull { (uid, v) ->
-            val p = v as? Map<*, *> ?: return@mapNotNull null
-            uid to RoomPlayer(uid, p["name"] as? String ?: "?", (p["avatar"] as? Long)?.toInt() ?: 0, p["lang"] as? String ?: "en",
-                p["joinedAt"] as? Instant ?: Instant.EPOCH, p["seen"] as? Instant ?: Instant.EPOCH)
+    fun decode(code: String, root: JsonElement): Room? {
+        val o = root as? JsonObject ?: return null
+        val meta = o.obj("meta")
+        val players = o.obj("players").mapNotNull { (uid, v) ->
+            val p = v as? JsonObject ?: return@mapNotNull null
+            uid to RoomPlayer(uid, p.str("name") ?: "?", p.long("avatar")?.toInt() ?: 0, p.str("lang") ?: "en", p.time("joined") ?: Instant.EPOCH, p.time("seen") ?: Instant.EPOCH,
+                p.long("seat")?.toInt() ?: 0)
         }.toMap()
-        val r = f.map("round")
+        val r = o.obj("round")
+        val opts = r.obj("opts").mapValues { (_, v) -> (v as? JsonObject)?.keys?.sorted().orEmpty() }
+        val order = r.str("order")?.split(',')?.filter { it.isNotEmpty() }.orEmpty()
         val round = Round(
-            n = (r["n"] as? Long)?.toInt() ?: 0, phase = Phase.from(r["phase"] as? String), prompt = r["prompt"] as? String ?: "",
-            alt = r["alt"] as? String ?: "", target = r["target"] as? String ?: "", deadline = r["deadline"] as? Instant,
-            options = (r["opts"] as? Map<*, *>)?.entries?.associate { (k, v) -> k as String to (v as? List<*>)?.filterIsInstance<String>().orEmpty() }.orEmpty(),
-            order = (r["order"] as? List<*>)?.filterIsInstance<String>().orEmpty(), result = r["result"] as? String ?: "",
+            n = r.long("n")?.toInt() ?: 0, phase = Phase.from(r.str("phase")), prompt = r.str("prompt").orEmpty(), alt = r.str("alt").orEmpty(),
+            target = r.str("target").orEmpty(), deadline = r.time("deadline"),
+            options = if (order.isEmpty()) opts else opts + (RoomMachine.TRUTH to emptyList()),
+            order = order, result = r.str("result").orEmpty(), closed = (r["closed"] as? JsonPrimitive)?.booleanOrNull == true,
         )
         return Room(
-            code = code, hostUid = f["hostUid"] as? String ?: "", game = OnlineGame.from(f["game"] as? String),
-            tier = AgeTier.entries.firstOrNull { it.rating == f["tier"] } ?: AgeTier.KIDS,
-            packs = (f["packs"] as? List<*>)?.filterIsInstance<String>().orEmpty(), rounds = (f["rounds"] as? Long)?.toInt() ?: 5,
-            base = (f["base"] as? Long)?.toInt() ?: 0,
-            createdAt = f["createdAt"] as? Instant ?: Instant.EPOCH, expiresAt = f["expiresAt"] as? Instant ?: Instant.EPOCH,
-            players = players, scores = f.ints("scores"), last = f.ints("last"), round = round,
-            votes = f.submissions("votes", "c"), answers = f.submissions("answers", "text"),
-            reactions = f.map("reactions").mapNotNull { (uid, v) ->
-                val m = v as? Map<*, *> ?: return@mapNotNull null
-                uid to Reaction((m["e"] as? Long)?.toInt() ?: 0, m["t"] as? Instant ?: Instant.EPOCH)
+            code = code, hostUid = meta.str("host").orEmpty(), game = OnlineGame.from(meta.str("game")),
+            tier = AgeTier.entries.firstOrNull { it.rating == meta.str("tier") } ?: AgeTier.KIDS,
+            packs = meta.str("packs")?.split(',')?.filter { it.isNotEmpty() }.orEmpty(), rounds = meta.long("rounds")?.toInt() ?: 5,
+            base = meta.long("base")?.toInt() ?: 0, createdAt = meta.time("created") ?: Instant.EPOCH, expiresAt = meta.time("expires") ?: Instant.EPOCH,
+            players = players, scores = o.ints("scores"), last = o.ints("last"), round = round,
+            votes = o.submissions("votes", "c"), answers = o.submissions("answers", "text"),
+            reactions = o.obj("reactions").mapNotNull { (uid, v) ->
+                val m = v as? JsonObject ?: return@mapNotNull null
+                uid to Reaction(m.long("e")?.toInt() ?: 0, m.time("t") ?: Instant.EPOCH)
             }.toMap(),
-            used = (f["used"] as? List<*>)?.filterIsInstance<String>().orEmpty(),
-            kicked = (f["kicked"] as? List<*>)?.filterIsInstance<String>().orEmpty(),
+            used = o.str("used")?.split(',')?.filter { it.isNotEmpty() }.orEmpty(),
+            kicked = o.obj("kicked").keys.toList(),
         )
     }
 
-    fun encodeRound(r: Round): Map<String, Any?> = mapOf(
-        "n" to r.n.toLong(), "phase" to r.phase.id, "prompt" to r.prompt, "alt" to r.alt, "target" to r.target,
-        "deadline" to r.deadline, "opts" to r.options, "order" to r.order, "result" to r.result,
-    )
+    /** The round as stored: empty fields left out, the truth option implicit (it is in [Round.order] only). */
+    fun encodeRound(r: Round): Map<String, Any?> = buildMap {
+        put("n", r.n.toLong()); put("phase", r.phase.id)
+        if (r.prompt.isNotEmpty()) put("prompt", r.prompt)
+        if (r.alt.isNotEmpty()) put("alt", r.alt)
+        if (r.target.isNotEmpty()) put("target", r.target)
+        r.deadline?.let { put("deadline", it) }
+        if (r.closed) put("closed", true)
+        val opts = r.options.filter { (k, v) -> k != RoomMachine.TRUTH && v.isNotEmpty() }
+        if (opts.isNotEmpty()) put("opts", opts.mapValues { (_, authors) -> authors.associateWith { true } })
+        if (r.order.isNotEmpty()) put("order", r.order.joinToString(","))
+        if (r.result.isNotEmpty()) put("result", r.result)
+    }
 
     fun encodePlayer(p: RoomPlayer): Map<String, Any?> = mapOf("name" to p.name, "avatar" to p.avatar.toLong(), "lang" to p.lang)
 
-    @Suppress("UNCHECKED_CAST")
-    private fun Map<String, Any?>.map(k: String) = this[k] as? Map<String, Any?> ?: emptyMap()
-    private fun Map<String, Any?>.ints(k: String) = map(k).mapNotNull { (uid, v) -> (v as? Long)?.let { uid to it.toInt() } }.toMap()
-    private fun Map<String, Any?>.submissions(k: String, field: String) = map(k).mapNotNull { (uid, v) ->
-        val m = v as? Map<*, *> ?: return@mapNotNull null
-        val r = (m["r"] as? Long)?.toInt() ?: return@mapNotNull null
-        uid to Submission(r, m[field] as? String ?: "", m["t"] as? Instant)
+    /** Kotlin value → RTDB JSON: Instant → epoch ms, maps → objects (null entries left out), lists → "a,b" strings. */
+    fun json(v: Any?): JsonElement = when (v) {
+        null -> JsonNull
+        is JsonElement -> v
+        is Boolean -> JsonPrimitive(v)
+        is Number -> JsonPrimitive(v)
+        is String -> JsonPrimitive(v)
+        is Instant -> JsonPrimitive(v.toEpochMilli())
+        is Map<*, *> -> JsonObject(v.entries.filter { it.value != null }.associate { (k, x) -> k as String to json(x) })
+        is List<*> -> JsonPrimitive(v.joinToString(","))
+        else -> error("Unsupported value ${v::class}")
+    }
+
+    private fun JsonObject.obj(k: String) = this[k] as? JsonObject ?: JsonObject(emptyMap())
+    private fun JsonObject.str(k: String) = (this[k] as? JsonPrimitive)?.takeIf { it.isString }?.content
+    private fun JsonObject.long(k: String) = (this[k] as? JsonPrimitive)?.let { it.longOrNull ?: it.doubleOrNull?.toLong() }
+    private fun JsonObject.time(k: String) = long(k)?.let(Instant::ofEpochMilli)
+    private fun JsonObject.ints(k: String) = obj(k).mapNotNull { (uid, v) -> (v as? JsonPrimitive)?.longOrNull?.let { uid to it.toInt() } }.toMap()
+    private fun JsonObject.submissions(k: String, field: String) = obj(k).mapNotNull { (uid, v) ->
+        val m = v as? JsonObject ?: return@mapNotNull null
+        val r = m.long("r")?.toInt() ?: return@mapNotNull null
+        uid to Submission(r, m.str(field).orEmpty(), m.time("t"))
     }.toMap()
 }

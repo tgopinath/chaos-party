@@ -2,6 +2,7 @@ package com.chaosparty.app.online
 
 import com.chaosparty.app.online.net.*
 import com.chaosparty.app.online.room.*
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.*
 import org.junit.Assert.*
@@ -20,59 +21,100 @@ class FakeHttp(private val answer: (method: String, url: String, body: String?) 
 }
 
 class RestClientTest {
-    private val config = OnlineConfig(apiKey = "KEY", projectId = "p")
+    private val config = OnlineConfig(apiKey = "KEY", databaseUrl = "https://db.example", namespace = "")
 
-    @Test fun `values survive a Firestore round trip`() {
-        val t = Instant.parse("2026-12-31T10:15:30.123456Z")
-        val v = mapOf("s" to "தமிழ்", "n" to 42L, "i" to 7, "b" to true, "d" to 1.5, "t" to t, "z" to null,
-            "l" to listOf("a", 1L), "m" to mapOf("x" to mapOf("y" to "z")), "e" to emptyMap<String, Any?>(), "el" to emptyList<Any?>())
-        val back = FsValue.decodeFields(FsValue.encodeFields(v))
-        assertEquals(v + ("i" to 7L), back)
-        assertEquals("""{"integerValue":"7"}""", FsValue.encode(7).toString())
-        // Empty containers as the server sends them.
-        assertEquals(emptyList<Any?>(), FsValue.decode(Json.parseToJsonElement("""{"arrayValue":{}}""")))
-        assertEquals(emptyMap<String, Any?>(), FsValue.decode(Json.parseToJsonElement("""{"mapValue":{}}""")))
+    @Test fun `the mirror applies stream puts and patches, and deletes empty branches`() {
+        var m: JsonElement = JsonNull
+        m = Mirror.put(m, "/", Json.parseToJsonElement("""{"meta":{"host":"a"},"players":{"a":{"seen":1}}}"""))
+        m = Mirror.patch(m, "/players", Json.parseToJsonElement("""{"b":{"seen":2},"a/seen":3}"""))
+        m = Mirror.put(m, "/votes/a", Json.parseToJsonElement("""{"r":1,"c":"b"}"""))
+        assertEquals(Json.parseToJsonElement("""{"meta":{"host":"a"},"players":{"a":{"seen":3},"b":{"seen":2}},"votes":{"a":{"r":1,"c":"b"}}}"""), m)
+        m = Mirror.put(m, "/votes/a", JsonNull)
+        assertNull((m as JsonObject)["votes"])
+        assertEquals(JsonNull, Mirror.put(m, "/", JsonNull))
     }
 
-    @Test fun `field paths quote user ids that are not identifiers`() {
-        assertEquals("votes.`9xY`.c", FsValue.path("votes", "9xY", "c"))
-        assertEquals("players.abc_1", FsValue.path("players", "abc_1"))
-        assertEquals("a.`we\\`ird`", FsValue.path("a", "we`ird"))
+    @Test fun `rooms decode from the database tree, the truth option implicit`() {
+        val room = RoomCodec.decode("ABCDEF", Json.parseToJsonElement("""{
+            "meta":{"host":"a","game":"bluff_trivia","tier":"teen","packs":"funny,crazy","rounds":5,"base":2,"created":1000,"expires":99000},
+            "seats":{"0":"a","1":"b"},
+            "players":{"a":{"seat":0,"name":"Asha","avatar":3,"lang":"ta","joined":1000,"seen":5000},"b":{"seat":1,"name":"Ben","avatar":1,"lang":"es","joined":2000,"seen":5000}},
+            "round":{"n":3,"phase":"vote","prompt":"tv-0001","deadline":9000,"opts":{"o1":{"b":true}},"order":"o1,T"},
+            "votes":{"a":{"r":3,"c":"o1","t":4000}},"used":"tv-0001","kicked":{"z":true}}""".trimIndent()))!!
+        assertEquals("a", room.hostUid)
+        assertEquals(OnlineGame.BLUFF_TRIVIA, room.game)
+        assertEquals(com.chaosparty.app.domain.model.AgeTier.TEENS, room.tier)
+        assertEquals(listOf("funny", "crazy"), room.packs)
+        assertEquals(1, room.roundInGame)
+        assertEquals(mapOf("o1" to listOf("b"), "T" to emptyList()), room.round.options)
+        assertEquals(listOf("o1", "T"), room.round.order)
+        assertEquals("o1", room.vote("a")?.value)
+        assertEquals(1, room.players["b"]?.seat)
+        assertEquals(listOf("z"), room.kicked)
+        assertEquals(Instant.ofEpochMilli(9000), room.round.deadline)
+        assertNull(RoomCodec.decode("ABCDEF", JsonNull))
+        // And back: empty fields left out, the truth not stored.
+        val enc = RoomCodec.json(RoomCodec.encodeRound(room.round)).jsonObject
+        assertEquals(setOf("n", "phase", "prompt", "deadline", "opts", "order"), enc.keys)
+        assertEquals("""{"o1":{"b":true}}""", enc["opts"].toString())
     }
 
-    @Test fun `a masked update with server times and a precondition`() {
-        val fs = FirestoreRest(FakeHttp { _, _, _ -> HttpResponse(200, "{}") }, config) { "tok" }
-        val t = Instant.parse("2026-12-31T10:00:00Z")
-        val w = fs.encodeWrite(FsWrite.Update("cp_rooms/ABCDEF", mapOf("votes" to mapOf("u1" to mapOf("r" to 3L, "c" to "a"))),
-            mask = listOf("votes.u1.r", "votes.u1.c"), exists = true, serverTime = listOf("votes.u1.t"), updateTime = t))
-        assertEquals("projects/p/databases/(default)/documents/cp_rooms/ABCDEF", w["update"]!!.jsonObject["name"]!!.jsonPrimitive.content)
-        assertEquals(listOf("votes.u1.r", "votes.u1.c"), w["updateMask"]!!.jsonObject["fieldPaths"]!!.jsonArray.map { it.jsonPrimitive.content })
-        assertEquals("REQUEST_TIME", w["updateTransforms"]!!.jsonArray[0].jsonObject["setToServerValue"]!!.jsonPrimitive.content)
-        // updateTime wins over exists: Firestore allows only one precondition.
-        assertEquals("""{"updateTime":"2026-12-31T10:00:00Z"}""", w["currentDocument"].toString())
-        assertEquals("""{"delete":"projects/p/databases/(default)/documents/cp_rooms/X"}""", fs.encodeWrite(FsWrite.Delete("cp_rooms/X")).toString())
-    }
-
-    @Test fun `get returns null for a missing document, and errors carry the gRPC status`() = runBlocking {
-        val http = FakeHttp { _, url, _ ->
+    @Test fun `requests carry the token, PATCH is a multi-path update and errors are classified`() = runBlocking {
+        val http = FakeHttp { m, url, _ ->
             when {
-                url.endsWith("/missing") -> HttpResponse(404, """{"error":{"code":404,"status":"NOT_FOUND"}}""")
-                url.endsWith("/secret") -> HttpResponse(403, """{"error":{"code":403,"message":"Missing or insufficient permissions.","status":"PERMISSION_DENIED"}}""")
-                url.endsWith(":commit") -> HttpResponse(400, """{"error":{"code":400,"status":"FAILED_PRECONDITION","message":"stale"}}""")
-                else -> HttpResponse(200, """{"name":"x","fields":{"a":{"stringValue":"b"}},"updateTime":"2026-12-31T10:00:00.5Z"}""")
+                url.contains("/denied") -> HttpResponse(401, """{"error":"Permission denied"}""")
+                url.contains("/stale") -> HttpResponse(401, """{"error":"Auth token is expired"}""")
+                m == "PATCH" -> HttpResponse(200, """{"votes":{"9me":{"r":4,"c":"b","t":1767182400123}}}""")
+                else -> HttpResponse(200, "null")
             }
         }
-        val fs = FirestoreRest(http, config) { "tok" }
-        assertNull(fs.get("cp_rooms/missing"))
-        val d = fs.get("cp_rooms/ok")!!
-        assertEquals(mapOf("a" to "b"), d.fields)
-        assertEquals(Instant.parse("2026-12-31T10:00:00.5Z"), d.updateTime)
-        assertEquals("Bearer tok", http.headers.last()["Authorization"])
-        val denied = runCatching { fs.get("cp_rooms/secret") }.exceptionOrNull() as FsException
+        val db = Rtdb(http, config, { "tok en" })
+        assertEquals(JsonNull, db.get("cp_rooms/X"))
+        assertEquals("https://db.example/cp_rooms/X.json?auth=tok+en", http.calls.last().second)
+        val client = RoomClient(db) { "9me" }
+        assertEquals(Instant.ofEpochMilli(1767182400123), client.vote("ABCDEF", 4, "b"))
+        val (method, url, body) = http.calls.last()
+        assertEquals("PATCH", method)
+        assertTrue(url.startsWith("https://db.example/cp_rooms/ABCDEF.json"))
+        assertEquals("""{"votes/9me":{"r":4,"c":"b","t":{".sv":"timestamp"}}}""", body)
+        val denied = runCatching { db.get("denied") }.exceptionOrNull() as RtdbException
         assertTrue(denied.denied)
-        val stale = runCatching { fs.commit(emptyList()) }.exceptionOrNull() as FsException
-        assertTrue(stale.conflict)
-        assertEquals("https://firestore.googleapis.com/v1/projects/p/databases/(default)/documents:commit", http.calls.last().second)
+        val stale = runCatching { db.get("stale") }.exceptionOrNull() as RtdbException
+        assertTrue(stale.expiredToken)
+        assertFalse(stale.denied)
+        // Emulator namespace.
+        Rtdb(http, config.copy(namespace = "demo-x"), { null }).get("a")
+        assertEquals("https://db.example/a.json?ns=demo-x", http.calls.last().second)
+    }
+
+    @Test fun `listen mirrors the event stream into rooms`() = runBlocking {
+        val events = listOf(
+            "put" to """{"path":"/","data":{"meta":{"host":"a","expires":9},"players":{"a":{"seat":0,"name":"Asha","seen":1}},"round":{"n":0,"phase":"lobby"}}}""",
+            "keep-alive" to "null",
+            "patch" to """{"path":"/players","data":{"b":{"seat":1,"name":"Ben","seen":2}}}""",
+            "put" to """{"path":"/round/phase","data":"vote"}""",
+        )
+        val stream = EventStream { _, onEvent -> events.forEach { (e, d) -> if (!onEvent(e, d)) return@EventStream } }
+        val db = Rtdb(FakeHttp { _, _, _ -> HttpResponse(200, "null") }, config, { "t" }, stream)
+        val rooms = RoomClient(db) { "a" }.listen("ABCDEF").toList()
+        assertEquals(3, rooms.size)
+        assertEquals(setOf("a", "b"), rooms.last()!!.players.keys)
+        assertEquals(Phase.VOTE, rooms.last()!!.round.phase)
+    }
+
+    @Test fun `a cancelled stream (access revoked) surfaces as denied`() = runBlocking {
+        val stream = EventStream { _, onEvent -> onEvent("cancel", "null") }
+        val db = Rtdb(FakeHttp { _, _, _ -> HttpResponse(200, "null") }, config, { "t" }, stream)
+        val e = runCatching { db.listen("x").toList() }.exceptionOrNull()
+        assertTrue("$e", e is RtdbException && e.denied)
+    }
+
+    @Test fun `joining takes the lowest free seat`() = runBlocking {
+        val http = FakeHttp { m, url, _ -> if (m == "GET" && url.contains("/seats")) HttpResponse(200, """["a",null,"c"]""") else HttpResponse(200, "{}") }
+        RoomClient(Rtdb(http, config, { "t" })) { "me" }.join("ABCDEF", Profile("Asha", 2, "hi"))
+        val body = Json.parseToJsonElement(http.calls.last().third!!).jsonObject
+        assertEquals(JsonPrimitive("me"), body["seats/1"])
+        assertEquals(JsonPrimitive(1), body["players/me"]!!.jsonObject["seat"])
     }
 
     // ---------- anonymous auth ----------
@@ -126,33 +168,22 @@ class RestClientTest {
         assertEquals("old", store.load()!!.uid)
     }
 
-    // ---------- room client on the wire ----------
-
-    @Test fun `a vote touches only the caller's entry, stamped with the request time`() = runBlocking {
-        val http = FakeHttp { _, _, _ -> HttpResponse(200, """{"commitTime":"2026-12-31T10:00:01Z"}""") }
-        val client = RoomClient(FirestoreRest(http, config) { "tok" }) { "9me" }
-        assertEquals(Instant.parse("2026-12-31T10:00:01Z"), client.vote("ABCDEF", 4, "b"))
-        val write = Json.parseToJsonElement(http.calls.single().third!!).jsonObject["writes"]!!.jsonArray.single().jsonObject
-        assertEquals(listOf("votes.`9me`.r", "votes.`9me`.c"), write["updateMask"]!!.jsonObject["fieldPaths"]!!.jsonArray.map { it.jsonPrimitive.content })
-        assertEquals("votes.`9me`.t", write["updateTransforms"]!!.jsonArray.single().jsonObject["fieldPath"]!!.jsonPrimitive.content)
-        assertEquals("""{"exists":true}""", write["currentDocument"].toString())
-        val fields = FsValue.decodeFields(write["update"]!!.jsonObject["fields"]!!.jsonObject)
-        assertEquals(mapOf("votes" to mapOf("9me" to mapOf("r" to 4L, "c" to "b"))), fields)
-    }
-
     @Test fun `creating retries when a code is taken`() = runBlocking {
         var n = 0
-        val http = FakeHttp { _, _, _ -> if (n++ == 0) HttpResponse(409, """{"error":{"status":"ALREADY_EXISTS"}}""") else HttpResponse(200, "{}") }
-        val client = RoomClient(FirestoreRest(http, config) { "tok" }) { "me" }
+        val http = FakeHttp { _, _, _ -> if (n++ == 0) HttpResponse(401, """{"error":"Permission denied"}""") else HttpResponse(200, "{}") }
+        val client = RoomClient(Rtdb(http, config, { "t" })) { "me" }
         val code = client.create(Profile("Asha", 2, "hi"), OnlineGame.MOST_LIKELY, com.chaosparty.app.domain.model.AgeTier.KIDS, emptyList(), 5,
             Instant.parse("2026-12-31T10:00:00Z"), kotlin.random.Random(1))
         assertTrue(Room.isCode(code))
         assertEquals(2, http.calls.size)
-        val doc = Json.parseToJsonElement(http.calls.last().third!!).jsonObject["writes"]!!.jsonArray.single().jsonObject["update"]!!.jsonObject
-        assertTrue(doc["name"]!!.jsonPrimitive.content.endsWith("/cp_rooms/$code"))
+        assertEquals("PUT", http.calls.last().first)
+        assertTrue(http.calls.last().second.contains("/cp_rooms/$code.json"))
+        val doc = Json.parseToJsonElement(http.calls.last().third!!).jsonObject
+        assertEquals(JsonPrimitive("me"), doc["seats"]!!.jsonObject["0"])
+        assertEquals("""{".sv":"timestamp"}""", doc["meta"]!!.jsonObject["created"].toString())
     }
 
-    @Test fun `the server clock follows commit times and Date headers`() = runBlocking {
+    @Test fun `the server clock follows echoed server times and Date headers`() = runBlocking {
         var local = 10_000L
         val clock = ServerClock { local }
         clock.observe(Instant.ofEpochMilli(70_000), sentAt = 10_000, receivedAt = 10_200, precise = true)

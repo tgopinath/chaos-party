@@ -2,9 +2,10 @@ package com.chaosparty.app.online
 
 import com.chaosparty.app.domain.model.AgeTier
 import com.chaosparty.app.online.net.*
-import com.chaosparty.app.online.net.FsValue.path
 import com.chaosparty.app.online.room.*
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.serialization.json.*
 import org.junit.Assert.*
 import org.junit.Assume.assumeTrue
@@ -17,28 +18,25 @@ import java.util.Base64
 import kotlin.random.Random
 
 /**
- * The Firestore rules (firebase/chaos-party.rules) and the app's REST room client, end to end, on the local Firestore
- * emulator. Run with scripts/test-online.sh (skipped when CP_FIRESTORE_EMULATOR is not set). Never touches live Firebase.
+ * The Realtime Database rules (stand-in shared rules + firebase/chaos-party.rules.jsonc, as built by
+ * scripts/rules/build-test-rules.mjs) and the app's REST room client — writes and the event stream — end to end on the
+ * local Database emulator. Run with scripts/test-online.sh (skipped when CP_DATABASE_EMULATOR is not set). Never
+ * touches live Firebase.
  */
 class EmulatorRoomTest {
     companion object {
-        private val host: String? = System.getenv("CP_FIRESTORE_EMULATOR")
+        private val host: String? = System.getenv("CP_DATABASE_EMULATOR")
         private const val PROJECT = "demo-chaos-party"
-        private val config get() = OnlineConfig(apiKey = "demo", projectId = PROJECT, firestoreHost = "http://$host")
+        private const val NS = "demo-chaos-party-default-rtdb"
+        private val config get() = OnlineConfig(apiKey = "demo", databaseUrl = "http://$host", namespace = NS)
         private val http = UrlConnectionHttp()
-
-        /** The block wrapped in a minimal rules file, exactly as it is spliced into the shared rules. */
-        fun rulesFile(): String {
-            val block = listOf(File("../firebase/chaos-party.rules"), File("firebase/chaos-party.rules")).first { it.exists() }.readText()
-            return "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n$block\n  }\n}\n"
-        }
+        private val owner = mapOf("Authorization" to "Bearer owner")
 
         @BeforeClass @JvmStatic fun loadRules() {
             if (host == null) return
-            val body = buildJsonObject {
-                put("rules", buildJsonObject { put("files", JsonArray(listOf(buildJsonObject { put("name", "firestore.rules"); put("content", rulesFile()) }))) })
-            }.toString()
-            val r = runBlocking { http.send("PUT", "http://$host/emulator/v1/projects/$PROJECT:securityRules", emptyMap(), body) }
+            val built = listOf(File("../firebase/.build/database.rules.json"), File("firebase/.build/database.rules.json")).firstOrNull { it.exists() }
+                ?: error("Run node scripts/rules/build-test-rules.mjs first (scripts/test-online.sh does)")
+            val r = runBlocking { http.send("PUT", "http://$host/.settings/rules.json?ns=$NS", owner, built.readText()) }
             assertEquals("rules rejected: ${r.body}", 200, r.code)
         }
 
@@ -52,21 +50,23 @@ class EmulatorRoomTest {
         }
     }
 
-    private fun fs(uid: String?) = FirestoreRest(http, config) { uid?.let(::token) }
-    private val admin get() = FirestoreRest(http, config) { "owner" }
-    private fun client(uid: String) = RoomClient(fs(uid)) { uid }
+    private fun db(uid: String?) = Rtdb(http, config, { uid?.let(::token) })
+    private fun client(uid: String) = RoomClient(db(uid)) { uid }
     private fun profile(name: String, avatar: Int = 1, lang: String = "en") = Profile(name, avatar, lang)
     private val random = Random(7)
-    private val picker = PromptPicker { game, type, used -> mapOf("truth" to "td-0001", "dare" to "td-0163")[type] ?: "ml-0001" }
+    private val picker = PromptPicker { _, type, _ -> mapOf("truth" to "td-0001", "dare" to "td-0163")[type] ?: "ml-0001" }
+
+    private fun admin(method: String, path: String, body: String? = null) =
+        runBlocking { http.send(method, "http://$host/$path.json?ns=$NS", owner, body) }.also { assertEquals(it.body, 200, it.code) }
 
     @Before fun setUp() {
-        assumeTrue("set CP_FIRESTORE_EMULATOR (scripts/test-online.sh)", host != null)
-        runBlocking { http.send("DELETE", "http://$host/emulator/v1/projects/$PROJECT/databases/(default)/documents", emptyMap(), null) }
+        assumeTrue("set CP_DATABASE_EMULATOR (scripts/test-online.sh)", host != null)
+        admin("PUT", "cp_rooms", "null")
     }
 
     private fun denied(block: suspend () -> Unit) = runBlocking {
         val e = runCatching { block() }.exceptionOrNull()
-        assertTrue("expected PERMISSION_DENIED, got $e", e is FsException && e.denied)
+        assertTrue("expected the rules to refuse this, got $e", e is RtdbException && e.denied)
     }
 
     private fun now() = Instant.now()
@@ -79,43 +79,39 @@ class EmulatorRoomTest {
     }
 
     private fun read(code: String, uid: String = "host") = runBlocking { client(uid).get(code)!! }
-
     private fun hostPatch(code: String, patch: HostPatch, uid: String = "host") = runBlocking { client(uid).host(code, patch) }
+    private fun raw(uid: String, code: String, values: Map<String, Any?>) = runBlocking { db(uid).update("cp_rooms/$code", values.mapValues { RoomCodec.json(it.value) }) }
+
+    /** Host scoring exactly as the app does it: close the round, read once, write the result. */
+    private fun scored(code: String, patch: (Room) -> HostPatch) {
+        hostPatch(code, RoomMachine.close())
+        hostPatch(code, patch(read(code)))
+    }
 
     // ---------- reading, joining, size ----------
 
     @Test fun `only members read a room, joining makes it readable`() {
         val code = room()
         assertTrue(Room.isCode(code))
-        assertEquals("Host", read(code).room.players["host"]?.name)
+        assertEquals("Host", read(code).players["host"]?.name)
         denied { client("stranger").get(code) }
-        denied { fs(null).get("cp_rooms/$code") }
+        denied { db(null).get("cp_rooms/$code") }
+        denied { db("stranger").get("cp_rooms") } // nobody lists rooms
         runBlocking { client("stranger").join(code, profile("Stranger")) }
-        assertEquals(2, read(code, "stranger").room.players.size)
+        assertEquals(2, read(code, "stranger").players.size)
     }
 
     @Test fun `a room holds at most 12 players`() {
         val code = room(*(1..11).map { "p$it" }.toTypedArray())
-        assertEquals(12, read(code).room.players.size)
+        assertEquals(12, read(code).players.size)
+        assertEquals((0..11).toSet(), read(code).players.values.map { it.seat }.toSet())
         denied { client("p12").join(code, profile("Twelve")) }
-    }
-
-    @Test fun `a full 12-player round stays within the rules' evaluation limits`() {
-        val guests = (1..11).map { "p$it" }
-        val code = room(*guests.toTypedArray())
-        hostPatch(code, RoomMachine.start(read(code).room, OnlineGame.MOST_LIKELY, 15, AgeTier.KIDS, listOf("funny"), picker, now(), random))
-        val n = read(code).room.round.n
-        runBlocking {
-            (guests + "host").forEach { u ->
-                client(u).vote(code, n, "p1")
-                client(u).heartbeat(code, profile("Player $u", 2, "ta"))
-                client(u).react(code, 1)
-            }
-        }
-        hostPatch(code, RoomMachine.reveal(read(code).room))
-        assertEquals(12, read(code).room.scores.values.sum())
-        hostPatch(code, RoomMachine.next(read(code).room, picker, now(), random))
-        runBlocking { client("p5").vote(code, n + 1, "host") }
+        // A 13th seat number doesn't exist.
+        denied { raw("p12", code, mapOf("seats/12" to "p12", "players/p12" to mapOf("seat" to 12L, "name" to "Twelve", "avatar" to 1L, "lang" to "en", "joined" to ServerTime, "seen" to ServerTime))) }
+        // Someone leaves: their seat is free again.
+        runBlocking { client("p5").leave(code, read(code), null) }
+        runBlocking { client("p12").join(code, profile("Twelve")) }
+        assertEquals(5, read(code).players["p12"]?.seat)
     }
 
     @Test fun `rules reject bad nicknames, avatars and languages even from a modified app`() {
@@ -130,46 +126,60 @@ class EmulatorRoomTest {
 
     @Test fun `a player can only write their own seat`() {
         val code = room("a", "b")
-        denied {
-            fs("a").commit(listOf(FsWrite.Update("cp_rooms/$code", mapOf("players" to mapOf("b" to mapOf("name" to "Hacked", "avatar" to 1L, "lang" to "en"))),
-                mask = listOf(path("players", "b", "name"), path("players", "b", "avatar"), path("players", "b", "lang")), exists = true,
-                serverTime = listOf(path("players", "b", "seen")))))
-        }
+        denied { raw("a", code, mapOf("players/b/name" to "Hacked", "players/b/seen" to ServerTime)) }
+        denied { raw("a", code, mapOf("seats/2" to "a")) } // someone else's seat
+        denied { raw("a", code, mapOf("players/a/seen" to 5L)) } // times are server times
         runBlocking { client("a").heartbeat(code, profile("Renamed", 3)) }
-        assertEquals("Renamed", read(code).room.players["a"]?.name)
+        assertEquals("Renamed", read(code).players["a"]?.name)
     }
 
-    @Test fun `creating needs a valid code and the caller as the only player`() {
+    @Test fun `creating needs a valid code, the caller as the only player, and never overwrites a live room`() {
         denied {
-            fs("x").commit(listOf(FsWrite.Update("cp_rooms/abc", mapOf("code" to "abc"), exists = false)))
+            db("x").put("cp_rooms/abc", RoomCodec.json(mapOf("meta" to mapOf("host" to "x"))))
         }
         val code = room()
-        // A taken code can't be overwritten.
-        val e = runCatching {
-            runBlocking { fs("y").commit(listOf(FsWrite.Update("cp_rooms/$code", mapOf("v" to 1L), exists = false))) }
-        }.exceptionOrNull()
-        assertTrue("$e", e is FsException)
+        // Another player's fresh room under the same code: refused while the first one is live.
+        denied {
+            db("y").put("cp_rooms/$code", RoomCodec.json(mapOf(
+                "meta" to mapOf("host" to "y", "game" to "most_likely", "tier" to "kids", "packs" to "", "rounds" to 3L, "base" to 0L, "created" to ServerTime, "expires" to now().plusSeconds(3600)),
+                "seats" to mapOf("0" to "y"),
+                "players" to mapOf("y" to mapOf("seat" to 0L, "name" to "Yara", "avatar" to 1L, "lang" to "en", "joined" to ServerTime, "seen" to ServerTime)),
+                "round" to mapOf("n" to 0L, "phase" to "lobby"),
+            )))
+        }
+        // Two players at creation: refused.
+        denied {
+            db("x").put("cp_rooms/ZZZZZZ", RoomCodec.json(mapOf(
+                "meta" to mapOf("host" to "x", "game" to "most_likely", "tier" to "kids", "packs" to "", "rounds" to 3L, "base" to 0L, "created" to ServerTime, "expires" to now().plusSeconds(3600)),
+                "seats" to mapOf("0" to "x", "1" to "y"),
+                "players" to mapOf("x" to mapOf("seat" to 0L, "name" to "Xavi", "avatar" to 1L, "lang" to "en", "joined" to ServerTime, "seen" to ServerTime),
+                    "y" to mapOf("seat" to 1L, "name" to "Yara", "avatar" to 1L, "lang" to "en", "joined" to ServerTime, "seen" to ServerTime)),
+                "round" to mapOf("n" to 0L, "phase" to "lobby"),
+            )))
+        }
+        assertEquals("Host", read(code).players["host"]?.name)
     }
 
     // ---------- the host runs the game ----------
 
     @Test fun `only the host advances rounds`() {
         val code = room("a", "b")
-        val r = read(code).room
+        val r = read(code)
         denied { client("a").host(code, RoomMachine.start(r, OnlineGame.MOST_LIKELY, 3, AgeTier.KIDS, listOf("funny"), picker, now(), random)) }
         hostPatch(code, RoomMachine.start(r, OnlineGame.MOST_LIKELY, 3, AgeTier.KIDS, listOf("funny"), picker, now(), random))
-        val started = read(code).room
+        val started = read(code)
         assertEquals(Phase.VOTE, started.round.phase)
         assertEquals(1, started.roundInGame)
         // The host can't skip a round number or set a deadline far away either.
         denied { client("host").host(code, HostPatch(mapOf("round" to RoomCodec.encodeRound(started.round.copy(n = started.round.n + 2))))) }
         denied { client("host").host(code, HostPatch(mapOf("round" to RoomCodec.encodeRound(started.round.copy(deadline = now().plusSeconds(3600)))))) }
+        denied { client("a").host(code, RoomMachine.close()) }
     }
 
     @Test fun `a full Who's Most Likely round, votes once each, scored on reveal`() {
         val code = room("a", "b")
-        hostPatch(code, RoomMachine.start(read(code).room, OnlineGame.MOST_LIKELY, 2, AgeTier.KIDS, listOf("funny"), picker, now(), random))
-        val n = read(code).room.round.n
+        hostPatch(code, RoomMachine.start(read(code), OnlineGame.MOST_LIKELY, 2, AgeTier.KIDS, listOf("funny"), picker, now(), random))
+        val n = read(code).round.n
         runBlocking {
             client("host").vote(code, n, "a")
             client("a").vote(code, n, "a")
@@ -177,64 +187,70 @@ class EmulatorRoomTest {
         }
         denied { client("a").vote(code, n, "b") } // once per round
         denied { client("b").vote(code, n, "nobody") } // must be a player
-        val r = read(code).room
+        val r = read(code)
         assertEquals(RoomMachine.Step.REVEAL, RoomMachine.autoStep(r, now()))
-        hostPatch(code, RoomMachine.reveal(r))
-        val revealed = read(code).room
+        scored(code) { RoomMachine.reveal(it) }
+        val revealed = read(code)
         assertEquals(Phase.REVEAL, revealed.round.phase)
         assertEquals(mapOf("host" to 1, "a" to 1, "b" to 0), revealed.scores)
         denied { client("b").vote(code, n, "a") } // not in the vote phase any more
         hostPatch(code, RoomMachine.next(revealed, picker, now(), random))
-        assertEquals(2, read(code).room.roundInGame)
+        assertEquals(2, read(code).roundInGame)
         runBlocking { client("b").vote(code, n + 1, "a") } // a new round: voting again is fine
     }
 
     @Test fun `votes after the deadline are refused`() {
         val code = room("a")
-        val r = read(code).room
+        val r = read(code)
         val round = Round(n = r.round.n + 1, phase = Phase.VOTE, prompt = "wyr-0001", deadline = now().plusMillis(1500))
-        hostPatch(code, HostPatch(mapOf("game" to "would_you_rather", "rounds" to 3L, "tier" to "kids", "packs" to listOf("funny"),
-            "base" to 0L, "expiresAt" to now().plusSeconds(3600), "round" to RoomCodec.encodeRound(round))))
+        hostPatch(code, HostPatch(mapOf("meta/game" to "would_you_rather", "round" to RoomCodec.encodeRound(round))))
         runBlocking { client("a").vote(code, round.n, "a") }
         Thread.sleep(2000)
         denied { client("host").vote(code, round.n, "b") }
-        denied { client("a").vote(code, round.n, "c") }
+    }
+
+    @Test fun `a closed round refuses late votes, so the host's read is complete`() {
+        val code = room("a", "b")
+        hostPatch(code, RoomMachine.start(read(code), OnlineGame.MOST_LIKELY, 2, AgeTier.KIDS, listOf("funny"), picker, now(), random))
+        val n = read(code).round.n
+        runBlocking { client("a").vote(code, n, "b") }
+        hostPatch(code, RoomMachine.close())
+        denied { client("b").vote(code, n, "a") }
+        hostPatch(code, RoomMachine.reveal(read(code)))
+        assertEquals(1, read(code).scores["a"])
     }
 
     @Test fun `a player writes only their own vote`() {
         val code = room("a", "b")
-        hostPatch(code, RoomMachine.start(read(code).room, OnlineGame.MOST_LIKELY, 2, AgeTier.KIDS, listOf("funny"), picker, now(), random))
-        val n = read(code).room.round.n
-        denied {
-            fs("a").commit(listOf(FsWrite.Update("cp_rooms/$code", mapOf("votes" to mapOf("b" to mapOf("r" to n.toLong(), "c" to "a"))),
-                mask = listOf(path("votes", "b", "r"), path("votes", "b", "c")), exists = true, serverTime = listOf(path("votes", "b", "t")))))
-        }
-        denied { client("stranger").vote(code, n, "a") }
-        // Faking the time is refused: t must be the request time.
-        denied {
-            fs("a").commit(listOf(FsWrite.Update("cp_rooms/$code", mapOf("votes" to mapOf("a" to mapOf("r" to n.toLong(), "c" to "b", "t" to now().minusSeconds(60)))),
-                mask = listOf(path("votes", "a")), exists = true)))
-        }
-        // A non-host can't touch scores.
-        denied { client("a").host(code, HostPatch(mapOf("scores" to mapOf("a" to 99L)))) }
+        hostPatch(code, RoomMachine.start(read(code), OnlineGame.MOST_LIKELY, 2, AgeTier.KIDS, listOf("funny"), picker, now(), random))
+        val n = read(code).round.n.toLong()
+        denied { raw("a", code, mapOf("votes/b" to mapOf("r" to n, "c" to "a", "t" to ServerTime))) }
+        denied { client("stranger").vote(code, n.toInt(), "a") }
+        // Faking the time is refused: t must be the server time.
+        denied { raw("a", code, mapOf("votes/a" to mapOf("r" to n, "c" to "b", "t" to now().minusSeconds(60)))) }
+        // A non-host can't touch scores, meta or the round.
+        denied { raw("a", code, mapOf("scores/a" to 99L)) }
+        denied { raw("a", code, mapOf("meta/rounds" to 15L)) }
+        denied { raw("a", code, mapOf("round/phase" to "reveal")) }
     }
 
     @Test fun `Bluff Trivia - fakes once in the write phase, never vote for your own`() {
         val code = room("a", "b")
         val bluffPicker = PromptPicker { _, _, _ -> "tv-0001" }
-        hostPatch(code, RoomMachine.start(read(code).room, OnlineGame.BLUFF_TRIVIA, 1, AgeTier.KIDS, emptyList(), bluffPicker, now(), random))
-        val n = read(code).room.round.n
+        hostPatch(code, RoomMachine.start(read(code), OnlineGame.BLUFF_TRIVIA, 1, AgeTier.KIDS, emptyList(), bluffPicker, now(), random))
+        val n = read(code).round.n
         runBlocking {
             client("a").answer(code, n, "Udaipur")
+            Thread.sleep(5)
             client("b").answer(code, n, "udaipur!")
             client("host").answer(code, n, "Jodhpur")
         }
         denied { client("a").answer(code, n, "Again") }
         denied { client("a").vote(code, n, RoomMachine.TRUTH) } // still writing
-        val written = read(code).room
-        hostPatch(code, RoomMachine.closeWrite(written, setOf("jaipur"), now(), random))
-        val voting = read(code).room
+        scored(code) { RoomMachine.closeWrite(it, setOf("jaipur"), now(), random) }
+        val voting = read(code)
         assertEquals(Phase.VOTE, voting.round.phase)
+        assertFalse(voting.round.closed)
         val merged = voting.round.options.entries.first { "a" in it.value }.key
         assertEquals(listOf("a", "b"), voting.round.options[merged])
         denied { client("a").vote(code, n, merged) } // own answer
@@ -244,21 +260,66 @@ class EmulatorRoomTest {
             client("b").vote(code, n, voting.round.options.entries.first { "host" in it.value }.key)
             client("host").vote(code, n, merged)
         }
-        hostPatch(code, RoomMachine.reveal(read(code).room))
-        assertEquals(mapOf("a" to 3, "b" to 1, "host" to 1), read(code).room.scores)
+        scored(code) { RoomMachine.reveal(it) }
+        assertEquals(mapOf("a" to 3, "b" to 1, "host" to 1), read(code).scores)
     }
 
     @Test fun `Truth or Dare - only the player in the hot seat chooses`() {
         val code = room("a")
-        hostPatch(code, RoomMachine.start(read(code).room, OnlineGame.TRUTH_OR_DARE, 2, AgeTier.KIDS, emptyList(), picker, now(), random))
-        val r = read(code).room
+        hostPatch(code, RoomMachine.start(read(code), OnlineGame.TRUTH_OR_DARE, 2, AgeTier.KIDS, emptyList(), picker, now(), random))
+        val r = read(code)
         val target = r.round.target
         val other = if (target == "host") "a" else "host"
         denied { client(other).vote(code, r.round.n, "truth") }
         denied { client(target).vote(code, r.round.n, "maybe") }
         runBlocking { client(target).vote(code, r.round.n, "dare") }
-        hostPatch(code, RoomMachine.reveal(read(code).room, "done"))
-        assertEquals(2, read(code).room.scores[target])
+        scored(code) { RoomMachine.reveal(it, "done") }
+        assertEquals(2, read(code).scores[target])
+    }
+
+    @Test fun `a full 12-player round stays within the rules`() {
+        val guests = (1..11).map { "p$it" }
+        val code = room(*guests.toTypedArray())
+        hostPatch(code, RoomMachine.start(read(code), OnlineGame.MOST_LIKELY, 15, AgeTier.KIDS, listOf("funny"), picker, now(), random))
+        val n = read(code).round.n
+        runBlocking {
+            (guests + "host").map { u ->
+                async(Dispatchers.IO) {
+                    client(u).vote(code, n, "p1")
+                    client(u).heartbeat(code, profile("Player $u", 2, "ta"))
+                    client(u).react(code, 1)
+                }
+            }.awaitAll()
+        }
+        assertEquals(RoomMachine.Step.REVEAL, RoomMachine.autoStep(read(code), now()))
+        scored(code) { RoomMachine.reveal(it) }
+        assertEquals(12, read(code).scores.values.sum())
+        hostPatch(code, RoomMachine.next(read(code), picker, now(), random))
+        runBlocking { client("p5").vote(code, n + 1, "host") }
+    }
+
+    // ---------- the event stream ----------
+
+    @Test fun `players see each other's changes through the event stream`() = runBlocking {
+        val code = room("a")
+        val seen = async(Dispatchers.IO) {
+            withTimeout(10_000) { client("a").listen(code).filterNotNull().first { it.vote("host") != null } }
+        }
+        delay(500)
+        hostPatch(code, RoomMachine.start(read(code), OnlineGame.WOULD_YOU_RATHER, 2, AgeTier.KIDS, emptyList(), PromptPicker { _, _, _ -> "wyr-0001" }, now(), random))
+        client("host").vote(code, read(code).round.n, "b")
+        val room = seen.await()
+        assertEquals("b", room.vote("host")?.value)
+        assertEquals(OnlineGame.WOULD_YOU_RATHER, room.game)
+    }
+
+    @Test fun `a removed player's stream is cancelled`() = runBlocking {
+        val code = room("a", "pest")
+        val stream = async(Dispatchers.IO) { runCatching { withTimeout(10_000) { client("pest").listen(code).collect { } } }.exceptionOrNull() }
+        delay(800)
+        client("host").kick(code, read(code), "pest")
+        val e = stream.await()
+        assertTrue("$e", e is RtdbException && e.denied)
     }
 
     // ---------- reactions ----------
@@ -271,11 +332,9 @@ class EmulatorRoomTest {
         denied { client("stranger").react(code, 1) }
         Thread.sleep(2100)
         runBlocking { client("a").react(code, 4) }
-        assertEquals(4, read(code).room.reactions["a"]?.emoji)
-        // No free text anywhere: an extra field is refused.
-        denied {
-            fs("a").commit(listOf(FsWrite.Update("cp_rooms/$code", mapOf("chat" to "hello"), mask = listOf("chat"), exists = true)))
-        }
+        assertEquals(4, read(code).reactions["a"]?.emoji)
+        // No free text anywhere: an unknown path is refused.
+        denied { raw("a", code, mapOf("chat/a" to "hello")) }
     }
 
     // ---------- host migration, leaving, kicking, expiry ----------
@@ -284,89 +343,74 @@ class EmulatorRoomTest {
         val code = room("a", "b")
         denied { client("a").takeOver(code) }
         // Make the host's heartbeat 2 minutes old (admin write, bypassing the rules).
-        runBlocking {
-            admin.commit(listOf(FsWrite.Update("cp_rooms/$code", mapOf("players" to mapOf("host" to mapOf("seen" to now().minusSeconds(120)))),
-                mask = listOf(path("players", "host", "seen")))))
-        }
-        val r = read(code, "a").room
+        admin("PUT", "cp_rooms/$code/players/host/seen", (System.currentTimeMillis() - 120_000).toString())
+        val r = read(code, "a")
         assertEquals("a", RoomMachine.successor(r, now()))
         runBlocking { client("a").takeOver(code) }
-        assertEquals("a", read(code, "a").room.hostUid)
-        // The new host runs the game; the old one no longer can.
-        val r2 = read(code, "a").room
-        hostPatch(code, RoomMachine.start(r2, OnlineGame.WOULD_YOU_RATHER, 2, AgeTier.KIDS, emptyList(), PromptPicker { _, _, _ -> "wyr-0001" }, now(), random), "a")
-        denied { client("host").host(code, RoomMachine.backToLobby(read(code, "a").room)) }
+        assertEquals("a", read(code, "a").hostUid)
+        hostPatch(code, RoomMachine.start(read(code, "a"), OnlineGame.WOULD_YOU_RATHER, 2, AgeTier.KIDS, emptyList(), PromptPicker { _, _, _ -> "wyr-0001" }, now(), random), "a")
+        denied { client("host").host(code, RoomMachine.backToLobby(read(code, "a"))) }
+        denied { client("b").takeOver(code) } // the new host is alive
     }
 
     @Test fun `a leaving host hands over and the last player out deletes the room`() {
         val code = room("a")
-        runBlocking { client("host").leave(code, read(code).room, "a") }
-        val r = read(code, "a").room
+        runBlocking { client("host").leave(code, read(code), "a") }
+        val r = read(code, "a")
         assertEquals("a", r.hostUid)
         assertFalse("host" in r.players)
+        // The host can't just walk out without handing over.
+        val code2 = room("b")
+        denied { raw("host", code2, mapOf("players/host" to null, "seats/0" to null)) }
         runBlocking { client("a").leave(code, r, null) }
-        assertNull(runBlocking { admin.get("cp_rooms/$code") })
+        assertEquals("null", admin("GET", "cp_rooms/$code").body.trim())
     }
 
     @Test fun `a non-host leaves by removing only their seat`() {
         val code = room("a", "b")
-        runBlocking { client("b").leave(code, read(code).room, null) }
-        assertEquals(setOf("host", "a"), read(code).room.players.keys)
+        runBlocking { client("b").leave(code, read(code), null) }
+        assertEquals(setOf("host", "a"), read(code).players.keys)
         denied { client("b").get(code) }
-        // A player can't remove someone else.
-        denied { fs("a").commit(listOf(FsWrite.Update("cp_rooms/$code", emptyMap(), mask = listOf(path("players", "host")), exists = true))) }
+        denied { raw("a", code, mapOf("players/host" to null)) } // can't remove someone else
     }
 
     @Test fun `a removed player can't read or rejoin`() {
         val code = room("a", "pest")
-        runBlocking { client("host").kick(code, read(code).room, "pest") }
+        runBlocking { client("host").kick(code, read(code), "pest") }
         denied { client("pest").get(code) }
         denied { client("pest").join(code, profile("Pest")) }
-        denied { client("a").kick(code, read(code).room, "host") }
+        denied { client("a").kick(code, read(code), "host") }
     }
 
     @Test fun `expired rooms can't be read or joined, and anyone may delete them`() {
         val code = room("a")
-        runBlocking {
-            admin.commit(listOf(FsWrite.Update("cp_rooms/$code", mapOf("expiresAt" to now().minusSeconds(1)), mask = listOf("expiresAt"))))
-        }
+        admin("PUT", "cp_rooms/$code/meta/expires", (System.currentTimeMillis() - 1000).toString())
         denied { client("host").get(code) }
         denied { client("b").join(code, profile("Bee")) }
-        denied { client("a").vote(code, 0, "a") }
-        runBlocking { fs("cleaner").commit(listOf(FsWrite.Delete("cp_rooms/$code"))) }
-        assertNull(runBlocking { admin.get("cp_rooms/$code") })
+        denied { client("a").react(code, 1) }
+        denied { client("host").host(code, HostPatch(mapOf("meta/rounds" to 4L))) }
+        runBlocking { client("cleaner").deleteExpired(code) }
+        assertEquals("null", admin("GET", "cp_rooms/$code").body.trim())
     }
 
-    @Test fun `a non-host can't delete a live room and nobody can list rooms`() {
+    @Test fun `a non-host can't delete a live room`() {
         val code = room("a")
-        denied { fs("a").commit(listOf(FsWrite.Delete("cp_rooms/$code"))) }
-        val r = runBlocking { http.send("GET", "${config.root}/cp_rooms", mapOf("Authorization" to "Bearer ${token("a")}"), null) }
-        assertEquals(403, r.code)
-    }
-
-    @Test fun `a host write based on a stale snapshot fails instead of losing a late vote`() {
-        val code = room("a", "b")
-        hostPatch(code, RoomMachine.start(read(code).room, OnlineGame.MOST_LIKELY, 2, AgeTier.KIDS, listOf("funny"), picker, now(), random))
-        val snap = read(code)
-        runBlocking { client("a").vote(code, snap.room.round.n, "b") }
-        val e = runCatching { runBlocking { client("host").host(code, RoomMachine.reveal(snap.room), snap.updateTime) } }.exceptionOrNull()
-        assertTrue("$e", e is FsException && e.conflict)
-        val fresh = read(code)
-        runBlocking { client("host").host(code, RoomMachine.reveal(fresh.room), fresh.updateTime) }
-        assertEquals(1, read(code).room.scores["a"])
+        denied { db("a").delete("cp_rooms/$code") }
+        runBlocking { db("host").delete("cp_rooms/$code") }
     }
 
     @Test fun `restarting a game keeps round numbers increasing, so old votes don't count`() {
         val code = room("a", "b")
-        hostPatch(code, RoomMachine.start(read(code).room, OnlineGame.MOST_LIKELY, 1, AgeTier.KIDS, listOf("funny"), picker, now(), random))
-        val n = read(code).room.round.n
+        hostPatch(code, RoomMachine.start(read(code), OnlineGame.MOST_LIKELY, 1, AgeTier.KIDS, listOf("funny"), picker, now(), random))
+        val n = read(code).round.n
         runBlocking { client("a").vote(code, n, "b") }
-        hostPatch(code, RoomMachine.reveal(read(code).room))
-        hostPatch(code, RoomMachine.next(read(code).room, picker, now(), random))
-        assertEquals(Phase.FINAL, read(code).room.round.phase)
-        hostPatch(code, RoomMachine.backToLobby(read(code).room))
-        hostPatch(code, RoomMachine.start(read(code).room, OnlineGame.MOST_LIKELY, 1, AgeTier.KIDS, listOf("funny"), picker, now(), random))
-        val again = read(code).room
+        scored(code) { RoomMachine.reveal(it) }
+        hostPatch(code, RoomMachine.next(read(code), picker, now(), random))
+        assertEquals(Phase.FINAL, read(code).round.phase)
+        denied { client("newbie").join(code, profile("Newbie")) } // no joining at the final
+        hostPatch(code, RoomMachine.backToLobby(read(code)))
+        hostPatch(code, RoomMachine.start(read(code), OnlineGame.MOST_LIKELY, 1, AgeTier.KIDS, listOf("funny"), picker, now(), random))
+        val again = read(code)
         assertEquals(1, again.roundInGame)
         assertNull(again.vote("a"))
         runBlocking { client("a").vote(code, again.round.n, "host") }

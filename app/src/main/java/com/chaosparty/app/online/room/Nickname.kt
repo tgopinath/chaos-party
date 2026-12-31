@@ -6,7 +6,7 @@ import java.text.Normalizer
  * Nicknames for online rooms: 2–16 characters of letters (any script), digits, spaces, dots, dashes and underscores,
  * with at least one letter, and nothing on the block list (insults and slurs in English and Indian languages,
  * unsafe words, and impersonation such as "admin"). Leetspeak and spacing tricks ("1d10t", "i d i o t") are folded before matching.
- * The Firestore rules repeat the length/character check and a shorter list (firebase/chaos-party.rules).
+ * The database rules repeat the length/character check and a shorter list (firebase/chaos-party.rules.jsonc).
  */
 object Nickname {
     const val MIN = 2

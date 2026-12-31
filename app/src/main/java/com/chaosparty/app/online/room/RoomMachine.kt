@@ -12,7 +12,7 @@ fun interface PromptPicker {
     fun pick(game: OnlineGame, type: String?, used: Collection<String>): String?
 }
 
-/** Top-level fields the host writes in one commit (the update mask is the key set; null deletes the field). */
+/** What the host writes in one atomic multi-path update: room-relative path → value (null deletes). */
 data class HostPatch(val fields: Map<String, Any?>)
 
 /**
@@ -26,10 +26,10 @@ data class HostPatch(val fields: Map<String, Any?>)
  */
 object RoomMachine {
     /** A player counts as present while their heartbeat is fresher than this. */
-    val ACTIVE_WINDOW: Duration = Duration.ofSeconds(40)
+    val ACTIVE_WINDOW: Duration = Duration.ofSeconds(45)
     /** The host may be replaced once its heartbeat is older than this (the rules allow it after 30 s). */
     val HOST_TIMEOUT: Duration = Duration.ofSeconds(40)
-    val HEARTBEAT: Duration = Duration.ofSeconds(10)
+    val HEARTBEAT: Duration = Duration.ofSeconds(15)
     const val PERFORM_SECONDS = 60
     const val MIN_ROUNDS = 1
     const val MAX_ROUNDS = 15
@@ -64,11 +64,11 @@ object RoomMachine {
     // ---------- what a phone may do ----------
 
     fun canAnswer(room: Room, uid: String, now: Instant) =
-        room.round.phase == Phase.WRITE && uid in room.players && room.answer(uid) == null && before(room, now)
+        room.round.phase == Phase.WRITE && !room.round.closed && uid in room.players && room.answer(uid) == null && before(room, now)
 
     fun canVote(room: Room, uid: String, now: Instant): Boolean {
         val r = room.round
-        if (r.phase != Phase.VOTE || uid !in room.players || room.vote(uid) != null || !before(room, now)) return false
+        if (r.phase != Phase.VOTE || r.closed || uid !in room.players || room.vote(uid) != null || !before(room, now)) return false
         return room.game != OnlineGame.TRUTH_OR_DARE || r.target == uid
     }
 
@@ -121,9 +121,9 @@ object RoomMachine {
             scores = room.players.keys.associateWith { 0 }, last = emptyMap(), base = room.round.n)
         val opened = openRound(fresh, room.round.n + 1, picker, now, random)
         return HostPatch(mapOf(
-            "game" to game.id, "rounds" to fresh.rounds.toLong(), "tier" to tier.rating, "packs" to packs, "base" to room.round.n.toLong(),
-            "scores" to fresh.scores.mapValues { it.value.toLong() }, "last" to emptyMap<String, Any?>(),
-            "expiresAt" to now.plus(Room.LIFETIME),
+            "meta/game" to game.id, "meta/rounds" to fresh.rounds.toLong(), "meta/tier" to tier.rating, "meta/packs" to packs.joinToString(","),
+            "meta/base" to room.round.n.toLong(), "meta/expires" to now.plus(Room.LIFETIME),
+            "scores" to fresh.scores.mapValues { it.value.toLong() }, "last" to null,
         ) + opened.fields)
     }
 
@@ -142,7 +142,7 @@ object RoomMachine {
             else -> Round(n, Phase.VOTE, picker.pick(game, null, used).orEmpty(), deadline = now.plusSeconds(seconds(game, Phase.VOTE).toLong()))
         }
         val newUsed = (used + listOf(round.prompt, round.alt).filter { it.isNotEmpty() }).takeLast(300)
-        return HostPatch(mapOf("round" to RoomCodec.encodeRound(round), "used" to newUsed))
+        return HostPatch(mapOf("round" to RoomCodec.encodeRound(round), "used" to newUsed.joinToString(",")))
     }
 
     /**
@@ -158,7 +158,7 @@ object RoomMachine {
         val options = LinkedHashMap<String, List<String>>()
         grouped.values.forEachIndexed { i, authors -> options["o${i + 1}"] = authors.toList() }
         options[TRUTH] = emptyList()
-        val round = room.round.copy(phase = Phase.VOTE, options = options, order = options.keys.shuffled(random),
+        val round = room.round.copy(phase = Phase.VOTE, options = options, order = options.keys.shuffled(random), closed = false,
             deadline = now.plusSeconds(seconds(room.game, Phase.VOTE).toLong()))
         return HostPatch(mapOf("round" to RoomCodec.encodeRound(round)))
     }
@@ -167,14 +167,17 @@ object RoomMachine {
     fun reveal(room: Room, result: String = ""): HostPatch {
         val points = points(room, result)
         val scores = (room.scores.keys + room.players.keys + points.keys).associateWith { (room.scores[it] ?: 0) + (points[it] ?: 0) }
-        val round = room.round.copy(phase = Phase.REVEAL, deadline = null,
+        val round = room.round.copy(phase = Phase.REVEAL, deadline = null, closed = false,
             result = if (room.game == OnlineGame.TRUTH_OR_DARE) result.ifEmpty { "skip" } else "")
         return HostPatch(mapOf(
             "round" to RoomCodec.encodeRound(round),
             "scores" to scores.mapValues { it.value.toLong() },
-            "last" to points.filterValues { it != 0 }.mapValues { it.value.toLong() },
+            "last" to points.filterValues { it != 0 }.mapValues { it.value.toLong() }.ifEmpty { null },
         ))
     }
+
+    /** Before scoring, the host closes the round so the read it scores from is complete (the rules then refuse late votes). */
+    fun close(): HostPatch = HostPatch(mapOf("round/closed" to true))
 
     fun next(room: Room, picker: PromptPicker, now: Instant, random: Random): HostPatch =
         if (room.roundInGame >= room.rounds) HostPatch(mapOf("round" to RoomCodec.encodeRound(room.round.copy(phase = Phase.FINAL, deadline = null))))

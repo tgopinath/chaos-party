@@ -65,11 +65,13 @@ class OnlinePrefs(private val prefs: SharedPreferences) : SessionStore {
 }
 
 /**
- * Online rooms for players on different phones. Transport: Firestore REST, polled (1 s during a round, 2 s otherwise)
- * only while the app is in the foreground; every write is a small masked update. Leaving the app stops polling; coming
- * back reads the room and sends a heartbeat at once, so the player reconnects to the same seat (same anonymous uid,
- * kept on the phone). The host's phone also runs the room's clock (closing rounds when time is up or everyone is in),
- * and if the host disappears for 40 s the longest-seated player's phone takes over.
+ * Online rooms for players on different phones. Transport: Firebase Realtime Database over REST. While the app is in the
+ * foreground the room is mirrored from the REST event stream (only changes travel, no per-read cost); if the stream
+ * can't be opened it falls back to slow polling (every 5 s) and keeps retrying the stream. Every write is one small
+ * multi-path update. Leaving the app closes the stream; coming back reopens it and sends a heartbeat at once, so the
+ * player reconnects to the same seat (same anonymous uid, kept on the phone). The host's phone runs the room's clock
+ * (closing rounds when time is up or everyone is in), and if the host disappears for 40 s the longest-seated player's
+ * phone takes over. Expired rooms are ignored and deleted by whoever finds them.
  */
 @Singleton
 class OnlineRooms @Inject constructor(
@@ -83,7 +85,7 @@ class OnlineRooms @Inject constructor(
     val clock = ServerClock()
     private val http = clock.wrap(UrlConnectionHttp())
     private val auth = AnonAuth(http, config, prefs)
-    private val client = RoomClient(FirestoreRest(http, config) { auth.token() }) { auth.session().uid }
+    private val client = RoomClient(Rtdb(http, config, { auth.token() })) { auth.session().uid }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val random = Random.Default
 
@@ -91,13 +93,14 @@ class OnlineRooms @Inject constructor(
     val state: StateFlow<OnlineState> = _state.asStateFlow()
 
     private var foreground = true
-    private var poller: Job? = null
-    private var lastHeartbeat: Instant = Instant.EPOCH
+    private var session: Job? = null
+    private var hostBusy = false
+    private var lastTakeOver: Instant = Instant.EPOCH
 
     init {
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
-            override fun onStart(owner: LifecycleOwner) { foreground = true; if (_state.value.code != null) startPolling() }
-            override fun onStop(owner: LifecycleOwner) { foreground = false; poller?.cancel() }
+            override fun onStart(owner: LifecycleOwner) { foreground = true; if (_state.value.code != null) startSession() }
+            override fun onStop(owner: LifecycleOwner) { foreground = false; session?.cancel() }
         })
     }
 
@@ -121,11 +124,11 @@ class OnlineRooms @Inject constructor(
     fun join(code: String, onDone: (String) -> Unit) = action {
         val c = Room.normalizeCode(code)
         val mine = runCatching { client.get(c) }.getOrNull()
-        if (mine == null || auth.uid !in mine.room.players) {
+        if (mine == null || auth.uid !in mine.players) {
             try {
                 client.join(c, profile())
-            } catch (e: FsException) {
-                throw if (e.notFound) JoinError(OnlineError.NOT_FOUND) else if (e.denied || e.conflict) JoinError(OnlineError.CANT_JOIN) else e
+            } catch (e: RtdbException) {
+                throw if (e.denied || e.notFound) JoinError(OnlineError.CANT_JOIN) else e
             }
         }
         enter(c)
@@ -134,14 +137,14 @@ class OnlineRooms @Inject constructor(
 
     /** Re-opens the remembered room (after the app was closed). */
     fun resume(code: String) {
-        if (_state.value.code == code && poller?.isActive == true) return
+        if (_state.value.code == code && session?.isActive == true) return
         enter(code)
     }
 
     fun leave() {
         val s = _state.value
         val code = s.code ?: return
-        poller?.cancel()
+        session?.cancel()
         prefs.code = null
         _state.value = OnlineState()
         val room = s.room ?: return
@@ -150,9 +153,8 @@ class OnlineRooms @Inject constructor(
 
     private fun enter(code: String) {
         prefs.code = code
-        lastHeartbeat = Instant.EPOCH
         _state.update { it.copy(code = code, me = auth.uid, connection = Connection.CONNECTING, room = if (it.code == code) it.room else null) }
-        startPolling()
+        startSession()
     }
 
     // ---------- player actions ----------
@@ -167,14 +169,14 @@ class OnlineRooms @Inject constructor(
     // ---------- host actions ----------
 
     fun start(game: OnlineGame, rounds: Int, tier: AgeTier, packs: List<String>) = roomAction { code, room ->
-        host(code, RoomMachine.start(room, game, rounds, tier, packs, picker(room.copy(game = game, tier = tier, packs = packs)), clock.now(), random))
+        client.host(code, RoomMachine.start(room, game, rounds, tier, packs, picker(room.copy(game = game, tier = tier, packs = packs)), clock.now(), random))
     }
 
-    fun next() = roomAction { code, room -> host(code, RoomMachine.next(room, picker(room), clock.now(), random)) }
-    fun toLobby() = roomAction { code, room -> host(code, RoomMachine.backToLobby(room)) }
+    fun next() = roomAction { code, room -> client.host(code, RoomMachine.next(room, picker(room), clock.now(), random)) }
+    fun toLobby() = roomAction { code, room -> client.host(code, RoomMachine.backToLobby(room)) }
     fun closeWriting() = roomAction { code, _ -> scored(code) { closeWritePatch(it) } }
     fun reveal(result: String = "") = roomAction { code, _ -> scored(code) { RoomMachine.reveal(it, result) } }
-    fun kick(uid: String) = roomAction { code, room -> timed { client.kick(code, room, uid) } }
+    fun kick(uid: String) = roomAction { code, room -> client.kick(code, room, uid) }
 
     private fun picker(room: Room) = PromptPicker { game, type, used ->
         prompts.pick(game, room.tier, room.packs.toSet().ifEmpty { OnlinePrompts.packsFor(com.chaosparty.app.domain.model.PartyType.FRIENDS) },
@@ -187,86 +189,114 @@ class OnlineRooms @Inject constructor(
     }
 
     /**
-     * A host write that depends on every vote/answer (closing the writing, the reveal): computed from a fresh read and
-     * applied only if nobody wrote in between, so a last-second vote is never lost. Retries a few times in a busy room.
+     * A host write that depends on every vote/answer (closing the writing, the reveal): the host first closes the round
+     * (the rules then refuse any later vote), reads the room once, and scores from that complete read, so a last-second
+     * vote is either counted or refused, never lost.
      */
     private suspend fun scored(code: String, patch: (Room) -> HostPatch?) {
-        repeat(4) { attempt ->
-            val snap = refresh(code) ?: return
-            try {
-                host(code, patch(snap.room) ?: return, snap.updateTime)
-                return
-            } catch (e: FsException) {
-                if (!e.conflict || attempt == 3) throw e
-            }
+        if (hostBusy) return
+        hostBusy = true
+        try {
+            client.host(code, RoomMachine.close())
+            val room = client.get(code) ?: return
+            if (room.hostUid != auth.uid) return
+            client.host(code, patch(room) ?: return)
+        } finally {
+            hostBusy = false
         }
     }
 
-    private suspend fun host(code: String, patch: HostPatch, ifUnchangedSince: Instant? = null) {
-        timed { client.host(code, patch, ifUnchangedSince) }
-        refresh(code)
-    }
+    // ---------- the live session: stream, heartbeat, host duties ----------
 
-    // ---------- polling ----------
-
-    private fun startPolling() {
+    private fun startSession() {
         if (!foreground) return
-        poller?.cancel()
-        poller = scope.launch {
-            while (isActive) {
-                val code = _state.value.code ?: break
-                val room = try {
-                    tick(code)
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: IOException) {
-                    _state.update { it.copy(connection = if (e is FsException && (e.denied || e.notFound)) Connection.GONE else Connection.OFFLINE) }
-                    if (e is FsException && (e.denied || e.notFound)) { prefs.code = null; break }
-                    if (e is FsException && e.unauthenticated) auth.invalidate()
-                    null
+        session?.cancel()
+        session = scope.launch {
+            val code = _state.value.code ?: return@launch
+            launch { heartbeats(code) }
+            launch { duties(code) }
+            mirror(code)
+        }
+    }
+
+    /** Keeps [OnlineState.room] current: the event stream, or slow polling while the stream can't be opened. */
+    private suspend fun mirror(code: String) {
+        var failures = 0
+        while (currentCoroutineContext().isActive) {
+            try {
+                client.listen(code).collect { room ->
+                    failures = 0
+                    show(code, room)
                 }
-                val busy = room?.round?.phase in setOf(Phase.WRITE, Phase.VOTE)
-                delay(if (busy) 1000 else 2000)
+                // The stream ended normally (server closed it): reopen.
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (e is RtdbException && e.denied) return gone()
+                if (e is RtdbException && e.expiredToken) auth.invalidate()
+                failures++
+                _state.update { it.copy(connection = Connection.OFFLINE) }
+                if (failures >= 3) {
+                    // The stream won't open (proxy, flaky network): poll slowly for a while, then try streaming again.
+                    repeat(12) {
+                        try {
+                            show(code, client.get(code))
+                        } catch (p: RtdbException) {
+                            if (p.denied) return gone()
+                        } catch (_: IOException) {
+                            _state.update { s -> s.copy(connection = Connection.OFFLINE) }
+                        }
+                        delay(5_000)
+                    }
+                    failures = 0
+                } else delay(1_000L * failures)
             }
         }
     }
 
-    /** One poll: read, heartbeat, and the host's (or successor's) automatic duties. */
-    private suspend fun tick(code: String): Room? {
-        val snap = refresh(code) ?: throw FsException(404, "NOT_FOUND", "room gone")
-        var room = snap.room
-        val me = auth.session().uid
-        val now = clock.now()
-        if (me !in room.players) throw FsException(403, "PERMISSION_DENIED", "not in room")
-        if (Duration.between(lastHeartbeat, now) >= RoomMachine.HEARTBEAT) {
-            timed { client.heartbeat(code, profile()) }
-            lastHeartbeat = now
+    private fun show(code: String, room: Room?) {
+        if (room == null || auth.uid !in room.players) return gone()
+        if (!room.expiresAt.isAfter(clock.now())) {
+            scope.launch { runCatching { client.deleteExpired(code) } }
+            return gone()
         }
-        if (room.hostUid != me && RoomMachine.successor(room, now) == me) {
-            runCatching { timed { client.takeOver(code) } }
-            room = refresh(code)?.room ?: room
+        _state.update { it.copy(room = room, me = auth.uid, connection = Connection.LIVE) }
+    }
+
+    private fun gone() {
+        prefs.code = null
+        _state.update { it.copy(connection = Connection.GONE) }
+        session?.cancel()
+    }
+
+    private suspend fun heartbeats(code: String) {
+        while (currentCoroutineContext().isActive) {
+            runCatching { timed { client.heartbeat(code, profile()) } }
+            delay(RoomMachine.HEARTBEAT.toMillis())
         }
-        if (room.hostUid == me && RoomMachine.autoStep(room, clock.now()) != null) {
-            // Recomputed on a fresh read inside scored(): our own heartbeat above already changed the document.
-            val ok = runCatching {
+    }
+
+    /** Once a second, from the mirrored room (no network unless there is something to do). */
+    private suspend fun duties(code: String) {
+        while (currentCoroutineContext().isActive) {
+            delay(1_000)
+            val room = _state.value.room?.takeIf { it.code == code } ?: continue
+            val me = auth.uid ?: continue
+            val now = clock.now()
+            if (room.hostUid != me && RoomMachine.successor(room, now) == me && java.time.Duration.between(lastTakeOver, now).seconds >= 5) {
+                lastTakeOver = now
+                runCatching { client.takeOver(code) }
+            }
+            if (room.hostUid == me && RoomMachine.autoStep(room, now) != null) runCatching {
                 scored(code) { fresh ->
-                    when (RoomMachine.autoStep(fresh, clock.now())) {
+                    when (RoomMachine.autoStep(fresh.copy(round = fresh.round.copy(closed = false)), clock.now())) {
                         RoomMachine.Step.CLOSE_WRITE -> closeWritePatch(fresh)
                         RoomMachine.Step.REVEAL -> RoomMachine.reveal(fresh, if (fresh.game == OnlineGame.TRUTH_OR_DARE) "skip" else "")
                         null -> null
                     }
                 }
             }
-            // Still racing after a few tries (a very busy room): the next poll tries again.
-            ok.exceptionOrNull()?.let { if (it is FsException && !it.conflict) throw it }
         }
-        return _state.value.room
-    }
-
-    private suspend fun refresh(code: String): RoomSnapshot? {
-        val snap = client.get(code) ?: return null
-        _state.update { it.copy(room = snap.room, me = auth.uid, connection = Connection.LIVE) }
-        return snap
     }
 
     private suspend fun <T> timed(block: suspend () -> T?): T? {
@@ -297,16 +327,15 @@ class OnlineRooms @Inject constructor(
         val room = s.room ?: return@action
         try {
             block(code, room)
-        } catch (e: FsException) {
-            // A vote/answer after the deadline, or a host write that raced another write.
-            throw if (e.denied || e.conflict) JoinError(OnlineError.TOO_LATE) else e
+        } catch (e: RtdbException) {
+            // A vote/answer after the deadline or after the host closed the round.
+            throw if (e.denied) JoinError(OnlineError.TOO_LATE) else e
         }
-        runCatching { refresh(code) }
     }
 
     private fun classify(e: Exception) = when (e) {
         is JoinError -> e.error
-        is FsException -> OnlineError.FAILED
+        is RtdbException -> OnlineError.FAILED
         is IOException -> OnlineError.NETWORK
         else -> OnlineError.FAILED
     }

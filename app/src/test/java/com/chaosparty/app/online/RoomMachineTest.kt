@@ -1,7 +1,8 @@
 package com.chaosparty.app.online
 
 import com.chaosparty.app.domain.model.AgeTier
-import com.chaosparty.app.online.net.FsValue
+import com.chaosparty.app.online.net.Mirror
+import kotlinx.serialization.json.JsonElement
 import com.chaosparty.app.online.room.*
 import org.junit.Assert.*
 import org.junit.Test
@@ -16,30 +17,31 @@ class RoomMachineTest {
     private var counter = 0
     private val picker = PromptPicker { game, type, _ -> "${type ?: game.id}-${++counter}" }
 
-    private fun player(uid: String, joined: Long, seen: Instant = t0) = RoomPlayer(uid, uid.uppercase(), 0, "en", t0.plusSeconds(joined), seen)
+    private fun player(uid: String, joined: Long, seen: Instant = t0) = RoomPlayer(uid, uid.uppercase(), 0, "en", t0.plusSeconds(joined), seen, joined.toInt())
 
     private fun room(vararg uids: String, game: OnlineGame = OnlineGame.MOST_LIKELY, rounds: Int = 3) = Room(
         code = "ABCDEF", hostUid = uids.first(), game = game, tier = AgeTier.KIDS, packs = emptyList(), rounds = rounds,
         createdAt = t0, expiresAt = t0.plusSeconds(3600), players = uids.mapIndexed { i, u -> u to player(u, i.toLong()) }.toMap(),
     )
 
-    /** Applies a host patch the way Firestore would, by round-tripping it through the document codec. */
+    /** Applies a host patch the way the Realtime Database would (a multi-path update), via the room's JSON codec. */
     private fun Room.apply(p: HostPatch): Room {
-        val fields = FsValue.decodeFields(FsValue.encodeFields(encode(this) + p.fields))
-        return RoomCodec.decode(code, fields)
+        val tree = p.fields.entries.fold(encode(this)) { acc, (path, v) -> Mirror.put(acc, path, RoomCodec.json(v)) }
+        return RoomCodec.decode(code, tree)!!
     }
 
-    private fun encode(r: Room): Map<String, Any?> = mapOf(
-        "hostUid" to r.hostUid, "game" to r.game.id, "tier" to r.tier.rating, "packs" to r.packs, "rounds" to r.rounds.toLong(),
-        "base" to r.base.toLong(), "createdAt" to r.createdAt, "expiresAt" to r.expiresAt,
-        "players" to r.players.mapValues { (_, p) -> RoomCodec.encodePlayer(p) + mapOf("joinedAt" to p.joinedAt, "seen" to p.seen) },
+    private fun encode(r: Room): JsonElement = RoomCodec.json(mapOf(
+        "meta" to mapOf("host" to r.hostUid, "game" to r.game.id, "tier" to r.tier.rating, "packs" to r.packs.joinToString(","),
+            "rounds" to r.rounds.toLong(), "base" to r.base.toLong(), "created" to r.createdAt, "expires" to r.expiresAt),
+        "seats" to r.players.values.associate { it.seat.toString() to it.uid },
+        "players" to r.players.mapValues { (_, p) -> RoomCodec.encodePlayer(p) + mapOf("seat" to p.seat.toLong(), "joined" to p.joinedAt, "seen" to p.seen) },
         "scores" to r.scores.mapValues { it.value.toLong() }, "last" to r.last.mapValues { it.value.toLong() },
         "round" to RoomCodec.encodeRound(r.round),
         "votes" to r.votes.mapValues { (_, s) -> mapOf("r" to s.round.toLong(), "c" to s.value, "t" to s.at) },
         "answers" to r.answers.mapValues { (_, s) -> mapOf("r" to s.round.toLong(), "text" to s.value, "t" to s.at) },
         "reactions" to r.reactions.mapValues { (_, x) -> mapOf("e" to x.emoji.toLong(), "t" to x.at) },
-        "used" to r.used, "kicked" to r.kicked,
-    )
+        "used" to r.used.joinToString(",").ifEmpty { null }, "kicked" to r.kicked.associateWith { true },
+    ))
 
     private fun Room.vote(uid: String, c: String, at: Instant = t0) = copy(votes = votes + (uid to Submission(round.n, c, at)))
     private fun Room.answer(uid: String, text: String, at: Instant = t0) = copy(answers = answers + (uid to Submission(round.n, text, at)))
@@ -134,8 +136,8 @@ class RoomMachineTest {
         r = r.vote("h", "a").vote("a", "b")
         assertEquals(listOf("b"), RoomMachine.waitingFor(r, t0.plusSeconds(1)).map { it.uid })
         assertNull(RoomMachine.autoStep(r, t0.plusSeconds(1)))
-        // b went quiet (last heartbeat 45 s ago at t0+15): not waited for.
-        val quiet = r.copy(players = r.players.mapValues { (u, p) -> if (u == "b") p.copy(seen = t0.minusSeconds(30)) else p })
+        // b went quiet (last heartbeat 50 s ago at t0+15): not waited for.
+        val quiet = r.copy(players = r.players.mapValues { (u, p) -> if (u == "b") p.copy(seen = t0.minusSeconds(35)) else p })
         assertEquals(RoomMachine.Step.REVEAL, RoomMachine.autoStep(quiet, t0.plusSeconds(15)))
         assertEquals(RoomMachine.Step.REVEAL, RoomMachine.autoStep(r, t0.plusSeconds(30)))
         assertFalse(RoomMachine.canVote(r, "b", t0.plusSeconds(30)))
@@ -189,17 +191,28 @@ class RoomMachineTest {
         assertEquals(listOf("a", "h", "b"), RoomMachine.standings(r).map { it.first.uid })
     }
 
-    @Test fun `the Kotlin protocol and the rules agree on the field names`() {
-        val rules = listOf(File("../firebase/chaos-party.rules"), File("firebase/chaos-party.rules")).first { it.exists() }.readText()
-        listOf("hostUid", "players", "votes", "answers", "reactions", "round", "scores", "last", "used", "kicked", "expiresAt", "base", "opts", "order").forEach {
-            assertTrue(it, rules.contains("'$it'"))
+    @Test fun `a closed round takes no more votes on the phone either`() {
+        val r = room("h", "a").let { it.apply(RoomMachine.start(it, OnlineGame.MOST_LIKELY, 2, AgeTier.KIDS, emptyList(), picker, t0, random)) }
+        val closed = r.apply(RoomMachine.close())
+        assertTrue(closed.round.closed)
+        assertFalse(RoomMachine.canVote(closed, "a", t0))
+        assertFalse(closed.apply(RoomMachine.reveal(closed)).round.closed)
+    }
+
+    @Test fun `the Kotlin protocol and the rules agree on the paths`() {
+        val rules = listOf(File("../firebase/chaos-party.rules.jsonc"), File("firebase/chaos-party.rules.jsonc")).first { it.exists() }.readText()
+        listOf("meta", "seats", "players", "round", "scores", "last", "used", "kicked", "votes", "answers", "reactions",
+            "host", "expires", "base", "seat", "seen", "joined", "deadline", "closed", "opts", "order", "result").forEach {
+            assertTrue(it, rules.contains("\"$it\""))
         }
-        OnlineGame.entries.forEach { assertTrue(it.id, rules.contains("'${it.id}'")) }
-        assertTrue(rules.contains("players.size() <= ${Room.MAX_PLAYERS}"))
-        assertTrue(rules.contains("e.e < ${Reactions.all.size}"))
-        assertTrue(rules.contains("p.avatar < ${com.chaosparty.app.domain.model.Avatars.all.size}"))
-        com.chaosparty.app.core.locale.AppLocale.supported.forEach { assertTrue(it, rules.contains("'$it'")) }
+        OnlineGame.entries.forEach { assertTrue(it.id, rules.contains(it.id)) }
+        assertTrue(rules.contains("1[01]")) // seats 0–11 = 12 players
+        assertEquals(12, Room.MAX_PLAYERS)
+        assertTrue(rules.contains("newData.val() < ${Reactions.all.size}"))
+        assertTrue(rules.contains("newData.val() < ${com.chaosparty.app.domain.model.Avatars.all.size}"))
+        com.chaosparty.app.core.locale.AppLocale.supported.forEach { assertTrue(it, Regex("\\b$it\\b").containsMatchIn(rules)) }
         assertTrue(rules.trimStart().startsWith("// ── CHAOS PARTY (begin)"))
         assertTrue(rules.trimEnd().endsWith("// ── CHAOS PARTY (end)"))
+        assertTrue(rules.contains("\"cp_rooms\""))
     }
 }
