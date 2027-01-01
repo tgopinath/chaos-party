@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <string name="wheel_title">벌칙 돌리기</string>
+    <string name="wheel_edit">편집</string>
+    <string name="wheel_done">완료</string>
+    <string name="wheel_player_fate">%1$s, 운명은 돌림판에 달려 있습니다…</string>
+    <string name="wheel_spin_prompt">돌려서 (무해한) 벌칙을 받으세요!</string>
+    <string name="wheel_spin">돌리기!</string>
+    <string name="wheel_spinning">돌아가는 중…</string>
+    <string name="wheel_spin_again">다시 돌리기</string>
+    <string name="wheel_back_to_game">게임으로 돌아가기</string>
+    <string name="wheel_theme">테마</string>
+    <string name="wheel_theme_locked">%1$s 🔒</string>
+    <string name="wheel_theme_neon">네온</string>
+    <string name="wheel_theme_candy">캔디</string>
+    <string name="wheel_theme_gold">골드 러시</string>
+    <string name="wheel_theme_galaxy">갤럭시</string>
+    <string name="wheel_options_count">옵션 (%1$d/%2$d)</string>
+    <string name="wheel_option_item">• %1$s</string>
+    <string name="wheel_remove_option">%1$s 삭제</string>
+    <string name="wheel_add_placeholder">안전하고 재미있는 벌칙 추가하기</string>
+    <string name="wheel_reset">기본값으로 재설정</string>
+    <string name="wheel_err_full">돌림판에는 최대 %1$d개의 옵션을 넣을 수 있습니다.</string>
+    <string name="wheel_err_duplicate">이미 돌림판에 있는 옵션입니다.</string>
+        <string-array name="wheel_default_options">
+        <item>노래 부르기</item>
+        <item>20초 동안 춤추기</item>
+        <item>농담하기</item>
+        <item>팔벌려뛰기 10회 하기</item>
+        <item>재미있는 말투로 말하기</item>
+        <item>연예인 흉내 내기</item>
+        <item>재미있는 이야기하기</item>
+        <item>다음 플레이어 선택</item>
+        <item>차례 건너뛰기</item>
+        <item>웃긴 표정 짓기</item>
+    </string-array>
+        <string name="bottle_title">병 돌리기</string>
+    <string name="bottle_truth_or_dare">%1$s, 진실 혹은 도전?</string>
+    <string name="bottle_hint_players">폰을 가운데 두고 돌리세요.</string>
+    <string name="bottle_hint_no_players">동그랗게 앉아 폰을 가운데 두고 돌리세요. 폰이 가리키는 사람이 다음 차례입니다.</string>
+    <string name="bottle_truth">진실</string>
+    <string name="bottle_dare">도전</string>
+    <string name="bottle_add_players">플레이어를 추가하여 병 주변에 이름을 표시하세요</string>
+        <string name="charades_title">틸트 제스처</string>
+    <string name="charades_how_to">휴대폰을 이마에 대고 화면이 친구들을 향하게 하세요. 친구들이 단어를 말하지 않고 몸짓이나 설명으로 표현해야 합니다.</string>
+    <string name="charades_gestures">맞히면 아래로 끄덕이기 ✅ · 넘기려면 위로 기울이기 ⏭️ · 또는 화면 옆면을 탭하세요.</string>
+    <plurals name="charades_words">
+        <item quantity="other">%1$d개 단어</item>
+    </plurals>
+    <string name="charades_start">시작</string>
+    <string name="charades_forehead">이마에 대세요</string>
+    <string name="charades_pass_hint">⏭️ 넘기기</string>
+    <string name="charades_got_it_hint">맞혔어요 ✅</string>
+    <string name="charades_correct">정답!</string>
+    <string name="charades_pass">넘기기</string>
+    <string name="charades_times_up">시간 종료!</string>
+    <plurals name="charades_correct_guesses">
+        <item quantity="other">%1$d개 정답</item>
+    </plurals>
+    <string name="charades_change_deck">덱 변경</string>
+    <string name="charades_next_player">다음 플레이어</string>
+        <string name="record_this_round">이번 라운드 녹화</string>
+    <string name="record_next_round">다음 라운드 녹화</string>
+    <string name="record_subtitle">전면 카메라가 친구들의 연기를 촬영합니다. 단어, 타이머, 점수가 영상에 표시됩니다.</string>
+    <string name="record_privacy_note">클립은 이 휴대폰에 저장되며 절대 업로드되지 않습니다.</string>
+    <string name="record_privacy_full">🔒 클립은 이 휴대폰에 저장되며 절대 업로드되지 않습니다. 라운드가 끝나면 다시 재생하거나 저장 또는 공유할 수 있습니다.</string>
+    <string name="record_privacy_compact">🔒 클립은 이 휴대폰에 저장되며 절대 업로드되지 않습니다.</string>
+    <string name="record_notice_permission_denied">카메라 액세스가 꺼져 있어 녹화 없이 라운드가 진행됩니다.</string>
+    <string name="record_notice_no_mic">마이크가 꺼져 있어 클립에 소리가 포함되지 않습니다.</string>
+    <string name="record_notice_no_camera">이 휴대폰에는 전면 카메라가 없어 라운드를 녹화할 수 없습니다.</string>
+    <string name="record_notice_failed">카메라가 해당 라운드를 녹화하지 못했습니다. 게임에는 영향이 없습니다.</string>
+    <string name="record_notice_cancelled">녹화가 중단되었습니다. 해당 라운드의 내용은 저장되지 않았습니다.</string>
+    <string name="record_notice_too_short">클립이 너무 짧아 저장할 수 없습니다.</string>
+    <string name="record_badge_description">녹화 중. 탭하여 중지 및 삭제</string>
+    <string name="record_rec">녹화 중</string>
+    <string name="record_stop">✕ 중지</string>
+        <string name="clip_info">🎬 라운드 클립 · %1$s · %2$s · MP4</string>
+    <string name="clip_info_no_sound">🎬 라운드 클립 · %1$s · %2$s · MP4 · 소리 없음</string>
+    <string name="clip_save">저장</string>
+    <string name="clip_saved">저장됨</string>
+    <string name="clip_share">공유</string>
+    <string name="clip_delete">삭제</string>
+    <string name="clip_keep">유지</string>
+    <string name="clip_only_on_phone">🔒 이 휴대폰에만 저장됩니다. 저장되지 않은 클립은 다음 라운드가 시작될 때 삭제됩니다.</string>
+    <string name="clip_saved_to_note">%1$s(으)로 저장되었습니다. 🔒 이 휴대폰에만 저장됩니다. 저장되지 않은 클립은 다음 라운드가 시작될 때 삭제됩니다.</string>
+    <string name="clip_delete_title">이 클립을 삭제할까요?</string>
+    <string name="clip_delete_saved_body">%1$s(으)에 저장된 복사본은 유지됩니다.</string>
+    <string name="clip_delete_unsaved_body">저장되지 않았으므로 영구적으로 삭제됩니다.</string>
+    <string name="clip_finishing">클립을 저장 중입니다...</string>
+    <string name="clip_play">클립 재생</string>
+    <string name="clip_pause">클립 일시정지</string>
+    <string name="clip_save_failed">클립을 저장할 수 없습니다</string>
+    <string name="clip_saved_your_files">내 파일</string>
+    <string name="clip_share_text">Chaos Party의 Tilt Charades 라운드 🎉</string>
+    <string name="clip_share_chooser">클립 공유</string>
+    <string name="clip_saved_title">Tilt Charades 클립 %1$s</string>
+    <string name="clip_size_mb">%1$.1f메가바이트</string>
+    <string name="clip_size_kb">%1$d킬로바이트</string>
+        <string name="clip_overlay_correct">정답! ✅</string>
+    <string name="clip_overlay_pass">넘기기 ⏭</string>
+    <string name="clip_overlay_get_ready">준비하세요…</string>
+    <plurals name="clip_overlay_finished">
+        <item quantity="other">시간 종료! %1$d개 정답</item>
+    </plurals>
+        <string name="billing_unavailable">Google Play 결제를 사용할 수 없습니다.</string>
+    <string name="billing_disconnected">Google Play 연결이 끊겼습니다.</string>
+    <string name="billing_not_ready">현재 프리미엄을 이용할 수 없습니다. 연결을 확인하고 다시 시도해 주세요.</string>
+    <string name="billing_launch_failed">구매를 시작할 수 없습니다.</string>
+</resources>

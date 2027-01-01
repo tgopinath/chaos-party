@@ -56,7 +56,7 @@ Party setup → Settings step → **Themed decks**. Pick one or more and the par
 
 - Every deck has enough Kids prompts at every difficulty to play each game on its own; `ThemedPacksTest` checks this, the exact counts and the tier tags. Wedding prompts that mention marriage or in-laws are Teens or Adults only.
 - The 48 themed trivia questions (cricket, Indian food, festivals) use stable facts only and are all Kids. When a picked deck has too little content for a game (for example Bollywood in Bluff Trivia), the game falls back to the full pool.
-- Translated into all 12 languages like every other pack (Indian references are kept on purpose).
+- Translated into all 18 languages like every other pack (Indian references are kept on purpose).
 
 ### Play online (friends far away)
 
@@ -97,7 +97,7 @@ The tier is a hard filter. When a pool is too small, `ContentRepository.filter` 
 
 ### Languages
 
-**12 languages:** English, தமிழ் Tamil, हिन्दी Hindi, తెలుగు Telugu, ಕನ್ನಡ Kannada, മലയാളം Malayalam, বাংলা Bengali, मराठी Marathi, Español (Latin American), Português (Brasil), Bahasa Indonesia, Français.
+**18 languages:** English, தமிழ் Tamil, हिन्दी Hindi, తెలుగు Telugu, ಕನ್ನಡ Kannada, മലയാളം Malayalam, বাংলা Bengali, मराठी Marathi, Español (Latin American), Português (Brasil), Bahasa Indonesia, Français, Deutsch, Русский Russian, العربية Arabic, 中文 Chinese, 日本語 Japanese, 한국어 Korean.
 
 > **Machine-written translations — needs native review.** Every non-English string and prompt was written by an AI model, not by native speakers. They are adapted rather than literal (local songs, foods, festivals, coins and word games; trivia that relied on English words, acronyms or spellings was replaced with equivalent questions about the target language), but each language should be reviewed by a native speaker before a store release.
 
@@ -162,7 +162,7 @@ JVM/Robolectric tests (`./gradlew :app:testDebugUnitTest`). They cover:
 - the engines with 2, 3, 10 and 20 players: turn order, tie handling, scoring idempotency, snapshot restore;
 - Bluff Trivia: answer matching, duplicate merging, scoring, vote counting, no self-votes, writer rotation, skips;
 - age-tier tagging and filtering;
-- translations: all 12 languages complete, plus 360 dp screenshots in Tamil, Malayalam and Spanish;
+- translations: all 18 languages complete, plus 360 dp screenshots in Tamil, Malayalam and Spanish;
 - the Room v1→v2 migration;
 - achievements, moderation, content packs, bottle landing maths, tilt gestures, charades decks and the Room repository;
 - round recording: the recorder state machine with a fake camera (opt-in, permission denied, no mic, cancel, camera errors, clean-up), the clip overlay (including rotated sensor buffers) and the record → replay/share/delete flow; UI screenshots are written to `app/build/screens/`;

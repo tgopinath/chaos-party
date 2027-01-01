@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <string name="ui_back">戻る</string>
+    <string name="ui_see_all">すべて見る</string>
+    <string name="ui_lets_go">レッツゴー！</string>
+    <string name="ui_game_paused">一時停止中</string>
+    <string name="ui_progress_saved">進行状況は保存されています。</string>
+    <string name="ui_resume">再開</string>
+    <string name="ui_minutes">%1$d 分</string>
+    <string name="ui_minutes_short">%1$d分</string>
+        <plurals name="ui_player_range">
+        <item quantity="other">%1$d–%2$d 人</item>
+    </plurals>
+        <string name="share_title">シェア</string>
+    <string name="share_result">結果をシェア</string>
+        <string name="home_greeting">混乱を起こす準備はいい？</string>
+    <string name="home_hero_title">混沌の始まりだ！</string>
+    <string name="home_hero_body">友達を集めて、ゲームを選んで、楽しもう。</string>
+    <string name="home_resume_party">%1$s を再開</string>
+        <string name="home_party_summary">%1$s · %2$s</string>
+    <plurals name="home_players_count">
+        <item quantity="other">%1$d 人</item>
+    </plurals>
+    <plurals name="home_games_played">
+        <item quantity="other">%1$d 回プレイ</item>
+    </plurals>
+    <string name="home_new_party">新しいパーティー</string>
+    <string name="home_play_solo">ソロプレイ</string>
+    <string name="home_play_solo_caps">ソロプレイ</string>
+    <string name="home_start_party">パーティーを開始</string>
+    <string name="home_featured">おすすめ</string>
+    <string name="home_quick_actions">クイックアクション</string>
+    <string name="home_random_game">ランダムゲーム</string>
+    <string name="home_spin_wheel">ホイールを回す</string>
+    <string name="home_spin_bottle">ボトル回し</string>
+    <string name="home_tilt_charades">ティルト・ジェスチャー</string>
+    <string name="home_continue_playing">続きから遊ぶ</string>
+    <string name="home_popular_categories">人気のカテゴリー</string>
+    <string name="home_daily_challenge">デイリーパーティーチャレンジ</string>
+    <string name="home_daily_dare">今日の挑戦</string>
+    <string name="home_daily_question">今日の質問</string>
+        <string name="home_daily_share_text">🎉 Chaos Party %1$s: %2$s\n友達と一緒に遊ぼう — スマホ1台で、無限の楽しさを。</string>
+    <string name="home_share_challenge">チャレンジを共有</string>
+    <string name="home_most_played">プレイ数最多</string>
+    <string name="home_end_party_title">現在のパーティーを終了しますか？</string>
+    <string name="home_end_party_body">ソロプレイは「%1$s」を終了します。スコアはパーティー履歴に保存されます。</string>
+    <string name="home_keep_party">パーティーを継続</string>
+        <string name="home_cat_funny">面白い</string>
+    <string name="home_cat_crazy">クレイジー</string>
+    <string name="home_cat_friendship">友情</string>
+    <string name="home_cat_couples">カップル</string>
+    <string name="home_cat_family">家族</string>
+    <string name="home_cat_office">オフィス</string>
+    <string name="home_cat_challenge">チャレンジ</string>
+    <string name="home_cat_icebreakers">アイスブレイク</string>
+        <string name="games_library_title">ゲームライブラリ</string>
+    <plurals name="games_library_subtitle">
+        <item quantity="other">%1$d 個のゲーム · 960+ 個のプロンプト</item>
+    </plurals>
+    <string name="games_search">ゲームを検索</string>
+    <string name="games_favorite">お気に入り</string>
+    <string name="games_no_favorites">お気に入りはまだありません</string>
+    <string name="games_no_favorites_body">ゲームのハートをタップすると、ここに保存されます。</string>
+    <string name="games_no_match">一致するゲームなし</string>
+    <string name="games_no_match_body">別の検索ワードを試すか、絞り込みを解除してください。</string>
+    <string name="games_clear_filters">フィルターをクリア</string>
+    <string name="games_filters">フィルター</string>
+    <string name="games_number_of_players">プレイヤー人数</string>
+    <string name="games_any">すべて</string>
+    <string name="games_duration">時間</string>
+    <string name="games_max_minutes">≤ %1$d 分</string>
+    <string name="games_game_type">ゲームタイプ</string>
+    <string name="games_reset">リセット</string>
+    <string name="games_show_count">%1$d を表示</string>
+    <string name="games_how_to_play">遊び方</string>
+    <string name="games_needs_players_party">%1$d人以上のプレイヤーが必要です — 現在のパーティーは%2$d人です。</string>
+    <string name="games_play_with">%1$s と遊ぶ</string>
+    <string name="games_new_party_instead">代わりに新しいパーティーを開始する</string>
+    <string name="games_play_now">今すぐプレイ</string>
+    <string name="games_pick_next">次のゲームを選ぶ</string>
+    <string name="games_surprise">サプライズを！</string>
+    <string name="games_surprise_body">chaos にランダムに選ばせる</string>
+        <string name="games_cat_all">すべてのゲーム</string>
+    <string name="games_cat_favorites">お気に入り</string>
+    <string name="games_cat_friends">友達</string>
+    <string name="games_cat_couples">カップル</string>
+    <string name="games_cat_family">家族</string>
+    <string name="games_cat_funny">面白い</string>
+    <string name="games_cat_party_challenges">パーティーチャレンジ</string>
+    <string name="games_cat_brain">頭脳ゲーム</string>
+    <string name="games_cat_quick">クイックゲーム</string>
+        <string name="games_type_voting">投票</string>
+    <string name="games_type_challenge">チャレンジ</string>
+    <string name="games_type_guessing">当てっこ</string>
+    <string name="games_type_skill">スキル</string>
+        <string-array name="games_howto_most_likely">
+        <item>質問が表示されます — 例えば「誰が一番有名になりそうか」など。</item>
+        <item>全員が、秘密裏にまたはグループでプレイヤーに投票します。</item>
+        <item>投票内容は、劇的な発表まで隠されたままです。</item>
+        <item>多数決で勝つと1ポイント獲得できます。</item>
+    </string-array>
+    <string-array name="games_howto_truth_or_dare">
+        <item>ランダムにプレイヤーが選ばれます。</item>
+        <item>「真実」か「挑戦」を選びます。</item>
+        <item>チャレンジを完了したら「完了」をタップ — またはスキップ。</item>
+        <item>真実は1点、挑戦は2点獲得できます。</item>
+    </string-array>
+    <string-array name="games_howto_guess_person">
+        <item>スマホは秘密のプレイヤーにのみ渡されます。</item>
+        <item>自分に関する真実の手がかりを選びます。</item>
+        <item>手がかりが一つずつ公開され、全員で当てます。</item>
+        <item>正解すると2点。秘密のプレイヤーは、全員が当てなかった場合に正解者ごとに得点します。</item>
+    </string-array>
+    <string-array name="games_howto_fastest_finger">
+        <item>プレイヤーは同じスマホを交代で使用します。</item>
+        <item>各ラウンドは素早い反射神経の挑戦です。</item>
+        <item>最速（または最も正確な）プレイヤーが3点、次に2点、最後に1点獲得します。</item>
+        <item>ソロでもプレイ可能 — 自分のベストな反応速度に挑戦しましょう。</item>
+    </string-array>
+    <string-array name="games_howto_would_you_rather">
+        <item>2つの選択肢が表示されます。</item>
+        <item>全員がAかBを選びます。こっそりでも、みんなで一緒にでもOK。</item>
+        <item>アニメーション化されたパーセンテージで内訳を確認できます。</item>
+        <item>多数派を選んだら1点獲得できます。</item>
+    </string-array>
+    <string-array name="games_howto_bluff_trivia">
+        <item>本物のトリビア問題が表示されます。</item>
+        <item>スマホを回す：全員が本当らしく聞こえる嘘の答えを秘密に入力します。</item>
+        <item>すべての嘘と本当の答えが混ぜ合わされます。</item>
+        <item>もう一度スマホを回して、本当だと思う答えを選びます。</item>
+        <item>真実を見つける：+2。全員を嘘で欺く：+1。</item>
+    </string-array>
+        <string name="onb_skip">スキップ</string>
+    <string name="onb_welcome_title">パーティーはここから始まる！</string>
+    <string name="onb_welcome_body">友達を集めて、どんな集まりも忘れられないゲームナイトに変えましょう。</string>
+    <string name="onb_lets_play">プレイする</string>
+    <string name="onb_how_it_works">遊び方</string>
+    <string name="onb_interests_title">誰と一緒にパーティーをしていますか？</string>
+    <string name="onb_interests_body">当てはまるものをすべて選択してください。最適なゲームを提案します。</string>
+    <string name="onb_interest_friends">友達</string>
+    <string name="onb_interest_couples">カップル</string>
+    <string name="onb_interest_family">家族</string>
+    <string name="onb_interest_college">大学</string>
+    <string name="onb_interest_office">オフィスパーティー</string>
+    <string name="onb_skip_for_now">今はスキップ</string>
+    <string name="onb_continue">続行</string>
+    <string name="onb_privacy_title">登録不要。権限不要。</string>
+    <string name="onb_privacy_offline">完全オフライン対応 — どこでも遊べます。</string>
+    <string name="onb_privacy_no_account">アカウント不要、ログイン不要、連絡先へのアクセスもなし。</string>
+    <string name="onb_privacy_local">名前とスコアはこの端末内にのみ保存されます。</string>
+    <string name="onb_privacy_safe">すべてのプロンプトは安全で、スキップ可能です。</string>
+    <string name="onb_start_chaos">カオスを開始する</string>
+    <string name="onb_how_title">Chaos Party の遊び方</string>
+    <string name="onb_how_step1">全員の名前を追加 — 最大 %1$d 人まで。</string>
+    <string name="onb_how_step2">ゲームを選ぶ、お任せ、またはマラソンモード。</string>
+    <string name="onb_how_step3">スマホを回して。秘密の答えはプライバシー画面で隠されます。</string>
+    <string name="onb_how_step4">ポイントを獲得して、ボードを駆け上がり、Chaos Champion になろう！</string>
+    <string name="onb_got_it">了解</string>
+        <string name="profile_party_host">パーティーホスト</string>
+    <string name="profile_free_plan">無料プラン</string>
+    <string name="profile_stat_parties">パーティー</string>
+    <string name="profile_stat_games_played">プレイ済み</string>
+    <string name="profile_stat_winners">勝者が決定</string>
+    <string name="profile_stat_best_reaction">最高のリアクション</string>
+    <string name="profile_stat_highest_score">最高スコア</string>
+    <string name="profile_stat_favorite_game">お気に入りのゲーム</string>
+    <string name="profile_ms_value">%1$dミリ秒</string>
+    <string name="profile_achievements">実績</string>
+    <string name="profile_achievements_count">実績 · %1$d/%2$d</string>
+    <string name="profile_go_premium">プレミアムにアップグレード</string>
+    <string name="profile_go_premium_body">究極のパーティーパック、プレミアムホイール、10ゲームマラソン。</string>
+    <string name="profile_invite_friends">友達を招待</string>
+        <string name="profile_invite_text">🎉 Chaos Party で遊ぼう — スマホ1台で楽しめるパーティーゲーム！ %1$s</string>
+    <string name="profile_unlocked_on">%1$s を解放</string>
+        <string name="profile_my_questions">マイ質問</string>
+    <string name="profile_add_your_own">自分自身を追加</string>
+    <string name="profile_custom_unlimited">カスタム質問が無制限</string>
+        <plurals name="profile_custom_free_count">
+        <item quantity="other">%1$d/%2$d 個の無料カスタム質問</item>
+    </plurals>
+    <string name="profile_truth">真実</string>
+    <string name="profile_dare">挑戦</string>
+    <string name="profile_hint_most_likely">誰が一番…しそう？</string>
+    <string name="profile_hint_guess_person">この人は…</string>
+    <string name="profile_option_a">選択肢 A</string>
+    <string name="profile_option_b">選択肢 B</string>
+    <string name="profile_your_truth">真実</string>
+    <string name="profile_your_dare">挑戦</string>
+    <string name="profile_add">追加</string>
+    <string name="profile_custom_added">追加しました！次のゲームから表示されます。</string>
+    <string name="profile_custom_empty">カスタム質問はありません</string>
+    <string name="profile_custom_empty_body">内輪ネタも歓迎 — 相手を思いやりましょう。</string>
+    <string name="profile_delete">削除</string>
+        <string name="profile_premium_active">プレミアム版です！</string>
+    <string name="profile_premium_title">カオスをすべて解放</string>
+    <string name="profile_perk_pack">究極のパーティーパック — 全ゲーム最高のプロンプト</string>
+    <string name="profile_perk_wheels">ゴールドラッシュ＆ギャラクシーホイールのテーマ</string>
+    <string name="profile_perk_scoreboard">全ラウンド履歴付きの高度なスコアボード</string>
+    <string name="profile_perk_marathon">限定10ゲームマラソンモード</string>
+    <string name="profile_debug_premium">デバッグ：強制プレミアム</string>
+    <string name="profile_debug_premium_body">デバッグビルドのみ — 制限テスト用</string>
+        <string name="profile_unlock_for">%1$s でアンロック</string>
+    <string name="profile_unlock_premium">プレミアムをアンロック</string>
+    <string name="profile_buy_failed">Google Play を開けませんでした。</string>
+    <string name="profile_restoring">Google Play で購入内容を確認中…</string>
+    <string name="profile_restore">購入を復元</string>
+        <string name="results_title">%1$s — 結果</string>
+    <string name="results_tie">引き分け！</string>
+    <string name="results_game_winner">ゲームの勝者</string>
+    <string name="results_everyone_winner">全員が勝者？</string>
+        <string name="results_name_separator">&amp;</string>
+    <string name="results_party_leaderboard">パーティーリーダーボード</string>
+    <string name="results_crown_champion">チャンピオンに👑</string>
+    <string name="results_next_game">次のゲーム: %1$s</string>
+    <string name="results_play_again">もう一度プレイ</string>
+    <string name="results_random">ランダム</string>
+    <string name="results_choose">選択</string>
+    <string name="results_end_party">パーティーを終了してチャンピオンを決める</string>
+    <string name="results_champion_title">カオス・チャンピオン！</string>
+        <string name="results_points_wins">ポイント · %1$s</string>
+    <plurals name="results_game_wins">
+        <item quantity="other">%1$d 回勝利</item>
+    </plurals>
+    <string name="results_no_points">得点なし — 真の勝者は友情でした。💜</string>
+    <string name="results_party_awards">パーティー賞</string>
+        <string name="results_award_line">%1$s · %2$s</string>
+    <string name="results_share_award">賞をシェア</string>
+        <string name="results_award_share">%1$s は私たちの「%2$s」%3$s です — Chaos Party</string>
+    <string name="results_share_result">結果をシェア</string>
+    <string name="results_everyone">全員</string>
+    <string name="results_co_champions">共同チャンピオン</string>
+    <string name="results_chaos_champion">カオス・チャンピオン</string>
+    <plurals name="results_points">
+        <item quantity="other">%1$d ポイント</item>
+    </plurals>
+    <plurals name="results_pts">
+        <item quantity="other">%1$d 点</item>
+    </plurals>
+        <string name="results_share_line">#%1$d %2$s — %3$s</string>
+    <string name="results_share_message">👑 %1$s が Chaos Party の勝者です！スマホ1台で無限の楽しさを。</string>
+    <string name="results_share_message_all">👑 私たち全員が Chaos Party の勝者です！スマホ1台で無限の楽しさを。</string>
+</resources>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <string name="wheel_title">عجلة العقاب</string>
+    <string name="wheel_edit">تعديل</string>
+    <string name="wheel_done">تم</string>
+    <string name="wheel_player_fate">%1$s، العجلة ستحدد مصيرك…</string>
+    <string name="wheel_spin_prompt">أدر العجلة للحصول على عقاب (غير ضار)!</string>
+    <string name="wheel_spin">أدر!</string>
+    <string name="wheel_spinning">جاري التدوير…</string>
+    <string name="wheel_spin_again">أدر مرة أخرى</string>
+    <string name="wheel_back_to_game">العودة إلى اللعبة</string>
+    <string name="wheel_theme">المظهر</string>
+    <string name="wheel_theme_locked">%1$s 🔒</string>
+    <string name="wheel_theme_neon">نيون</string>
+    <string name="wheel_theme_candy">حلوى</string>
+    <string name="wheel_theme_gold">حمى الذهب</string>
+    <string name="wheel_theme_galaxy">مجرة</string>
+    <string name="wheel_options_count">خيارات (%1$d/%2$d)</string>
+    <string name="wheel_option_item">• %1$s</string>
+    <string name="wheel_remove_option">إزالة %1$s</string>
+    <string name="wheel_add_placeholder">أضف عقابًا آمنًا ومرحًا</string>
+    <string name="wheel_reset">إعادة الضبط للافتراضي</string>
+    <string name="wheel_err_full">تتسع العجلة لما يصل إلى %1$d خيارات.</string>
+    <string name="wheel_err_duplicate">هذا الخيار موجود بالفعل في العجلة.</string>
+        <string-array name="wheel_default_options">
+        <item>غنِّ أغنية</item>
+        <item>ارقص لمدة 20 ثانية</item>
+        <item>ألقِ نكتة</item>
+        <item>قم بـ 10 تمارين قفز</item>
+        <item>تحدث بلكنة مضحكة</item>
+        <item>قلد مشهوراً</item>
+        <item>احكِ قصة مضحكة</item>
+        <item>اختر اللاعب التالي</item>
+        <item>تخطَّ دورك</item>
+        <item>اصنع وجهاً مضحكاً</item>
+    </string-array>
+        <string name="bottle_title">أدر الزجاجة</string>
+    <string name="bottle_truth_or_dare">%1$s، صراحة أم جرأة؟</string>
+    <string name="bottle_hint_players">ضع الهاتف في المنتصف وأدره.</string>
+    <string name="bottle_hint_no_players">اجلسوا في دائرة، ضعوا الهاتف في المنتصف وأديروه. من يشير إليه يكون التالي.</string>
+    <string name="bottle_truth">صراحة</string>
+    <string name="bottle_dare">جرأة</string>
+    <string name="bottle_add_players">أضف لاعبين لإظهار أسمائهم حول الزجاجة</string>
+        <string name="charades_title">تمثيل بالإمالة</string>
+    <string name="charades_how_to">أمسك الهاتف على جبهتك، بحيث تكون الشاشة باتجاه أصدقائك. عليهم تمثيل الكلمة أو وصفها دون نطقها.</string>
+    <string name="charades_gestures">أومئ للأسفل عند معرفتها ✅ · أمل للأعلى للتخطي ⏭️ · أو اضغط على جوانب الشاشة.</string>
+    <plurals name="charades_words">
+        <item quantity="one">%1$d كلمة</item>
+        <item quantity="other">%1$d كلمات</item>
+    </plurals>
+    <string name="charades_start">ابدأ</string>
+    <string name="charades_forehead">ضعه على جبهتك</string>
+    <string name="charades_pass_hint">⏭️ تخطي</string>
+    <string name="charades_got_it_hint">عرفتها ✅</string>
+    <string name="charades_correct">صحيح!</string>
+    <string name="charades_pass">تخطي</string>
+    <string name="charades_times_up">انتهى الوقت!</string>
+    <plurals name="charades_correct_guesses">
+        <item quantity="one">%1$d خمن بشكل صحيح</item>
+        <item quantity="other">%1$d تخمينات صحيحة</item>
+    </plurals>
+    <string name="charades_change_deck">تغيير المجموعة</string>
+    <string name="charades_next_player">اللاعب التالي</string>
+        <string name="record_this_round">تسجيل هذه الجولة</string>
+    <string name="record_next_round">تسجيل الجولة التالية</string>
+    <string name="record_subtitle">تقوم الكاميرا الأمامية بتصوير أصدقائك وهم يمثلون. ستظهر الكلمة والمؤقت والنتيجة في الفيديو.</string>
+    <string name="record_privacy_note">تبقى المقاطع على هذا الهاتف ولا يتم رفعها أبدًا.</string>
+    <string name="record_privacy_full">🔒 تبقى المقاطع على هذا الهاتف ولا يتم رفعها أبدًا. يمكنك إعادة تشغيلها أو حفظها أو مشاركتها عند انتهاء الجولة.</string>
+    <string name="record_privacy_compact">🔒 تبقى المقاطع على هذا الهاتف ولا يتم رفعها أبدًا.</string>
+    <string name="record_notice_permission_denied">الوصول إلى الكاميرا متوقف، لذا ستُلعب الجولات بدون تسجيل.</string>
+    <string name="record_notice_no_mic">الميكروفون مغلق، لذا لن يكون للمقطع صوت.</string>
+    <string name="record_notice_no_camera">هذا الهاتف لا يحتوي على كاميرا أمامية، لذا لا يمكن تسجيل الجولات.</string>
+    <string name="record_notice_failed">لم تتمكن الكاميرا من تسجيل تلك الجولة. لم يتأثر اللعب.</string>
+    <string name="record_notice_cancelled">توقف التسجيل. لم يتم الاحتفاظ بأي شيء من تلك الجولة.</string>
+    <string name="record_notice_too_short">كان ذلك المقطع قصيراً جداً ليتم حفظه.</string>
+    <string name="record_badge_description">جارٍ التسجيل. اضغط للإيقاف والإلغاء</string>
+    <string name="record_rec">تسجيل</string>
+    <string name="record_stop">✕ إيقاف</string>
+        <string name="clip_info">🎬 مقطع الجولة · %1$s · %2$s · MP4</string>
+    <string name="clip_info_no_sound">🎬 مقطع الجولة · %1$s · %2$s · MP4 · بدون صوت</string>
+    <string name="clip_save">حفظ</string>
+    <string name="clip_saved">تم الحفظ</string>
+    <string name="clip_share">مشاركة</string>
+    <string name="clip_delete">حذف</string>
+    <string name="clip_keep">إبقاء</string>
+    <string name="clip_only_on_phone">🔒 على هذا الهاتف فقط. سيتم حذف المقاطع غير المحفوظة عند بدء الجولة التالية.</string>
+    <string name="clip_saved_to_note">تم الحفظ في %1$s. 🔒 على هذا الهاتف فقط. سيتم حذف المقاطع غير المحفوظة عند بدء الجولة التالية.</string>
+    <string name="clip_delete_title">هل تريد حذف هذا المقطع؟</string>
+    <string name="clip_delete_saved_body">النسخة المحفوظة في %1$s ستبقى.</string>
+    <string name="clip_delete_unsaved_body">لم يتم حفظه، لذا سيختفي للأبد.</string>
+    <string name="clip_finishing">جارٍ إنهاء مقطعك...</string>
+    <string name="clip_play">تشغيل المقطع</string>
+    <string name="clip_pause">إيقاف مؤقت للمقطع</string>
+    <string name="clip_save_failed">تعذر حفظ المقطع</string>
+    <string name="clip_saved_your_files">ملفاتك</string>
+    <string name="clip_share_text">جولة Tilt Charades في Chaos Party 🎉</string>
+    <string name="clip_share_chooser">مشاركة المقطع</string>
+    <string name="clip_saved_title">مقطع Tilt Charades %1$s</string>
+    <string name="clip_size_mb">%1$.1f م.ب</string>
+    <string name="clip_size_kb">%1$d ك.ب</string>
+        <string name="clip_overlay_correct">صحيح! ✅</string>
+    <string name="clip_overlay_pass">تخطي ⏭</string>
+    <string name="clip_overlay_get_ready">استعد…</string>
+    <plurals name="clip_overlay_finished">
+        <item quantity="one">انتهى الوقت! %1$d صحيح</item>
+        <item quantity="other">انتهى الوقت! %1$d صحيح</item>
+    </plurals>
+        <string name="billing_unavailable">خدمة دفع Google Play غير متوفرة.</string>
+    <string name="billing_disconnected">تم قطع الاتصال بـ Google Play.</string>
+    <string name="billing_not_ready">Premium غير متوفر حالياً. تحقق من اتصالك وحاول مرة أخرى.</string>
+    <string name="billing_launch_failed">تعذر بدء عملية الشراء.</string>
+</resources>

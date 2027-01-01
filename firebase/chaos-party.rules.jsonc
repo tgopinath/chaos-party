@@ -46,7 +46,7 @@
             "seat": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 11 && newData.val() % 1 == 0" },
             "name": { ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 32 && !newData.val().matches(/[<>{}\\[\\]\"\\/\\\\@#$%^&*=+|~`:;!?,()]/) && !newData.val().toLowerCase().matches(/(fuck|cunt|bitch|bastard|asshole|pussy|whore|slut|porn|nazi|hitler|nigg|fagg|retard|chutiya|madarchod|behenchod|bhenchod)/)" },
             "avatar": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 20 && newData.val() % 1 == 0" },
-            "lang": { ".validate": "newData.isString() && newData.val().matches(/^(en|ta|hi|te|kn|ml|bn|mr|es|pt|id|fr)$/)" },
+            "lang": { ".validate": "newData.isString() && newData.val().matches(/^(en|ta|hi|te|kn|ml|bn|mr|es|pt|id|fr|de|ru|ar|zh|ja|ko)$/)" },
             "joined": { ".validate": "data.exists() ? newData.val() == data.val() : newData.val() == now" },
             "seen": { ".validate": "newData.val() == now" },
             "$other": { ".validate": false }

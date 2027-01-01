@@ -24,7 +24,7 @@ data class AppLanguage(val tag: String, val nativeName: String, val code: String
 object AppLocale {
     const val SYSTEM = "system"
 
-    /** The 12 shipped languages. UI strings: res/values-<x>; prompt packs: assets/content/i18n/<code>. */
+    /** The 18 shipped languages. UI strings: res/values-<x>; prompt packs: assets/content/i18n/<code>. */
     val languages = listOf(
         AppLanguage("en", "English", "en"),
         AppLanguage("ta", "தமிழ்", "ta"),
@@ -38,6 +38,12 @@ object AppLocale {
         AppLanguage("pt-BR", "Português (Brasil)", "pt"),
         AppLanguage("id", "Bahasa Indonesia", "id"),
         AppLanguage("fr", "Français", "fr"),
+        AppLanguage("de", "Deutsch", "de"),
+        AppLanguage("ru", "Русский", "ru"),
+        AppLanguage("ar", "العربية", "ar"),
+        AppLanguage("zh", "中文", "zh"),
+        AppLanguage("ja", "日本語", "ja"),
+        AppLanguage("ko", "한국어", "ko"),
     )
     /** Content language codes ("en", "ta", …, "pt", "id"). */
     val supported = languages.map { it.code }

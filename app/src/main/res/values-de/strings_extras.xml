@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <string name="wheel_title">Bestrafungsrad</string>
+    <string name="wheel_edit">Bearbeiten</string>
+    <string name="wheel_done">Fertig</string>
+    <string name="wheel_player_fate">%1$s, das Rad entscheidet über dein Schicksal…</string>
+    <string name="wheel_spin_prompt">Dreh für eine (harmlose) Strafe!</string>
+    <string name="wheel_spin">DREHEN!</string>
+    <string name="wheel_spinning">WIRD GEDREHT…</string>
+    <string name="wheel_spin_again">NOCHMAL DREHEN</string>
+    <string name="wheel_back_to_game">Zurück zum Spiel</string>
+    <string name="wheel_theme">Design</string>
+    <string name="wheel_theme_locked">%1$s 🔒</string>
+    <string name="wheel_theme_neon">Neon</string>
+    <string name="wheel_theme_candy">Süßigkeiten</string>
+    <string name="wheel_theme_gold">Goldrausch</string>
+    <string name="wheel_theme_galaxy">Galaxie</string>
+    <string name="wheel_options_count">Optionen (%1$d/%2$d)</string>
+    <string name="wheel_option_item">• %1$s</string>
+    <string name="wheel_remove_option">%1$s entfernen</string>
+    <string name="wheel_add_placeholder">Füge eine sichere, lustige Strafe hinzu</string>
+    <string name="wheel_reset">Auf Standard zurücksetzen</string>
+    <string name="wheel_err_full">Das Rad bietet bis zu %1$d Optionen.</string>
+    <string name="wheel_err_duplicate">Diese Option ist bereits auf dem Rad.</string>
+        <string-array name="wheel_default_options">
+        <item>Sing ein Lied</item>
+        <item>Tanze 20 Sekunden lang</item>
+        <item>Erzähl einen Witz</item>
+        <item>Mache 10 Hampelmänner</item>
+        <item>Sprich mit einem lustigen Akzent</item>
+        <item>Imitiere einen Promi</item>
+        <item>Erzähl eine lustige Geschichte</item>
+        <item>Wähle den nächsten Spieler</item>
+        <item>Überspringe deinen Zug</item>
+        <item>Mach ein lustiges Gesicht</item>
+    </string-array>
+        <string name="bottle_title">Flasche drehen</string>
+    <string name="bottle_truth_or_dare">%1$s, Wahrheit oder Pflicht?</string>
+    <string name="bottle_hint_players">Leg das Handy in die Mitte und dreh es.</string>
+    <string name="bottle_hint_no_players">Setzt euch im Kreis auf, legt das Handy in die Mitte und dreht es. Wer es anzeigt, ist als Nächstes dran.</string>
+    <string name="bottle_truth">Wahrheit</string>
+    <string name="bottle_dare">Pflicht</string>
+    <string name="bottle_add_players">Spieler hinzufügen, um Namen um die Flasche anzuzeigen</string>
+        <string name="charades_title">Stirnraten</string>
+    <string name="charades_how_to">Halte das Handy an deine Stirn, mit dem Bildschirm zu deinen Freunden. Sie müssen das Wort pantomimisch darstellen oder beschreiben, ohne es zu sagen.</string>
+    <string name="charades_gestures">Nicken, wenn du es weißt ✅ · Nach oben neigen zum Überspringen ⏭️ · Oder tippe auf die Seiten des Bildschirms.</string>
+    <plurals name="charades_words">
+        <item quantity="one">%1$d Wort</item>
+        <item quantity="other">%1$d Wörter</item>
+    </plurals>
+    <string name="charades_start">START</string>
+    <string name="charades_forehead">Leg es an deine Stirn</string>
+    <string name="charades_pass_hint">⏭️ Überspringen</string>
+    <string name="charades_got_it_hint">Gewusst ✅</string>
+    <string name="charades_correct">Richtig!</string>
+    <string name="charades_pass">Überspringen</string>
+    <string name="charades_times_up">Zeit abgelaufen!</string>
+    <plurals name="charades_correct_guesses">
+        <item quantity="one">%1$d hat richtig geraten</item>
+        <item quantity="other">%1$d richtige Tipps</item>
+    </plurals>
+    <string name="charades_change_deck">Deck wechseln</string>
+    <string name="charades_next_player">NÄCHSTER SPIELER</string>
+        <string name="record_this_round">Diese Runde aufnehmen</string>
+    <string name="record_next_round">Nächste Runde aufnehmen</string>
+    <string name="record_subtitle">Die Frontkamera filmt deine Freunde beim Agieren. Das Wort, der Timer und die Punktzahl werden im Video angezeigt.</string>
+    <string name="record_privacy_note">Clips bleiben auf diesem Handy und werden nie hochgeladen.</string>
+    <string name="record_privacy_full">🔒 Clips bleiben auf diesem Handy und werden nie hochgeladen. Spiele sie am Ende der Runde ab, speichere oder teile sie.</string>
+    <string name="record_privacy_compact">🔒 Clips bleiben auf diesem Handy und werden nie hochgeladen.</string>
+    <string name="record_notice_permission_denied">Kamerazugriff ist aus, Runden werden ohne Aufnahme gespielt.</string>
+    <string name="record_notice_no_mic">Mikrofon ist aus, der Clip hat keinen Ton.</string>
+    <string name="record_notice_no_camera">Dieses Handy hat keine Frontkamera, daher können Runden nicht aufgenommen werden.</string>
+    <string name="record_notice_failed">Die Kamera konnte diese Runde nicht aufnehmen. Das Spiel wurde nicht beeinträchtigt.</string>
+    <string name="record_notice_cancelled">Aufnahme gestoppt. Nichts aus dieser Runde wurde gespeichert.</string>
+    <string name="record_notice_too_short">Der Clip war zu kurz, um ihn zu speichern.</string>
+    <string name="record_badge_description">Aufnahme läuft. Tippen zum Stoppen und Verwerfen</string>
+    <string name="record_rec">AUFN.</string>
+    <string name="record_stop">✕ Stopp</string>
+        <string name="clip_info">🎬 Runden-Clip · %1$s · %2$s · MP4</string>
+    <string name="clip_info_no_sound">🎬 Runden-Clip · %1$s · %2$s · MP4 · ohne Ton</string>
+    <string name="clip_save">Speichern</string>
+    <string name="clip_saved">Gespeichert</string>
+    <string name="clip_share">Teilen</string>
+    <string name="clip_delete">Löschen</string>
+    <string name="clip_keep">Behalten</string>
+    <string name="clip_only_on_phone">🔒 Nur auf diesem Handy. Nicht gespeicherte Clips werden beim Start der nächsten Runde gelöscht.</string>
+    <string name="clip_saved_to_note">In %1$s gespeichert. 🔒 Nur auf diesem Handy. Nicht gespeicherte Clips werden beim Start der nächsten Runde gelöscht.</string>
+    <string name="clip_delete_title">Diesen Clip löschen?</string>
+    <string name="clip_delete_saved_body">Die in %1$s gespeicherte Kopie bleibt erhalten.</string>
+    <string name="clip_delete_unsaved_body">Es wurde nicht gespeichert, daher wird es dauerhaft gelöscht.</string>
+    <string name="clip_finishing">Clip wird fertiggestellt...</string>
+    <string name="clip_play">Clip abspielen</string>
+    <string name="clip_pause">Clip pausieren</string>
+    <string name="clip_save_failed">Clip konnte nicht gespeichert werden</string>
+    <string name="clip_saved_your_files">Deine Dateien</string>
+    <string name="clip_share_text">Unsere Tilt Charades Runde in Chaos Party 🎉</string>
+    <string name="clip_share_chooser">Clip teilen</string>
+    <string name="clip_saved_title">Stirnraten-Clip %1$s</string>
+    <string name="clip_size_mb">%1$.1f Megabyte</string>
+    <string name="clip_size_kb">%1$d Kilobyte</string>
+        <string name="clip_overlay_correct">Richtig! ✅</string>
+    <string name="clip_overlay_pass">Weiter ⏭</string>
+    <string name="clip_overlay_get_ready">Mach dich bereit…</string>
+    <plurals name="clip_overlay_finished">
+        <item quantity="one">Zeit abgelaufen! %1$d richtig</item>
+        <item quantity="other">Zeit abgelaufen! %1$d richtig</item>
+    </plurals>
+        <string name="billing_unavailable">Google Play-Abrechnung ist nicht verfügbar.</string>
+    <string name="billing_disconnected">Verbindung zu Google Play unterbrochen.</string>
+    <string name="billing_not_ready">Premium ist derzeit nicht verfügbar. Überprüfe deine Verbindung und versuche es erneut.</string>
+    <string name="billing_launch_failed">Kauf konnte nicht gestartet werden.</string>
+</resources>

@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <string name="ui_back">رجوع</string>
+    <string name="ui_see_all">عرض الكل</string>
+    <string name="ui_lets_go">هيا بنا!</string>
+    <string name="ui_game_paused">اللعبة متوقفة</string>
+    <string name="ui_progress_saved">تم حفظ تقدمك.</string>
+    <string name="ui_resume">استئناف</string>
+    <string name="ui_minutes">%1$d دقيقة</string>
+    <string name="ui_minutes_short">%1$d د</string>
+        <plurals name="ui_player_range">
+        <item quantity="one">%1$d–%2$d لاعبين</item>
+        <item quantity="other">%1$d–%2$d لاعبين</item>
+    </plurals>
+        <string name="share_title">مشاركة</string>
+    <string name="share_result">مشاركة النتيجة</string>
+        <string name="home_greeting">هل أنت مستعد لإحداث بعض الفوضى؟</string>
+    <string name="home_hero_title">لنبدأ الفوضى!</string>
+    <string name="home_hero_body">اجمع أصدقاءك. اختر لعبة. ابدأ المرح.</string>
+    <string name="home_resume_party">استئناف %1$s</string>
+        <string name="home_party_summary">%1$s · %2$s</string>
+    <plurals name="home_players_count">
+        <item quantity="one">%1$d لاعب</item>
+        <item quantity="other">%1$d لاعبين</item>
+    </plurals>
+    <plurals name="home_games_played">
+        <item quantity="one">تم لعب %1$d لعبة</item>
+        <item quantity="other">تم لعب %1$d من الألعاب</item>
+    </plurals>
+    <string name="home_new_party">حفلة جديدة</string>
+    <string name="home_play_solo">اللعب الفردي</string>
+    <string name="home_play_solo_caps">اللعب الفردي</string>
+    <string name="home_start_party">ابدأ حفلة</string>
+    <string name="home_featured">مميز</string>
+    <string name="home_quick_actions">إجراءات سريعة</string>
+    <string name="home_random_game">لعبة عشوائية</string>
+    <string name="home_spin_wheel">تدوير العجلة</string>
+    <string name="home_spin_bottle">أدر الزجاجة</string>
+    <string name="home_tilt_charades">تمثيل بالإمالة</string>
+    <string name="home_continue_playing">متابعة اللعب</string>
+    <string name="home_popular_categories">الفئات الشائعة</string>
+    <string name="home_daily_challenge">تحدي الحفلة اليومي</string>
+    <string name="home_daily_dare">تحدي اليوم</string>
+    <string name="home_daily_question">سؤال اليوم</string>
+        <string name="home_daily_share_text">🎉 Chaos Party %1$s: %2$s\nالعب مع أصدقائك — هاتف واحد. متعة لا حدود لها.</string>
+    <string name="home_share_challenge">مشاركة التحدي</string>
+    <string name="home_most_played">الأكثر لعباً</string>
+    <string name="home_end_party_title">إنهاء الحفلة الحالية؟</string>
+    <string name="home_end_party_body">اللعب بمفردك ينهي \"%1$s\". سيتم حفظ النتائج في سجل الحفلات.</string>
+    <string name="home_keep_party">الاستمرار في الحفلة</string>
+        <string name="home_cat_funny">مضحك</string>
+    <string name="home_cat_crazy">جنون</string>
+    <string name="home_cat_friendship">صداقة</string>
+    <string name="home_cat_couples">أزواج</string>
+    <string name="home_cat_family">عائلة</string>
+    <string name="home_cat_office">مكتب</string>
+    <string name="home_cat_challenge">تحدي</string>
+    <string name="home_cat_icebreakers">كسر الجليد</string>
+        <string name="games_library_title">مكتبة الألعاب</string>
+    <plurals name="games_library_subtitle">
+        <item quantity="one">%1$d لعبة · +960 سؤال</item>
+        <item quantity="other">%1$d ألعاب · +960 مطالبة</item>
+    </plurals>
+    <string name="games_search">بحث عن ألعاب</string>
+    <string name="games_favorite">المفضلة</string>
+    <string name="games_no_favorites">لا توجد مفضلات بعد</string>
+    <string name="games_no_favorites_body">اضغط على القلب في أي لعبة لحفظها هنا.</string>
+    <string name="games_no_match">لا توجد ألعاب مطابقة</string>
+    <string name="games_no_match_body">جرب بحثاً مختلفاً أو امسح عوامل التصفية.</string>
+    <string name="games_clear_filters">مسح الفلاتر</string>
+    <string name="games_filters">الفلاتر</string>
+    <string name="games_number_of_players">عدد اللاعبين</string>
+    <string name="games_any">أي عدد</string>
+    <string name="games_duration">المدة</string>
+    <string name="games_max_minutes">≤ %1$d دقيقة</string>
+    <string name="games_game_type">نوع اللعبة</string>
+    <string name="games_reset">إعادة ضبط</string>
+    <string name="games_show_count">عرض %1$d</string>
+    <string name="games_how_to_play">كيفية اللعب</string>
+    <string name="games_needs_players_party">يتطلب %1$d+ لاعبين — حفلتك تضم %2$d.</string>
+    <string name="games_play_with">العب مع %1$s</string>
+    <string name="games_new_party_instead">أو ابدأ حفلة جديدة بدلاً من ذلك</string>
+    <string name="games_play_now">العب الآن</string>
+    <string name="games_pick_next">اختر اللعبة التالية</string>
+    <string name="games_surprise">فاجئنا!</string>
+    <string name="games_surprise_body">دع chaos يختار لعبة عشوائية</string>
+        <string name="games_cat_all">جميع الألعاب</string>
+    <string name="games_cat_favorites">المفضلة</string>
+    <string name="games_cat_friends">أصدقاء</string>
+    <string name="games_cat_couples">أزواج</string>
+    <string name="games_cat_family">عائلة</string>
+    <string name="games_cat_funny">مضحك</string>
+    <string name="games_cat_party_challenges">تحديات الحفلة</string>
+    <string name="games_cat_brain">ألعاب ذكاء</string>
+    <string name="games_cat_quick">ألعاب سريعة</string>
+        <string name="games_type_voting">تصويت</string>
+    <string name="games_type_challenge">تحدي</string>
+    <string name="games_type_guessing">تخمين</string>
+    <string name="games_type_skill">مهارة</string>
+        <string-array name="games_howto_most_likely">
+        <item>يظهر سؤال — مثل من هو الأكثر عرضة للشهرة.</item>
+        <item>الجميع يصوتون للاعب، سراً أو كمجموعة.</item>
+        <item>تبقى الأصوات مخفية حتى لحظة الكشف الدرامية.</item>
+        <item>الفوز بالأغلبية يمنحك نقطة.</item>
+    </string-array>
+    <string-array name="games_howto_truth_or_dare">
+        <item>يتم اختيار لاعب عشوائي.</item>
+        <item>يختارون الحقيقة أو التحدي.</item>
+        <item>أكمل التحدي، ثم اضغط على تم — أو استخدم تخطي.</item>
+        <item>الحقائق تمنح نقطة واحدة، والتحديات نقطتين.</item>
+    </string-array>
+    <string-array name="games_howto_guess_person">
+        <item>يُسلم الهاتف بشكل خاص للاعب السري.</item>
+        <item>يختارون أدلة حقيقية عنهم.</item>
+        <item>يتم الكشف عن الأدلة واحداً تلو الآخر، ثم يخمن الجميع.</item>
+        <item>التخمينات الصحيحة تمنح نقطتين. يحصل اللاعب السري على نقاط لكل تخمين صحيح — ما لم يحزر الجميع.</item>
+    </string-array>
+    <string-array name="games_howto_fastest_finger">
+        <item>يتناوب اللاعبون على نفس الهاتف.</item>
+        <item>كل جولة هي تحدٍ لسرعة البديهة.</item>
+        <item>أسرع لاعب (أو الأكثر دقة) يحصل على 3 نقاط، ثم نقطتين، ثم نقطة واحدة.</item>
+        <item>يمكن اللعب بمفردك أيضًا — تحدَّ أفضل وقت استجابة لديك.</item>
+    </string-array>
+    <string-array name="games_howto_would_you_rather">
+        <item>يظهر خياران.</item>
+        <item>يختار الجميع A أو B، سرًّا أو كمجموعة.</item>
+        <item>شاهد التقسيم كنسب مئوية متحركة.</item>
+        <item>اختيار الجانب الشائع يمنحك نقطة.</item>
+    </string-array>
+    <string-array name="games_howto_bluff_trivia">
+        <item>يظهر سؤال معلومات عامة حقيقي.</item>
+        <item>مرر الهاتف: يكتب الجميع سرًا إجابة مزيفة تبدو حقيقية.</item>
+        <item>تُخلط جميع الإجابات المزيفة والإجابة الحقيقية معًا.</item>
+        <item>مرر الهاتف مرة أخرى واختر الإجابة التي تعتقد أنها حقيقية.</item>
+        <item>العثور على الحقيقة: +2. خداع كل لاعب بإجابتك المزيفة: +1.</item>
+    </string-array>
+        <string name="onb_skip">تخطي</string>
+    <string name="onb_welcome_title">حفلتك تبدأ من هنا!</string>
+    <string name="onb_welcome_body">اجمع أصدقاءك وحوّل أي تجمع إلى ليلة ألعاب لا تُنسى.</string>
+    <string name="onb_lets_play">لنلعب</string>
+    <string name="onb_how_it_works">كيف يعمل</string>
+    <string name="onb_interests_title">مع من تحتفل؟</string>
+    <string name="onb_interests_body">اختر كل ما يناسبك. سنرشح لك أفضل الألعاب.</string>
+    <string name="onb_interest_friends">أصدقاء</string>
+    <string name="onb_interest_couples">أزواج</string>
+    <string name="onb_interest_family">عائلة</string>
+    <string name="onb_interest_college">الكلية</string>
+    <string name="onb_interest_office">حفلات المكتب</string>
+    <string name="onb_skip_for_now">تخطي الآن</string>
+    <string name="onb_continue">استمرار</string>
+    <string name="onb_privacy_title">بدون تسجيل. بدون أذونات.</string>
+    <string name="onb_privacy_offline">يعمل بالكامل بدون إنترنت — العب في أي مكان.</string>
+    <string name="onb_privacy_no_account">لا حساب، لا تسجيل دخول، لا وصول لجهات الاتصال.</string>
+    <string name="onb_privacy_local">الأسماء والنتائج تبقى على هذا الهاتف.</string>
+    <string name="onb_privacy_safe">كل اقتراح منسق ليكون آمنًا وقابلًا للتخطي.</string>
+    <string name="onb_start_chaos">ابدأ الفوضى</string>
+    <string name="onb_how_title">كيف يعمل Chaos Party</string>
+    <string name="onb_how_step1">أضف أسماء الجميع — حتى %1$d لاعبين.</string>
+    <string name="onb_how_step2">اختر لعبة، أو دع الفوضى تختار، أو ابدأ ماراثون.</string>
+    <string name="onb_how_step3">مرر الهاتف. الإجابات السرية تظل مخفية خلف شاشة الخصوصية.</string>
+    <string name="onb_how_step4">سجل النقاط، واصعد في اللوحة، وتوج بطل الفوضى!</string>
+    <string name="onb_got_it">فهمت</string>
+        <string name="profile_party_host">مضيف الحفلة</string>
+    <string name="profile_free_plan">الخطة المجانية</string>
+    <string name="profile_stat_parties">حفلات</string>
+    <string name="profile_stat_games_played">الألعاب الملعوبة</string>
+    <string name="profile_stat_winners">تتويج الفائزين</string>
+    <string name="profile_stat_best_reaction">أفضل رد فعل</string>
+    <string name="profile_stat_highest_score">أعلى نتيجة</string>
+    <string name="profile_stat_favorite_game">اللعبة المفضلة</string>
+    <string name="profile_ms_value">%1$d ملّي ثانية</string>
+    <string name="profile_achievements">الإنجازات</string>
+    <string name="profile_achievements_count">الإنجازات · %1$d/%2$d</string>
+    <string name="profile_go_premium">الترقية إلى Premium</string>
+    <string name="profile_go_premium_body">حزمة الحفلة القصوى، عجلات مميزة، ماراثونات من 10 ألعاب.</string>
+    <string name="profile_invite_friends">دعوة الأصدقاء</string>
+        <string name="profile_invite_text">🎉 لنلعب Chaos Party — ألعاب حفلات على هاتف واحد! %1$s</string>
+    <string name="profile_unlocked_on">تم فتح %1$s</string>
+        <string name="profile_my_questions">أسئلتي</string>
+    <string name="profile_add_your_own">أضف خاصتك</string>
+    <string name="profile_custom_unlimited">أسئلة مخصصة غير محدودة</string>
+        <plurals name="profile_custom_free_count">
+        <item quantity="one">%1$d/%2$d سؤال مخصص مجاني</item>
+        <item quantity="other">%1$d/%2$d من الأسئلة المخصصة المجانية</item>
+    </plurals>
+    <string name="profile_truth">صراحة</string>
+    <string name="profile_dare">جرأة</string>
+    <string name="profile_hint_most_likely">من المرجح أن…</string>
+    <string name="profile_hint_guess_person">هذا الشخص…</string>
+    <string name="profile_option_a">الخيار أ</string>
+    <string name="profile_option_b">الخيار ب</string>
+    <string name="profile_your_truth">حقيقتك</string>
+    <string name="profile_your_dare">تحديك</string>
+    <string name="profile_add">إضافة</string>
+    <string name="profile_custom_added">تمت الإضافة! ستظهر في لعبتك التالية.</string>
+    <string name="profile_custom_empty">لا توجد أسئلة مخصصة بعد</string>
+    <string name="profile_custom_empty_body">نرحب بالنكات الخاصة — حافظ على اللطف.</string>
+    <string name="profile_delete">حذف</string>
+        <string name="profile_premium_active">أنت مشترك في Premium!</string>
+    <string name="profile_premium_title">افتح الفوضى الكاملة</string>
+    <string name="profile_perk_pack">حزمة الحفلة القصوى — أفضل المطالبات في كل لعبة</string>
+    <string name="profile_perk_wheels">سمات عجلة حمى الذهب والمجرة</string>
+    <string name="profile_perk_scoreboard">لوحة نتائج متقدمة مع سجل كامل للجولات</string>
+    <string name="profile_perk_marathon">وضع الماراثون الحصري المكون من 10 ألعاب</string>
+    <string name="profile_debug_premium">تصحيح الأخطاء: فرض Premium</string>
+    <string name="profile_debug_premium_body">نسخ تصحيح الأخطاء فقط — لاختبار القيود</string>
+        <string name="profile_unlock_for">افتح مقابل %1$s</string>
+    <string name="profile_unlock_premium">فتح المميزات</string>
+    <string name="profile_buy_failed">تعذر فتح Google Play.</string>
+    <string name="profile_restoring">جاري التحقق من مشتريات Google Play…</string>
+    <string name="profile_restore">استعادة المشتريات</string>
+        <string name="results_title">%1$s — النتائج</string>
+    <string name="results_tie">تعادل!</string>
+    <string name="results_game_winner">الفائز باللعبة</string>
+    <string name="results_everyone_winner">الجميع فائزون؟</string>
+        <string name="results_name_separator">&amp;</string>
+    <string name="results_party_leaderboard">لوحة صدارة الحفلة</string>
+    <string name="results_crown_champion">تتويج البطل 👑</string>
+    <string name="results_next_game">اللعبة التالية: %1$s</string>
+    <string name="results_play_again">العب مرة أخرى</string>
+    <string name="results_random">عشوائي</string>
+    <string name="results_choose">اختر</string>
+    <string name="results_end_party">إنهاء الحفلة وتتويج البطل</string>
+    <string name="results_champion_title">بطل الفوضى!</string>
+        <string name="results_points_wins">نقاط · %1$s</string>
+    <plurals name="results_game_wins">
+        <item quantity="one">فوز %1$d</item>
+        <item quantity="other">%1$d فوز في اللعبة</item>
+    </plurals>
+    <string name="results_no_points">لم يتم تسجيل نقاط — الفائز الحقيقي هو الصداقة. 💜</string>
+    <string name="results_party_awards">جوائز الحفلة</string>
+        <string name="results_award_line">%1$s · %2$s</string>
+    <string name="results_share_award">مشاركة الجائزة</string>
+        <string name="results_award_share">%1$s هو الـ “%2$s” %3$s الخاص بنا — Chaos Party</string>
+    <string name="results_share_result">مشاركة النتيجة</string>
+    <string name="results_everyone">الجميع</string>
+    <string name="results_co_champions">شركاء البطولة</string>
+    <string name="results_chaos_champion">بطل الفوضى</string>
+    <plurals name="results_points">
+        <item quantity="one">%1$d نقطة</item>
+        <item quantity="other">%1$d نقطة</item>
+    </plurals>
+    <plurals name="results_pts">
+        <item quantity="one">%1$d نقطة</item>
+        <item quantity="other">%1$d نقطة</item>
+    </plurals>
+        <string name="results_share_line">#%1$d %2$s — %3$s</string>
+    <string name="results_share_message">👑 %1$s فاز بـ Chaos Party! هاتف واحد. متعة لا حدود لها.</string>
+    <string name="results_share_message_all">👑 لقد فزنا جميعاً بـ Chaos Party! هاتف واحد. متعة لا حدود لها.</string>
+</resources>

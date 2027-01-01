@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <string name="ui_back">Назад</string>
+    <string name="ui_see_all">Показать все</string>
+    <string name="ui_lets_go">ПОГНАЛИ!</string>
+    <string name="ui_game_paused">Игра на паузе</string>
+    <string name="ui_progress_saved">Ваш прогресс сохранен.</string>
+    <string name="ui_resume">ПРОДОЛЖИТЬ</string>
+    <string name="ui_minutes">%1$d мин.</string>
+    <string name="ui_minutes_short">%1$d мин.</string>
+        <plurals name="ui_player_range">
+        <item quantity="one">%1$d–%2$d игроков</item>
+        <item quantity="other">%1$d–%2$d игроков</item>
+    </plurals>
+        <string name="share_title">Поделиться</string>
+    <string name="share_result">Поделиться результатом</string>
+        <string name="home_greeting">Готовы устроить хаос?</string>
+    <string name="home_hero_title">ПУСТЬ НАЧНЕТСЯ ХАОС!</string>
+    <string name="home_hero_body">Собирайте друзей. Выбирайте игру. Начинайте веселье.</string>
+    <string name="home_resume_party">ПРОДОЛЖИТЬ %1$s</string>
+        <string name="home_party_summary">%1$s · %2$s</string>
+    <plurals name="home_players_count">
+        <item quantity="one">%1$d игрок(ов)</item>
+        <item quantity="other">%1$d игроков</item>
+    </plurals>
+    <plurals name="home_games_played">
+        <item quantity="one">сыграно игр: %1$d</item>
+        <item quantity="other">%1$d игр сыграно</item>
+    </plurals>
+    <string name="home_new_party">Новая вечеринка</string>
+    <string name="home_play_solo">Играть соло</string>
+    <string name="home_play_solo_caps">ИГРАТЬ СОЛО</string>
+    <string name="home_start_party">НАЧАТЬ ВЕЧЕРИНКУ</string>
+    <string name="home_featured">Рекомендуемое</string>
+    <string name="home_quick_actions">Быстрые действия</string>
+    <string name="home_random_game">Случайная игра</string>
+    <string name="home_spin_wheel">Крутить колесо</string>
+    <string name="home_spin_bottle">Крути бутылочку</string>
+    <string name="home_tilt_charades">Мимика наклоном</string>
+    <string name="home_continue_playing">Продолжить игру</string>
+    <string name="home_popular_categories">Популярные категории</string>
+    <string name="home_daily_challenge">Ежедневный челлендж</string>
+    <string name="home_daily_dare">Сегодняшний вызов</string>
+    <string name="home_daily_question">Вопрос дня</string>
+        <string name="home_daily_share_text">🎉 Chaos Party %1$s: %2$s\nИграй с друзьями — Один телефон. Бесконечное веселье.</string>
+    <string name="home_share_challenge">Поделиться челленджем</string>
+    <string name="home_most_played">Самые популярные</string>
+    <string name="home_end_party_title">Завершить текущую вечеринку?</string>
+    <string name="home_end_party_body">Одиночная игра завершит «%1$s». Очки сохраняются в истории вечеринок.</string>
+    <string name="home_keep_party">Продолжить вечеринку</string>
+        <string name="home_cat_funny">Смешное</string>
+    <string name="home_cat_crazy">Безумие</string>
+    <string name="home_cat_friendship">Дружба</string>
+    <string name="home_cat_couples">Пары</string>
+    <string name="home_cat_family">Семья</string>
+    <string name="home_cat_office">Офис</string>
+    <string name="home_cat_challenge">Вызов</string>
+    <string name="home_cat_icebreakers">Ледоколы</string>
+        <string name="games_library_title">Библиотека игр</string>
+    <plurals name="games_library_subtitle">
+        <item quantity="one">%1$d игра · 960+ подсказок</item>
+        <item quantity="other">%1$d игр · 960+ подсказок</item>
+    </plurals>
+    <string name="games_search">Поиск игр</string>
+    <string name="games_favorite">В избранное</string>
+    <string name="games_no_favorites">Нет избранного</string>
+    <string name="games_no_favorites_body">Нажмите на сердечко у любой игры, чтобы сохранить её здесь.</string>
+    <string name="games_no_match">Нет подходящих игр</string>
+    <string name="games_no_match_body">Попробуйте другой поисковый запрос или сбросьте фильтры.</string>
+    <string name="games_clear_filters">Сбросить фильтры</string>
+    <string name="games_filters">Фильтры</string>
+    <string name="games_number_of_players">Количество игроков</string>
+    <string name="games_any">Любое</string>
+    <string name="games_duration">Длительность</string>
+    <string name="games_max_minutes">≤ %1$d мин.</string>
+    <string name="games_game_type">Тип игры</string>
+    <string name="games_reset">Сбросить</string>
+    <string name="games_show_count">ПОКАЗАТЬ %1$d</string>
+    <string name="games_how_to_play">Как играть</string>
+    <string name="games_needs_players_party">Нужно %1$d+ игроков — в вашей группе %2$d.</string>
+    <string name="games_play_with">ИГРАТЬ С %1$s</string>
+    <string name="games_new_party_instead">Или начать новую вечеринку</string>
+    <string name="games_play_now">ИГРАТЬ СЕЙЧАС</string>
+    <string name="games_pick_next">Выберите следующую игру</string>
+    <string name="games_surprise">Удиви нас!</string>
+    <string name="games_surprise_body">Пусть chaos выберет случайную игру</string>
+        <string name="games_cat_all">Все игры</string>
+    <string name="games_cat_favorites">Избранное</string>
+    <string name="games_cat_friends">Друзья</string>
+    <string name="games_cat_couples">Пары</string>
+    <string name="games_cat_family">Семья</string>
+    <string name="games_cat_funny">Смешное</string>
+    <string name="games_cat_party_challenges">Вечериночные челленджи</string>
+    <string name="games_cat_brain">Игры для ума</string>
+    <string name="games_cat_quick">Быстрые игры</string>
+        <string name="games_type_voting">Голосование</string>
+    <string name="games_type_challenge">Вызов</string>
+    <string name="games_type_guessing">Угадайка</string>
+    <string name="games_type_skill">Навык</string>
+        <string-array name="games_howto_most_likely">
+        <item>Появляется вопрос — например, кто больше всего склонен стать знаменитым.</item>
+        <item>Все голосуют за игрока, тайно или группой.</item>
+        <item>Голоса остаются скрытыми до драматического момента раскрытия.</item>
+        <item>Победа большинством голосов приносит очко.</item>
+    </string-array>
+    <string-array name="games_howto_truth_or_dare">
+        <item>Выбирается случайный игрок.</item>
+        <item>Они выбирают ПРАВДУ или ПРОВЕРКУ.</item>
+        <item>Выполните задание, затем нажмите Готово — или пропустите.</item>
+        <item>За правду — 1 очко, за проверку — 2.</item>
+    </string-array>
+    <string-array name="games_howto_guess_person">
+        <item>Телефон передается тайно секретному игроку.</item>
+        <item>Они выбирают правдивые факты о себе.</item>
+        <item>Подсказки раскрываются по одной, затем все угадывают.</item>
+        <item>За правильный ответ — 2 очка. Секретный игрок получает очки за каждый правильный ответ, если только не угадали все.</item>
+    </string-array>
+    <string-array name="games_howto_fastest_finger">
+        <item>Игроки по очереди используют один телефон.</item>
+        <item>Каждый раунд — это проверка на скорость реакции.</item>
+        <item>Самый быстрый (или точный) игрок получает 3 очка, затем 2, затем 1.</item>
+        <item>Можно играть и в одиночку — проверьте свою скорость реакции.</item>
+    </string-array>
+    <string-array name="games_howto_would_you_rather">
+        <item>Появляются два варианта.</item>
+        <item>Каждый выбирает А или Б — тайно или всей компанией.</item>
+        <item>Смотрите распределение в виде анимированных процентов.</item>
+        <item>За выбор популярного варианта — 1 очко.</item>
+    </string-array>
+    <string-array name="games_howto_bluff_trivia">
+        <item>Появляется настоящий вопрос викторины.</item>
+        <item>Передайте телефон: каждый тайно вводит ложный ответ, который звучит правдоподобно.</item>
+        <item>Все ложные и настоящий ответы перемешиваются.</item>
+        <item>Снова передайте телефон и выберите ответ, который кажется вам настоящим.</item>
+        <item>Найти правду: +2. Обмануть каждого игрока своим ложным ответом: +1.</item>
+    </string-array>
+        <string name="onb_skip">Пропустить</string>
+    <string name="onb_welcome_title">Ваша вечеринка начинается здесь!</string>
+    <string name="onb_welcome_body">Собирайте друзей и превращайте любую встречу в незабываемую игровую ночь.</string>
+    <string name="onb_lets_play">ПОГНАЛИ</string>
+    <string name="onb_how_it_works">Как это работает</string>
+    <string name="onb_interests_title">С кем вы празднуете?</string>
+    <string name="onb_interests_body">Выберите все подходящие варианты. Мы порекомендуем лучшие игры.</string>
+    <string name="onb_interest_friends">Друзья</string>
+    <string name="onb_interest_couples">Пары</string>
+    <string name="onb_interest_family">Семья</string>
+    <string name="onb_interest_college">Колледж</string>
+    <string name="onb_interest_office">Офисные вечеринки</string>
+    <string name="onb_skip_for_now">ПРОПУСТИТЬ ПОЗЖЕ</string>
+    <string name="onb_continue">ПРОДОЛЖИТЬ</string>
+    <string name="onb_privacy_title">Без регистрации. Без разрешений.</string>
+    <string name="onb_privacy_offline">Полностью офлайн — играйте где угодно.</string>
+    <string name="onb_privacy_no_account">Без аккаунта, без входа, без доступа к контактам.</string>
+    <string name="onb_privacy_local">Имена и очки хранятся только на этом телефоне.</string>
+    <string name="onb_privacy_safe">Каждое задание безопасно и его можно пропустить.</string>
+    <string name="onb_start_chaos">НАЧАТЬ ХАОС</string>
+    <string name="onb_how_title">Как играть в Chaos Party</string>
+    <string name="onb_how_step1">Добавьте имена всех игроков — до %1$d человек.</string>
+    <string name="onb_how_step2">Выбирайте игру, доверьтесь хаосу или устройте марафон.</string>
+    <string name="onb_how_step3">Передавайте телефон. Секретные ответы скрыты за экраном приватности.</string>
+    <string name="onb_how_step4">Набирайте очки, поднимайтесь в рейтинге и станьте чемпионом хаоса!</string>
+    <string name="onb_got_it">ПОНЯТНО</string>
+        <string name="profile_party_host">Ведущий вечеринки</string>
+    <string name="profile_free_plan">Бесплатный план</string>
+    <string name="profile_stat_parties">Вечеринки</string>
+    <string name="profile_stat_games_played">Сыгранные игры</string>
+    <string name="profile_stat_winners">Победители определены</string>
+    <string name="profile_stat_best_reaction">Лучшая реакция</string>
+    <string name="profile_stat_highest_score">Лучший счет</string>
+    <string name="profile_stat_favorite_game">Любимая игра</string>
+    <string name="profile_ms_value">%1$d мс</string>
+    <string name="profile_achievements">Достижения</string>
+    <string name="profile_achievements_count">Достижения · %1$d/%2$d</string>
+    <string name="profile_go_premium">Купить Premium</string>
+    <string name="profile_go_premium_body">Ultimate Party Pack, премиум-колеса, марафоны из 10 игр.</string>
+    <string name="profile_invite_friends">Пригласить друзей</string>
+        <string name="profile_invite_text">🎉 Давайте играть в Chaos Party — вечеринки на одном телефоне! %1$s</string>
+    <string name="profile_unlocked_on">Разблокировано %1$s</string>
+        <string name="profile_my_questions">Мои вопросы</string>
+    <string name="profile_add_your_own">Добавить свое</string>
+    <string name="profile_custom_unlimited">Безлимитные вопросы</string>
+        <plurals name="profile_custom_free_count">
+        <item quantity="one">%1$d/%2$d бесплатных кастомных вопросов</item>
+        <item quantity="other">%1$d/%2$d бесплатных кастомных вопросов</item>
+    </plurals>
+    <string name="profile_truth">Правда</string>
+    <string name="profile_dare">Действие</string>
+    <string name="profile_hint_most_likely">Кто скорее всего…</string>
+    <string name="profile_hint_guess_person">Этот человек…</string>
+    <string name="profile_option_a">Вариант А</string>
+    <string name="profile_option_b">Вариант Б</string>
+    <string name="profile_your_truth">Твоя правда</string>
+    <string name="profile_your_dare">Твоё задание</string>
+    <string name="profile_add">ДОБАВИТЬ</string>
+    <string name="profile_custom_added">Добавлено! Оно появится в следующей игре.</string>
+    <string name="profile_custom_empty">Пока нет пользовательских вопросов</string>
+    <string name="profile_custom_empty_body">Шутки «для своих» приветствуются — будьте добрее.</string>
+    <string name="profile_delete">Удалить</string>
+        <string name="profile_premium_active">У вас Premium!</string>
+    <string name="profile_premium_title">Разблокировать полный хаос</string>
+    <string name="profile_perk_pack">Ультимативный набор для вечеринок — лучшие вопросы в каждой игре</string>
+    <string name="profile_perk_wheels">Темы колеса «Золотая лихорадка» и «Галактика»</string>
+    <string name="profile_perk_scoreboard">Продвинутая таблица с полной историей раундов</string>
+    <string name="profile_perk_marathon">Эксклюзивный режим «Марафон» на 10 игр</string>
+    <string name="profile_debug_premium">Отладка: принудительный Premium</string>
+    <string name="profile_debug_premium_body">Только отладочные сборки — для тестирования ограничений</string>
+        <string name="profile_unlock_for">РАЗБЛОКИРОВАТЬ ЗА %1$s</string>
+    <string name="profile_unlock_premium">РАЗБЛОКИРОВАТЬ PREMIUM</string>
+    <string name="profile_buy_failed">Не удалось открыть Google Play.</string>
+    <string name="profile_restoring">Проверка покупок в Google Play…</string>
+    <string name="profile_restore">Восстановить покупки</string>
+        <string name="results_title">%1$s — результаты</string>
+    <string name="results_tie">НИЧЬЯ!</string>
+    <string name="results_game_winner">ПОБЕДИТЕЛЬ ИГРЫ</string>
+    <string name="results_everyone_winner">Все победили?</string>
+        <string name="results_name_separator">&amp;</string>
+    <string name="results_party_leaderboard">Таблица лидеров вечеринки</string>
+    <string name="results_crown_champion">КОРОНУЙТЕ ЧЕМПИОНА 👑</string>
+    <string name="results_next_game">СЛЕДУЮЩАЯ ИГРА: %1$s</string>
+    <string name="results_play_again">ИГРАТЬ СНОВА</string>
+    <string name="results_random">Случайно</string>
+    <string name="results_choose">Выбрать</string>
+    <string name="results_end_party">Завершить вечеринку и короновать чемпиона</string>
+    <string name="results_champion_title">ЧЕМПИОН ХАОСА!</string>
+        <string name="results_points_wins">очков · %1$s</string>
+    <plurals name="results_game_wins">
+        <item quantity="one">Победа в %1$d</item>
+        <item quantity="other">%1$d побед в играх</item>
+    </plurals>
+    <string name="results_no_points">Очков нет — настоящий победитель — это дружба. 💜</string>
+    <string name="results_party_awards">Награды вечеринки</string>
+        <string name="results_award_line">%1$s · %2$s</string>
+    <string name="results_share_award">Поделиться наградой</string>
+        <string name="results_award_share">%1$s — наш «%2$s» %3$s — Chaos Party</string>
+    <string name="results_share_result">ПОДЕЛИТЬСЯ РЕЗУЛЬТАТОМ</string>
+    <string name="results_everyone">Все</string>
+    <string name="results_co_champions">СО-ЧЕМПИОНЫ</string>
+    <string name="results_chaos_champion">ЧЕМПИОН ХАОСА</string>
+    <plurals name="results_points">
+        <item quantity="one">%1$d очков</item>
+        <item quantity="other">%1$d очков</item>
+    </plurals>
+    <plurals name="results_pts">
+        <item quantity="one">%1$d очк.</item>
+        <item quantity="other">%1$d оч.</item>
+    </plurals>
+        <string name="results_share_line">#%1$d %2$s — %3$s</string>
+    <string name="results_share_message">👑 %1$s выиграл нашу Chaos Party! Один телефон. Безграничное веселье.</string>
+    <string name="results_share_message_all">👑 Мы все выиграли нашу Chaos Party! Один телефон. Безграничное веселье.</string>
+</resources>

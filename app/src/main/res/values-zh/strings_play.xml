@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <string name="party_empty_title">派对未进行中</string>
+    <string name="party_empty_body">添加好友，选择游戏，然后传给下一位。</string>
+    <string name="party_start_cta">开始派对</string>
+    <string name="party_past">过往派对</string>
+    <plurals name="party_past_meta">
+        <item quantity="other">%1$s · %2$d 场游戏</item>
+    </plurals>
+    <plurals name="party_players_count">
+        <item quantity="other">%d 人</item>
+    </plurals>
+    <plurals name="party_games_played">
+        <item quantity="other">已玩 %d 局游戏</item>
+    </plurals>
+        <string name="party_meta_pair">%1$s · %2$s</string>
+    <string name="party_edit_players">编辑玩家</string>
+    <string name="party_continue_marathon">继续马拉松 · 游戏 %1$d/%2$d</string>
+    <string name="party_play_next">玩下一局</string>
+    <string name="party_random">随机</string>
+    <string name="party_wheel">转盘</string>
+    <string name="party_scoreboard">计分板</string>
+    <string name="party_reset_scores">重置分数</string>
+    <string name="party_end">结束派对</string>
+    <string name="party_round_by_round">逐轮进行</string>
+    <plurals name="party_history_locked">
+        <item quantity="other">🔒 所有 %d 场游戏的完整得分历史是 Premium 高级计分板的功能。</item>
+    </plurals>
+    <string name="party_reset_title">重置所有分数？</string>
+    <string name="party_reset_body">所有人的分数都将回到 0。回合历史会保留。</string>
+    <string name="party_reset_confirm">重置</string>
+    <string name="party_end_title">结束派对？</string>
+    <string name="party_end_body">我们将选出 Chaos Champion。之后无法再添加更多游戏。</string>
+    <string name="party_crown">加冕冠军</string>
+    <plurals name="party_games_count">
+        <item quantity="other">%d 款游戏</item>
+    </plurals>
+    <plurals name="party_wins_count">
+        <item quantity="other">%d 获胜</item>
+    </plurals>
+    <string name="party_players_title">玩家</string>
+    <string name="party_remove_note">移除玩家将从本次派对中扣除其分数。</string>
+    <string name="party_save_players">保存玩家</string>
+        <string name="party_name_friends">好友派对</string>
+    <string name="party_name_couples">情侣派对</string>
+    <string name="party_name_family">家庭派对</string>
+    <string name="party_name_college">大学派对</string>
+    <string name="party_name_office">办公室派对</string>
+    <string name="party_name_custom">自定义派对</string>
+    <string name="party_name_solo">单人模式</string>
+    <string name="party_solo_player">你</string>
+        <string name="party_msg_pick_game">请选择要玩的游戏。</string>
+    <plurals name="party_msg_needs_players">
+        <item quantity="other">这至少需要 %1$d 名玩家 — 当前有 %2$d 名。</item>
+    </plurals>
+    <string name="party_msg_marathon_premium">10 款游戏的马拉松是高级派对模式。</string>
+        <string name="editor_player_placeholder">玩家 %1$d</string>
+    <string name="editor_move_up">上移</string>
+    <string name="editor_move_down">下移</string>
+    <string name="editor_remove">移除 %1$s</string>
+    <string name="editor_add_player">添加玩家</string>
+    <string name="editor_random_name">随机名称</string>
+    <string name="editor_count_hint">%1$d/%2$d 名玩家 · 点击头像进行更改</string>
+    <string name="editor_choose_avatar">选择头像</string>
+    <string name="editor_done">完成</string>
+        <string name="play_err_party_gone">此派对已不存在。</string>
+    <plurals name="play_err_needs_players">
+        <item quantity="other">%1$s 至少需要 %2$d 名玩家。</item>
+    </plurals>
+    <string name="play_err_no_questions">没有可用问题。请检查您的内容设置。</string>
+    <string name="play_next_round">下一轮</string>
+        <string name="ml_default_question">谁最有可能制造混乱？</string>
+    <string name="ml_vote_hint">投票 %1$d 位，共 %2$d 位。其他人——请移开视线！ 👀</string>
+    <string name="ml_vote_secretly">%1$s, 请秘密投票</string>
+    <string name="ml_group_prompt">指着一个人 — 然后统计票数</string>
+    <string name="ml_group_counted">%1$d/%2$d 票已统计 · 点击添加，− 移除</string>
+    <string name="ml_reveal">查看结果</string>
+    <string name="ml_no_votes">没有投票！</string>
+    <string name="ml_tie">平局！</string>
+    <string name="ml_read_room">+1 分，因为察言观色：%1$s</string>
+    <string name="ml_counting">正在统计票数…</string>
+        <string name="wyr_option_a">选项 A</string>
+    <string name="wyr_option_b">选项 B</string>
+    <string name="wyr_vote_hint">第 %1$d 票，共 %2$d 票。请秘密选择！</string>
+    <string name="wyr_title_named">%1$s, 你更愿意…</string>
+    <string name="wyr_title">你更愿意…</string>
+    <string name="wyr_or">或者</string>
+    <string name="wyr_show_results">显示结果 (%1$d/%2$d)</string>
+    <string name="wyr_spoken">大家已经表态了</string>
+    <string name="wyr_most_popular">最受欢迎: %1$s</string>
+    <string name="wyr_split">完美平分 — 彻底混乱！ 🤯</string>
+    <plurals name="wyr_votes">
+        <item quantity="other">%d 票</item>
+    </plurals>
+        <string name="tod_ready">我准备好了</string>
+    <string name="tod_choose">%1$s, 请慎重选择…</string>
+    <string name="tod_truth">真心话</string>
+    <string name="tod_dare">大冒险</string>
+    <plurals name="tod_points">
+        <item quantity="other">%d 分</item>
+    </plurals>
+    <string name="tod_only_player">只有这个玩家看起来</string>
+    <string name="tod_truth_coming">你的真心话即将出现。</string>
+    <string name="tod_dare_coming">你的大冒险即将出现。</string>
+    <string name="tod_points_for">为 %2$s 获得 +%1$d！</string>
+    <string name="tod_skipped">%1$s 跳过了</string>
+    <string name="tod_spin_wheel">🎡 旋转惩罚转盘</string>
+    <string name="tod_next_player">下一位玩家</string>
+    <string name="tod_round_turn">第 %1$d 轮 · 第 %2$d/%3$d 回合</string>
+    <string name="tod_you_are_up">该你了！</string>
+    <string name="tod_choosing">正在挑选受害者…</string>
+    <string name="tod_dare_label">%1$s 的大冒险 · %2$s</string>
+    <string name="tod_truth_label">%1$s 的真心话 · %2$s</string>
+    <string name="tod_share_dare">😈 来自 Chaos Party 的大冒险: %1$s</string>
+    <string name="tod_share_truth">🗣️ 来自 Chaos Party 的真心话: %1$s</string>
+    <string name="tod_share_chooser">分享挑战</string>
+    <string name="tod_share_button">分享这个挑战</string>
+    <string name="tod_done">完成 ✓</string>
+    <string name="tod_skip">跳过</string>
+        <string name="gp_private_turn">私人回合 %1$d/%2$d。每个人都有一次机会，所以没人知道谁是秘密人物 🤫</string>
+    <string name="gp_gather">大家围过来！</string>
+    <plurals name="gp_gather_body">
+        <item quantity="other">把手机放在中间。你们当中有人正躲在 %d 个线索后面。</item>
+    </plurals>
+    <string name="gp_reveal_first">揭晓第一个线索</string>
+    <string name="gp_guess_secret">请秘密进行猜测。</string>
+    <string name="gp_who_is_it">%1$s, 是谁？</string>
+    <string name="gp_who_guess">%1$s 猜的是谁？</string>
+    <string name="gp_secret_title">嘘……你就是神秘人！</string>
+    <plurals name="gp_secret_body">
+        <item quantity="other">挑选 %d 个关于你的真实线索。</item>
+    </plurals>
+    <string name="gp_shuffle">🔀 显示不同线索</string>
+    <string name="gp_write_own">或自己编写</string>
+    <string name="gp_placeholder">这个人…</string>
+    <string name="gp_lock_in">锁定 %1$d/%2$d 个线索</string>
+    <string name="gp_skip_secret">跳过 — 换一个秘密人物</string>
+    <string name="gp_decoy_title">你不是神秘人</string>
+    <plurals name="gp_decoy_body">
+        <item quantity="other">表现自然点！点击任意 %d 个线索，别让人看出来。 😎</item>
+    </plurals>
+    <string name="gp_done">完成 %1$d/%2$d</string>
+    <string name="gp_clue_n">线索 %1$d</string>
+    <string name="gp_who">会是谁呢？ 🤔</string>
+    <string name="gp_next_clue">下一个线索 (%1$d/%2$d)</string>
+    <string name="gp_start_guessing">大家都准备好了吗 — 开始猜吧</string>
+    <string name="gp_it_was">就是他/她...</string>
+    <string name="gp_nobody">没人猜中！ 🕶️ 伪装大师。</string>
+    <string name="gp_everyone">大家都猜中了 — 太明显了！ 😅</string>
+    <string name="gp_some">%2$d 位侦探中有 %1$d 位破解了谜题</string>
+    <string name="gp_earns">%1$s 获得 +%2$d</string>
+        <string name="ffui_choose">选择一个挑战</string>
+    <string name="ffui_mix">随机混合</string>
+    <string name="ffui_mix_body">每一轮都有不同的挑战</string>
+    <plurals name="ffui_taps">
+        <item quantity="other">%d 次点击</item>
+    </plurals>
+    <plurals name="ffui_tiles">
+        <item quantity="other">%d 块瓷砖</item>
+    </plurals>
+    <string name="ffui_ms">%1$d 毫秒</string>
+    <string name="ffui_turn">轮到 %1$s 了</string>
+    <string name="ffui_ready_go">我准备好了 — 开始！</string>
+    <plurals name="ffui_sit_out">
+        <item quantity="other">这次跳过 (%d 轮跳过)</item>
+    </plurals>
+    <string name="ffui_false_start">太早了！抢跑了 🚫</string>
+    <string name="ffui_tap_now">立即点击！</string>
+    <string name="ffui_wait">稍等…</string>
+    <string name="ffui_tap_green">变绿时立即点击</string>
+    <string name="ffui_tap_start">点击垫子开始计时</string>
+    <string name="ffui_seconds_left">%1$.1f秒</string>
+    <string name="ffui_time">时间到！</string>
+    <string name="ffui_tap_tap">连点连点连点！</string>
+    <string name="ffui_find">寻找</string>
+    <string name="ffui_found">%1$d/%2$d 已找到 · 惩罚 %3$d秒</string>
+    <string name="ffui_tap_only_on">仅点击</string>
+    <string name="ffui_color_purple">紫色</string>
+    <string name="ffui_color_pink">粉色</string>
+    <string name="ffui_color_orange">橙色</string>
+    <string name="ffui_color_yellow">黄色</string>
+    <string name="ffui_color_cyan">青色</string>
+    <string name="ffui_hits">命中 %1$d/%2$d · 错误 %3$d</string>
+    <string name="ffui_done">完成</string>
+    <string name="ffui_get_ready">准备好了吗…</string>
+    <string name="ffui_watch">仔细观察 👀</string>
+    <string name="ffui_score">得分: %1$d/%2$d</string>
+    <string name="ffui_your_turn">该你了! %1$d/%2$d</string>
+        <string name="ffui_results">%1$s %2$s 结果</string>
+    <string name="ffui_dnf">未完成</string>
+    <string name="ffui_best">⚡ 本局最佳反应速度: %1$d ms</string>
+</resources>

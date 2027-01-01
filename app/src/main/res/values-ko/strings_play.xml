@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <string name="party_empty_title">진행 중인 파티가 없습니다</string>
+    <string name="party_empty_body">친구를 추가하고, 게임을 선택한 뒤 휴대폰을 넘겨주세요.</string>
+    <string name="party_start_cta">파티 시작</string>
+    <string name="party_past">지난 파티</string>
+    <plurals name="party_past_meta">
+        <item quantity="other">%1$s · %2$d 게임</item>
+    </plurals>
+    <plurals name="party_players_count">
+        <item quantity="other">%d명</item>
+    </plurals>
+    <plurals name="party_games_played">
+        <item quantity="other">%d회 플레이함</item>
+    </plurals>
+        <string name="party_meta_pair">%1$s · %2$s</string>
+    <string name="party_edit_players">플레이어 편집</string>
+    <string name="party_continue_marathon">마라톤 계속하기 · 게임 %1$d/%2$d</string>
+    <string name="party_play_next">다음 게임 플레이</string>
+    <string name="party_random">랜덤</string>
+    <string name="party_wheel">휠</string>
+    <string name="party_scoreboard">점수판</string>
+    <string name="party_reset_scores">점수 초기화</string>
+    <string name="party_end">파티 종료</string>
+    <string name="party_round_by_round">라운드별로</string>
+    <plurals name="party_history_locked">
+        <item quantity="other">🔒 %d개 게임 전체의 전체 점수 기록은 Premium 고급 스코어보드 기능의 일부입니다.</item>
+    </plurals>
+    <string name="party_reset_title">모든 점수를 초기화할까요?</string>
+    <string name="party_reset_body">모든 점수가 0으로 돌아갑니다. 라운드 기록은 유지됩니다.</string>
+    <string name="party_reset_confirm">초기화</string>
+    <string name="party_end_title">파티를 종료할까요?</string>
+    <string name="party_end_body">Chaos Champion을 선발합니다. 이후에는 게임을 더 추가할 수 없습니다.</string>
+    <string name="party_crown">챔피언 선정</string>
+    <plurals name="party_games_count">
+        <item quantity="other">%d개의 게임</item>
+    </plurals>
+    <plurals name="party_wins_count">
+        <item quantity="other">%d 승리</item>
+    </plurals>
+    <string name="party_players_title">플레이어</string>
+    <string name="party_remove_note">플레이어를 제거하면 해당 플레이어의 점수가 이 파티에서 제외됩니다.</string>
+    <string name="party_save_players">플레이어 저장</string>
+        <string name="party_name_friends">친구 파티</string>
+    <string name="party_name_couples">커플 파티</string>
+    <string name="party_name_family">가족 파티</string>
+    <string name="party_name_college">대학 파티</string>
+    <string name="party_name_office">오피스 파티</string>
+    <string name="party_name_custom">커스텀 파티</string>
+    <string name="party_name_solo">솔로 런</string>
+    <string name="party_solo_player">나</string>
+        <string name="party_msg_pick_game">플레이할 게임을 선택하세요.</string>
+    <plurals name="party_msg_needs_players">
+        <item quantity="other">최소 %1$d명의 플레이어가 필요합니다 — 현재 %2$d명입니다.</item>
+    </plurals>
+    <string name="party_msg_marathon_premium">10개 게임 마라톤은 프리미엄 파티 모드입니다.</string>
+        <string name="editor_player_placeholder">플레이어 %1$d</string>
+    <string name="editor_move_up">위로 이동</string>
+    <string name="editor_move_down">아래로 이동</string>
+    <string name="editor_remove">%1$s 삭제</string>
+    <string name="editor_add_player">플레이어 추가</string>
+    <string name="editor_random_name">랜덤 이름</string>
+    <string name="editor_count_hint">%1$d/%2$d명 · 아바타를 탭하여 변경</string>
+    <string name="editor_choose_avatar">아바타 선택</string>
+    <string name="editor_done">완료</string>
+        <string name="play_err_party_gone">이 파티는 더 이상 존재하지 않습니다.</string>
+    <plurals name="play_err_needs_players">
+        <item quantity="other">%1$s에는 최소 %2$d명의 플레이어가 필요합니다.</item>
+    </plurals>
+    <string name="play_err_no_questions">사용 가능한 질문이 없습니다. 콘텐츠 설정을 확인하세요.</string>
+    <string name="play_next_round">다음 라운드</string>
+        <string name="ml_default_question">누가 가장 혼란을 일으킬 것 같나요?</string>
+    <string name="ml_vote_hint">%2$d명 중 %1$d명을 선택하세요. 나머지는 — 눈을 돌려주세요! 👀</string>
+    <string name="ml_vote_secretly">%1$s, 비밀 투표를 해주세요</string>
+    <string name="ml_group_prompt">누군가를 가리키세요 — 그런 다음 투표를 집계하세요</string>
+    <string name="ml_group_counted">%1$d/%2$d표 집계됨 · 탭하여 추가, − 로 삭제</string>
+    <string name="ml_reveal">결과 보기</string>
+    <string name="ml_no_votes">투표 없음!</string>
+    <string name="ml_tie">동점입니다!</string>
+    <string name="ml_read_room">분위기 파악 성공 +1: %1$s</string>
+    <string name="ml_counting">투표 집계 중...</string>
+        <string name="wyr_option_a">옵션 A</string>
+    <string name="wyr_option_b">옵션 B</string>
+    <string name="wyr_vote_hint">%2$d명 중 %1$d번째 투표. 비밀로 선택하세요!</string>
+    <string name="wyr_title_named">%1$s, 당신은 차라리…</string>
+    <string name="wyr_title">차라리…</string>
+    <string name="wyr_or">또는</string>
+    <string name="wyr_show_results">결과 보기 (%1$d/%2$d)</string>
+    <string name="wyr_spoken">모두의 의견이 모였습니다</string>
+    <string name="wyr_most_popular">가장 인기 있는 사람: %1$s</string>
+    <string name="wyr_split">완벽한 분열 — 완전한 혼돈! 🤯</string>
+    <plurals name="wyr_votes">
+        <item quantity="other">%d표</item>
+    </plurals>
+        <string name="tod_ready">준비 완료</string>
+    <string name="tod_choose">%1$s, 신중하게 선택하세요…</string>
+    <string name="tod_truth">진실</string>
+    <string name="tod_dare">벌칙</string>
+    <plurals name="tod_points">
+        <item quantity="other">%d점</item>
+    </plurals>
+    <string name="tod_only_player">오직 이 플레이어만</string>
+    <string name="tod_truth_coming">당신의 진실이 곧 공개됩니다.</string>
+    <string name="tod_dare_coming">당신의 도전 과제가 곧 공개됩니다.</string>
+    <string name="tod_points_for">%2$s에게 +%1$d!</string>
+    <string name="tod_skipped">%1$s 건너뜀</string>
+    <string name="tod_spin_wheel">🎡 벌칙 룰렛 돌리기</string>
+    <string name="tod_next_player">다음 플레이어</string>
+    <string name="tod_round_turn">라운드 %1$d · 차례 %2$d/%3$d</string>
+    <string name="tod_you_are_up">당신 차례입니다!</string>
+    <string name="tod_choosing">희생자를 고르는 중…</string>
+    <string name="tod_dare_label">%1$s의 도전 · %2$s</string>
+    <string name="tod_truth_label">%1$s의 진실 · %2$s</string>
+    <string name="tod_share_dare">😈 Chaos Party의 도전 과제: %1$s</string>
+    <string name="tod_share_truth">🗣️ Chaos Party의 진실: %1$s</string>
+    <string name="tod_share_chooser">챌린지 공유</string>
+    <string name="tod_share_button">이 도전 공유하기</string>
+    <string name="tod_done">완료 ✓</string>
+    <string name="tod_skip">건너뛰기</string>
+        <string name="gp_private_turn">개인 차례 %1$d/%2$d. 모두에게 한 번씩 돌아가므로 누가 비밀 인물인지 아무도 모릅니다 🤫</string>
+    <string name="gp_gather">모두 모여주세요!</string>
+    <plurals name="gp_gather_body">
+        <item quantity="other">휴대폰을 가운데에 두세요. 여러분 중 누군가가 %d개의 단서 뒤에 숨어 있습니다.</item>
+    </plurals>
+    <string name="gp_reveal_first">첫 번째 단서 공개</string>
+    <string name="gp_guess_secret">비밀리에 추측하세요.</string>
+    <string name="gp_who_is_it">%1$s, 누구인가요?</string>
+    <string name="gp_who_guess">%1$s이(가) 누구라고 추측하나요?</string>
+    <string name="gp_secret_title">쉿… 당신이 비밀의 인물이에요!</string>
+    <plurals name="gp_secret_body">
+        <item quantity="other">자신에 대한 사실인 단서 %d개를 선택하세요.</item>
+    </plurals>
+    <string name="gp_shuffle">🔀 다른 힌트 보기</string>
+    <string name="gp_write_own">또는 직접 작성하기</string>
+    <string name="gp_placeholder">이 사람은…</string>
+    <string name="gp_lock_in">%1$d/%2$d개 힌트 확정</string>
+    <string name="gp_skip_secret">건너뛰기 — 새로운 비밀 인물을 선택하세요</string>
+    <string name="gp_decoy_title">당신은 비밀의 인물이 아니에요</string>
+    <plurals name="gp_decoy_body">
+        <item quantity="other">자연스럽게 행동하세요! 아무도 눈치채지 못하게 아무 %d개의 단서나 누르세요. 😎</item>
+    </plurals>
+    <string name="gp_done">완료 %1$d/%2$d</string>
+    <string name="gp_clue_n">힌트 %1$d</string>
+    <string name="gp_who">누구일까요? 🤔</string>
+    <string name="gp_next_clue">다음 힌트 (%1$d/%2$d)</string>
+    <string name="gp_start_guessing">모두 준비됐나요 — 추측을 시작하세요</string>
+    <string name="gp_it_was">정답은...</string>
+    <string name="gp_nobody">아무도 못 맞혔어요! 🕶️ 변장의 달인.</string>
+    <string name="gp_everyone">모두 맞혔어요 — 너무 뻔해요! 😅</string>
+    <string name="gp_some">%2$d명의 탐정 중 %1$d명이 맞혔습니다</string>
+    <string name="gp_earns">%1$s 님이 +%2$d 획득</string>
+        <string name="ffui_choose">챌린지 선택</string>
+    <string name="ffui_mix">섞기</string>
+    <string name="ffui_mix_body">매 라운드 새로운 챌린지</string>
+    <plurals name="ffui_taps">
+        <item quantity="other">%d번 탭함</item>
+    </plurals>
+    <plurals name="ffui_tiles">
+        <item quantity="other">%d개의 타일</item>
+    </plurals>
+    <string name="ffui_ms">%1$d밀리초</string>
+    <string name="ffui_turn">%1$s의 차례</string>
+    <string name="ffui_ready_go">준비 완료 — 시작!</string>
+    <plurals name="ffui_sit_out">
+        <item quantity="other">이번 차례 건너뛰기 (%d회 건너뜀)</item>
+    </plurals>
+    <string name="ffui_false_start">너무 빨라요! 부정 출발 🚫</string>
+    <string name="ffui_tap_now">지금 터치하세요!</string>
+    <string name="ffui_wait">잠시만...</string>
+    <string name="ffui_tap_green">초록색으로 변하면 탭하세요</string>
+    <string name="ffui_tap_start">패드를 탭하여 타이머 시작</string>
+    <string name="ffui_seconds_left">%1$.1f초</string>
+    <string name="ffui_time">시간 종료!</string>
+    <string name="ffui_tap_tap">탭 탭 탭!</string>
+    <string name="ffui_find">찾기</string>
+    <string name="ffui_found">%1$d/%2$d 찾음 · 페널티 %3$d초</string>
+    <string name="ffui_tap_only_on">이것만 탭하세요:</string>
+    <string name="ffui_color_purple">보라색</string>
+    <string name="ffui_color_pink">분홍색</string>
+    <string name="ffui_color_orange">주황색</string>
+    <string name="ffui_color_yellow">노란색</string>
+    <string name="ffui_color_cyan">시안</string>
+    <string name="ffui_hits">적중 %1$d/%2$d · 실수 %3$d</string>
+    <string name="ffui_done">완료</string>
+    <string name="ffui_get_ready">준비하세요…</string>
+    <string name="ffui_watch">잘 살펴보세요 👀</string>
+    <string name="ffui_score">점수: %1$d/%2$d</string>
+    <string name="ffui_your_turn">당신의 차례! %1$d/%2$d</string>
+        <string name="ffui_results">%1$s %2$s 결과</string>
+    <string name="ffui_dnf">미완료</string>
+    <string name="ffui_best">⚡ 이번 게임 최고 반응 속도: %1$d ms</string>
+</resources>

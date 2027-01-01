@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <string name="wheel_title">惩罚转盘</string>
+    <string name="wheel_edit">编辑</string>
+    <string name="wheel_done">完成</string>
+    <string name="wheel_player_fate">%1$s, 转盘将决定你的命运…</string>
+    <string name="wheel_spin_prompt">转动以接受（无害的）惩罚！</string>
+    <string name="wheel_spin">旋转！</string>
+    <string name="wheel_spinning">正在旋转…</string>
+    <string name="wheel_spin_again">再次旋转</string>
+    <string name="wheel_back_to_game">返回游戏</string>
+    <string name="wheel_theme">主题</string>
+    <string name="wheel_theme_locked">%1$s 🔒</string>
+    <string name="wheel_theme_neon">霓虹</string>
+    <string name="wheel_theme_candy">糖果</string>
+    <string name="wheel_theme_gold">淘金热</string>
+    <string name="wheel_theme_galaxy">银河</string>
+    <string name="wheel_options_count">选项 (%1$d/%2$d)</string>
+    <string name="wheel_option_item">• %1$s</string>
+    <string name="wheel_remove_option">移除 %1$s</string>
+    <string name="wheel_add_placeholder">添加一个安全、有趣的惩罚</string>
+    <string name="wheel_reset">恢复默认设置</string>
+    <string name="wheel_err_full">转盘最多可容纳 %1$d 个选项。</string>
+    <string name="wheel_err_duplicate">该选项已在转盘上。</string>
+        <string-array name="wheel_default_options">
+        <item>唱首歌</item>
+        <item>跳舞 20 秒</item>
+        <item>讲个笑话</item>
+        <item>做 10 个开合跳</item>
+        <item>用有趣的口音说话</item>
+        <item>模仿名人</item>
+        <item>讲个有趣的故事</item>
+        <item>选择下一位玩家</item>
+        <item>跳过你的回合</item>
+        <item>做一个搞怪表情</item>
+    </string-array>
+        <string name="bottle_title">转瓶子</string>
+    <string name="bottle_truth_or_dare">%1$s，真心话还是大冒险？</string>
+    <string name="bottle_hint_players">把手机放在中间并旋转。</string>
+    <string name="bottle_hint_no_players">围成一圈，把手机放在中间并旋转。指向谁，谁就是下一位。</string>
+    <string name="bottle_truth">真心话</string>
+    <string name="bottle_dare">大冒险</string>
+    <string name="bottle_add_players">添加玩家以在瓶身周围显示名字</string>
+        <string name="charades_title">倾斜猜词</string>
+    <string name="charades_how_to">将手机放在额头上，屏幕面向你的朋友。让他们通过动作或描述来表达单词，但不能说出单词本身。</string>
+    <string name="charades_gestures">猜对了向下点头 ✅ · 向上倾斜跳过 ⏭️ · 或轻触屏幕两侧。</string>
+    <plurals name="charades_words">
+        <item quantity="other">%1$d 个词</item>
+    </plurals>
+    <string name="charades_start">开始</string>
+    <string name="charades_forehead">把它放在额头上</string>
+    <string name="charades_pass_hint">⏭️ 跳过</string>
+    <string name="charades_got_it_hint">猜对了 ✅</string>
+    <string name="charades_correct">正确！</string>
+    <string name="charades_pass">跳过</string>
+    <string name="charades_times_up">时间到！</string>
+    <plurals name="charades_correct_guesses">
+        <item quantity="other">%1$d 个猜对</item>
+    </plurals>
+    <string name="charades_change_deck">更换卡组</string>
+    <string name="charades_next_player">下一位玩家</string>
+        <string name="record_this_round">录制本轮</string>
+    <string name="record_next_round">录制下一轮</string>
+    <string name="record_subtitle">前置摄像头会拍摄朋友们的表演。单词、计时器和分数都会出现在视频中。</string>
+    <string name="record_privacy_note">视频保存在此手机中，绝不会上传。</string>
+    <string name="record_privacy_full">🔒 视频保存在此手机中，绝不会上传。回合结束后，可以回放、保存或分享。</string>
+    <string name="record_privacy_compact">🔒 视频保存在此手机中，绝不会上传。</string>
+    <string name="record_notice_permission_denied">相机权限已关闭，回合将不进行录制。</string>
+    <string name="record_notice_no_mic">麦克风已关闭，视频将没有声音。</string>
+    <string name="record_notice_no_camera">此手机没有前置摄像头，无法录制回合。</string>
+    <string name="record_notice_failed">相机无法录制该回合。游戏未受影响。</string>
+    <string name="record_notice_cancelled">录制已停止。该回合的内容未被保存。</string>
+    <string name="record_notice_too_short">该视频太短，无法保存。</string>
+    <string name="record_badge_description">正在录制。点击停止并丢弃</string>
+    <string name="record_rec">录制中</string>
+    <string name="record_stop">✕ 停止</string>
+        <string name="clip_info">🎬 回合视频 · %1$s · %2$s · MP4</string>
+    <string name="clip_info_no_sound">🎬 回合视频 · %1$s · %2$s · MP4 · 无声</string>
+    <string name="clip_save">保存</string>
+    <string name="clip_saved">已保存</string>
+    <string name="clip_share">分享</string>
+    <string name="clip_delete">删除</string>
+    <string name="clip_keep">保留</string>
+    <string name="clip_only_on_phone">🔒 仅限此手机。未保存的视频将在下一回合开始时删除。</string>
+    <string name="clip_saved_to_note">已保存至 %1$s。🔒 仅限此手机。未保存的视频将在下一回合开始时删除。</string>
+    <string name="clip_delete_title">要删除此视频吗？</string>
+    <string name="clip_delete_saved_body">保存至 %1$s 的副本将保留。</string>
+    <string name="clip_delete_unsaved_body">尚未保存，因此它将永久消失。</string>
+    <string name="clip_finishing">正在完成您的视频...</string>
+    <string name="clip_play">播放视频</string>
+    <string name="clip_pause">暂停视频</string>
+    <string name="clip_save_failed">无法保存视频</string>
+    <string name="clip_saved_your_files">您的文件</string>
+    <string name="clip_share_text">Chaos Party 中的倾斜猜词环节 🎉</string>
+    <string name="clip_share_chooser">分享视频</string>
+    <string name="clip_saved_title">Tilt Charades 视频 %1$s</string>
+    <string name="clip_size_mb">%1$.1f 兆字节</string>
+    <string name="clip_size_kb">%1$d 千字节</string>
+        <string name="clip_overlay_correct">正确！✅</string>
+    <string name="clip_overlay_pass">跳过 ⏭</string>
+    <string name="clip_overlay_get_ready">准备好了吗…</string>
+    <plurals name="clip_overlay_finished">
+        <item quantity="other">时间到！%1$d 个正确</item>
+    </plurals>
+        <string name="billing_unavailable">Google Play 结算不可用。</string>
+    <string name="billing_disconnected">与 Google Play 断开连接。</string>
+    <string name="billing_not_ready">目前无法购买高级版。请检查网络连接并重试。</string>
+    <string name="billing_launch_failed">无法启动购买。</string>
+</resources>

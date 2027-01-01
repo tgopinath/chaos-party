@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <string name="online_title">在线游玩</string>
+    <string name="online_home_body">朋友不在身边？每个人都可以用自己的手机玩。</string>
+    <string name="online_nickname">你的昵称</string>
+    <string name="online_avatar">选择头像</string>
+    <string name="online_create">创建房间</string>
+    <string name="online_join">加入</string>
+    <string name="online_code_hint">房间代码</string>
+    <string name="online_have_code">有代码？加入房间</string>
+    <string name="online_rejoin">重新加入房间 %1$s</string>
+    <string name="online_name_short">请使用至少 2 个字母。</string>
+    <string name="online_name_long">请控制在 16 个字符以内。</string>
+    <string name="online_name_chars">只能使用字母、数字和空格。</string>
+    <string name="online_name_blocked">请换一个更友好的名字。</string>
+    <string name="online_err_network">无连接。请检查您的网络并重试。</string>
+    <string name="online_err_not_found">没有找到该代码对应的房间。</string>
+    <string name="online_err_cant_join">无法加入：房间已满、已关闭或代码错误。</string>
+    <string name="online_err_too_late">太晚了，该房间已失效。</string>
+    <string name="online_err_failed">出错了。请重试。</string>
+    <string name="online_share">分享邀请</string>
+    <string name="online_show_qr">显示二维码</string>
+    <string name="online_hide_qr">隐藏二维码</string>
+    <string name="online_share_text">加入我的 Chaos Party 房间！代码: %1$s\n%2$s</string>
+    <string name="online_players">玩家 %1$d/%2$d</string>
+    <string name="online_you">你</string>
+    <string name="online_host">主持人</string>
+    <string name="online_remove">移除 %1$s</string>
+    <string name="online_waiting_host">等待房主开始…</string>
+    <string name="online_game">游戏</string>
+    <string name="online_rounds">轮次</string>
+    <string name="online_audience">观众</string>
+    <string name="online_start">开始游戏</string>
+    <plurals name="online_need_players">
+        <item quantity="other">至少需要 %1$d 名玩家。</item>
+    </plurals>
+    <string name="online_own_language">每个人都能用自己的语言查看提示。</string>
+    <string name="online_local_only">Charades, Spin the Bottle, Guess the Person 和 Fastest Finger 都在一部手机上进行。</string>
+    <string name="online_round_of">第 %1$d 轮，共 %2$d 轮</string>
+    <string name="online_locked_in">锁定成功！</string>
+    <plurals name="online_waiting_for">
+        <item quantity="other">正在等待 %d 名玩家加入…</item>
+    </plurals>
+    <string name="online_reveal_now">立即揭晓</string>
+    <string name="online_write_fake">写一个听起来很真实的假答案</string>
+    <string name="online_submit">提交</string>
+    <string name="online_fake_is_truth">那是正确答案！请写一个假的。</string>
+    <string name="online_fake_blocked">请保持友好。</string>
+    <string name="online_pick_truth">哪个答案是真的？</string>
+    <string name="online_your_answer">你的答案</string>
+    <string name="online_choosing">%1$s 正在选择…</string>
+    <string name="online_truth_or_dare">真心话还是大冒险？</string>
+    <string name="online_truth">真心话</string>
+    <string name="online_dare">大冒险</string>
+    <string name="online_answer_in_call">在通话中大声回答。</string>
+    <string name="online_done">完成</string>
+    <string name="online_skip">跳过</string>
+    <string name="online_waiting_reveal">正在等待主持人…</string>
+    <string name="online_next_round">下一轮</string>
+    <string name="online_final_scores">查看最终得分</string>
+    <plurals name="online_votes">
+        <item quantity="other">%d 票</item>
+    </plurals>
+    <string name="online_the_truth">真相</string>
+    <string name="online_tod_done">%1$s 做到了！+%2$d</string>
+    <string name="online_tod_skipped">%1$s 跳过了这一题。</string>
+    <string name="online_scores">分数</string>
+    <string name="online_winner">%1$s 获胜！</string>
+    <string name="online_back_to_lobby">返回大厅</string>
+    <string name="online_leave">离开房间</string>
+    <string name="online_leave_confirm">离开房间？你可以使用代码重新加入。</string>
+    <string name="online_reconnecting">正在重新连接…</string>
+    <string name="online_room_closed">此房间已关闭。</string>
+    <string name="online_reactions">反应</string>
+</resources>

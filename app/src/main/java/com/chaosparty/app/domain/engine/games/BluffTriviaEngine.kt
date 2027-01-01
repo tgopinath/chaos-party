@@ -24,8 +24,8 @@ object BluffRules {
     const val TRUTH_POINTS = 2
     const val FOOL_POINTS = 1
     const val MAX_FAKE_LENGTH = 40
-    /** Leading articles in the shipped Latin-script languages (English, Spanish, Portuguese, French). */
-    private val articles = Regex("^(the|a|an|el|la|los|las|un|una|unos|unas|o|os|as|um|uma|le|les|l|une|des) ")
+    /** Leading articles in the shipped Latin-script languages (English, Spanish, Portuguese, French, German). */
+    private val articles = Regex("^(the|a|an|el|la|los|las|un|una|unos|unas|o|os|as|um|uma|le|les|l|une|des|der|die|das|ein|eine) ")
 
     /**
      * Case, accent, punctuation, spacing and leading-article insensitive form of an answer.

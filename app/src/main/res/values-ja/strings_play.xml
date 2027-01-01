@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <string name="party_empty_title">パーティーは進行していません</string>
+    <string name="party_empty_body">友達を追加して、ゲームを選び、スマホを回しましょう。</string>
+    <string name="party_start_cta">パーティーを開始</string>
+    <string name="party_past">過去のパーティー</string>
+    <plurals name="party_past_meta">
+        <item quantity="other">%1$s · %2$d 回のゲーム</item>
+    </plurals>
+    <plurals name="party_players_count">
+        <item quantity="other">%d 人</item>
+    </plurals>
+    <plurals name="party_games_played">
+        <item quantity="other">%d 回プレイ</item>
+    </plurals>
+        <string name="party_meta_pair">%1$s · %2$s</string>
+    <string name="party_edit_players">プレイヤーを編集</string>
+    <string name="party_continue_marathon">マラソンを継続 · ゲーム %1$d/%2$d</string>
+    <string name="party_play_next">次のゲームをプレイ</string>
+    <string name="party_random">ランダム</string>
+    <string name="party_wheel">ホイール</string>
+    <string name="party_scoreboard">スコアボード</string>
+    <string name="party_reset_scores">スコアをリセット</string>
+    <string name="party_end">パーティーを終了</string>
+    <string name="party_round_by_round">ラウンドごと</string>
+    <plurals name="party_history_locked">
+        <item quantity="other">🔒 全 %d 回のスコア履歴は、Premium の高度なスコアボード機能の一部です。</item>
+    </plurals>
+    <string name="party_reset_title">すべてのスコアをリセットしますか？</string>
+    <string name="party_reset_body">全員のスコアが 0 に戻ります。ラウンド履歴は残ります。</string>
+    <string name="party_reset_confirm">リセット</string>
+    <string name="party_end_title">パーティーを終了しますか？</string>
+    <string name="party_end_body">Chaos Champion を決定します。これ以降、ゲームを追加することはできません。</string>
+    <string name="party_crown">チャンピオンを決定</string>
+    <plurals name="party_games_count">
+        <item quantity="other">%d 個のゲーム</item>
+    </plurals>
+    <plurals name="party_wins_count">
+        <item quantity="other">%d の勝ち</item>
+    </plurals>
+    <string name="party_players_title">プレイヤー</string>
+    <string name="party_remove_note">プレイヤーを削除すると、そのプレイヤーのポイントはこのパーティーから除外されます。</string>
+    <string name="party_save_players">プレイヤーを保存</string>
+        <string name="party_name_friends">友達パーティー</string>
+    <string name="party_name_couples">カップルパーティー</string>
+    <string name="party_name_family">ファミリーパーティー</string>
+    <string name="party_name_college">大学パーティー</string>
+    <string name="party_name_office">オフィスパーティー</string>
+    <string name="party_name_custom">カスタムパーティー</string>
+    <string name="party_name_solo">ソロラン</string>
+    <string name="party_solo_player">あなた</string>
+        <string name="party_msg_pick_game">遊ぶゲームを選んでください。</string>
+    <plurals name="party_msg_needs_players">
+        <item quantity="other">これには少なくとも %1$d 人のプレイヤーが必要です — 現在は %2$d 人です。</item>
+    </plurals>
+    <string name="party_msg_marathon_premium">10ゲームマラソンはプレミアムパーティーモードです。</string>
+        <string name="editor_player_placeholder">プレイヤー %1$d</string>
+    <string name="editor_move_up">上に移動</string>
+    <string name="editor_move_down">下に移動</string>
+    <string name="editor_remove">%1$s を削除</string>
+    <string name="editor_add_player">プレイヤーを追加</string>
+    <string name="editor_random_name">ランダムな名前</string>
+    <string name="editor_count_hint">%1$d/%2$d 人 · アバターをタップして変更</string>
+    <string name="editor_choose_avatar">アバターを選択</string>
+    <string name="editor_done">完了</string>
+        <string name="play_err_party_gone">このパーティーはもう存在しません。</string>
+    <plurals name="play_err_needs_players">
+        <item quantity="other">%1$s には少なくとも %2$d 人のプレイヤーが必要です。</item>
+    </plurals>
+    <string name="play_err_no_questions">利用可能な質問がありません。コンテンツ設定を確認してください。</string>
+    <string name="play_next_round">次のラウンド</string>
+        <string name="ml_default_question">誰が一番混乱を招きそうですか？</string>
+    <string name="ml_vote_hint">%2$d人中%1$d人に投票してください。他の人は——見ないで！ 👀</string>
+    <string name="ml_vote_secretly">%1$sさん、内緒で投票してね</string>
+    <string name="ml_group_prompt">誰かを指差して — その後投票を集計</string>
+    <string name="ml_group_counted">%1$d/%2$d 票集計済み · タップで追加、− で削除</string>
+    <string name="ml_reveal">結果を表示</string>
+    <string name="ml_no_votes">投票なし！</string>
+    <string name="ml_tie">同点です！</string>
+    <string name="ml_read_room">空気を読んだので +1: %1$s</string>
+    <string name="ml_counting">集計中…</string>
+        <string name="wyr_option_a">選択肢 A</string>
+    <string name="wyr_option_b">選択肢 B</string>
+    <string name="wyr_vote_hint">%2$d票中 %1$d票目。秘密に選んでね！</string>
+    <string name="wyr_title_named">%1$sさん、どっちがいい…</string>
+    <string name="wyr_title">どっちがいい…</string>
+    <string name="wyr_or">または</string>
+    <string name="wyr_show_results">結果を表示 (%1$d/%2$d)</string>
+    <string name="wyr_spoken">みんなの意見が出ました</string>
+    <string name="wyr_most_popular">一番人気: %1$s</string>
+    <string name="wyr_split">完全な分裂 — 大混乱！ 🤯</string>
+    <plurals name="wyr_votes">
+        <item quantity="other">%d 票</item>
+    </plurals>
+        <string name="tod_ready">準備完了</string>
+    <string name="tod_choose">%1$sさん、慎重に選んでね…</string>
+    <string name="tod_truth">真実</string>
+    <string name="tod_dare">挑戦</string>
+    <plurals name="tod_points">
+        <item quantity="other">%d ポイント</item>
+    </plurals>
+    <string name="tod_only_player">このプレイヤーだけが…に見える</string>
+    <string name="tod_truth_coming">あなたの真実がまもなく表示されます。</string>
+    <string name="tod_dare_coming">あなたの挑戦がまもなく表示されます。</string>
+    <string name="tod_points_for">%2$s に +%1$d！</string>
+    <string name="tod_skipped">%1$s がスキップしました</string>
+    <string name="tod_spin_wheel">🎡 罰ゲームホイールを回す</string>
+    <string name="tod_next_player">次のプレイヤー</string>
+    <string name="tod_round_turn">第 %1$d ラウンド · 第 %2$d/%3$d ターン</string>
+    <string name="tod_you_are_up">あなたの番です！</string>
+    <string name="tod_choosing">犠牲者を選んでいます…</string>
+    <string name="tod_dare_label">%1$s の挑戦 · %2$s</string>
+    <string name="tod_truth_label">%1$s の真実 · %2$s</string>
+    <string name="tod_share_dare">😈 Chaos Party からの挑戦: %1$s</string>
+    <string name="tod_share_truth">🗣️ Chaos Party からの真実: %1$s</string>
+    <string name="tod_share_chooser">チャレンジを共有</string>
+    <string name="tod_share_button">この挑戦をシェアする</string>
+    <string name="tod_done">完了 ✓</string>
+    <string name="tod_skip">スキップ</string>
+        <string name="gp_private_turn">プライベートターン %1$d/%2$d。全員に一度ずつ回るので、誰が秘密の人かは分かりません 🤫</string>
+    <string name="gp_gather">みんな集まって！</string>
+    <plurals name="gp_gather_body">
+        <item quantity="other">スマホを真ん中に置いてください。あなたたちの中に %d 個の手がかりの後ろに隠れている人がいます。</item>
+    </plurals>
+    <string name="gp_reveal_first">最初のヒントを公開</string>
+    <string name="gp_guess_secret">秘密で予想してください。</string>
+    <string name="gp_who_is_it">%1$sさん、それは誰？</string>
+    <string name="gp_who_guess">%1$sさんは誰だと予想しますか？</string>
+    <string name="gp_secret_title">しーっ…あなたが秘密の人です！</string>
+    <plurals name="gp_secret_body">
+        <item quantity="other">自分に関する正しい手がかりを %d つ選んでください。</item>
+    </plurals>
+    <string name="gp_shuffle">🔀 別のヒントを表示</string>
+    <string name="gp_write_own">または自分で書く</string>
+    <string name="gp_placeholder">この人は…</string>
+    <string name="gp_lock_in">ヒントを %1$d/%2$d 個確定</string>
+    <string name="gp_skip_secret">スキップ — 新しい秘密の人物を選ぶ</string>
+    <string name="gp_decoy_title">あなたは秘密の人ではありません</string>
+    <plurals name="gp_decoy_body">
+        <item quantity="other">自然に振る舞って！誰にもバレないように、適当に %d つの手がかりをタップして。 😎</item>
+    </plurals>
+    <string name="gp_done">完了 %1$d/%2$d</string>
+    <string name="gp_clue_n">ヒント %1$d</string>
+    <string name="gp_who">誰だろう？ 🤔</string>
+    <string name="gp_next_clue">次のヒント (%1$d/%2$d)</string>
+    <string name="gp_start_guessing">準備はいい？ — 推測開始！</string>
+    <string name="gp_it_was">正解は…</string>
+    <string name="gp_nobody">誰も当たらない！ 🕶️ 変装の達人。</string>
+    <string name="gp_everyone">全員的中！当たり前すぎ！ 😅</string>
+    <string name="gp_some">%2$d 人の探偵のうち %1$d 人が解明</string>
+    <string name="gp_earns">%1$s が +%2$d 獲得</string>
+        <string name="ffui_choose">チャレンジを選ぶ</string>
+    <string name="ffui_mix">シャッフル</string>
+    <string name="ffui_mix_body">毎ラウンド異なるチャレンジ</string>
+    <plurals name="ffui_taps">
+        <item quantity="other">%d 回タップ</item>
+    </plurals>
+    <plurals name="ffui_tiles">
+        <item quantity="other">%d 枚のタイル</item>
+    </plurals>
+    <string name="ffui_ms">%1$d ミリ秒</string>
+    <string name="ffui_turn">%1$s の番です</string>
+    <string name="ffui_ready_go">準備完了 — スタート！</string>
+    <plurals name="ffui_sit_out">
+        <item quantity="other">今回はパス (%d 回スキップ)</item>
+    </plurals>
+    <string name="ffui_false_start">早すぎます！フライング 🚫</string>
+    <string name="ffui_tap_now">今すぐタップ！</string>
+    <string name="ffui_wait">待って…</string>
+    <string name="ffui_tap_green">緑になった瞬間にタップ</string>
+    <string name="ffui_tap_start">パッドをタップしてタイマー開始</string>
+    <string name="ffui_seconds_left">%1$.1f秒</string>
+    <string name="ffui_time">タイム！</string>
+    <string name="ffui_tap_tap">タップ！タップ！タップ！</string>
+    <string name="ffui_find">探す</string>
+    <string name="ffui_found">%1$d/%2$d 発見 · ペナルティ %3$d秒</string>
+    <string name="ffui_tap_only_on">これだけをタップ</string>
+    <string name="ffui_color_purple">紫</string>
+    <string name="ffui_color_pink">ピンク</string>
+    <string name="ffui_color_orange">オレンジ</string>
+    <string name="ffui_color_yellow">黄色</string>
+    <string name="ffui_color_cyan">シアン</string>
+    <string name="ffui_hits">ヒット %1$d/%2$d · ミス %3$d</string>
+    <string name="ffui_done">終了</string>
+    <string name="ffui_get_ready">準備して…</string>
+    <string name="ffui_watch">よく見て 👀</string>
+    <string name="ffui_score">スコア: %1$d/%2$d</string>
+    <string name="ffui_your_turn">あなたの番！ %1$d/%2$d</string>
+        <string name="ffui_results">%1$s %2$s の結果</string>
+    <string name="ffui_dnf">未完了</string>
+    <string name="ffui_best">⚡ このゲームの最速反応: %1$d ms</string>
+</resources>

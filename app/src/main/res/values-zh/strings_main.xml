@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <string name="ui_back">返回</string>
+    <string name="ui_see_all">查看全部</string>
+    <string name="ui_lets_go">出发！</string>
+    <string name="ui_game_paused">游戏已暂停</string>
+    <string name="ui_progress_saved">进度已保存。</string>
+    <string name="ui_resume">继续</string>
+    <string name="ui_minutes">%1$d 分钟</string>
+    <string name="ui_minutes_short">%1$d分</string>
+        <plurals name="ui_player_range">
+        <item quantity="other">%1$d–%2$d 人</item>
+    </plurals>
+        <string name="share_title">分享</string>
+    <string name="share_result">分享结果</string>
+        <string name="home_greeting">准备好制造混乱了吗？</string>
+    <string name="home_hero_title">让混乱开始吧！</string>
+    <string name="home_hero_body">召集你的朋友。选择一个游戏。开始享受乐趣吧。</string>
+    <string name="home_resume_party">继续 %1$s</string>
+        <string name="home_party_summary">%1$s · %2$s</string>
+    <plurals name="home_players_count">
+        <item quantity="other">%1$d 人</item>
+    </plurals>
+    <plurals name="home_games_played">
+        <item quantity="other">已玩 %1$d 局游戏</item>
+    </plurals>
+    <string name="home_new_party">新派对</string>
+    <string name="home_play_solo">单人模式</string>
+    <string name="home_play_solo_caps">单人模式</string>
+    <string name="home_start_party">开始派对</string>
+    <string name="home_featured">精选</string>
+    <string name="home_quick_actions">快速操作</string>
+    <string name="home_random_game">随机游戏</string>
+    <string name="home_spin_wheel">转动轮盘</string>
+    <string name="home_spin_bottle">转瓶子</string>
+    <string name="home_tilt_charades">倾斜猜词</string>
+    <string name="home_continue_playing">继续游戏</string>
+    <string name="home_popular_categories">热门分类</string>
+    <string name="home_daily_challenge">每日派对挑战</string>
+    <string name="home_daily_dare">今日挑战</string>
+    <string name="home_daily_question">今日问题</string>
+        <string name="home_daily_share_text">🎉 Chaos Party %1$s: %2$s\n与好友同玩 — 一部手机，无限乐趣。</string>
+    <string name="home_share_challenge">分享挑战</string>
+    <string name="home_most_played">最受欢迎</string>
+    <string name="home_end_party_title">结束当前派对？</string>
+    <string name="home_end_party_body">单人游玩将结束“%1$s”。得分将保存在您的派对历史中。</string>
+    <string name="home_keep_party">保留派对</string>
+        <string name="home_cat_funny">搞笑</string>
+    <string name="home_cat_crazy">疯狂</string>
+    <string name="home_cat_friendship">友谊</string>
+    <string name="home_cat_couples">情侣</string>
+    <string name="home_cat_family">家人</string>
+    <string name="home_cat_office">办公室</string>
+    <string name="home_cat_challenge">挑战</string>
+    <string name="home_cat_icebreakers">破冰游戏</string>
+        <string name="games_library_title">游戏库</string>
+    <plurals name="games_library_subtitle">
+        <item quantity="other">%1$d 款游戏 · 960+ 个提示词</item>
+    </plurals>
+    <string name="games_search">搜索游戏</string>
+    <string name="games_favorite">收藏</string>
+    <string name="games_no_favorites">暂无收藏</string>
+    <string name="games_no_favorites_body">点击任何游戏上的爱心即可将其保存到此处。</string>
+    <string name="games_no_match">没有匹配的游戏</string>
+    <string name="games_no_match_body">尝试不同的搜索词或清除筛选。</string>
+    <string name="games_clear_filters">清除筛选</string>
+    <string name="games_filters">筛选</string>
+    <string name="games_number_of_players">玩家人数</string>
+    <string name="games_any">任意</string>
+    <string name="games_duration">时长</string>
+    <string name="games_max_minutes">≤ %1$d 分钟</string>
+    <string name="games_game_type">游戏类型</string>
+    <string name="games_reset">重置</string>
+    <string name="games_show_count">显示 %1$d</string>
+    <string name="games_how_to_play">玩法说明</string>
+    <string name="games_needs_players_party">需要 %1$d+ 名玩家 — 您的派对目前有 %2$d 名。</string>
+    <string name="games_play_with">与 %1$s 一起玩</string>
+    <string name="games_new_party_instead">或者开始一个新派对</string>
+    <string name="games_play_now">立即开始</string>
+    <string name="games_pick_next">选择下一款游戏</string>
+    <string name="games_surprise">给我们个惊喜！</string>
+    <string name="games_surprise_body">让 chaos 随机选一个游戏</string>
+        <string name="games_cat_all">全部游戏</string>
+    <string name="games_cat_favorites">收藏夹</string>
+    <string name="games_cat_friends">朋友</string>
+    <string name="games_cat_couples">情侣</string>
+    <string name="games_cat_family">家人</string>
+    <string name="games_cat_funny">搞笑</string>
+    <string name="games_cat_party_challenges">派对挑战</string>
+    <string name="games_cat_brain">脑力游戏</string>
+    <string name="games_cat_quick">快速游戏</string>
+        <string name="games_type_voting">投票</string>
+    <string name="games_type_challenge">挑战</string>
+    <string name="games_type_guessing">猜谜</string>
+    <string name="games_type_skill">技巧</string>
+        <string-array name="games_howto_most_likely">
+        <item>会出现一个问题 —— 比如谁最有可能出名。</item>
+        <item>每个人都秘密地或集体地为一名玩家投票。</item>
+        <item>投票结果会一直隐藏，直到戏剧性的揭晓时刻。</item>
+        <item>获得多数票即可获得一分。</item>
+    </string-array>
+    <string-array name="games_howto_truth_or_dare">
+        <item>随机选择一名玩家。</item>
+        <item>他们选择真心话或大冒险。</item>
+        <item>完成挑战，然后点击“完成” — 或使用跳过。</item>
+        <item>真心话得 1 分，大冒险得 2 分。</item>
+    </string-array>
+    <string-array name="games_howto_guess_person">
+        <item>手机将私下交给秘密玩家。</item>
+        <item>他们选择关于自己的真实线索。</item>
+        <item>线索将逐一揭晓，然后大家开始猜。</item>
+        <item>猜对得 2 分。秘密玩家根据每个猜对的人得分 — 除非所有人全猜对。</item>
+    </string-array>
+    <string-array name="games_howto_fastest_finger">
+        <item>玩家轮流使用同一部手机。</item>
+        <item>每一轮都是快速反应挑战。</item>
+        <item>最快（或最准确）的玩家得 3 分，然后是 2 分，最后是 1 分。</item>
+        <item>也可以单人玩 — 挑战你的最佳反应时间。</item>
+    </string-array>
+    <string-array name="games_howto_would_you_rather">
+        <item>出现两个选项。</item>
+        <item>每个人选 A 或 B，可以秘密选择，也可以一起选。</item>
+        <item>以动画百分比查看分布情况。</item>
+        <item>选择大众选项可得 1 分。</item>
+    </string-array>
+    <string-array name="games_howto_bluff_trivia">
+        <item>出现一个真实的问答题。</item>
+        <item>传手机：每个人秘密输入一个听起来很像真的假答案。</item>
+        <item>所有的假答案和真答案会被混合在一起。</item>
+        <item>再次传手机，选出你认为真实的答案。</item>
+        <item>找到真相：+2。让每个玩家被你的假答案愚弄：+1。</item>
+    </string-array>
+        <string name="onb_skip">跳过</string>
+    <string name="onb_welcome_title">你的派对从这里开始！</string>
+    <string name="onb_welcome_body">召集你的朋友，让任何聚会都变成难忘的游戏之夜。</string>
+    <string name="onb_lets_play">开始游戏</string>
+    <string name="onb_how_it_works">玩法介绍</string>
+    <string name="onb_interests_title">你正和谁一起派对？</string>
+    <string name="onb_interests_body">勾选所有符合条件的选项。我们将为你推荐最佳游戏。</string>
+    <string name="onb_interest_friends">朋友</string>
+    <string name="onb_interest_couples">情侣</string>
+    <string name="onb_interest_family">家人</string>
+    <string name="onb_interest_college">同学</string>
+    <string name="onb_interest_office">办公室派对</string>
+    <string name="onb_skip_for_now">稍后再说</string>
+    <string name="onb_continue">继续</string>
+    <string name="onb_privacy_title">无需注册。无需权限。</string>
+    <string name="onb_privacy_offline">完全支持离线使用 — 随时随地畅玩。</string>
+    <string name="onb_privacy_no_account">无需账号，无需登录，不访问联系人。</string>
+    <string name="onb_privacy_local">姓名和分数仅保存在此手机中。</string>
+    <string name="onb_privacy_safe">每个提示都经过筛选，确保安全且可跳过。</string>
+    <string name="onb_start_chaos">开启混乱模式</string>
+    <string name="onb_how_title">Chaos Party 玩法介绍</string>
+    <string name="onb_how_step1">添加所有人的名字 — 最多支持 %1$d 名玩家。</string>
+    <string name="onb_how_step2">选择游戏、让混乱决定，或进行马拉松模式。</string>
+    <string name="onb_how_step3">轮流传手机。秘密答案会在隐私屏后隐藏。</string>
+    <string name="onb_how_step4">赢取积分，冲击榜单，加冕混乱冠军！</string>
+    <string name="onb_got_it">知道了</string>
+        <string name="profile_party_host">派对主持人</string>
+    <string name="profile_free_plan">免费版</string>
+    <string name="profile_stat_parties">派对</string>
+    <string name="profile_stat_games_played">已玩游戏</string>
+    <string name="profile_stat_winners">冠军诞生</string>
+    <string name="profile_stat_best_reaction">最佳反应</string>
+    <string name="profile_stat_highest_score">最高分</string>
+    <string name="profile_stat_favorite_game">最喜欢的游戏</string>
+    <string name="profile_ms_value">%1$d毫秒</string>
+    <string name="profile_achievements">成就</string>
+    <string name="profile_achievements_count">成就 · %1$d/%2$d</string>
+    <string name="profile_go_premium">升级至高级版</string>
+    <string name="profile_go_premium_body">终极派对包，高级转盘，10款游戏马拉松。</string>
+    <string name="profile_invite_friends">邀请好友</string>
+        <string name="profile_invite_text">🎉 让我们开始玩 Chaos Party 吧 — 一个手机就能玩的派对游戏！ %1$s</string>
+    <string name="profile_unlocked_on">已解锁 %1$s</string>
+        <string name="profile_my_questions">我的问题</string>
+    <string name="profile_add_your_own">添加你自己的</string>
+    <string name="profile_custom_unlimited">无限自定义问题</string>
+        <plurals name="profile_custom_free_count">
+        <item quantity="other">%1$d/%2$d 个免费自定义问题</item>
+    </plurals>
+    <string name="profile_truth">真心话</string>
+    <string name="profile_dare">大冒险</string>
+    <string name="profile_hint_most_likely">谁最有可能…</string>
+    <string name="profile_hint_guess_person">这个人…</string>
+    <string name="profile_option_a">选项 A</string>
+    <string name="profile_option_b">选项 B</string>
+    <string name="profile_your_truth">真心话</string>
+    <string name="profile_your_dare">大冒险</string>
+    <string name="profile_add">添加</string>
+    <string name="profile_custom_added">已添加！它将出现在你的下一局游戏中。</string>
+    <string name="profile_custom_empty">还没有自定义问题</string>
+    <string name="profile_custom_empty_body">欢迎内部梗——请保持友善。</string>
+    <string name="profile_delete">删除</string>
+        <string name="profile_premium_active">您已是高级版！</string>
+    <string name="profile_premium_title">解锁完整混乱</string>
+    <string name="profile_perk_pack">终极派对包 — 每款游戏中的最佳提示</string>
+    <string name="profile_perk_wheels">淘金热和银河轮盘主题</string>
+    <string name="profile_perk_scoreboard">带有完整回合历史的高级计分板</string>
+    <string name="profile_perk_marathon">独家 10 场游戏马拉松模式</string>
+    <string name="profile_debug_premium">调试：强制高级版</string>
+    <string name="profile_debug_premium_body">仅限调试版本 — 用于测试限制</string>
+        <string name="profile_unlock_for">解锁 %1$s</string>
+    <string name="profile_unlock_premium">解锁高级版</string>
+    <string name="profile_buy_failed">无法打开 Google Play。</string>
+    <string name="profile_restoring">正在检查 Google Play 的购买记录…</string>
+    <string name="profile_restore">恢复购买</string>
+        <string name="results_title">%1$s — 结果</string>
+    <string name="results_tie">平局！</string>
+    <string name="results_game_winner">游戏获胜者</string>
+    <string name="results_everyone_winner">大家都是赢家？</string>
+        <string name="results_name_separator">&amp;</string>
+    <string name="results_party_leaderboard">派对排行榜</string>
+    <string name="results_crown_champion">加冕冠军 👑</string>
+    <string name="results_next_game">下一局: %1$s</string>
+    <string name="results_play_again">再玩一次</string>
+    <string name="results_random">随机</string>
+    <string name="results_choose">选择</string>
+    <string name="results_end_party">结束派对并加冕冠军</string>
+    <string name="results_champion_title">混乱冠军！</string>
+        <string name="results_points_wins">分 · %1$s</string>
+    <plurals name="results_game_wins">
+        <item quantity="other">%1$d 次游戏获胜</item>
+    </plurals>
+    <string name="results_no_points">无人得分 — 真正的赢家是友谊。💜</string>
+    <string name="results_party_awards">派对奖项</string>
+        <string name="results_award_line">%1$s · %2$s</string>
+    <string name="results_share_award">分享奖项</string>
+        <string name="results_award_share">%1$s 是我们的“%2$s” %3$s — Chaos Party</string>
+    <string name="results_share_result">分享结果</string>
+    <string name="results_everyone">所有人</string>
+    <string name="results_co_champions">并列冠军</string>
+    <string name="results_chaos_champion">混乱冠军</string>
+    <plurals name="results_points">
+        <item quantity="other">%1$d 分</item>
+    </plurals>
+    <plurals name="results_pts">
+        <item quantity="other">%1$d 分</item>
+    </plurals>
+        <string name="results_share_line">#%1$d %2$s — %3$s</string>
+    <string name="results_share_message">👑 %1$s 赢得了我们的 Chaos Party! 一部手机，无限乐趣。</string>
+    <string name="results_share_message_all">👑 我们都赢得了我们的 Chaos Party! 一部手机，无限乐趣。</string>
+</resources>

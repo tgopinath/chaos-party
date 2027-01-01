@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <string name="wheel_title">罰ゲームホイール</string>
+    <string name="wheel_edit">編集</string>
+    <string name="wheel_done">完了</string>
+    <string name="wheel_player_fate">%1$s、運命を決めるのはホイールだ…</string>
+    <string name="wheel_spin_prompt">回して（無害な）罰ゲームを決めよう！</string>
+    <string name="wheel_spin">スピン！</string>
+    <string name="wheel_spinning">回転中…</string>
+    <string name="wheel_spin_again">もう一度スピン</string>
+    <string name="wheel_back_to_game">ゲームに戻る</string>
+    <string name="wheel_theme">テーマ</string>
+    <string name="wheel_theme_locked">%1$s 🔒</string>
+    <string name="wheel_theme_neon">ネオン</string>
+    <string name="wheel_theme_candy">キャンディ</string>
+    <string name="wheel_theme_gold">ゴールドラッシュ</string>
+    <string name="wheel_theme_galaxy">ギャラクシー</string>
+    <string name="wheel_options_count">オプション (%1$d/%2$d)</string>
+    <string name="wheel_option_item">• %1$s</string>
+    <string name="wheel_remove_option">%1$s を削除</string>
+    <string name="wheel_add_placeholder">安全でふざけた罰を追加する</string>
+    <string name="wheel_reset">デフォルトに戻す</string>
+    <string name="wheel_err_full">ホイールには最大 %1$d 個のオプションが入ります。</string>
+    <string name="wheel_err_duplicate">そのオプションは既にホイールにあります。</string>
+        <string-array name="wheel_default_options">
+        <item>歌を歌う</item>
+        <item>20秒間踊る</item>
+        <item>ジョークを言う</item>
+        <item>ジャンピングジャックを10回する</item>
+        <item>面白い訛りで話す</item>
+        <item>有名人の真似をする</item>
+        <item>面白い話をする</item>
+        <item>次のプレイヤーを選ぶ</item>
+        <item>ターンをスキップ</item>
+        <item>変な顔をして</item>
+    </string-array>
+        <string name="bottle_title">ボトル回し</string>
+    <string name="bottle_truth_or_dare">%1$s、真実か挑戦か？</string>
+    <string name="bottle_hint_players">スマホを真ん中に置いて回して。</string>
+    <string name="bottle_hint_no_players">輪になって座り、スマホを真ん中に置いて回して。指した人が次のプレイヤー。</string>
+    <string name="bottle_truth">真実</string>
+    <string name="bottle_dare">挑戦</string>
+    <string name="bottle_add_players">プレイヤーを追加してボトルに名前を表示</string>
+        <string name="charades_title">ティルト・ジェスチャー</string>
+    <string name="charades_how_to">スマホを額に当て、画面を友達に向けて。友達は言葉を言わずに、身振りや説明で伝えてください。</string>
+    <string name="charades_gestures">当たったら下に頷く ✅ · 上に傾けてパス ⏭️ · または画面の両端をタップ。</string>
+    <plurals name="charades_words">
+        <item quantity="other">%1$d 個の単語</item>
+    </plurals>
+    <string name="charades_start">スタート</string>
+    <string name="charades_forehead">額に当てて</string>
+    <string name="charades_pass_hint">⏭️ パス</string>
+    <string name="charades_got_it_hint">当たった ✅</string>
+    <string name="charades_correct">正解！</string>
+    <string name="charades_pass">パス</string>
+    <string name="charades_times_up">時間切れ！</string>
+    <plurals name="charades_correct_guesses">
+        <item quantity="other">%1$d 個の正解</item>
+    </plurals>
+    <string name="charades_change_deck">デッキを変更</string>
+    <string name="charades_next_player">次のプレイヤー</string>
+        <string name="record_this_round">このラウンドを録画</string>
+    <string name="record_next_round">次のラウンドを録画</string>
+    <string name="record_subtitle">フロントカメラが友達の演技を撮影します。単語、タイマー、スコアが動画に表示されます。</string>
+    <string name="record_privacy_note">クリップはこのスマホに保存され、アップロードされることはありません。</string>
+    <string name="record_privacy_full">🔒 クリップはこのスマホに保存され、アップロードされることはありません。ラウンド終了後に再生、保存、共有ができます。</string>
+    <string name="record_privacy_compact">🔒 クリップはこのスマホに保存され、アップロードされることはありません。</string>
+    <string name="record_notice_permission_denied">カメラアクセスがオフのため、録画なしでラウンドを進行します。</string>
+    <string name="record_notice_no_mic">マイクがオフのため、クリップに音は入りません。</string>
+    <string name="record_notice_no_camera">この端末にはフロントカメラがないため、ラウンドを録画できません。</string>
+    <string name="record_notice_failed">カメラがそのラウンドを録画できませんでした。ゲームへの影響はありません。</string>
+    <string name="record_notice_cancelled">録画を停止しました。そのラウンドの内容は保存されませんでした。</string>
+    <string name="record_notice_too_short">クリップが短すぎて保存できませんでした。</string>
+    <string name="record_badge_description">録画中。タップして停止して破棄</string>
+    <string name="record_rec">録画中</string>
+    <string name="record_stop">✕ 停止</string>
+        <string name="clip_info">🎬 ラウンドクリップ · %1$s · %2$s · MP4</string>
+    <string name="clip_info_no_sound">🎬 ラウンドクリップ · %1$s · %2$s · MP4 · 音なし</string>
+    <string name="clip_save">保存</string>
+    <string name="clip_saved">保存済み</string>
+    <string name="clip_share">シェア</string>
+    <string name="clip_delete">削除</string>
+    <string name="clip_keep">保持</string>
+    <string name="clip_only_on_phone">🔒 この端末のみ。保存されていないクリップは次のラウンド開始時に削除されます。</string>
+    <string name="clip_saved_to_note">%1$s に保存されました。🔒 この端末のみ。保存されていないクリップは次のラウンド開始時に削除されます。</string>
+    <string name="clip_delete_title">このクリップを削除しますか？</string>
+    <string name="clip_delete_saved_body">%1$s に保存されたコピーは保持されます。</string>
+    <string name="clip_delete_unsaved_body">保存されていないため、完全に消去されます。</string>
+    <string name="clip_finishing">クリップを保存中…</string>
+    <string name="clip_play">クリップを再生</string>
+    <string name="clip_pause">クリップを一時停止</string>
+    <string name="clip_save_failed">クリップを保存できませんでした</string>
+    <string name="clip_saved_your_files">ファイル</string>
+    <string name="clip_share_text">Chaos Party の傾斜ジェスチャー・ラウンド 🎉</string>
+    <string name="clip_share_chooser">クリップを共有</string>
+    <string name="clip_saved_title">Tilt Charades クリップ %1$s</string>
+    <string name="clip_size_mb">%1$.1f メガバイト</string>
+    <string name="clip_size_kb">%1$d キロバイト</string>
+        <string name="clip_overlay_correct">正解！✅</string>
+    <string name="clip_overlay_pass">次へ ⏭</string>
+    <string name="clip_overlay_get_ready">準備して…</string>
+    <plurals name="clip_overlay_finished">
+        <item quantity="other">時間切れ！正解は %1$d つ</item>
+    </plurals>
+        <string name="billing_unavailable">Google Play の請求を利用できません。</string>
+    <string name="billing_disconnected">Google Play と切断されました。</string>
+    <string name="billing_not_ready">現在、プレミアムは利用できません。接続を確認して、もう一度お試しください。</string>
+    <string name="billing_launch_failed">購入を開始できませんでした。</string>
+</resources>

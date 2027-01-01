@@ -96,5 +96,5 @@ class AgeTierTest {
         assertEquals("Q21", english.first().toPrompt("hi").text)
     }
 
-    // Full pack coverage in all 12 languages is checked by TranslationsTest.
+    // Full pack coverage in all 18 languages is checked by TranslationsTest.
 }

@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <string name="ui_back">뒤로</string>
+    <string name="ui_see_all">모두 보기</string>
+    <string name="ui_lets_go">가자!</string>
+    <string name="ui_game_paused">게임 일시정지됨</string>
+    <string name="ui_progress_saved">진행 상황이 저장되었습니다.</string>
+    <string name="ui_resume">계속하기</string>
+    <string name="ui_minutes">%1$d분</string>
+    <string name="ui_minutes_short">%1$d분</string>
+        <plurals name="ui_player_range">
+        <item quantity="other">%1$d–%2$d명</item>
+    </plurals>
+        <string name="share_title">공유</string>
+    <string name="share_result">결과 공유</string>
+        <string name="home_greeting">혼란을 일으킬 준비가 되셨나요?</string>
+    <string name="home_hero_title">혼란을 시작하라!</string>
+    <string name="home_hero_body">친구들을 모으세요. 게임을 고르세요. 즐거운 시간을 시작하세요.</string>
+    <string name="home_resume_party">%1$s 재개</string>
+        <string name="home_party_summary">%1$s · %2$s</string>
+    <plurals name="home_players_count">
+        <item quantity="other">%1$d명</item>
+    </plurals>
+    <plurals name="home_games_played">
+        <item quantity="other">%1$d회 플레이함</item>
+    </plurals>
+    <string name="home_new_party">새 파티</string>
+    <string name="home_play_solo">혼자 하기</string>
+    <string name="home_play_solo_caps">혼자 하기</string>
+    <string name="home_start_party">파티 시작</string>
+    <string name="home_featured">추천</string>
+    <string name="home_quick_actions">빠른 실행</string>
+    <string name="home_random_game">랜덤 게임</string>
+    <string name="home_spin_wheel">휠 돌리기</string>
+    <string name="home_spin_bottle">병 돌리기</string>
+    <string name="home_tilt_charades">틸트 제스처</string>
+    <string name="home_continue_playing">계속 플레이</string>
+    <string name="home_popular_categories">인기 카테고리</string>
+    <string name="home_daily_challenge">데일리 파티 챌린지</string>
+    <string name="home_daily_dare">오늘의 도전</string>
+    <string name="home_daily_question">오늘의 질문</string>
+        <string name="home_daily_share_text">🎉 Chaos Party %1$s: %2$s\n친구들과 함께하세요 — 휴대폰 하나로 무한한 재미를.</string>
+    <string name="home_share_challenge">챌린지 공유</string>
+    <string name="home_most_played">가장 많이 플레이됨</string>
+    <string name="home_end_party_title">현재 파티를 종료할까요?</string>
+    <string name="home_end_party_body">혼자 플레이하면 “%1$s”가 종료됩니다. 점수는 파티 기록에 저장됩니다.</string>
+    <string name="home_keep_party">파티 유지</string>
+        <string name="home_cat_funny">재미있는</string>
+    <string name="home_cat_crazy">광기</string>
+    <string name="home_cat_friendship">우정</string>
+    <string name="home_cat_couples">커플</string>
+    <string name="home_cat_family">가족</string>
+    <string name="home_cat_office">오피스</string>
+    <string name="home_cat_challenge">챌린지</string>
+    <string name="home_cat_icebreakers">아이스브레이킹</string>
+        <string name="games_library_title">게임 라이브러리</string>
+    <plurals name="games_library_subtitle">
+        <item quantity="other">%1$d개의 게임 · 960+개 프롬프트</item>
+    </plurals>
+    <string name="games_search">게임 검색</string>
+    <string name="games_favorite">즐겨찾기</string>
+    <string name="games_no_favorites">즐겨찾기가 없습니다</string>
+    <string name="games_no_favorites_body">게임의 하트를 탭하여 여기에 저장하세요.</string>
+    <string name="games_no_match">일치하는 게임 없음</string>
+    <string name="games_no_match_body">다른 검색어를 시도하거나 필터를 지우세요.</string>
+    <string name="games_clear_filters">필터 초기화</string>
+    <string name="games_filters">필터</string>
+    <string name="games_number_of_players">플레이어 수</string>
+    <string name="games_any">모두</string>
+    <string name="games_duration">소요 시간</string>
+    <string name="games_max_minutes">≤ %1$d분</string>
+    <string name="games_game_type">게임 유형</string>
+    <string name="games_reset">초기화</string>
+    <string name="games_show_count">%1$d 보기</string>
+    <string name="games_how_to_play">게임 방법</string>
+    <string name="games_needs_players_party">%1$d+명의 플레이어가 필요합니다 — 현재 파티 인원은 %2$d명입니다.</string>
+    <string name="games_play_with">%1$s와(과) 함께 플레이</string>
+    <string name="games_new_party_instead">대신 새 파티 시작하기</string>
+    <string name="games_play_now">지금 플레이</string>
+    <string name="games_pick_next">다음 게임 선택</string>
+    <string name="games_surprise">깜짝 선물!</string>
+    <string name="games_surprise_body">chaos가 랜덤 게임을 고르게 하기</string>
+        <string name="games_cat_all">모든 게임</string>
+    <string name="games_cat_favorites">즐겨찾기</string>
+    <string name="games_cat_friends">친구</string>
+    <string name="games_cat_couples">커플</string>
+    <string name="games_cat_family">가족</string>
+    <string name="games_cat_funny">재미있는</string>
+    <string name="games_cat_party_challenges">파티 챌린지</string>
+    <string name="games_cat_brain">두뇌 게임</string>
+    <string name="games_cat_quick">스피드 게임</string>
+        <string name="games_type_voting">투표</string>
+    <string name="games_type_challenge">챌린지</string>
+    <string name="games_type_guessing">맞히기</string>
+    <string name="games_type_skill">기술</string>
+        <string-array name="games_howto_most_likely">
+        <item>질문이 나타납니다 — 예를 들어 누가 가장 유명해질 것 같은지 등.</item>
+        <item>모두가 비밀리에 또는 그룹으로 플레이어에게 투표합니다.</item>
+        <item>투표 결과는 극적인 공개 순간까지 숨겨져 있습니다.</item>
+        <item>다수결로 승리하면 1점을 얻습니다.</item>
+    </string-array>
+    <string-array name="games_howto_truth_or_dare">
+        <item>무작위 플레이어가 선택됩니다.</item>
+        <item>진실 또는 도전 중 하나를 선택합니다.</item>
+        <item>도전을 완료한 후 완료를 누르세요 — 또는 건너뛰기를 사용하세요.</item>
+        <item>진실은 1점, 도전은 2점을 얻습니다.</item>
+    </string-array>
+    <string-array name="games_howto_guess_person">
+        <item>휴대폰은 비밀 플레이어에게만 비공개로 전달됩니다.</item>
+        <item>자신에 대한 진실된 단서를 선택합니다.</item>
+        <item>단서가 하나씩 공개되면 모두가 맞힙니다.</item>
+        <item>정답은 2점. 비밀 플레이어는 모두가 맞히지 않는 한, 각 정답자마다 점수를 얻습니다.</item>
+    </string-array>
+    <string-array name="games_howto_fastest_finger">
+        <item>플레이어들은 같은 휴대폰으로 차례를 돌아가며 진행합니다.</item>
+        <item>각 라운드는 빠른 반응 속도 도전입니다.</item>
+        <item>가장 빠른(또는 가장 정확한) 플레이어가 3점, 그다음 2점, 마지막으로 1점을 얻습니다.</item>
+        <item>혼자서도 가능합니다 — 자신의 최고 반응 시간을 도전해 보세요.</item>
+    </string-array>
+    <string-array name="games_howto_would_you_rather">
+        <item>두 가지 옵션이 나타납니다.</item>
+        <item>모두 A 또는 B를 골라요. 몰래 골라도, 다 함께 골라도 돼요.</item>
+        <item>애니메이션 퍼센트로 분배를 확인하세요.</item>
+        <item>다수의 선택을 맞히면 1점을 얻습니다.</item>
+    </string-array>
+    <string-array name="games_howto_bluff_trivia">
+        <item>실제 상식 퀴즈가 나타납니다.</item>
+        <item>휴대폰 전달: 모두가 진짜처럼 들리는 가짜 답변을 비밀리에 입력합니다.</item>
+        <item>모든 가짜 답변과 진짜 답변이 함께 섞입니다.</item>
+        <item>다시 휴대폰을 전달하고 진짜라고 생각되는 답을 고르세요.</item>
+        <item>진실 찾기: +2. 가짜 답변으로 플레이어를 속이기: +1.</item>
+    </string-array>
+        <string name="onb_skip">건너뛰기</string>
+    <string name="onb_welcome_title">파티는 여기서부터 시작됩니다!</string>
+    <string name="onb_welcome_body">친구들을 모아 어떤 모임이든 잊지 못할 게임의 밤으로 만들어 보세요.</string>
+    <string name="onb_lets_play">시작하기</string>
+    <string name="onb_how_it_works">이용 방법</string>
+    <string name="onb_interests_title">누구와 함께 파티를 하나요?</string>
+    <string name="onb_interests_body">해당하는 항목을 모두 선택하세요. 최고의 게임을 추천해 드릴게요.</string>
+    <string name="onb_interest_friends">친구</string>
+    <string name="onb_interest_couples">커플</string>
+    <string name="onb_interest_family">가족</string>
+    <string name="onb_interest_college">대학</string>
+    <string name="onb_interest_office">오피스 파티</string>
+    <string name="onb_skip_for_now">나중에 하기</string>
+    <string name="onb_continue">계속하기</string>
+    <string name="onb_privacy_title">가입 불필요. 권한 불필요.</string>
+    <string name="onb_privacy_offline">완전 오프라인 지원 — 어디서든 플레이하세요.</string>
+    <string name="onb_privacy_no_account">계정 없음, 로그인 없음, 연락처 접근 없음.</string>
+    <string name="onb_privacy_local">이름과 점수는 이 휴대폰에만 저장됩니다.</string>
+    <string name="onb_privacy_safe">모든 프롬프트는 안전하며 건너뛸 수 있습니다.</string>
+    <string name="onb_start_chaos">혼돈 시작하기</string>
+    <string name="onb_how_title">Chaos Party 이용 방법</string>
+    <string name="onb_how_step1">모든 사람의 이름을 추가하세요 — 최대 %1$d명까지.</string>
+    <string name="onb_how_step2">게임을 선택하거나, 혼돈에 맡기거나, 마라톤 모드를 실행하세요.</string>
+    <string name="onb_how_step3">휴대폰을 돌려가며 사용하세요. 비밀 답변은 개인정보 보호 화면 뒤에 숨겨집니다.</string>
+    <string name="onb_how_step4">점수를 획득하고, 순위표를 올라 Chaos Champion의 왕관을 쓰세요!</string>
+    <string name="onb_got_it">확인</string>
+        <string name="profile_party_host">파티 호스트</string>
+    <string name="profile_free_plan">무료 플랜</string>
+    <string name="profile_stat_parties">파티</string>
+    <string name="profile_stat_games_played">플레이한 게임</string>
+    <string name="profile_stat_winners">우승자 탄생</string>
+    <string name="profile_stat_best_reaction">최고의 반응</string>
+    <string name="profile_stat_highest_score">최고 점수</string>
+    <string name="profile_stat_favorite_game">즐겨찾는 게임</string>
+    <string name="profile_ms_value">%1$d밀리초</string>
+    <string name="profile_achievements">업적</string>
+    <string name="profile_achievements_count">업적 · %1$d/%2$d</string>
+    <string name="profile_go_premium">프리미엄 가입하기</string>
+    <string name="profile_go_premium_body">얼티밋 파티 팩, 프리미엄 휠, 10종 게임 마라톤.</string>
+    <string name="profile_invite_friends">친구 초대</string>
+        <string name="profile_invite_text">🎉 Chaos Party를 플레이해 보세요 — 휴대폰 하나로 즐기는 파티 게임! %1$s</string>
+    <string name="profile_unlocked_on">%1$s 잠금 해제됨</string>
+        <string name="profile_my_questions">내 질문</string>
+    <string name="profile_add_your_own">나만의 항목 추가</string>
+    <string name="profile_custom_unlimited">무제한 커스텀 질문</string>
+        <plurals name="profile_custom_free_count">
+        <item quantity="other">%1$d/%2$d개의 무료 커스텀 질문</item>
+    </plurals>
+    <string name="profile_truth">진실</string>
+    <string name="profile_dare">도전</string>
+    <string name="profile_hint_most_likely">누가 가장 ~할 것 같나요…</string>
+    <string name="profile_hint_guess_person">이 사람은…</string>
+    <string name="profile_option_a">옵션 A</string>
+    <string name="profile_option_b">옵션 B</string>
+    <string name="profile_your_truth">진실</string>
+    <string name="profile_your_dare">벌칙</string>
+    <string name="profile_add">추가</string>
+    <string name="profile_custom_added">추가됨! 다음 게임에서 나타납니다.</string>
+    <string name="profile_custom_empty">커스텀 질문이 없습니다</string>
+    <string name="profile_custom_empty_body">내부 농담 환영 — 친절하게 대해주세요.</string>
+    <string name="profile_delete">삭제</string>
+        <string name="profile_premium_active">프리미엄 사용자입니다!</string>
+    <string name="profile_premium_title">모든 카오스 잠금 해제</string>
+    <string name="profile_perk_pack">얼티밋 파티 팩 — 모든 게임의 최고의 프롬프트</string>
+    <string name="profile_perk_wheels">골드 러시 및 갤럭시 휠 테마</string>
+    <string name="profile_perk_scoreboard">전체 라운드 기록이 포함된 고급 점수판</string>
+    <string name="profile_perk_marathon">독점 10게임 마라톤 모드</string>
+    <string name="profile_debug_premium">디버그: 프리미엄 강제 적용</string>
+    <string name="profile_debug_premium_body">디버그 빌드 전용 — 게이팅 테스트용</string>
+        <string name="profile_unlock_for">%1$s로 잠금 해제</string>
+    <string name="profile_unlock_premium">프리미엄 잠금 해제</string>
+    <string name="profile_buy_failed">Google Play를 열 수 없습니다.</string>
+    <string name="profile_restoring">Google Play 구매 내역 확인 중…</string>
+    <string name="profile_restore">구매 복원</string>
+        <string name="results_title">%1$s — 결과</string>
+    <string name="results_tie">동점!</string>
+    <string name="results_game_winner">게임 승자</string>
+    <string name="results_everyone_winner">모두가 승자라고?</string>
+        <string name="results_name_separator">&amp;</string>
+    <string name="results_party_leaderboard">파티 리더보드</string>
+    <string name="results_crown_champion">챔피언에게 왕관을 👑</string>
+    <string name="results_next_game">다음 게임: %1$s</string>
+    <string name="results_play_again">다시 플레이</string>
+    <string name="results_random">랜덤</string>
+    <string name="results_choose">선택</string>
+    <string name="results_end_party">파티 종료 및 챔피언 선정</string>
+    <string name="results_champion_title">카오스 챔피언!</string>
+        <string name="results_points_wins">점수 · %1$s</string>
+    <plurals name="results_game_wins">
+        <item quantity="other">%1$d회 게임 승리</item>
+    </plurals>
+    <string name="results_no_points">득점 없음 — 진정한 승자는 우정입니다. 💜</string>
+    <string name="results_party_awards">파티 어워드</string>
+        <string name="results_award_line">%1$s · %2$s</string>
+    <string name="results_share_award">상 공유하기</string>
+        <string name="results_award_share">%1$s은/는 우리의 “%2$s” %3$s입니다 — Chaos Party</string>
+    <string name="results_share_result">결과 공유하기</string>
+    <string name="results_everyone">모두</string>
+    <string name="results_co_champions">공동 우승자</string>
+    <string name="results_chaos_champion">카오스 챔피언</string>
+    <plurals name="results_points">
+        <item quantity="other">%1$d점</item>
+    </plurals>
+    <plurals name="results_pts">
+        <item quantity="other">%1$d점</item>
+    </plurals>
+        <string name="results_share_line">#%1$d %2$s — %3$s</string>
+    <string name="results_share_message">👑 %1$s님이 Chaos Party에서 우승했습니다! 휴대폰 하나로 즐기는 무한한 재미.</string>
+    <string name="results_share_message_all">👑 우리 모두가 Chaos Party에서 우승했습니다! 휴대폰 하나로 즐기는 무한한 재미.</string>
+</resources>

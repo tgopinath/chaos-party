@@ -16,4 +16,5 @@ data = {
 }
 json.dump(data, open(os.path.join(dist, 'content.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 shutil.copy(os.path.join(here, 'index.html'), dist)
+shutil.copytree(os.path.join(here, 'lang'), os.path.join(dist, 'lang'), dirs_exist_ok=True)  # language switcher and word lists
 print({k: len(v) for k, v in data.items()})

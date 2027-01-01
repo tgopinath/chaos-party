@@ -14,4 +14,10 @@
     <locale android:name="pt-BR" />
     <locale android:name="id" />
     <locale android:name="fr" />
+    <locale android:name="de" />
+    <locale android:name="ru" />
+    <locale android:name="ar" />
+    <locale android:name="zh" />
+    <locale android:name="ja" />
+    <locale android:name="ko" />
 </locale-config>

@@ -21,7 +21,7 @@ import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 
 /**
- * All 12 languages are complete: every UI string (strings, plurals, arrays in every values/strings*.xml), every prompt
+ * All 18 languages are complete: every UI string (strings, plurals, arrays in every values/strings*.xml), every prompt
  * pack item, every trivia question and every charades deck exists in every language, in the right script, with
  * matching placeholders and no leftover English (proper nouns aside). Translations are machine-written; see README.
  */
@@ -33,12 +33,14 @@ class TranslationsTest {
     private val resDirs = mapOf(
         "ta" to "values-ta", "hi" to "values-hi", "te" to "values-te", "kn" to "values-kn", "ml" to "values-ml",
         "bn" to "values-bn", "mr" to "values-mr", "es" to "values-es", "pt" to "values-pt", "id" to "values-in", "fr" to "values-fr",
+        "de" to "values-de", "ru" to "values-ru", "ar" to "values-ar", "zh" to "values-zh", "ja" to "values-ja", "ko" to "values-ko",
     )
     private val scripts = mapOf(
         "ta" to ('஀'..'௿'), "hi" to ('ऀ'..'ॿ'), "mr" to ('ऀ'..'ॿ'), "te" to ('ఀ'..'౿'),
         "kn" to ('ಀ'..'೿'), "ml" to ('ഀ'..'ൿ'), "bn" to ('ঀ'..'৿'),
+        "ru" to ('Ѐ'..'ӿ'), "ar" to ('؀'..'ۿ'), "zh" to ('一'..'鿿'), "ja" to ('぀'..'鿿'), "ko" to ('가'..'힣'),
     )
-    /** English function words that should never survive in a Spanish/Portuguese/Indonesian/French text. */
+    /** English function words that should never survive in a German/Spanish/Portuguese/Indonesian/French text. */
     private val englishWords = ("the and you your what would who with have most likely rather this person which does did ever " +
         "everyone someone when where their they").split(" ").toSet()
     private val nonEnglish = AppLocale.supported - "en"
@@ -70,7 +72,7 @@ class TranslationsTest {
 
     private fun placeholders(s: String) = Regex("%(\\d\\$)?[sd]").findAll(s).map { it.value }.toSortedSet()
 
-    @Test fun `every UI string exists in all 12 languages with matching placeholders and no leftover English`() {
+    @Test fun `every UI string exists in all 18 languages with matching placeholders and no leftover English`() {
         val en = resources("values")
         assertTrue(en.size > 400)
         resDirs.forEach { (lang, dir) ->
@@ -95,7 +97,7 @@ class TranslationsTest {
     private fun read(path: String): String? = File(root, "assets/$path").takeIf { it.exists() }?.readText()
     private fun english(file: String): List<RawPrompt> = json.decodeFromString(read("content/$file.json")!!)
 
-    @Test fun `every pack item, trivia question and charades deck exists in all 12 languages`() {
+    @Test fun `every pack item, trivia question and charades deck exists in all 18 languages`() {
         val counts = sortedMapOf<String, Int>()
         nonEnglish.forEach { lang ->
             PromptI18n.files.forEach { (file, _) ->
@@ -135,7 +137,7 @@ class TranslationsTest {
                 words.forEachIndexed { i, w -> checkText("$lang/charades/${d.id}[$i]", lang, d.words[i], w, properNounOk = true) }
             }
         }
-        assertEquals(11 * 5, counts.size)
+        assertEquals(17 * 5, counts.size)
     }
 
     @Test fun `the runtime serves a translation for every bundled prompt and deck in every language`() {
@@ -167,12 +169,12 @@ class TranslationsTest {
 
     // ---------- Language picker / per-app language settings ----------
 
-    @Test fun `locales_config, resource folders and the picker list the same 12 languages`() {
+    @Test fun `locales_config, resource folders and the picker list the same 18 languages`() {
         val doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(File(root, "res/xml/locales_config.xml"))
         val nodes = doc.getElementsByTagName("locale")
         val tags = (0 until nodes.length).map { (nodes.item(it) as Element).getAttribute("android:name") }
         assertEquals(AppLocale.languages.map { it.tag }, tags)
-        assertEquals(12, AppLocale.languages.size)
+        assertEquals(18, AppLocale.languages.size)
         resDirs.values.forEach { assertTrue(it, File(root, "res/$it").isDirectory) }
         assertTrue(File(root, "AndroidManifest.xml").readText().contains("@xml/locales_config"))
     }
@@ -183,7 +185,7 @@ class TranslationsTest {
         assertEquals("pt", AppLocale.resolve(AppLocale.SYSTEM, "pt"))
         assertEquals("id", AppLocale.resolve(AppLocale.SYSTEM, "in")) // Android reports Indonesian as legacy "in"
         assertEquals("bn", AppLocale.resolve(AppLocale.SYSTEM, "bn"))
-        assertEquals("en", AppLocale.resolve(AppLocale.SYSTEM, "de"))
+        assertEquals("en", AppLocale.resolve(AppLocale.SYSTEM, "it"))
         assertEquals("en", AppLocale.resolve(AppLocale.SYSTEM, "en"))
     }
 
@@ -199,7 +201,7 @@ class TranslationsTest {
     private fun JsonObject.str(k: String) = (this[k] as? JsonPrimitive)?.content.orEmpty()
 
     /**
-     * Indic text must contain its own script (numbers-only answers aside). Latin-script languages must not contain
+     * Non-Latin text must contain its own script (numbers-only answers aside). Latin-script languages must not contain
      * English function words, and may equal the English only for proper nouns (charades words, trivia answers, deck
      * names) or UI strings with no words at all.
      */
@@ -213,7 +215,8 @@ class TranslationsTest {
             assertTrue("$where: no $lang script: $tr", tr.any { it in script } || (properNounOk && numeric))
         } else {
             val words = Regex("[a-z]+").findAll(tr.lowercase()).map { it.value }.toSet()
-            assertEquals("$where: English words in $tr", emptySet<String>(), words intersect englishWords)
+            // "Person" is a German word too.
+            assertEquals("$where: English words in $tr", emptySet<String>(), words intersect (if (lang == "de") englishWords - "person" else englishWords))
             // One-word UI labels may be true cognates ("Normal", "Total", "Pause").
             val oneWord = isUi && !en.trim().contains(' ')
             if (!properNounOk && letters && !oneWord) assertNotEquals("$where: identical to English", en.trim().lowercase(), tr.trim().lowercase())

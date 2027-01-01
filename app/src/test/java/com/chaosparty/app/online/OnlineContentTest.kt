@@ -30,7 +30,7 @@ class OnlineContentTest {
         assertEquals("Asha K", Nickname.clean("  Asha    K "))
     }
 
-    @Test fun `every online prompt id resolves in all 12 languages`() {
+    @Test fun `every online prompt id resolves in all 18 languages`() {
         OnlineGame.entries.forEach { g ->
             val ids = prompts.all(g).keys
             assertTrue("${g.id} has prompts", ids.size > 200)
